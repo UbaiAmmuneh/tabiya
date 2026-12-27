@@ -1,0 +1,278 @@
+[CourseId "london-system"]
+[Course "London System"]
+[Side "white"]
+[Order "50"]
+[Summary "One setup against almost everything: d4, Bf4, e3, c3 and Bd3. Quick to learn, solid, and good for attacks on the king."]
+[ChapterId "london-main-starter"]
+[Chapter "The basic setup against ...d5 and ...e6"]
+[Tier "starter"]
+[Idea "Bring the bishop to f4 before you play e3. Then your pawns, knights and the other bishop fall into place."]
+[Plan "Bring the knight to d2 and the other one to e5. Supported by a pawn on f4, it is the start of an attack on the king."]
+[PlanMoves "Nbd2 Ne5"]
+[NotPlan1 "h3 | Give the bishop a square on h2. | Black takes on g3, and now your f-pawn has to take back. That spoils your pawns."]
+[NotPlan2 "Nh4 | Head for f5 with the knight. | Black's pawn on e6 guards f5. The knight belongs on e5."]
+[Structure "Pyramid: your pawns stand on d4, e3 and later c3"]
+
+1. d4 { Take the centre. The bishop on c1 can come out. [%claim controls:e5 opens:c1] } d5
+2. Bf4 { The London bishop. Develop it before e3 shuts it in. [%claim develops controls:e5] || From f4 the bishop controls e5, the square your knight would like to use later. [%cal Gf4e5] [%right controls:e5 | It takes control of e5.] [%wrong attacks:d5 | It attacks the pawn on d5. | The bishop moves on dark squares, and d5 is light.] [%wrong can-castle:queen | You can castle queenside next. | The knight and the queen still stand in the way.] } Nf6
+3. e3 { Protect d4 and the bishop, and open the way for the other bishop. [%claim defends:d4,f4 opens:f1] [%cal Gf1d3] [%right defends:f4 | It protects the bishop on f4.] [%wrong controls:e5 | It takes control of e5. | A pawn on e3 guards d4 and f4. The bishop watches e5.] [%wrong develops | It develops a piece. | It opens the door for the bishop on f1.] } e6
+4. Nf3 { Develop and watch e5 again. [%claim develops controls:e5] } Bd6 { Black offers to trade your best bishop. }
+5. Bg3 { Let Black take if they want. You take back with the h-pawn and open a file for your rook. [%claim controls:e5] || After 5...Bxg3 6. hxg3 the rook on h1 looks straight at h7. That is a good trade for you. [%cal Gh1h7] [%right controls:e5 | It keeps an eye on e5.] [%wrong escapes | Black can no longer take the bishop. | Black still can. You want it, because the h-file opens for your rook.] [%wrong develops | It develops a new piece. | The bishop was out already. It steps back to a better square.] } O-O
+6. Bd3 { Aim at the black king. [%claim develops attacks:h7 can-castle:king] [%cal Gd3h7] [%right attacks:h7 | It attacks the pawn on h7.] [%wrong attacks:d5 | It attacks the pawn on d5. | From d3 the bishop looks at h7, next to the black king.] [%wrong controls:e5 | It takes control of e5. | Your other bishop and the knight do that.] } *
+
+[ChapterId "london-e6-order"]
+[Chapter "1...e6 and a bishop on e7"]
+[Tier "starter"]
+[Idea "Black starts with ...e6 and hides the bishop on e7. Your moves stay the same, and nobody challenges your bishop on f4."]
+[Plan "Put a knight on e5. Your bishop and the d-pawn support it, and the queen joins from f3."]
+[PlanMoves "Ne5 Qf3"]
+[NotPlan1 "Bxh7+ | Sacrifice the bishop on h7. | Black's knight takes it. You lose a bishop for a pawn."]
+[NotPlan2 "Nh4 | Head for f5 with the knight. | The pawn on e6 guards f5. Your knight belongs on e5."]
+[Structure "Pyramid: your pawns stand on c3, d4 and e3"]
+
+1. d4 { Take the centre. } e6
+2. Bf4 { The same bishop move, whatever Black plays first. [%claim develops controls:e5] [%right controls:e5 | It takes control of e5.] [%wrong attacks:b8 | It attacks the knight on b8. | The pawn on c7 is in the way, and the queen protects that pawn.] [%wrong can-castle:queen | You can castle queenside next. | The knight and the queen still stand in the way.] } d5
+3. e3 { Protect d4 and the bishop. [%claim defends:d4,f4 opens:f1] } Nf6 4. Nf3 { Develop. [%claim develops controls:e5] } Be7
+5. Bd3 { Aim at h7. Black did not offer to trade your other bishop, so both of them look at the king side. [%claim develops attacks:h7 can-castle:king] [%cal Gd3h7] [%right attacks:h7 | It attacks the pawn on h7.] [%wrong attacks:d5 | It attacks the pawn on d5. | From d3 the bishop looks at h7.] [%wrong controls:e5 | It takes control of e5. | Your other bishop and the knight do that.] } O-O
+6. Nbd2 { Support the knight on f3 and prepare Ne5. [%claim develops defends:f3] } c5 7. c3 { Keep a pawn on d4. [%claim defends:d4] } *
+
+[ChapterId "london-early-bf5"]
+[Chapter "2...Bf5: attack b7 at once"]
+[Tier "starter"]
+[Idea "Black copies your bishop move and leaves b7 alone. Answer with c4 and bring the queen to b3."]
+[Plan "Bring the queen to b3. She attacks b7 and supports your attack on d5. Black can't protect both easily."]
+[PlanMoves "Qb3"]
+[NotPlan1 "Bg5 | Move the bishop again to pin the knight. | It costs a move. Attack b7 while Black is not ready."]
+[NotPlan2 "Be5 | Put the bishop on e5. | It costs a move and Black chases it. Your queen has a better target."]
+[Structure "Pawns on c4, d4 and e3 against d5 and e6"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } Bf5
+3. e3 { Protect d4 and the bishop. [%claim defends:d4,f4 opens:f1] } e6
+4. c4 { Attack d5 and open the queen's path to b3. [%claim attacks:d5 reaches:d1-b3] || In the London you usually play c3. When Black's bishop leaves c8, c4 is better. [%cal Gc4d5,Gd1b3] [%csl Rb7] [%right attacks:d5 | It attacks the pawn on d5.] [%wrong attacks:f5 | It attacks the bishop on f5. | It is too far away. The targets are d5 and b7.] [%wrong defends:d4 | It protects the pawn on d4. | The e-pawn does that. This one attacks.] } Nf6
+5. Nc3 { Develop and attack d5 again. [%claim develops attackers:d5=2] } *
+
+[ChapterId "london-nc6-nf6"]
+[Chapter "Against ...Nc6 and ...Nf6"]
+[Tier "starter"]
+[Idea "Black develops both knights and blocks the c-pawn. Build your setup without hurry. Nothing attacks d4."]
+[Plan "Push c2-c4 and attack d5. Black can't support it with the c-pawn, because the knight is in the way."]
+[PlanMoves "c4"]
+[NotPlan1 "Bxh7+ | Sacrifice the bishop on h7. | Black's knight takes it. You lose a bishop for a pawn."]
+[NotPlan2 "Nh4 | Head for f5 with the knight. | The pawn on e6 guards f5, and your grip on e5 is gone."]
+[Structure "Your pawns stand on d4 and e3, with a half-open h-file if Black trades on g3"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } Nc6 3. e3 { Protect d4 and the bishop. [%claim defends:d4,f4] } Nf6
+4. Nf3 { Develop and stop ...e5. [%claim develops controls:e5] [%right controls:e5 | It helps to stop ...e5.] [%wrong attacks:d5 | It attacks the pawn on d5. | From f3 the knight looks at d4, e5 and g5.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f1 has to come out first.] } e6
+5. Bd3 { Aim at h7 and get ready to castle. [%claim develops attacks:h7 can-castle:king] } Bd6
+6. Bg3 { Let Black trade if they want. You would get the open h-file. [%claim controls:e5] } O-O 7. O-O { King to safety. [%claim castles] } *
+
+[ChapterId "london-nc6-starter"]
+[Chapter "Against ...Nc6 and ...Bf5"]
+[Tier "starter"]
+[Idea "Black's knight blocks the c-pawn, so nothing attacks your centre. Trade the bishop on f5 and keep your usual setup."]
+[Plan "Castle and bring the last knight to d2. Then a pawn on c4 attacks d5, which Black can't support with the c-pawn."]
+[PlanMoves "O-O Nbd2 c4"]
+[NotPlan1 "g4 | Chase the bishop with the g-pawn. | It weakens the side where you want to castle, and Black's bishop simply takes it."]
+[NotPlan2 "Nh4 | Attack f5 with the knight. | Black's queen on d8 simply takes it."]
+[Structure "Pyramid: your pawns stand on d4 and e3"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } Nc6
+3. e3 { Protect d4 and the bishop. [%claim defends:d4,f4] } Bf5
+4. Nf3 { Develop and stop ...e5. [%claim develops controls:e5] } e6
+5. Bd3 { Offer to trade Black's best bishop and get ready to castle. [%claim develops attacks:f5 can-castle:king] || Black's other bishop stays behind the pawns on d5 and e6. Without this one, the light squares are yours. [%cal Gd3f5] [%right attacks:f5 | It attacks the bishop on f5.] [%wrong attacks:d5 | It attacks the pawn on d5. | From d3 the bishop looks at f5 and b5.] [%wrong controls:e5 | It takes control of e5. | Your other bishop and the knight do that.] } *
+
+[ChapterId "london-bf5-starter"]
+[Chapter "Against an early ...Bf5"]
+[Tier "starter"]
+[Idea "When Black's bishop leaves c8, the pawn on b7 is weak. Play c4 and bring the queen to b3."]
+[Plan "Bring the queen to b3. She attacks b7 and supports your attack on d5. The knight on c3 adds to the pressure."]
+[PlanMoves "Nc3 Qb3"]
+[NotPlan1 "c5 | Push past with the c-pawn. | You take the pressure off d5, and Black can develop in peace."]
+[NotPlan2 "cxd5 | Take on d5 at once. | A knight takes back and attacks your bishop on f4."]
+[Structure "Pawns on c4, d4 and e3 against a pawn on d5"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } Nf6 3. e3 { Protect the bishop. } Bf5
+4. c4 { Attack the centre and open the queen's path to b3. [%claim attacks:d5 reaches:d1-b3] [%cal Gd1b3,Gb3b7] [%csl Rb7] [%right reaches:d1-b3 | It opens a path for the queen to b3.] [%wrong attacks:f5 | It attacks the bishop on f5. | The pawn attacks d5. The bishop is only a reason for the plan.] [%wrong develops | It develops a piece. | It makes room for the queen, who comes to b3 next.] } *
+
+[ChapterId "london-kings-indian"]
+[Chapter "Against the King's Indian setup"]
+[Tier "starter"]
+[Idea "Black puts a bishop on g7 and castles. Take space, keep your bishop safe on h2, and stay solid."]
+[Plan "Play c2-c4 and bring the knight to c3. You have more space, so choose your moment to open the queenside."]
+[PlanMoves "c4 Nc3"]
+[NotPlan1 "g4 | Attack the king with the g-pawn. | Your own king stands behind that pawn. Play where you have more space."]
+[NotPlan2 "h4 | Push the h-pawn again. | You castled on that side, and h3 was meant to keep your bishop safe."]
+[Structure "Your pyramid on d4 and e3 against Black's pawn on d6"]
+
+1. d4 { Take the centre. } Nf6
+2. Bf4 { The same bishop move works here too. [%claim develops controls:e5] } g6 3. e3 { Make the centre solid. [%claim defends:d4,f4] } Bg7
+4. Nf3 { Develop and make ...e5 harder. [%claim develops controls:e5] } O-O
+5. Be2 { A modest square. On d3 the bishop would only look at the wall on g6. [%claim develops can-castle:king] [%right can-castle:king | You can castle on the next move.] [%wrong attacks:h7 | It attacks the pawn on h7. | That would be from d3, and Black's pawn on g6 blocks the way there.] [%wrong controls:e5 | It takes control of e5. | Your other bishop and the knight do that.] } d6
+6. h3 { Keep g4 free of black pieces, and give the bishop a home on h2 if a knight comes to h5. [%claim controls:g4] || Without this move, ...Nh5 would win your bishop for a knight. [%cal Gf4h2] [%right controls:g4 | It keeps black pieces away from g4.] [%wrong attacks:g4 | It attacks a piece on g4. | Nothing stands there. The move is for your bishop.] [%wrong develops | It develops the rook. | The rook has not moved. You make a retreat for the bishop.] } Nbd7
+7. O-O { King to safety. [%claim castles] } *
+
+[ChapterId "london-modern"]
+[Chapter "1...g6: the Modern"]
+[Tier "starter"]
+[Idea "Black prepares the bishop on g7 first. Bring the knight to f3 before the bishop, and the push ...e5 never comes."]
+[Plan "Play h2-h3 to give the bishop a square on h2. Then castle and take space with c4."]
+[PlanMoves "h3 O-O c4"]
+[NotPlan1 "Bb5+ | Give a check with the bishop. | Black blocks it with the c-pawn, and your bishop has to move again."]
+[NotPlan2 "Ng5 | Attack f7 with the knight. | Black chases it with ...h6, and you lose two moves."]
+[Structure "Your pyramid on d4 and e3 against Black's pawn on d6"]
+
+1. d4 { Take the centre. } g6 2. Nf3 { This time the knight goes first, because Black wants to push ...e5. [%claim develops controls:e5] } Bg7 3. Bf4 { Now the London bishop. [%claim develops controls:e5] } d6
+4. e3 { Make d4 solid against the bishop on g7. [%claim defends:d4,f4] || That bishop looks straight at d4 and b2. A pawn on e3 keeps the diagonal closed. [%cal Ge3d4] [%right defends:d4 | It protects the pawn on d4.] [%wrong attacks:g7 | It attacks the bishop on g7. | The pawn guards d4 and f4. It takes the sting out of that bishop.] [%wrong develops | It develops a piece. | It opens the way for the bishop on f1.] } Nf6
+5. Be2 { Get ready to castle. [%claim develops can-castle:king] } *
+
+[ChapterId "london-bishop-trade"]
+[Chapter "When Black trades bishops on g3"]
+[Tier "starter"]
+[Idea "Black takes your bishop on g3. You take back with the h-pawn, and your rook looks at h7 without having moved."]
+[Plan "Bring the knights to d2 and f3. Then put one on e5 and a pawn on f4 to attack along the h-file."]
+[PlanMoves "Nd2 Ngf3 Ne5"]
+[NotPlan1 "Kf1 | Tuck the king away on f1. | It gives up castling for nothing. Develop your knights first."]
+[NotPlan2 "Bxh7 | Take the pawn on h7. | Black's knight or rook takes back. One rook alone is not an attack."]
+[Structure "Half-open h-file for your rook"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } e6 3. e3 { Protect the bishop. [%claim defends:d4,f4] } Bd6
+4. Bg3 { Stay calm. A trade on g3 helps you. [%claim controls:e5] } Bxg3
+5. hxg3 { Open the h-file for your rook. [%claim captures:g3 reaches:h1-h7] || The rook on h1 attacks h7 all the way from home. Black will think twice before castling there. [%cal Gh1h7] [%csl Rh7] [%right reaches:h1-h7 | It opens the h-file for your rook.] [%wrong passed:g3 | It makes a passed pawn. | Black has pawns on f7, g7 and h7. The open file is what counts.] [%wrong develops | It develops a piece. | The rook has not moved, but it is already in play.] } Nf6
+6. Bd3 { Attack h7 a second time. [%claim develops attackers:h7=2] || If Black castles now, bishop, rook and queen can all join the attack. [%cal Gd3h7,Gh1h7] [%right attackers:h7=2 | It attacks h7 a second time.] [%wrong attacks:f6 | It attacks the knight on f6. | From d3 the bishop looks past the knight at h7.] [%wrong can-castle:king | You can castle on the next move. | The knight on g1 is in the way, and your rook is happy on h1.] } *
+
+[ChapterId "london-old-benoni"]
+[Chapter "1...c5: gain space with d5"]
+[Tier "starter"]
+[Idea "Black attacks d4 at once. Don't defend: push past, and your pawns take the centre."]
+[Plan "Develop with Bd3 and a knight to c3. Then f4 can break open Black's centre."]
+[PlanMoves "Bd3 Nc3"]
+[NotPlan1 "d6 | Push the pawn even further. | It loses its protection there, and Black wins it."]
+[NotPlan2 "b4 | Attack c5 with the b-pawn. | Black simply takes it. You are not ready for play on that side."]
+[Structure "Your pawns on d5 and e4 against c5 and e5"]
+
+1. d4 { Take the centre. } c5
+2. d5 { Push past. The pawn takes c6 away from Black's knight. [%claim controls:c6,e6] [%cal Gd5c6] [%right controls:c6 | It takes c6 away from the black knight.] [%wrong attacks:c5 | It attacks the pawn on c5. | The pawn left that behind. It guards c6 and e6 now.] [%wrong passed:d5 | It makes a passed pawn. | Black still has pawns on d7 and e7. You gain space.] } e5
+3. e4 { Protect d5 and open the way for your bishop. [%claim defends:d5 opens:f1] [%right defends:d5 | It protects the pawn on d5.] [%wrong attacks:e5 | It attacks the pawn on e5. | The two pawns block each other. This one supports d5.] [%wrong develops | It develops a piece. | It opens the way for the bishop on f1.] } *
+
+[ChapterId "london-early-qb6"]
+[Chapter "Punish 2...c5 and 3...Qb6"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Black goes after b2. Let them take it: your knights and bishop hunt the queen and the king."]
+[Plan "Jump to d5 with the knight. It attacks the queen, and a fork on c7 comes next."]
+[PlanMoves "Nxd5"]
+[NotPlan1 "Bb5+ | Give a check with the bishop. | Black blocks it and develops. The pawn on d5 was there to be taken with an attack."]
+[NotPlan2 "dxc5 | Take the pawn on c5. | Black takes back with the queen. The knight had a much better pawn to take."]
+[Structure "Black's queen is alone in play"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } c5 3. e3 { Protect d4. [%claim defends:d4,f4] } Qb6
+4. Nc3 { Forget about b2 and attack d5. [%claim develops attacks:d5] || If 4...Qxb2 5. Nxd5, the threat of a fork on c7 is stronger than the lost pawn. [%cal Gc3d5] [%csl Rc7] [%right attacks:d5 | It attacks the pawn on d5.] [%wrong defends:b2 | It protects the pawn on b2. | It does not. You offer that pawn, because Black's queen would get into trouble.] [%wrong attacks:b6 | It attacks the queen on b6. | From c3 it reaches b5, d5 and a4. After Nxd5 it does attack her.] } *
+
+[ChapterId "london-c5-club"]
+[Chapter "The main battle: ...c5 and ...Nc6"]
+[Tier "club"]
+[Idea "Black attacks d4 with everything. Your pawn on c3 holds the centre, and your knight heads for e5."]
+[Plan "Put the knight on e5. Support it with f4 and bring the queen to f3 for an attack on the king."]
+[PlanMoves "Ne5 f4 Qf3"]
+[NotPlan1 "c4 | Push the c-pawn once more. | You lose a move, and d4 is weak without the pawn on c3."]
+[NotPlan2 "Nh4 | Head for f5 with the knight. | The pawn on e6 guards f5. The knight belongs on e5."]
+[Structure "Pyramid: your pawns stand on c3, d4 and e3"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } c5 3. e3 { Protect d4. } Nc6
+4. c3 { Protect d4 once more and stop pieces from coming to b4. [%claim defends:d4 controls:b4] [%right defends:d4 | It protects the pawn on d4.] [%wrong attacks:c5 | It attacks the pawn on c5. | The pawn on d4 does that. This one makes your centre solid.] [%wrong develops | It develops a piece. | It is a pawn move, and it even takes c3 from your knight. It uses d2.] } Nf6
+5. Nd2 { This knight first, so that the other one can take f3. [%claim develops] || From d2 the knight can support a later e4, and it can take back on f3 if Black trades there. [%right develops | It brings a new piece into play.] [%wrong controls:e5 | It takes control of e5. | From d2 the knight looks at c4, e4 and f3. The other knight will watch e5.] [%wrong attacks:d5 | It attacks the pawn on d5. | It does not reach d5. It is simply a good square for this knight.] } e6
+6. Ngf3 { Watch e5. [%claim develops controls:e5] } Bd6 { [%threat Bxf4 | It would double your pawns.] }
+7. Bg3 { The same idea as always: a trade on g3 opens your h-file. [%claim controls:e5] } O-O
+8. Bd3 { Aim at the king. Next comes the knight to e5. [%claim develops attacks:h7 can-castle:king] [%cal Gd3h7,Gf3e5] } *
+
+[ChapterId "london-qb6-club"]
+[Chapter "When ...Qb6 comes with ...c5"]
+[Tier "club"]
+[Idea "Black attacks b2, and d5 is well protected this time. Answer with your own queen."]
+[Plan "Bring the knight to d2 and the other to f3. If Black trades queens, your rook gets the open a-file."]
+[PlanMoves "Nd2 Ngf3"]
+[NotPlan1 "Qa3 | Step away from the trade with the queen. | She is badly placed on the edge, far from the centre and the king side."]
+[NotPlan2 "Bg5 | Move the bishop again to hit the knight. | It costs a move, and the bishop stops watching e5."]
+[Structure "Pyramid: your pawns stand on c3, d4 and e3"]
+
+1. d4 { Take the centre. } d5 2. Bf4 { The London bishop. } Nf6 3. e3 { Protect the bishop. } c5
+4. c3 { Make d4 solid. [%claim defends:d4] } Qb6 { [%threat Qxb2 | It takes a pawn and attacks your rook.] }
+5. Qb3 { Protect b2 and offer a trade of queens. [%claim defends:b2 attacks:b6] || If Black takes, 5...Qxb3 6. axb3 gives your rook an open file. [%cal Ga1a7] [%right defends:b2 | It protects the pawn on b2.] [%wrong check | It gives check. | It attacks the queen, not the king.] [%wrong controls:e5 | It takes control of e5. | Your bishop does that. The queen has to look after b2.] } *
+
+[ChapterId "london-c5-exchange"]
+[Chapter "Black trades on d4 early"]
+[Tier "club"]
+[Idea "After the trade the e-file is yours. Keep Black's bishop away from f5 and castle."]
+[Plan "Bring out the knight to f3 and castle. Then put a rook on e1 and a knight on e5."]
+[PlanMoves "Nf3 O-O Re1"]
+[NotPlan1 "b4 | Take space on the queenside. | It weakens c4 and your pawn on c3. Finish your development."]
+[NotPlan2 "Bg5 | Pin or trade the knight on f6. | You move the same piece twice. It stands well on f4."]
+[Structure "Open e-file for you, open c-file for Black"]
+
+1. d4 { Take the centre. } Nf6 2. Bf4 { The London bishop. } c5
+3. e3 { Protect d4 with a pawn. [%claim defends:d4] } cxd4
+4. exd4 { Take back with the pawn and open the e-file. [%claim captures:d4] [%right captures:d4 | It takes back and opens the e-file.] [%wrong passed:d4 | It gives you a passed pawn. | Black's pawns on d7 and e7 stand in its way.] [%wrong develops | It develops a piece. | You take back with a pawn, so your centre stays strong.] } Nc6
+5. c3 { Protect d4 again. [%claim defends:d4] } d5
+6. Bd3 { Take f5 away from Black's bishop. [%claim develops controls:f5] || Black wants to play ...Bf5 and trade your strong bishop. Now they can't do it easily. [%cal Gd3f5] [%right controls:f5 | It keeps the black bishop away from f5.] [%wrong attacks:d5 | It attacks the pawn on d5. | From d3 the bishop looks at f5 and h7.] [%wrong can-castle:king | You can castle on the next move. | The knight on g1 has to move first.] } *
+
+[ChapterId "london-e6-c5"]
+[Chapter "Black waits with ...e6 and ...c5"]
+[Tier "club"]
+[Idea "Black delays ...d5. If they never play it, you get to push e3-e4 and take the whole centre."]
+[Plan "Bring the knight to d2 and push e3-e4. Black has not stopped you, so take the space."]
+[PlanMoves "Nbd2 e4"]
+[NotPlan1 "Ng5 | Attack h7 with the knight. | Black plays ...h6 and it has to go back. The centre comes first."]
+[NotPlan2 "g4 | Attack the king with the g-pawn. | Your centre is not closed, and your king has no home yet."]
+[Structure "Pyramid: your pawns stand on c3, d4 and e3"]
+
+1. d4 { Take the centre. } Nf6 2. Bf4 { The London bishop. } e6
+3. e3 { Protect d4 and the bishop. [%claim defends:d4,f4] } c5
+4. c3 { Keep a pawn on d4 whatever Black does. [%claim defends:d4] [%right defends:d4 | It protects the pawn on d4.] [%wrong attacks:c5 | It attacks the pawn on c5. | The pawn on d4 does. This one supports it.] [%wrong develops | It develops a piece. | It is a pawn move that holds your centre together.] } Be7
+5. Nf3 { Develop. [%claim develops controls:e5] } O-O
+6. Bd3 { Aim at h7 and get ready to castle. [%claim develops attacks:h7 can-castle:king] || Think about e3-e4 now. Your bishop and a knight on d2 support it. [%cal Ge3e4] } *
+
+[ChapterId "london-dutch"]
+[Chapter "Against the Dutch: 1...f5"]
+[Tier "club"]
+[Idea "Black fights for e4 but weakens the king. Your bishop on f4 stays outside the pawns, and e5 belongs to you."]
+[Plan "Play Bd3 to attack f5. Then push c2-c4 and castle. A knight on e5 will be hard to move."]
+[PlanMoves "Bd3 c4 O-O"]
+[NotPlan1 "g4 | Attack f5 with the g-pawn. | Black takes it and attacks your knight. Your king side is open for nothing."]
+[NotPlan2 "d5 | Push the d-pawn forward. | It has no support there and gets lost."]
+[Structure "Black has weak dark squares around e5"]
+
+1. d4 { Take the centre. } f5
+2. Bf4 { The bishop guards e5, which no black f-pawn can cover any more. [%claim develops controls:e5] } Nf6 3. e3 { Open the bishop's path to d3. [%claim opens:f1 defends:f4] } e6
+4. Nf3 { Take a firm grip on e5. [%claim develops controls:e5] || Black's pawn on f5 can never attack a piece on e5 again. That square is yours for the whole game. [%cal Gf3e5,Gf4e5] [%csl Ge5] [%right controls:e5 | It strengthens your grip on e5.] [%wrong attacks:f5 | It attacks the pawn on f5. | From f3 the knight does not reach f5. The bishop will attack it from d3.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f1 still has to come out.] } *
+
+[ChapterId "london-e5-gambit"]
+[Chapter "Punish 1...d6 and 2...e5"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Black attacks your bishop and d4 with one pawn. Just take it: the queens come off and you win a pawn."]
+[Plan "Develop quickly with Nf3 and Nc3. If Black takes back on e5, trade queens and win the pawn."]
+[PlanMoves "Nf3 Nc3"]
+[NotPlan1 "Qd5 | Bring the queen to d5 and attack f7. | She gets chased around. You are better because of your extra pawn, not an attack."]
+[NotPlan2 "c4 | Take space on the queenside. | It lets Black win the pawn back and catch up."]
+[Structure "White is a pawn up for the moment"]
+
+1. d4 { Take the centre. } d6 2. Bf4 { The London bishop. [%claim develops controls:e5] } e5 { It looks like a fork of bishop and pawn. [%threat exf4 | The pawn takes your bishop.] }
+3. dxe5 { Take it. If Black takes back, the queens come off. [%claim captures:e5] || After 3...dxe5 4. Qxd8+ Kxd8 5. Bxe5 you are a clean pawn up and Black can't castle. [%right captures:e5 | It takes the pawn that made the threat.] [%wrong safe | Black cannot take the pawn on e5. | Black can, but then you trade queens and take on e5.] [%wrong develops | It develops a piece. | It is a capture. Your pieces come next.] } *
+
+[ChapterId "london-englund"]
+[Chapter "Englund Gambit: 1...e5 and the b2 trick"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Black gives a pawn and hopes for one trick on b2. If you know the right move, Black's queen gets trapped instead."]
+[Plan "Keep attacking the queen. She has few squares left, and every move you make against her develops a piece."]
+[PlanMoves "Rxb2"]
+[NotPlan1 "e3 | Open the way for the bishop on f1. | Black's queen escapes. She is attacked right now."]
+[NotPlan2 "Nd5 | Jump to d5 with a threat on c7. | Your rook already attacks the queen. Take her if she stays."]
+[Structure "White is ahead by far in development"]
+
+1. d4 { Take the centre. } e5 2. dxe5 { Take the pawn. [%claim captures:e5] } Nc6
+3. Nf3 { Protect it and develop. [%claim develops defends:e5] } Qe7
+4. Bf4 { Protect it again. [%claim develops defends:e5] } Qb4+
+5. Bd2 { Block the check and attack the queen. [%claim blocks:b4-e1 attacks:b4] } Qxb2 { Black has set the trap. }
+6. Nc3 { The move to remember. Don't put the bishop there. [%claim develops] || The bishop on d2 protects the knight and can't be pinned there. Next your rook attacks the queen from b1. [%cal Ga1b1] [%right develops | It brings a new piece out.] [%wrong attacks:b2 | It attacks the queen on b2. | Not yet. The rook will do that from b1.] [%wrong check | It gives check. | There is no check. The queen on b2 is the target.] } ( 6. Bc3 $4 { This is what Black hopes for: 6...Bb4! pins the bishop, and 7. Bxb4 Nxb4 or 7. Qd2 Bxc3 loses. [%claim attacks:b2] } ) Bb4
+7. Rb1 { Hit the queen. She must run to a3. [%claim attacks:b2] || After 7...Qa3 8. Rb3 the rook chases her again, and the knight on c3 is ready to jump to d5. [%cal Gb1b2] [%right attacks:b2 | It attacks the queen on b2.] [%wrong attacks:b4 | It attacks the bishop on b4. | Black's queen stands in between. She is the one you attack.] [%wrong defends:c3 | It protects the knight on c3. | The bishop on d2 does that. The rook goes for the queen.] } *

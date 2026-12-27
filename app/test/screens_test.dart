@@ -54,7 +54,7 @@ void main() {
     testWidgets('screens in ${brightness.name} mode', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-      final app = TestApp();
+      final app = TestApp(courses: allCourses);
       await tester.runAsync(() => remember(app));
       await app.pump(tester);
       await loadPieces(tester);
@@ -102,7 +102,7 @@ void main() {
     testWidgets('quiz, search and settings in ${brightness.name} mode', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-      final app = TestApp(courses: [italian, ruyLopez, openGames]);
+      final app = TestApp(courses: allCourses);
       await tester.runAsync(() => remember(app));
       final questions = [
         for (final kind in [QuizKind.why, QuizKind.threat, QuizKind.pieceHome, QuizKind.structure])
@@ -147,7 +147,7 @@ void main() {
   }
 
   testWidgets('screens in a right-to-left language', (tester) async {
-    final app = TestApp();
+    final app = TestApp(courses: allCourses);
     await tester.runAsync(() => remember(app));
     await app.pump(tester, direction: TextDirection.rtl);
     await loadPieces(tester);
@@ -179,7 +179,7 @@ void main() {
         await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
 
-      final app = TestApp();
+      final app = TestApp(courses: allCourses);
       await tester.runAsync(() => remember(app));
       await app.pump(tester, size: size);
       await loadPieces(tester);
@@ -200,8 +200,8 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final semantics = tester.ensureSemantics();
-      final app = TestApp(courses: [italian, ruyLopez, openGames]);
-      final questions = [for (final kind in QuizKind.values) _question(kind)];
+      final app = TestApp(courses: allCourses);
+      final questions = [for (final kind in QuizKind.values) _question(kind, longest: true)];
       await app.pump(
         tester,
         size: size,
@@ -230,7 +230,7 @@ void main() {
     testWidgets('settings and search fit $name', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final app = TestApp(courses: [italian, ruyLopez, openGames]);
+      final app = TestApp(courses: allCourses);
       await app.pump(tester, size: size);
       await tester.tap(find.byTooltip('Settings'));
       await settle(tester);
@@ -247,28 +247,28 @@ void main() {
   }
 }
 
-/// The first question of a kind in the bundled lines.
-Question _question(QuizKind kind) {
+/// The first question of a kind in the bundled lines, or the one with the most text.
+Question _question(QuizKind kind, {bool longest = false}) {
   final maker = QuizMaker(
-    [italian, ruyLopez, openGames],
-    openingName: (key) => null,
+    allCourses,
+    // Without a database of names, that kind is made up from the course's own data.
+    openingName: kind == QuizKind.nameOpening
+        ? (key) => 'Opening ${key.hashCode % 9973}'
+        : (_) => null,
     random: Random(1),
   );
-  // Without a database of names, that kind is made up from the course's own data.
-  final names = QuizMaker(
-    [italian, ruyLopez, openGames],
-    openingName: (key) => 'Opening ${key.hashCode % 9973}',
-    random: Random(1),
-  );
-  for (final course in [italian, ruyLopez, openGames]) {
-    for (final chapter in course.chapters) {
-      for (final question in (kind == QuizKind.nameOpening ? names : maker).questions(
-        course,
-        chapter,
-      )) {
-        if (question.kind == kind) return question;
-      }
-    }
-  }
-  throw StateError('No question of kind $kind');
+  final questions = [
+    for (final course in allCourses)
+      for (final chapter in course.chapters)
+        ...maker.questions(course, chapter).where((q) => q.kind == kind),
+  ];
+  if (longest) questions.sort((a, b) => _length(b).compareTo(_length(a)));
+  return questions.first;
 }
+
+int _length(Question question) => question is ChoiceQuestion
+    ? question.choices.fold(
+        question.explanation?.length ?? 0,
+        (n, c) => n + c.text.length + (c.whyNot?.length ?? 0),
+      )
+    : 0;

@@ -1,5 +1,5 @@
 import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart' show Chess;
+import 'package:dartchess/dartchess.dart' show Chess, Side;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,9 +8,13 @@ import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/main.dart';
+import 'package:tabiya/quiz/quiz_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
-/// Uses the real app the way a new learner does: learns a line, then reviews it days later.
+import '../test/support.dart' show answer, tapMove;
+
+/// Uses the real app the way a new learner does: learns a line, answers questions about it, reviews
+/// it days later, and looks up an opening. The engine and the database are the real ones.
 ///
 /// Prints `SHOT name` and waits when a screen is worth a picture. The scripts in `tools` take it.
 void main() {
@@ -21,6 +25,9 @@ void main() {
     await database.delete(database.cards).go();
     await database.delete(database.reviews).go();
     await database.delete(database.learnedChapters).go();
+    await database.delete(database.quizSessions).go();
+    await database.delete(database.quizAnswers).go();
+    await database.delete(database.settings).go();
     var now = DateTime.now();
 
     await tester.pumpWidget(
@@ -49,8 +56,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1500));
     }
 
-    /// Waits for the learner's turn, then taps the move on the board.
-    Future<void> play(String uci) async {
+    Future<void> learnersTurn() async {
       final board = find.byType(Chessboard);
       for (var i = 0; i < 100; i++) {
         final controller = tester.widget<Chessboard>(board).controller;
@@ -58,23 +64,39 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       await tester.pump(const Duration(milliseconds: 300));
-      final area = tester.getRect(board);
-      final square = area.width / 8;
-      Offset at(String name) => Offset(
-        area.left + (name.codeUnitAt(0) - 97 + 0.5) * square,
-        area.top + (8 - int.parse(name[1]) + 0.5) * square,
-      );
-      await tester.tapAt(at(uci.substring(0, 2)));
+    }
+
+    /// Waits for the learner's turn, then taps the move on the board.
+    Future<void> play(String uci) async {
+      await learnersTurn();
+      await tapMove(tester, uci);
       await tester.pump(const Duration(milliseconds: 100));
-      await tester.tapAt(at(uci.substring(2, 4)));
-      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    /// Answers every question right and closes the result.
+    Future<void> takeQuiz({String? picture}) async {
+      await waitFor(find.byType(QuizScreen));
+      await tester.pump(const Duration(seconds: 1));
+      final questions = tester.widget<QuizScreen>(find.byType(QuizScreen)).questions;
+      for (final (i, question) in questions.indexed) {
+        await waitFor(find.text('Question ${i + 1} of ${questions.length}'));
+        if (picture != null) await shot('$picture-${i + 1}-${question.kind.name}');
+        await answer(tester, question, nextTurn: learnersTurn);
+        await waitFor(find.text('Right'));
+        await tester.tap(find.text(i == questions.length - 1 ? 'See the result' : 'Next'));
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await waitFor(find.text('${questions.length} of ${questions.length} right'));
+      await tester.tap(find.text('Finish'));
+      await tester.pump(const Duration(seconds: 1));
     }
 
     const moves = ['e2e4', 'g1f3', 'f1c4', 'c2c3', 'd2d3'];
     await waitFor(find.text('Start with one line'));
     await shot('1-first-day');
-    await tester.tap(find.text('Learn this line'));
+    await tester.tap(find.text('Start'));
     await waitFor(find.text('The idea'));
+    await tester.pump(const Duration(seconds: 1));
     await shot('2-idea');
     await tester.tap(find.text('Start'));
     await play(moves[0]);
@@ -97,37 +119,59 @@ void main() {
     await play('f3g5');
     await waitFor(find.text('Ng5 is a mistake here'));
     await shot('5-mistake');
+    // The course says nothing about this move, so the engine has to show what is wrong with it.
+    await play('f3e5');
+    await waitFor(find.textContaining('Nxe5 allows Nxe5'));
+    await shot('5-engine');
     await play(moves[3]);
     await play(moves[4]);
     await waitFor(find.text('Finish'));
     await shot('6-done');
     await tester.tap(find.text('Finish'));
-    await waitFor(find.text('Nothing to review right now'));
+    await takeQuiz(picture: '6-quiz');
+    await waitFor(find.text('Done for today'));
 
     // Three days later the app comes back to the front.
     now = now.add(const Duration(days: 3));
     ProviderScope.containerOf(tester.element(find.byType(HomeShell)))
         .read(nowProvider.notifier)
         .refresh();
-    await waitFor(find.text('5 moves to review'));
+    await waitFor(find.text('Review 5 moves'));
     await shot('7-review-due');
-    await tester.tap(find.text('Review now'));
+    await tester.tap(find.text('Start'));
     await waitFor(find.byType(Chessboard));
     for (final move in moves) {
       await play(move);
     }
     await waitFor(find.text('Continue'));
     await tester.tap(find.text('Continue'));
-    await waitFor(find.text('Nothing to review right now'));
 
-    // The finished review is still sliding away, and taps are ignored until it has gone.
+    // Next comes a new line, this time for Black. The session can be left here.
+    await waitFor(find.text('The idea'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.widget<Chessboard>(find.byType(Chessboard)).orientation, Side.black);
+    await shot('7-black');
+    await tester.tap(find.byTooltip('Close'));
+    await waitFor(find.text('Carry on'));
+
+    // The lesson is still sliding away, and taps are ignored until it has gone.
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Openings'));
-    await waitFor(find.text('1 of 5 lines learned'));
+    await waitFor(find.textContaining('1 of '));
     await tester.tap(find.text('Italian Game').last);
     await waitFor(find.text('Learn the next line'));
     await shot('8-map');
+    // Moves missed only by the course count as wrong tries, not as extra answers.
     expect(await database.select(database.reviews).get(), hasLength(10));
+    expect(await database.select(database.quizAnswers).get(), hasLength(3));
+
+    await tester.pageBack();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.enterText(find.byType(EditableText), 'najdorf');
+    await waitFor(find.textContaining('Najdorf Variation'));
+    await tester.tap(find.textContaining('Najdorf Variation').first);
+    await waitFor(find.text('What people play here'));
+    await shot('9-named-opening');
     await database.close();
   });
 

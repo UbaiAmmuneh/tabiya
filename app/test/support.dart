@@ -42,6 +42,12 @@ final italian = _course('italian-game');
 final ruyLopez = _course('ruy-lopez');
 final openGames = _course('open-games-black');
 
+/// Every bundled course, in library order.
+final allCourses = [
+  for (final file in Directory('assets/courses').listSync().whereType<File>())
+    parseCourse(file.readAsStringSync()).course!,
+]..sort((a, b) => a.order.compareTo(b.order));
+
 /// Taps a move on the real board, the way a learner does.
 Future<void> tapMove(WidgetTester tester, String uci) async {
   await tapSquare(tester, uci.substring(0, 2));
@@ -97,7 +103,14 @@ Future<void> tapText(WidgetTester tester, String text) async {
 }
 
 /// Answers one question on the quiz screen, right or wrong, without going on to the next.
-Future<void> answer(WidgetTester tester, Question question, {bool right = true}) async {
+///
+/// [nextTurn] waits until the opponent has replied, in questions with several moves.
+Future<void> answer(
+  WidgetTester tester,
+  Question question, {
+  bool right = true,
+  Future<void> Function()? nextTurn,
+}) async {
   switch (question) {
     case MoveQuestion(:final moves):
       if (!right) {
@@ -106,7 +119,7 @@ Future<void> answer(WidgetTester tester, Question question, {bool right = true})
       }
       for (var i = 0; i < moves.length; i += 2) {
         await tapMove(tester, moves[i].uci);
-        if (i + 2 < moves.length) await settle(tester);
+        if (i + 2 < moves.length) await (nextTurn?.call() ?? settle(tester));
       }
     case ThreatQuestion(:final position, :final threat):
       await tapMove(
@@ -134,7 +147,7 @@ Future<void> answer(WidgetTester tester, Question question, {bool right = true})
 String _otherMove(Position position, CourseMove move) {
   final known = {move.uci, for (final m in move.alternatives) m.uci};
   final taught = {
-    for (final course in [italian, ruyLopez, openGames])
+    for (final course in allCourses)
       for (final chapter in course.chapters)
         for (final m in chapter.moves)
           if (m.keyBefore == move.keyBefore) m.uci,

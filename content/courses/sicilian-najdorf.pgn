@@ -1,0 +1,318 @@
+[CourseId "sicilian-najdorf"]
+[Course "Sicilian Najdorf"]
+[Side "black"]
+[Order "60"]
+[Summary "The most famous fighting answer to 1. e4. You unbalance the game on move one and play to win with Black. Covers White's other second and third moves too."]
+[ChapterId "najdorf-starter"]
+[Chapter "The Najdorf: the first moves"]
+[Tier "starter"]
+[Idea "Trade your c-pawn for White's d-pawn. You get an extra centre pawn and an open file, and ...a6 keeps your options open."]
+[Plan "Bring the bishop to e6. It gets ready for ...d5, the push that frees your game. The b8 knight goes to d7."]
+[PlanMoves "Be6 Nbd7"]
+[NotPlan1 "d5 | Push the d-pawn at once. | White attacks d5 three times and you protect it only twice. Prepare it with the bishop first."]
+[NotPlan2 "h5 | Take space on the king side. | Your king lives there now. It only opens doors for White."]
+[Structure "Your pawns stand on d6 and e5, and the c-file is half open for you"]
+
+1. e4 c5 { Fight for d4 from the side. The game is unbalanced from move one. [%claim controls:d4] || If White plays d4, you trade a side pawn for a centre pawn. That is the deal of the Sicilian. [%cal Gc5d4] [%right controls:d4 | It takes control of d4.] [%wrong attacks:e4 | It attacks the pawn on e4. | A pawn on c5 guards b4 and d4. A knight will attack e4 soon.] [%wrong develops | It develops a piece. | It is a pawn move, but it opens a path for the queen.] }
+2. Nf3 d6 { Stop White's pawn from going to e5, and let the bishop on c8 out. [%claim controls:e5 opens:c8] || Next you want ...Nf6, and a white pawn on e5 would chase that knight away. [%cal Gd6e5] [%right controls:e5 | It stops White's pawn on e5.] [%wrong controls:d5 | It takes control of d5. | A pawn on d6 guards c5 and e5.] [%wrong attacks:e4 | It attacks the pawn on e4. | Your knight will do that from f6.] }
+3. d4 { [%threat dxc5 | White takes the pawn on c5.] } cxd4 { Trade a side pawn for a centre pawn. [%claim captures:d4] || You will have two centre pawns against one, and the c-file is half open for your rook. [%right captures:d4 | It trades your c-pawn for a centre pawn.] [%wrong passed:d4 | It gives you a passed pawn on d4. | White takes it back at once.] [%wrong attacks:f3 | It attacks the knight on f3. | The pawn on d4 attacks c3 and e3. The trade itself is the point.] }
+4. Nxd4 Nf6 { Attack e4 before White can build a wall with c4. [%claim develops attacks:e4] || White has to protect e4 with a knight on c3, and that knight blocks the c-pawn. [%cal Gf6e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong attacks:d4 | It attacks the knight on d4. | From f6 the knight looks at e4 and d5. The other knight can attack d4 later.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f8 is still at home.] }
+5. Nc3 a6 { The Najdorf move. White's pieces can't use b5, and ...b5 is coming. [%claim controls:b5] || It looks modest, but it prepares ...e5. Without it, White would answer ...e5 with a check on b5. [%cal Ga6b5] [%csl Rb5] [%right controls:b5 | It keeps White's pieces away from b5.] [%wrong attacks:c3 | It attacks the knight on c3. | The pawn only looks at b5. From there it could go on to chase that knight.] [%wrong develops | It develops the rook. | The rook stays on a8. The move prepares ...e5 and ...b5.] }
+6. Be2 e5 { Chase the knight from the centre. [%claim attacks:d4 controls:d4] || You leave a hole on d5, but your pieces can guard it, and White loses time. [%cal Ge5d4] [%right attacks:d4 | It attacks the knight on d4.] [%wrong attacks:e4 | It attacks the pawn on e4. | The two pawns block each other. The target is the knight.] [%wrong passed:e5 | It makes a passed pawn. | White has a pawn on e4 in its way. The gain is time.] }
+7. Nb3 Be7 { Develop and get ready to castle. [%claim develops can-castle:king] }
+8. O-O O-O { King to safety. Now you can think about ...d5. [%claim castles] } *
+
+[ChapterId "najdorf-move-order"]
+[Chapter "2. Nc3: another road to the same place"]
+[Tier "starter"]
+[Idea "White starts with the other knight. If you know your squares, you reach the Najdorf anyway."]
+[Plan "Play as in the main line. Push ...e5 if it chases the knight, and use ...e6 against a bishop on c4 or g5."]
+[PlanMoves "e5"]
+[NotPlan1 "Bg4 | Bring the bishop out to g4. | White chases it with a pawn on f3 and gains time."]
+[NotPlan2 "d5 | Break in the centre right away. | White trades there and is far ahead in development."]
+[Structure "Your pawn on d6 against White's on e4"]
+
+1. e4 c5 { Fight for d4. } 2. Nc3 d6 { The same plan as always. It works against both knight moves. [%claim controls:e5 opens:c8] [%right controls:e5 | It keeps White's pawn from coming to e5.] [%wrong attacks:c3 | It attacks the knight on c3. | A pawn on d6 guards c5 and e5.] [%wrong controls:d4 | It takes control of d4. | The pawn on c5 does that already.] }
+3. Nf3 Nf6 { Develop and attack e4. White's knight protects it. [%claim develops attacks:e4] }
+4. d4 { [%threat dxc5 | White takes the pawn on c5.] } cxd4 { The usual trade. [%claim captures:d4] } 5. Nxd4 a6 { And here is the Najdorf again. [%claim controls:b5] } *
+
+[ChapterId "najdorf-bc4-early"]
+[Chapter "2. Bc4: shut the bishop out"]
+[Tier "starter"]
+[Idea "White aims at f7 at once. Put a pawn on e6, then hit the bishop with ...d5 and gain time."]
+[Plan "Castle and develop the bishop from c8. Your pieces are active, and White's bishop on b3 is shut out by d5."]
+[PlanMoves "O-O"]
+[NotPlan1 "g6 | Prepare a bishop for g7. | Your bishop already stands well on e7. The move only weakens your king side."]
+[NotPlan2 "h5 | Take space with the h-pawn. | You need a safe home for your king, and that is where it goes."]
+[Structure "Your pawns on c5 and d5 take the centre"]
+
+1. e4 c5 { Fight for d4. } 2. Bc4 e6 { Close the bishop's line to f7 and prepare ...d5. [%claim blocks:c4-f7 controls:d5] || Beginners often follow with the queen to f3 or h5. With a pawn on e6 there is no mate on f7. [%cal Ge6d5] [%right blocks:c4-f7 | It closes the bishop's line to f7.] [%wrong attacks:c4 | It attacks the bishop on c4. | Not yet. That comes when you push ...d5.] [%wrong opens:c8 | It opens the way for the bishop on c8. | It opens the way for the bishop on f8 instead.] }
+3. Nf3 Nc6 { Develop and watch d4. [%claim develops controls:d4] }
+4. O-O Nf6 { Attack e4. [%claim develops attacks:e4] || If White pushes 5. e5, answer 5...d5! and the bishop is attacked. [%cal Gf6e4] }
+5. d3 d5 { The move you prepared. The bishop has to move. [%claim attacks:c4,e4] || You take the centre and win time. This is why 2. Bc4 is not dangerous. [%cal Gd5c4,Gd5e4] [%right attacks:c4 | It attacks the bishop on c4.] [%wrong develops | It develops a new piece. | It is a pawn move that wins time against the bishop.] [%wrong passed:d5 | It makes a passed pawn. | White still has pawns on d3 and e4 there.] }
+6. exd5 exd5 { Take back and let the bishop on c8 out. [%claim captures:d5 attacks:c4 opens:c8] }
+7. Bb3 Be7 { Get ready to castle. [%claim develops can-castle:king] } *
+
+[ChapterId "najdorf-bc4-third"]
+[Chapter "3. Bc4 with the quiet d3"]
+[Tier "starter"]
+[Idea "White does not play d4, so there is no hurry. Put a bishop on g7 and castle behind it."]
+[Plan "Play ...a6 and then ...b5. That gains space and chases the bishop on c4."]
+[PlanMoves "a6 b5"]
+[NotPlan1 "g5 | Attack on the king side. | You castled there. Your play is on the queenside."]
+[NotPlan2 "b5 | Push the b-pawn at once. | White's bishop simply takes it. Prepare the push with the a-pawn."]
+[Structure "Your pawns stand on c5, d6 and g6, with a bishop on g7"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. }
+3. Bc4 Nf6 { Attack e4 at once. [%claim develops attacks:e4] || If White jumps to g5 to attack f7, close the line with ...e6. If White plays 4. e5, just take it. [%right attacks:e4 | It attacks the pawn on e4.] [%wrong defends:f7 | It protects the pawn on f7. | Your king does that. A pawn on e6 can close the line when you need it.] [%wrong attacks:c4 | It attacks the bishop on c4. | From f6 the knight does not see c4. It attacks e4.] }
+4. d3 Nc6 { Develop. [%claim develops controls:d4] }
+5. O-O g6 { Put the bishop on g7, where it looks through the centre. [%claim opens:f8] [%cal Gf8g7,Gg7b2] [%right opens:f8 | It makes room for the bishop on g7.] [%wrong attacks:f5 | It attacks a piece on f5. | Nothing stands there. The move is for your bishop.] [%wrong controls:e5 | It takes control of e5. | A pawn on g6 guards f5 and h5. The bishop on g7 will watch e5.] }
+6. c3 Bg7 { The bishop has a long view towards d4 and b2. [%claim develops can-castle:king] }
+7. Re1 O-O { King to safety. [%claim castles] } *
+
+[ChapterId "najdorf-ng5-early"]
+[Chapter "4. Ng5: stop the attack on f7"]
+[Tier "starter"]
+[Idea "White attacks f7 with knight and bishop. One pawn move ends the attack, and White's knight is misplaced."]
+[Plan "Chase the knight with ...h6. Then develop with ...Nc6 and ...Be7. You have gained time for free."]
+[PlanMoves "h6 Nc6 Be7"]
+[NotPlan1 "Nxe4 | Take the pawn on e4. | White takes your knight. The knight on g5 protects e4."]
+[NotPlan2 "b5 | Chase the bishop with the b-pawn. | The bishop simply takes it, with check. Play ...a6 first."]
+[Structure "Your pawns on c5, d6 and e6 hold the centre"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. Bc4 Nf6 { Attack e4. }
+4. Ng5 { [%threat Nxf7 | The knight forks your queen and rook.] } e6 { Close the bishop's line. The attack is over. [%claim blocks:c4-f7] || Compare 1...e5, where the same attack costs you a pawn. Here f7 is safe again after one move. [%cal Ge6d5] [%right blocks:c4-f7 | It closes the bishop's line to f7.] [%wrong attacks:g5 | It attacks the knight on g5. | The queen would, if your own knight didn't stand between them.] [%wrong defends:f7 | It protects the pawn on f7. | A pawn protects forward, not back. It blocks the line instead.] } *
+
+[ChapterId "najdorf-moscow"]
+[Chapter "3. Bb5+: the Moscow Variation"]
+[Tier "starter"]
+[Idea "White gives a check to avoid the main lines. Offer a trade of bishops and you get an easy game."]
+[Plan "Play ...e6 and ...Be7, then castle. Your knights already watch the centre."]
+[PlanMoves "e6 Be7 O-O"]
+[NotPlan1 "Nxe4 | Take the pawn on e4. | The rook on e1 protects it. You lose a knight for a pawn."]
+[NotPlan2 "c4 | Push the c-pawn once more. | You give up your grip on d4, and the pawn is hard to protect."]
+[Structure "Your pawns on c5 and d6 against White's on e4"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. }
+3. Bb5+ Bd7 { Block and offer a trade. [%claim blocks:b5-e8 develops attacks:b5] || Your bishop from c8 is often the harder one to place, so a trade suits you. [%right blocks:b5-e8 | It stops the check and develops.] [%wrong controls:d5 | It takes control of d5. | From d7 the bishop looks at b5, c6 and e6.] [%wrong pins:b5-f1 | It pins the bishop on b5. | Nothing important stands behind it. You simply offer a trade.] }
+4. Bxd7+ Qxd7 { Take with the queen, so that the knight can go to c6. [%claim captures:d7] || If the knight took, it would block its own way to the best square. [%cal Gb8c6] }
+5. O-O Nf6 { Attack e4. [%claim develops attacks:e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f8 has to move first.] [%wrong controls:e5 | It takes control of e5. | Your pawn on d6 does that. The knight looks at e4 and d5.] }
+6. Re1 Nc6 { Develop and guard d4. [%claim develops controls:d4] } *
+
+[ChapterId "najdorf-alapin"]
+[Chapter "2. c3: the Alapin"]
+[Tier "starter"]
+[Idea "White wants a pawn on d4 and c3 behind it. Use the moment: the knight can't come to c3, so attack e4."]
+[Plan "Pin the knight with ...Bg4. Then trade on e5 or play ...e6. White's centre is your target."]
+[PlanMoves "Bg4 e6"]
+[NotPlan1 "h5 | Take space with the h-pawn. | It does nothing against White's centre and weakens your king side."]
+[NotPlan2 "Nb6 | Move the knight back from d5. | It stands well in the centre, and nothing attacks it. Develop instead."]
+[Structure "White has pawns on d4 and e5, and you attack them with pieces"]
+
+1. e4 c5 { Fight for d4. } 2. c3 Nf6 { Attack e4. White can't protect it with a knight on c3. [%claim develops attacks:e4] || White's own pawn took that square. This is the best moment to attack e4. [%cal Gf6e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong controls:d4 | It takes control of d4. | Your pawn on c5 does that. The knight looks at e4 and d5.] [%wrong attacks:c3 | It attacks the pawn on c3. | It can't reach that yet. e4 is the target.] }
+3. e5 { [%threat exf6 | The pawn takes your knight.] } Nd5 { The centre is a good home. White has no c-pawn ready to chase you. [%claim escapes] }
+4. d4 cxd4 { Trade before White can take on c5. [%claim captures:d4] }
+5. cxd4 d6 { Attack the pawn on e5. [%claim attacks:e5 opens:c8] || White's centre looks big, but every pawn in it needs protection now. [%cal Gd6e5] [%right attacks:e5 | It attacks the pawn on e5.] [%wrong defends:d5 | It protects the knight on d5. | A pawn on d6 guards c5 and e5. A pawn on e6 would protect the knight.] [%wrong develops | It develops a piece. | It opens the way for the bishop on c8 and attacks e5.] }
+6. Nf3 Nc6 { Attack d4 and e5 with one move. [%claim develops attacks:d4,e5] [%cal Gc6d4,Gc6e5] } *
+
+[ChapterId "najdorf-morra"]
+[Chapter "Morra Gambit: 2. d4 and 3. c3"]
+[Tier "starter"]
+[Idea "White offers a pawn for quick development. Say no with ...Nf6, and you reach lines you already know."]
+[Plan "Develop with ...Nc6 and ...Bg4. White's pawns on d4 and e5 are your targets, as in the Alapin."]
+[PlanMoves "Nc6 Bg4"]
+[NotPlan1 "h6 | Stop pieces from coming to g5. | It is too slow. Attack the centre while White is undeveloped."]
+[NotPlan2 "a5 | Take space on the queenside. | It leaves a hole on b5 and does nothing in the centre."]
+[Structure "White has pawns on d4 and e5, and you attack them with pieces"]
+
+1. e4 c5 { Fight for d4. } 2. d4 { [%threat dxc5 | White takes the pawn on c5.] } cxd4 { Take the centre pawn. [%claim captures:d4] }
+3. c3 Nf6 { Don't take. Attack e4 instead. [%claim develops attacks:e4] || Taking on c3 is playable, but then White gets the fast attack they hoped for. [%cal Gf6e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong defends:d4 | It protects the pawn on d4. | It does not. You let White take it and attack e4 in return.] [%wrong attacks:c3 | It attacks the pawn on c3. | Your pawn on d4 does that. The knight attacks e4.] } ( 3... dxc3 { You win a pawn, but White's knight and bishop come out fast. [%claim captures:c3] } )
+4. e5 { [%threat exf6 | The pawn takes your knight.] } Nd5 { A safe square in the centre. [%claim escapes] }
+5. cxd4 d6 { The same position as in the Alapin. [%claim attacks:e5] } *
+
+[ChapterId "najdorf-early-queen"]
+[Chapter "White's queen comes to d4 early"]
+[Tier "starter"]
+[Idea "White takes back with the queen. Develop with an attack on her, and you get your pieces out for free."]
+[Plan "Castle, then play ...d6. After that the bishop on c8 can come out. You are at least as far developed as White."]
+[PlanMoves "O-O d6"]
+[NotPlan1 "e5 | Take space with the e-pawn. | It leaves a hole on d5 and shuts in the bishop you just put on g7."]
+[NotPlan2 "Nxe4 | Take the pawn on e4. | White's knight on c3 protects it and takes yours."]
+[Structure "Your pawns are flexible, with a bishop on g7"]
+
+1. e4 c5 { Fight for d4. } 2. d4 cxd4 { Take the centre pawn. }
+3. Qxd4 Nc6 { Develop and attack the queen. [%claim develops attacks:d4] [%cal Gc6d4] [%right attacks:d4 | It attacks the queen on d4.] [%wrong attacks:e4 | It attacks the pawn on e4. | From c6 the knight looks at d4 and e5. The other one attacks e4 next.] [%wrong check | It gives check. | There is no check, but the queen has to move.] }
+4. Qd1 Nf6 { Develop again, this time attacking e4. [%claim develops attacks:e4] }
+5. Nc3 g6 { Prepare the bishop for g7. [%claim opens:f8] [%right opens:f8 | It makes room for the bishop on g7.] [%wrong attacks:c3 | It attacks the knight on c3. | The bishop will look towards c3 later, from g7.] [%wrong controls:g4 | It takes control of g4. | A pawn on g6 guards f5 and h5.] }
+6. Nf3 Bg7 { Aim along the long diagonal and get ready to castle. [%claim develops can-castle:king] } *
+
+[ChapterId "najdorf-early-c3"]
+[Chapter "3. c3 and the hidden queen check"]
+[Tier "starter"]
+[Idea "White leaves e4 without protection. It is a trap: the queen gives check from a4 and wins your knight."]
+[Plan "Push ...e5 and hold d4. White has not taken the centre, and your bishop on g7 supports you."]
+[PlanMoves "e5"]
+[NotPlan1 "Nxe4 | Take the pawn on e4 now. | Now the rook on e1 guards it. You lose a knight for a pawn."]
+[NotPlan2 "g5 | Attack with the g-pawn. | It breaks open the wall in front of your own king."]
+[Structure "Your pawns stand on c5, d6 and g6, with a bishop on g7"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. c3 Nf6 { Attack e4. [%claim develops attacks:e4] }
+4. Be2 { White leaves e4 alone. Look for the check from a4 before you take. } g6 { Develop and leave the pawn. [%claim opens:f8] || White's queen can go to a4 with check. Then she takes whatever stands on e4. [%cal Gf8g7] [%right opens:f8 | It makes room for the bishop on g7.] [%wrong attacks:e4 | It attacks the pawn on e4. | The knight attacks it, but the pawn is poisoned.] [%wrong defends:e8 | It protects your king from a check. | A queen on a4 could still check you. That is why you don't take on e4.] } ( 4... Nxe4 $2 { 5. Qa4+ checks the king and attacks the knight. You lose a piece. [%claim captures:e4] } )
+5. O-O Bg7 { Get ready to castle. [%claim develops can-castle:king] }
+6. Re1 O-O { King to safety. [%claim castles] } 7. Bf1 { Now the rook protects e4. } Nc6 { Develop and get ready for ...e5. [%claim develops controls:e5] } *
+
+[ChapterId "najdorf-english"]
+[Chapter "English Attack: 6. Be3"]
+[Tier "club"]
+[Idea "White castles queenside and pushes the g-pawn at your king. You answer on the other wing, where you are faster."]
+[Plan "Bring the knight to d7 and push ...b5. When White castles queenside, ...b4 and ...a5 open lines there."]
+[PlanMoves "Nbd7 b5"]
+[NotPlan1 "d5 | Break in the centre right away. | White trades everything on d5 and castles, with a strong rook on the d-file. Prepare it for later."]
+[NotPlan2 "h6 | Keep pieces away from g5. | White wants to push the g-pawn. A pawn on h6 helps them open a file."]
+[Structure "Your pawns stand on d6 and e5, and the c-file is half open for you"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. Be3 e5 { Chase the knight, as in the main line. [%claim attacks:d4] [%right attacks:d4 | It attacks the knight on d4.] [%wrong attacks:e3 | It attacks the bishop on e3. | A pawn on e5 guards d4 and f4. The knight is the target.] [%wrong develops | It develops a piece. | It gains time with a pawn and opens the way for your bishop.] }
+7. Nb3 Be6 { Guard d5 and prepare ...d5 for later. [%claim develops controls:d5] || Black's dream in this structure is to push ...d5 safely. This bishop makes White think about it on every move. [%cal Ge6d5] [%right controls:d5 | It takes control of d5.] [%wrong controls:d4 | It takes control of d4. | This bishop moves on light squares. It looks at d5 and b3.] [%wrong can-castle:king | You can castle on the next move. | The other bishop has to move first.] }
+8. f3 Be7 { Get ready to castle. [%claim develops can-castle:king] }
+9. Qd2 O-O { Now the race can start. [%claim castles] } *
+
+[ChapterId "najdorf-f3"]
+[Chapter "6. f3: a slower way to the English Attack"]
+[Tier "club"]
+[Idea "White protects e4 first. Your moves stay the same, and you often reach the same position."]
+[Plan "Castle and bring the knight to d7. Then push ...b5 on the side where White's king goes."]
+[PlanMoves "O-O Nbd7 b5"]
+[NotPlan1 "Bxb3 | Trade the bishop for the knight. | That bishop guards d5. Without it White's knight gets a perfect square."]
+[NotPlan2 "a5 | Push the a-pawn again. | It gives up b5 for good. The b-pawn should go first."]
+[Structure "Your pawns stand on d6 and e5, and the c-file is half open for you"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. f3 e5 { The same answer. The knight must move. [%claim attacks:d4] [%right attacks:d4 | It attacks the knight on d4.] [%wrong attacks:f3 | It attacks the pawn on f3. | The pawn on e5 guards d4 and f4.] [%wrong passed:e5 | It makes a passed pawn. | White's e-pawn stands right in front of it.] }
+7. Nb3 Be6 { Guard d5. [%claim develops controls:d5] } 8. Be3 Be7 { This is the English Attack again. [%claim develops can-castle:king] } *
+
+[ChapterId "najdorf-bc4"]
+[Chapter "6. Bc4: the Fischer-Sozin Attack"]
+[Tier "club"]
+[Idea "The bishop aims at f7. This time the pawn goes to e6, where it closes the line, and ...b5 gains space."]
+[Plan "Chase the knight with ...b4. It protects e4, so that pawn becomes weak when the knight leaves."]
+[PlanMoves "b4"]
+[NotPlan1 "e5 | Push the e-pawn at the knight. | It opens the bishop's line to f7 again. That is why the pawn went to e6."]
+[NotPlan2 "Bb7 | Put the bishop on b7 at once. | It leaves e6 with too little protection, and White can sacrifice a bishop there."]
+[Structure "Your pawns stand on d6 and e6, a small and solid centre"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. Bc4 e6 { Close the bishop's line. Here ...e5 would only help White. [%claim blocks:c4-f7 controls:d5] || Remember the rule: when the bishop looks at f7, the pawn goes to e6. [%cal Ge6d5] [%right blocks:c4-f7 | It closes the bishop's line to f7.] [%wrong attacks:d4 | It attacks the knight on d4. | That would be ...e5. From e6 the pawn guards d5 and f5.] [%wrong attacks:c4 | It attacks the bishop on c4. | The b-pawn will threaten that when it goes to b5.] }
+7. Bb3 b5 { Gain space and make room for the bishop on b7. [%claim opens:c8 controls:c4] || The pawn may go on to b4 and chase the knight that protects e4. [%cal Gb5b4] [%right controls:c4 | It takes c4 away from White's pieces.] [%wrong attacks:c3 | It attacks the knight on c3. | Not yet. That comes when the pawn moves on to b4.] [%wrong develops | It develops a piece. | It makes room for the bishop, which develops later.] }
+8. O-O Be7 { Get ready to castle. [%claim develops can-castle:king] } *
+
+[ChapterId "najdorf-bd3"]
+[Chapter "6. Bd3: the quiet bishop"]
+[Tier "club"]
+[Idea "The bishop only protects e4. Play ...e5, develop and castle. You have no problems at all."]
+[Plan "Bring the knight to c6 and the bishop to e6. Then ...d5 follows when it is ready."]
+[PlanMoves "Nc6 Be6"]
+[NotPlan1 "d5 | Break in the centre at once. | When the pieces come off on d5, a bishop check on h7 wins your queen."]
+[NotPlan2 "Ng4 | Jump to g4 with the knight. | White chases it back with the h-pawn, and you lose two moves."]
+[Structure "Your pawns stand on d6 and e5, and the c-file is half open for you"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. Bd3 e5 { The knight has to leave the centre. [%claim attacks:d4 controls:d4] [%right attacks:d4 | It attacks the knight on d4.] [%wrong attacks:d3 | It attacks the bishop on d3. | It would have to go to e4 for that. The knight is attacked.] [%wrong defends:f6 | It protects the knight on f6. | The queen does that. The e-pawn attacks d4.] }
+7. Nde2 Be7 { Get ready to castle. [%claim develops can-castle:king] } 8. O-O O-O { King to safety. [%claim castles] } *
+
+[ChapterId "najdorf-h3"]
+[Chapter "6. h3: stop the g-pawn"]
+[Tier "club"]
+[Idea "White prepares g4 with the h-pawn. After ...e5 the knight goes to e2, and your h-pawn stops the plan."]
+[Plan "Develop with ...Be6 and ...Nbd7. Your grip on g4 keeps White's king side slow."]
+[PlanMoves "Be6 Nbd7"]
+[NotPlan1 "d5 | Break in the centre at once. | White has enough pieces aimed at d5 and wins a pawn. Bring the bishop to e6 first."]
+[NotPlan2 "g5 | Push the g-pawn too. | White's bishop takes it for free."]
+[Structure "Your pawns stand on d6 and e5, and your h-pawn holds g4"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. h3 e5 { Chase the knight. [%claim attacks:d4] }
+7. Nde2 h5 { Stop g4 before it happens. [%claim controls:g4] || White spent a move on h3 to play g4. Now that move is wasted. [%cal Gh5g4] [%csl Rg4] [%right controls:g4 | It stops White from playing g4.] [%wrong attacks:h3 | It attacks the pawn on h3. | It would need two more steps for that. The point is g4.] [%wrong develops | It develops the rook. | The rook stays where it is. You stop White's plan.] } *
+
+[ChapterId "najdorf-qxd4"]
+[Chapter "4. Qxd4 and the bishop pin"]
+[Tier "club"]
+[Idea "White takes with the queen and pins your knight to keep her in the centre. Break the pin and win the bishop pair."]
+[Plan "Play ...Nf6 to attack e4 again. Then ...e6 and ...Be7 let you castle."]
+[PlanMoves "Nf6 e6"]
+[NotPlan1 "d5 | Break in the centre right away. | You are behind in development, and open lines help White."]
+[NotPlan2 "Bd7 | Bring the bishop back to d7. | It stands beautifully on c6, where it attacks e4."]
+[Structure "Your two bishops against White's bishop and knight"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. }
+4. Qxd4 Nc6 { Develop and attack the queen. [%claim develops attacks:d4] [%right attacks:d4 | It attacks the queen on d4.] [%wrong attacks:f3 | It attacks the knight on f3. | From c6 the knight looks at d4, e5 and b4.] [%wrong check | It gives check. | There is no check, but the queen is in danger.] }
+5. Bb5 { White pins your knight, so the queen can stay. } Bd7 { Break the pin. Now the queen is really attacked. [%claim defends:c6 develops] || White has to give up the bishop for your knight, and you keep two bishops. [%right defends:c6 | It protects the knight and ends the pin.] [%wrong attacks:d4 | It attacks the queen on d4. | The knight does that. The bishop sets the knight free.] [%wrong attacks:b5 | It attacks the bishop on b5. | The knight on c6 still stands in between.] }
+6. Bxc6 { [%threat Bxd7+ | White takes your bishop with check.] } Bxc6 { Take back and look at e4. [%claim captures:c6 attacks:e4] } *
+
+[ChapterId "najdorf-closed"]
+[Chapter "The Closed Sicilian: g3 and Bg2"]
+[Tier "club"]
+[Idea "White keeps the centre closed and plans a slow attack on your king. You play on the queenside, where you have space."]
+[Plan "Put the rook on b8 and push ...b5. The b-pawn goes on to b4 and opens lines for your bishop on g7."]
+[PlanMoves "Rb8 b5"]
+[NotPlan1 "g5 | Push the g-pawn at White's f-pawn. | You open your own king's cover. Play on the other wing."]
+[NotPlan2 "Bxc3 | Trade the bishop for the knight. | That bishop guards every dark square around your king."]
+[Structure "Your pawns stand on c5, d6, e6 and g6"]
+
+1. e4 c5 { Fight for d4. } 2. Nc3 d6 { The usual setup. }
+3. g3 Nc6 { Develop and guard d4. [%claim develops controls:d4] || White gave up the fight for d4, so take a firm grip on it. [%cal Gc6d4] [%right controls:d4 | It takes a firm grip on d4.] [%wrong attacks:c3 | It attacks the knight on c3. | From c6 the knight looks at b4, d4 and e5.] [%wrong pins:c3-e1 | It pins the knight on c3. | Only bishops, rooks and queens can pin.] }
+4. Bg2 g6 { Mirror White's bishop. On g7 it will help you hold d4. [%claim opens:f8] [%cal Gf8g7,Gg7d4] [%right opens:f8 | It makes room for the bishop on g7.] [%wrong attacks:g2 | It attacks the bishop on g2. | It just makes room for your own bishop.] [%wrong controls:e5 | It takes control of e5. | The bishop will, once it stands on g7.] }
+5. d3 Bg7 { The bishop has a clear view towards c3 and b2. [%claim develops controls:d4] }
+6. f4 e6 { Make room for the other knight on e7, and guard f5. [%claim controls:f5] || On e7 the knight doesn't block the bishop, and it can stop f4-f5. }
+7. Nf3 Nge7 { Develop and get ready to castle. [%claim develops can-castle:king controls:f5] }
+8. O-O O-O { King to safety. Now turn to the queenside. [%claim castles] } *
+
+[ChapterId "najdorf-grand-prix"]
+[Chapter "Grand Prix Attack: f4 and Bc4"]
+[Tier "club"]
+[Idea "White wants to push f5 and attack your king. Your pawn on e6 and knight on e7 stop exactly that."]
+[Plan "Castle and push ...d5. White's bishop and centre are attacked, and the attack on your king runs out of steam."]
+[PlanMoves "O-O d5"]
+[NotPlan1 "g5 | Push the g-pawn at White's f-pawn. | You open lines to your own king. Stay solid there."]
+[NotPlan2 "Bxc3 | Trade the bishop for the knight. | That bishop guards every dark square around your king."]
+[Structure "Your pawns stand on c5, d6, e6 and g6"]
+
+1. e4 c5 { Fight for d4. } 2. Nc3 d6 { The usual setup. }
+3. f4 Nc6 { Develop and guard d4 and e5. [%claim develops controls:d4,e5] [%right controls:d4,e5 | It takes control of d4 and e5.] [%wrong attacks:f4 | It attacks the pawn on f4. | From c6 the knight does not see f4.] [%wrong attacks:e4 | It attacks the pawn on e4. | The other knight would do that from f6.] }
+4. Nf3 g6 { Prepare the bishop for g7. A pawn here also guards f5. [%claim opens:f8 controls:f5] }
+5. Bc4 Bg7 { Develop and look at e5 and d4. [%claim develops controls:d4] }
+6. O-O e6 { Close the bishop's line and guard f5. [%claim blocks:c4-f7 controls:f5] || White's whole attack depends on f4-f5. You now guard that square twice, and the knight adds a third guard. [%cal Ge6f5,Gg6f5] [%csl Rf5] [%right controls:f5 | It guards f5 against White's pawn.] [%wrong opens:c8 | It opens the way for the bishop on c8. | It closes that bishop's diagonal for now. Safety comes first.] [%wrong attacks:c4 | It attacks the bishop on c4. | Not yet. That comes with ...d5.] }
+7. d3 Nge7 { Guard f5 again and get ready to castle. [%claim develops controls:f5 can-castle:king] } *
+
+[ChapterId "najdorf-f4-second"]
+[Chapter "2. f4: hit the centre with ...d5"]
+[Tier "club"]
+[Idea "White shows the attack too early. Strike with ...d5 at once, and your bishop gets out before the centre closes."]
+[Plan "Put the second knight on f5 and castle. From there it guards d4, so White can't build a bigger centre."]
+[PlanMoves "Nf5 Be7 O-O"]
+[NotPlan1 "Bxf3 | Trade the bishop for the knight. | White's bishop takes back on a better square, and the pin is gone."]
+[NotPlan2 "Ng6 | Move the knight to g6. | It only looks at pawns that are well protected. From f5 it would guard d4."]
+[Structure "Closed centre: your pawns on d5 and e6 against White's on e5"]
+
+1. e4 c5 { Fight for d4. }
+2. f4 d5 { Strike at once. After f4, White's king is a little weak. [%claim attacks:e4 opens:c8] [%cal Gd5e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong attacks:f4 | It attacks the pawn on f4. | A pawn on d5 attacks c4 and e4.] [%wrong defends:c5 | It protects the pawn on c5. | A pawn on d6 would do that. This one attacks.] }
+3. e5 Nc6 { Develop and attack e5. [%claim develops attacks:e5] }
+4. Nf3 Bg4 { Bring the bishop out before you play ...e6. [%claim develops pins:f3-d1] || In a closed centre the bishop from c8 is often locked in behind its pawns. Here it gets out in time. [%cal Gg4f3] [%right pins:f3-d1 | It pins the knight to the queen.] [%wrong attacks:d1 | It attacks the queen on d1. | The knight stands in between. That makes it a pin.] [%wrong attacks:f4 | It attacks the pawn on f4. | The bishop moves on light squares, and f4 is dark.] }
+5. Be2 e6 { Protect d5 and open the way for the other bishop. [%claim defends:d5 opens:f8] }
+6. O-O Nge7 { The knight goes to f5 next. [%claim develops controls:f5] } *
+
+[ChapterId "najdorf-bg5"]
+[Chapter "Main line: 6. Bg5"]
+[Tier "advanced"]
+[Idea "The sharpest line. White castles queenside and attacks at full speed. Develop first, then race with ...b5."]
+[Plan "Push ...b5 and follow with ...Bb7 and ...Rc8. The c-file points straight at White's king."]
+[PlanMoves "b5 Bb7 Rc8"]
+[NotPlan1 "h5 | Stop White's pawns with the h-pawn. | It weakens your king side for good. Speed on the other wing matters more."]
+[NotPlan2 "g6 | Build a wall with the g-pawn. | It takes protection away from the knight on f6 and costs time."]
+[Structure "Your pawns stand on d6 and e6, a small and solid centre"]
+
+1. e4 c5 { Fight for d4. } 2. Nf3 d6 { Control e5. } 3. d4 cxd4 { Trade. } 4. Nxd4 Nf6 { Attack e4. } 5. Nc3 a6 { The Najdorf. }
+6. Bg5 e6 { Now the queen can take back on f6 and keep your pawns together. [%claim reaches:d8-f6 controls:d5,f5] || With the pawn on e7, a trade on f6 would double your pawns. [%cal Gd8f6] [%right reaches:d8-f6 | It lets your queen protect the knight.] [%wrong attacks:g5 | It attacks the bishop on g5. | The knight on f6 blocks the queen's view of it.] [%wrong attacks:d4 | It attacks the knight on d4. | That would be ...e5, and here it would weaken d5 too much.] }
+7. f4 Be7 { Break the pin. [%claim develops defends:f6] [%right defends:f6 | It protects the knight and ends the pin.] [%wrong attacks:f4 | It attacks the pawn on f4. | From e7 the bishop looks at your own knight and behind it at g5.] [%wrong castles | It castles the king to safety. | Not yet. The king often waits here, because White attacks that side.] }
+8. Qf3 Qc7 { Look down the c-file, where White's king is about to stand. [%claim attacks:c3] [%cal Gc7c3] [%right attacks:c3 | It lines up against c3 on the c-file.] [%wrong attacks:f4 | It attacks the pawn on f4. | Your own pawn on d6 stands in the way.] [%wrong attacks:d4 | It attacks the knight on d4. | From c7 she looks down the c-file, and d4 is not on it.] }
+9. O-O-O Nbd7 { Develop and make e5 even harder for White. [%claim develops controls:e5] || Your last piece before the race. Next come ...b5 and ...Bb7. [%cal Gb7b5] } *
