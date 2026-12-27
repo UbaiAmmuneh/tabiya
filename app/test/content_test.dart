@@ -1,4 +1,7 @@
-import 'package:dartchess/dartchess.dart';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:dartchess/dartchess.dart' hide File;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/data/content_database.dart';
@@ -18,6 +21,32 @@ void main() {
     () => content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly)),
   );
   tearDownAll(() => content.close());
+
+  test('new content of the same size replaces the old', () async {
+    final folder = Directory.systemTemp.createTempSync('tabiya');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    ByteData build(int version, String name) {
+      final file = File('${folder.path}/$version.db');
+      sqlite3.open(file.path)
+        ..execute('CREATE TABLE openings (name TEXT)')
+        ..execute('INSERT INTO openings VALUES (?)', [name])
+        ..execute('PRAGMA user_version = $version')
+        ..close();
+      return ByteData.sublistView(file.readAsBytesSync());
+    }
+
+    final (first, second) = (build(1, 'old'), build(2, 'new'));
+    expect(first.lengthInBytes, second.lengthInBytes);
+    final installed = File('${folder.path}/content.db');
+    await ContentDatabase.install(first, installed);
+    final written = installed.lastModifiedSync();
+    await ContentDatabase.install(first, installed);
+    expect(installed.lastModifiedSync(), written, reason: 'the same version is not written again');
+    await ContentDatabase.install(second, installed);
+    final db = sqlite3.open(installed.path);
+    expect(db.select('SELECT name FROM openings').single['name'], 'new');
+    db.close();
+  });
 
   test('openings are named, also when reached in another order', () {
     expect(content.openingName(positionKey(after('e4 e5 Nf3 Nc6 Bc4'))), 'Italian Game');

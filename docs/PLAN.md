@@ -187,7 +187,7 @@ This is the largest piece of work. The free opening data has names and moves but
 - **Stockfish 19, light build**: a network of about 1 MB inside the app. Used for strong bots, hints, review and analysis.
 - **Maia-1**: small networks (about 1.3 MB each) trained on human games. They make human-like mistakes. We ship three of the nine (1100, 1500 and 1900).
 - **Levels 1 to 10**: Maia networks. Below level 8 the 1100 network strays from its favourite move more and more often, which gives beginners human-looking mistakes.
-- **Levels 11 to 20**: Stockfish with its strength limit, then unlimited.
+- **Levels 11 to 16**: Stockfish with its strength limit. **Levels 17 to 20**: Stockfish at full strength with a longer and longer think.
 - **Changed after measuring (Phase 0)**: the plan had a weakened Stockfish for levels 1 to 5 and one Maia network per level for 6 to 14. Weakened engine play was close to random below about 1000, and the nine networks span only about 125 points when they play each other.
 - **Calibration**: automated matches on this Mac. Each level should score 60 to 75% against the one below. Ratings are tied to the public Maia bots on Lichess, which have played hundreds of thousands of games against people, and are shown as approximate.
 - **One engine manager**: the plugin allows one running copy of each engine type, so requests queue in order: bot move, hint, evaluation, review.

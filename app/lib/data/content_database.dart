@@ -24,15 +24,27 @@ class ContentDatabase {
   /// Copies the bundled database out of the app if needed, then opens it.
   static Future<ContentDatabase> open() async {
     final file = File(p.join((await getApplicationSupportDirectory()).path, 'content.db'));
-    final data = await rootBundle.load('assets/content.db');
-    // The builder writes a different size whenever the content changes in any real way.
-    if (!file.existsSync() || file.lengthSync() != data.lengthInBytes) {
-      final partial = File('${file.path}.part');
-      await partial.writeAsBytes(Uint8List.sublistView(data), flush: true);
-      await partial.rename(file.path);
-    }
+    await install(await rootBundle.load('assets/content.db'), file);
     return ContentDatabase(sqlite3.open(file.path, mode: OpenMode.readOnly));
   }
+
+  /// Writes [bundled] to [file], unless the same version is already there.
+  static Future<void> install(ByteData bundled, File file) async {
+    if (file.existsSync() && file.lengthSync() == bundled.lengthInBytes) {
+      final reader = await file.open();
+      await reader.setPosition(_versionAt);
+      final installed = ByteData.sublistView(await reader.read(4));
+      await reader.close();
+      if (installed.getUint32(0) == bundled.getUint32(_versionAt)) return;
+    }
+    // Written beside the old file and then swapped, so a crash never leaves half a database.
+    final partial = File('${file.path}.part');
+    await partial.writeAsBytes(Uint8List.sublistView(bundled), flush: true);
+    await partial.rename(file.path);
+  }
+
+  /// Where an SQLite file keeps the version number its author gave it.
+  static const _versionAt = 60;
 
   final Database _db;
 

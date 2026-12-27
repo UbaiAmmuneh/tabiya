@@ -15,9 +15,13 @@ Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/
 ## Commands
 Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - Core tests: `dart test` in `packages/tabiya_core`
-- App tests: `flutter test` in `app`
+- App tests: `flutter test` in `app`. Add `--update-goldens` only after looking at the new pictures.
 - Course check: `dart run tabiya_core:check_course --engine ../../content/courses/*.pgn`
-- Bot strength: `dart run tabiya_core:calibrate --levels=6,7,8`
+- Bot strength: `tools/build-light-engine.sh` once, then `dart run tabiya_core:calibrate --levels=6,7,8`
+  in `packages/tabiya_core`. Never measure bots with Homebrew's Stockfish: its network is a hundred
+  times larger than the app's. With 30 games a pair the result is only good to about 9 points.
+- Bundled data: `dart run tabiya_content:build_database ../../content ../../app/assets/content.db`
+  in `packages/tabiya_content`
 - Engines on a simulator: `tools/guard.sh heavy tools/ios-test.sh integration_test/engines_test.dart`
 - After editing a course: `tools/sync-content.sh`
 - After editing database tables: `dart run build_runner build` in `app`

@@ -81,17 +81,17 @@ final List<BotLevel> botLevels = [
   BotLevel(8, 1350, BotStyle.maia(1100, variety: 1)),
   BotLevel(9, 1550, BotStyle.maia(1500, variety: 0.6)),
   BotLevel(10, 1700, BotStyle.maia(1900, variety: 0.1)),
-  // Stockfish's own strength setting is uneven at this speed: from 1650 to 2550 it gains about
-  // 300 points, and from 2550 to 2950 about 700. These settings even that out.
+  // Measured on the app's own engine: each beats the one below, by 57 to 90%. Phase 2 evens the
+  // steps out, see docs/PHASE-0.md. Until then the ratings from here on are placeholders.
   BotLevel(11, 1800, BotStyle.stockfish(1930, nodes: 15000)),
   BotLevel(12, 1900, BotStyle.stockfish(2230, nodes: 20000)),
   BotLevel(13, 2050, BotStyle.stockfish(2575, nodes: 30000)),
   BotLevel(14, 2250, BotStyle.stockfish(2660, nodes: 50000)),
-  BotLevel(15, 2350, BotStyle.stockfish(2750, nodes: 60000)),
-  BotLevel(16, 2450, BotStyle.stockfish(2850, nodes: 80000)),
-  BotLevel(17, 2600, BotStyle.stockfish(2915, nodes: 100000)),
-  BotLevel(18, 2700, BotStyle.stockfish(3010, nodes: 160000)),
-  // Full strength with less time to think: the strength setting stops helping near its top end.
-  BotLevel(19, 2850, BotStyle.stockfish(null, nodes: 60000)),
+  BotLevel(15, 2400, BotStyle.stockfish(2800, nodes: 70000)),
+  BotLevel(16, 2550, BotStyle.stockfish(2865, nodes: 85000)),
+  // Full strength with a short think, which is also easy on a phone's battery.
+  BotLevel(17, 2700, BotStyle.stockfish(null, nodes: 8500)),
+  BotLevel(18, 2800, BotStyle.stockfish(null, nodes: 16000)),
+  BotLevel(19, 2900, BotStyle.stockfish(null, nodes: 45000)),
   BotLevel(20, 3000, BotStyle.stockfish(null, nodes: 400000)),
 ];

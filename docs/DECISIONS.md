@@ -11,6 +11,7 @@ free with no ads). Use simulators, not a real phone. Watch the Mac's resources s
   each other. Three of the nine are used and shipped.
 - Bot ratings are anchored to maia1, maia5 and maia9 on Lichess (rapid 1468, 1582 and 1750 on
   2026-12-27, each from more than 230,000 games against people).
+- Bots are measured on the app's own Stockfish, built for the Mac by `tools/build-light-engine.sh`.
 - Engines are compiled with full optimisation in debug builds too. Without it
   level 19 took 13.6 seconds a move on the simulator. With it, 0.1 seconds.
 - Only the light Stockfish build is bundled. Fairy-Stockfish and the full network are not needed.

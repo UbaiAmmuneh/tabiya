@@ -22,6 +22,12 @@ Future<void> main(List<String> args) async {
   final span = int.parse(option('span', '2'));
   final deadline = DateTime.now().add(Duration(seconds: int.parse(option('seconds', '55'))));
   final networks = option('networks', '../../app/assets/engines/maia');
+  _stockfish = option('stockfish', _stockfish);
+  if (!io.File(_stockfish).existsSync()) {
+    io.stderr.writeln('No engine at $_stockfish. Build it with tools/build-light-engine.sh.');
+    io.exitCode = 2;
+    return;
+  }
 
   // Changing opponent makes Lc0 load another network, so a pairing is played in batches of ten.
   // Batches are dealt out in rounds: stopping early still leaves every pairing with some games.
@@ -132,6 +138,11 @@ const _openings = [
   'd2d4 f7f5 g2g3 g8f6',
 ];
 
+/// The app's own engine, built by `tools/build-light-engine.sh`.
+///
+/// Never the desktop Stockfish: its network is a hundred times larger, so it plays differently.
+var _stockfish = '../../build/light-engine/stockfish-light';
+
 /// One side of the board, with its own engines so both players never share a process.
 class _Seat {
   _Seat(this.networks);
@@ -141,7 +152,7 @@ class _Seat {
   Future<String?> move(BotStyle level, List<String> moves) async {
     final engine = _engines[level.engine] ??= UciEngine(
       await ProcessTransport.start(switch (level.engine) {
-        BotEngine.stockfish => 'stockfish',
+        BotEngine.stockfish => _stockfish,
         BotEngine.maia => 'lc0',
       }),
     );

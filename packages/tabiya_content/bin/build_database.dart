@@ -32,10 +32,28 @@ void main(List<String> args) {
   final puzzles = _puzzles(db, io.File('$content/generated/puzzles.csv'));
   db
     ..execute('COMMIT')
+    ..execute('PRAGMA user_version = ${_version(content)}')
     ..execute('VACUUM')
     ..close();
   final megabytes = (file.lengthSync() / 1e6).toStringAsFixed(1);
   io.stdout.writeln('$names openings, $positions positions, $puzzles puzzles, $megabytes MB');
+}
+
+/// A number that changes whenever any source file does. The app compares it to know when to replace
+/// its copy: the file's size is no help, because SQLite rounds that up to whole pages.
+int _version(String content) {
+  final files = [
+    ...io.Directory('$content/names').listSync().whereType<io.File>(),
+    io.File('$content/generated/opening-stats.json'),
+    io.File('$content/generated/puzzles.csv'),
+  ]..sort((a, b) => a.path.compareTo(b.path));
+  var hash = 0x811c9dc5;
+  for (final file in files) {
+    for (final byte in file.readAsBytesSync()) {
+      hash = ((hash ^ byte) * 0x01000193) & 0xffffffff;
+    }
+  }
+  return hash & 0x7fffffff;
 }
 
 int _openings(Database db, io.Directory folder) {
