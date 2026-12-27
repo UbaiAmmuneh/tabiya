@@ -15,3 +15,5 @@ Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 - rhosgfx: RhosGFX, CC0 1.0
 - chessnut: Alexis Luengas, Apache-2.0
 - fantasy: Maurizio Monge, MIT
+
+- Board coordinates use the app font (Barlow) instead of Roboto, which iOS does not have.

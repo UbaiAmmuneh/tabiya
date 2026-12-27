@@ -10,7 +10,7 @@ const _coordStyle = TextStyle(
   inherit: false,
   fontWeight: FontWeight.bold,
   fontSize: 12.0,
-  fontFamily: 'Roboto',
+  fontFamily: 'Barlow',
   height: 1.0,
   color: Color(0x99FFFFFF),
 );

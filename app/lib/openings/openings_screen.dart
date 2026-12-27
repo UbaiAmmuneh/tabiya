@@ -20,21 +20,27 @@ class OpeningsScreen extends ConsumerWidget {
       body: SafeArea(
         child: courses.when(
           loading: () => const SizedBox.shrink(),
-          error: (_, _) =>
-              Center(child: Text('The openings could not be read.', style: context.text.bodyLarge)),
+          error: (_, _) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(context.strings.openingsUnreadable, style: context.text.bodyLarge),
+            ),
+          ),
           data: (all) => ListView(
             padding: const EdgeInsets.only(top: 20, bottom: 24),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text('Openings', style: context.text.headlineMedium),
+                child: Text(context.strings.tabOpenings, style: context.text.headlineMedium),
               ),
               for (final side in Side.values)
                 if (all.any((c) => c.side == side)) ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 24, 20, 4),
                     child: Text(
-                      side == Side.white ? 'When you play White' : 'When you play Black',
+                      side == Side.white
+                          ? context.strings.whenYouPlayWhite
+                          : context.strings.whenYouPlayBlack,
                       style: context.text.titleMedium,
                     ),
                   ),
@@ -76,8 +82,8 @@ class _CourseRow extends StatelessWidget {
                 Text(course.title, style: context.text.titleMedium),
                 Text(
                   learned == 0
-                      ? '${course.chapters.length} lines'
-                      : '$learned of ${course.chapters.length} lines learned',
+                      ? context.strings.linesCount(course.chapters.length)
+                      : context.strings.linesLearned(learned, course.chapters.length),
                   style: context.text.bodyMedium,
                 ),
               ],

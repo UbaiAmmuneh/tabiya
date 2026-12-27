@@ -125,7 +125,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp();
     await app.pump(tester, size: const Size(320, 568));
-    await tester.scrollUntilVisible(find.text('Learn this line'), 80);
+    await tester.scrollUntilVisible(
+      find.text('Learn this line'),
+      80,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Learn this line'));
     await settle(tester);
     await tester.tap(find.text('Start'));

@@ -5,7 +5,9 @@ import 'package:tabiya_core/tabiya_core.dart';
 import '../data/providers.dart';
 import '../openings/lesson_screen.dart';
 import '../ui/line_badge.dart';
+import '../ui/line_button.dart';
 import '../ui/theme.dart';
+import '../ui/track.dart';
 
 /// What to do now: the moves due for review, then the next new line.
 class TodayScreen extends ConsumerWidget {
@@ -16,71 +18,91 @@ class TodayScreen extends ConsumerWidget {
     final courses = ref.watch(coursesProvider).value;
     final learned = ref.watch(learnedProvider).value;
     if (courses == null || learned == null) return const Scaffold();
+    final cards = ref.watch(cardsProvider).value ?? const {};
     final runs = ref.watch(dueRunsProvider);
     final due = runs.fold(0, (n, run) => n + run.asked.length);
     final next = _nextLine(courses, learned);
 
+    final strings = context.strings;
+    Widget inset(Widget child) =>
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+          padding: const EdgeInsets.only(top: 20, bottom: 24),
           children: [
-            Text('Today', style: context.text.headlineMedium),
+            inset(Text(strings.tabToday, style: context.text.headlineMedium)),
             const SizedBox(height: 24),
-            Text(switch (due) {
-              0 when learned.isEmpty => 'Start with one line',
-              0 => 'Nothing to review right now',
-              1 => '1 move to review',
-              _ => '$due moves to review',
-            }, style: context.text.titleLarge),
+            inset(
+              Text(
+                due > 0
+                    ? strings.movesToReview(due)
+                    : learned.isEmpty
+                    ? strings.startWithOneLine
+                    : strings.nothingToReview,
+                style: context.text.titleLarge,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text(
-              due > 0
-                  ? 'You will replay each line from the first move and find the ones that are due.'
-                  : learned.isEmpty
-                  ? 'Learn a few moves today. They come back for review just before you would forget them.'
-                  : 'Moves you have learned will show up here when it is time to see them again.',
-              style: context.text.bodyLarge,
+            inset(
+              Text(
+                due > 0
+                    ? strings.reviewExplained
+                    : learned.isEmpty
+                    ? strings.firstDayExplained
+                    : strings.nothingDueExplained,
+                style: context.text.bodyLarge,
+              ),
             ),
             if (due > 0) ...[
               const SizedBox(height: 16),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  textStyle: context.text.labelLarge,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                ),
-                onPressed: () => _review(context, ref),
-                child: const Text('Review now'),
-              ),
+              inset(LineButton(label: strings.reviewNow, onPressed: () => _review(context, ref))),
             ],
-            if (next != null) ...[
-              const SizedBox(height: 36),
-              Row(
-                children: [
-                  LineBadge(LineStyle.of(next.$1.id)),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(next.$2.title, style: context.text.titleMedium),
-                        Text(
-                          '${next.$1.title}, ${next.$2.learnerMoves.length} moves to play',
-                          style: context.text.bodyMedium,
-                        ),
-                      ],
+            if (next case (final course, final chapter)) ...[
+              const SizedBox(height: 40),
+              inset(
+                Row(
+                  children: [
+                    LineBadge(LineStyle.of(course.id)),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(chapter.title, style: context.text.titleMedium),
+                          Text(
+                            strings.courseAndMoves(course.title, chapter.learnerMoves.length),
+                            style: context.text.bodyMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              Track(
+                line: LineStyle.of(course.id),
+                padding: 8,
+                stops: [
+                  for (final move in chapter.moves)
+                    Stop(
+                      label: move.san,
+                      isStation: move.mover == chapter.side,
+                      mastery: cards[move.card]?.mastery ?? Mastery.unseen,
+                    ),
                 ],
               ),
-              const SizedBox(height: 14),
-              LineButton(
-                line: LineStyle.of(next.$1.id),
-                label: 'Learn this line',
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => LessonScreen(course: next.$1, chapter: next.$2),
+              const SizedBox(height: 18),
+              inset(
+                LineButton(
+                  line: LineStyle.of(course.id),
+                  label: strings.learnThisLine,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LessonScreen(course: course, chapter: chapter),
+                    ),
                   ),
                 ),
               ),

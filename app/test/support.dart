@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -20,15 +21,30 @@ Future<void> loadFonts() async {
   await loader.load();
 }
 
+/// Loads the icon font from the Flutter SDK, for pictures of whole screens.
+Future<void> loadIcons() async {
+  final root = Platform.environment['FLUTTER_ROOT']!;
+  final bytes = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
+      .readAsBytesSync();
+  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+}
+
 final italian = parseCourse(File('assets/courses/italian-game.pgn').readAsStringSync()).course!;
 
 class TestApp {
-  TestApp({DateTime? start}) : now = start ?? DateTime(2027, 1, 4, 9);
+  TestApp({DateTime? start}) : now = start ?? DateTime(2027, 1, 4, 9) {
+    // Every test has its own database in memory, so they cannot disturb each other.
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  }
 
   final database = AppDatabase(NativeDatabase.memory());
   DateTime now;
 
-  Future<void> pump(WidgetTester tester, {Size size = const Size(390, 844)}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = const Size(390, 844),
+    TextDirection? direction,
+  }) async {
     tester.view
       ..physicalSize = size * 3
       ..devicePixelRatio = 3;
@@ -41,7 +57,7 @@ class TestApp {
           coursesProvider.overrideWith((ref) => [italian]),
           schedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false)),
         ],
-        child: const TabiyaApp(),
+        child: TabiyaApp(direction: direction),
       ),
     );
     await tester.pump();

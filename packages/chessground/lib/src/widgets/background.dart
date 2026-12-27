@@ -70,7 +70,7 @@ class _SolidColorChessboardPainter extends CustomPainter {
             fontWeight: FontWeight.bold,
             fontSize: 10.0,
             color: (rank + file).isEven ? darkSquare : lightSquare,
-            fontFamily: 'Roboto',
+            fontFamily: 'Barlow',
             height: 1.0,
           );
           if (file == 7) {
@@ -179,7 +179,7 @@ class _ImageBackgroundCoordinatePainter extends CustomPainter {
             fontWeight: FontWeight.bold,
             fontSize: 10.0,
             color: (rank + file).isEven ? darkSquare : lightSquare,
-            fontFamily: 'Roboto',
+            fontFamily: 'Barlow',
             height: 1.0,
           );
           final square = Rect.fromLTWH(

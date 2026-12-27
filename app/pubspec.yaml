@@ -15,12 +15,14 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: 3.5.0
+  intl: any
   lc0: 0.1.0
   material_ui: ^1.1.0
   multistockfish:
     path: ../packages/multistockfish
   path: ^1.9.1
   path_provider: ^2.1.7
+  sqlite3: ^3.9.4
   tabiya_core:
     path: ../packages/tabiya_core
 
@@ -35,10 +37,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - assets/engines/maia/
     - assets/engines/syzygy/
     - assets/courses/
+    - assets/content.db
   fonts:
     - family: Barlow
       fonts:

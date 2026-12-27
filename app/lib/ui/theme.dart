@@ -3,6 +3,8 @@ import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Colours of the printed map: paper, ink, and a flat colour for every line.
 @immutable
 class MapColors extends ThemeExtension<MapColors> {
@@ -104,6 +106,8 @@ ThemeData buildTheme(Brightness brightness) {
     fontSize: size,
     fontWeight: weight,
     height: height,
+    // Material's defaults add spacing meant for Roboto.
+    letterSpacing: 0,
     color: color ?? colors.ink,
   );
   final text = TextTheme(
@@ -146,6 +150,7 @@ ThemeData buildTheme(Brightness brightness) {
 extension ThemeShortcuts on BuildContext {
   MapColors get colors => Theme.of(this).extension<MapColors>()!;
   TextTheme get text => Theme.of(this).textTheme;
+  Strings get strings => Strings.of(this);
 }
 
 const _lightSquare = Color(0xFFDCE5ED);

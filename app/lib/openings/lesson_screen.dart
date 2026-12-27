@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_controller.dart';
@@ -83,7 +84,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close),
-            tooltip: 'Close',
+            tooltip: context.strings.close,
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(widget.chapter.title, maxLines: 2),
@@ -177,7 +178,7 @@ class _Board extends StatelessWidget {
     };
     return LayoutBuilder(
       builder: (context, box) => Semantics(
-        label: 'Chess board',
+        label: context.strings.chessBoard,
         child: Chessboard(
           size: box.biggest.shortestSide,
           controller: lesson.board,
@@ -207,17 +208,16 @@ class _Words extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     final chapter = lesson.chapter;
     if (lesson.stage == LessonStage.idea) {
-      return _Passage(title: 'The idea', body: chapter.idea);
+      return _Passage(title: strings.theIdea, body: chapter.idea);
     }
     if (lesson.stage == LessonStage.done) {
       final all = lesson.answered;
       final clean = lesson.answeredCleanly;
-      final score = clean == all
-          ? 'You played every move from memory.'
-          : 'You played $clean of $all moves without help. The others will come back sooner.';
-      return _Passage(title: 'What to do next in the game', body: chapter.plan, more: score);
+      final score = clean == all ? strings.allFromMemory : strings.someFromMemory(clean, all);
+      return _Passage(title: strings.whatNextInGame, body: chapter.plan, more: score);
     }
 
     final feedback = lesson.feedback;
@@ -228,40 +228,39 @@ class _Words extends StatelessWidget {
         TryResult.alternative => _Passage(
           icon: Icons.thumb_up_outlined,
           color: context.colors.note,
-          title: '${move!.san} is good, but not this line',
-          body: '${move.why} Find the move this line plays.',
+          title: strings.goodButNotThisLine(move!.san),
+          body: strings.findThisLinesMove(move.why!),
         ),
         TryResult.knownMistake => _Passage(
           icon: Icons.warning_amber_rounded,
           color: context.colors.wrong,
-          title: '${move!.san} is a mistake here',
+          title: strings.isAMistake(move!.san),
           body: move.why!,
           more: move.more,
         ),
         _ => _Passage(
           icon: Icons.close,
           color: context.colors.wrong,
-          title: lesson.showsAnswer ? 'The move is ${asked!.san}' : 'Not that move',
-          body: lesson.showsAnswer
-              ? asked!.why!
-              : 'Think about what the last move changed, then try again.',
+          title: lesson.showsAnswer ? strings.theMoveIs(asked!.san) : strings.notThatMove,
+          body: lesson.showsAnswer ? asked!.why! : strings.tryAgain,
         ),
       };
     }
     if (asked != null && lesson.showsAnswer) {
-      return _Passage(title: 'Play ${asked.numbered}', body: asked.why!, more: asked.more);
+      return _Passage(title: strings.playMove(asked.numbered), body: asked.why!, more: asked.more);
     }
     final last = feedback?.move;
     final prompt = switch (lesson.help) {
-      _ when asked == null => last == null ? 'Watch the opening moves' : 'Right: ${last.san}',
-      Help.piece => 'Where does the marked piece go?',
-      _ => 'Your move',
+      _ when asked == null =>
+        last == null ? strings.watchOpeningMoves : strings.rightMove(last.san),
+      Help.piece => strings.whereDoesPieceGo,
+      _ => strings.yourMove,
     };
     return _Passage(
       icon: asked == null && last != null ? Icons.check : null,
       color: context.colors.right,
       title: prompt,
-      body: last?.why ?? 'Play the line from the start.',
+      body: last?.why ?? strings.playFromStart,
     );
   }
 }
@@ -308,14 +307,27 @@ class _Actions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (lesson.stage) {
-    LessonStage.idea => LineButton(line: line, label: 'Start', onPressed: lesson.begin),
-    LessonStage.playing => Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: TextButton.icon(
-        onPressed: lesson.asked == null || lesson.showsAnswer ? null : lesson.hint,
-        icon: const Icon(Icons.lightbulb_outline),
-        label: Text(
-          lesson.hintLevel == 0 && lesson.help == Help.none ? 'Show the piece' : 'Show the move',
+    LessonStage.idea => LineButton(
+      line: line,
+      label: context.strings.start,
+      onPressed: lesson.begin,
+    ),
+    // Gone while the move is already shown, but its place is kept so that nothing jumps.
+    LessonStage.playing => Visibility(
+      visible: lesson.help != Help.shown && lesson.hintLevel < 2,
+      maintainSize: true,
+      maintainAnimation: true,
+      maintainState: true,
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          onPressed: lesson.asked == null ? null : lesson.hint,
+          icon: const Icon(Icons.lightbulb_outline),
+          label: Text(
+            lesson.hintLevel == 0 && lesson.help == Help.none
+                ? context.strings.showThePiece
+                : context.strings.showTheMove,
+          ),
         ),
       ),
     ),
@@ -326,7 +338,7 @@ class _Actions extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onAgain,
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-              child: const Text('Practise again'),
+              child: Text(context.strings.practiseAgain),
             ),
           ),
           const SizedBox(width: 12),
@@ -334,33 +346,11 @@ class _Actions extends StatelessWidget {
         Expanded(
           child: LineButton(
             line: line,
-            label: lesson.review == null ? 'Finish' : 'Continue',
+            label: lesson.review == null ? context.strings.finish : context.strings.continueAction,
             onPressed: () => Navigator.of(context).pop(true),
           ),
         ),
       ],
     ),
   };
-}
-
-/// The main action of a screen, in its opening's colour.
-class LineButton extends StatelessWidget {
-  const LineButton({super.key, required this.line, required this.label, required this.onPressed});
-
-  final LineStyle line;
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => FilledButton(
-    onPressed: onPressed,
-    style: FilledButton.styleFrom(
-      backgroundColor: line.color,
-      foregroundColor: line.onColor,
-      minimumSize: const Size.fromHeight(52),
-      textStyle: context.text.labelLarge,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-    ),
-    child: Text(label),
-  );
 }

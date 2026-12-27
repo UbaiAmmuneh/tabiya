@@ -48,6 +48,8 @@ Future<void> main(List<String> args) async {
         final seats = [_Seat(networks), _Seat(networks)];
         while (jobs.isNotEmpty && DateTime.now().isBefore(deadline)) {
           for (final (:a, :b, :forward, :opening) in jobs.removeLast()) {
+            // Stop between pairs of games, so both bots have had each colour equally often.
+            if (forward && DateTime.now().isAfter(deadline)) break;
             // Each bot keeps its seat, and with it its loaded network. Only the colour changes.
             final (score, length) = await _play(
               forward ? (bots[a].$2, seats[0]) : (bots[b].$2, seats[1]),

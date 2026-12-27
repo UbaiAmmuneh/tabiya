@@ -38,19 +38,12 @@ target_link_options(multistockfish_light PRIVATE "-Wl,-z,max-page-size=16384")
 # assembler's working directory, which for this build is CMAKE_BINARY_DIR --
 # which is why the download below targets exactly that directory.
 if(ANDROID_ABI STREQUAL arm64-v8a)
-  if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-    target_compile_options(multistockfish_light PRIVATE -std=c++17 -DUSE_PTHREADS -DIS_64BIT -DUSE_POPCNT -DUSE_NEON=8)
-  else()
-    target_compile_options(multistockfish_light PRIVATE -std=c++17 -fno-exceptions -DUSE_PTHREADS -DNDEBUG -funroll-loops -O3 -DIS_64BIT -DUSE_POPCNT -DUSE_NEON=8)
-  endif()
+  # Tabiya: optimised in debug builds too, so that timings on an emulator mean something.
+  target_compile_options(multistockfish_light PRIVATE -std=c++17 -fno-exceptions -DUSE_PTHREADS -DNDEBUG -funroll-loops -O3 -DIS_64BIT -DUSE_POPCNT -DUSE_NEON=8)
 
 else()
 
-  if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-    target_compile_options(multistockfish_light PRIVATE -std=c++17 -DUSE_PTHREADS)
-  else()
-    target_compile_options(multistockfish_light PRIVATE -std=c++17 -DUSE_PTHREADS -fno-exceptions -DNDEBUG -funroll-loops -O3)
-  endif()
+  target_compile_options(multistockfish_light PRIVATE -std=c++17 -DUSE_PTHREADS -fno-exceptions -DNDEBUG -funroll-loops -O3)
 endif()
 
 # Tabiya: use the network stored in this package, so that a build needs no download.

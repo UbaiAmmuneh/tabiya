@@ -22,6 +22,8 @@ let baseFlags = [
 // path - LTO's bitcode compilation path doesn't run the same
 // integrated-assembler step `.incbin` needs. This is the same constraint the
 // retired multistockfish_sf16 package carried.
+// Tabiya: applied to debug builds too. An unoptimised engine is about ten times slower, which
+// makes every timing measured on a simulator meaningless.
 let releaseFlags = [
     "-fno-exceptions",
     "-DNDEBUG",
@@ -78,18 +80,18 @@ let package = Package(
                 .headerSearchPath("StockfishLight/src"),
                 .headerSearchPath("nnue"),
                 .unsafeFlags(baseFlags),
-                .unsafeFlags(releaseFlags, .when(configuration: .release)),
+                .unsafeFlags(releaseFlags),
             ],
             cxxSettings: [
                 .headerSearchPath("include/multistockfish_light"),
                 .headerSearchPath("StockfishLight/src"),
                 .headerSearchPath("nnue"),
                 .unsafeFlags(baseFlags),
-                .unsafeFlags(releaseFlags, .when(configuration: .release)),
+                .unsafeFlags(releaseFlags),
             ],
             linkerSettings: [
                 .unsafeFlags(baseFlags),
-                .unsafeFlags(releaseFlags, .when(configuration: .release)),
+                .unsafeFlags(releaseFlags),
             ]
         )
     ],

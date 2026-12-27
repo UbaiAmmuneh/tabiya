@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/providers.dart';
+import 'l10n/app_localizations.dart';
 import 'openings/openings_screen.dart';
 import 'today/today_screen.dart';
 import 'ui/theme.dart';
@@ -9,11 +10,19 @@ import 'ui/theme.dart';
 void main() => runApp(const ProviderScope(child: TabiyaApp()));
 
 class TabiyaApp extends StatelessWidget {
-  const TabiyaApp({super.key});
+  const TabiyaApp({super.key, @visibleForTesting this.direction});
+
+  /// Forces a reading direction, to test right-to-left layout before there is a translation.
+  final TextDirection? direction;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Tabiya',
+    localizationsDelegates: Strings.localizationsDelegates,
+    supportedLocales: Strings.supportedLocales,
+    builder: direction == null
+        ? null
+        : (_, child) => Directionality(textDirection: direction!, child: child!),
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
@@ -54,9 +63,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     bottomNavigationBar: NavigationBar(
       selectedIndex: _tab,
       onDestinationSelected: (tab) => setState(() => _tab = tab),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.today_outlined), label: 'Today'),
-        NavigationDestination(icon: Icon(Icons.alt_route), label: 'Openings'),
+      destinations: [
+        NavigationDestination(
+          icon: const Icon(Icons.today_outlined),
+          label: context.strings.tabToday,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.alt_route),
+          label: context.strings.tabOpenings,
+        ),
       ],
     ),
   );

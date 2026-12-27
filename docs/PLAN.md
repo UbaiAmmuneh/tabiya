@@ -185,13 +185,11 @@ This is the largest piece of work. The free opening data has names and moves but
 ## 7. Engines and bot levels
 
 - **Stockfish 19, light build**: a network of about 1 MB inside the app. Used for strong bots, hints, review and analysis.
-- **Maia-1**: nine small networks (about 1.3 MB each) trained on human games at 1100 to 1900. They make human-like mistakes.
-- **Levels 1 to 5 (target 400 to 1000)**: Stockfish's own limit bottoms out at 1320 on an engine scale, which is too strong for beginners.
-  - We take several candidate moves and choose with a tuned error rate, such as missing a threat or grabbing a piece.
-  - Errors must look human: no random piece giveaways at level 4 or 5.
-- **Levels 6 to 14 (1100 to 1900)**: one Maia network each. Those numbers are the ratings of the games they learned from, not measured strength, so neighbours may play too alike. Phase 0 checks this.
-- **Levels 15 to 20 (2000 to maximum)**: Stockfish with its strength limit, then unlimited.
-- **Calibration**: automated matches on this Mac. Each level should score 60 to 75% against the one below. Ratings are shown as approximate.
+- **Maia-1**: small networks (about 1.3 MB each) trained on human games. They make human-like mistakes. We ship three of the nine (1100, 1500 and 1900).
+- **Levels 1 to 10**: Maia networks. Below level 8 the 1100 network strays from its favourite move more and more often, which gives beginners human-looking mistakes.
+- **Levels 11 to 20**: Stockfish with its strength limit, then unlimited.
+- **Changed after measuring (Phase 0)**: the plan had a weakened Stockfish for levels 1 to 5 and one Maia network per level for 6 to 14. Weakened engine play was close to random below about 1000, and the nine networks span only about 125 points when they play each other.
+- **Calibration**: automated matches on this Mac. Each level should score 60 to 75% against the one below. Ratings are tied to the public Maia bots on Lichess, which have played hundreds of thousands of games against people, and are shown as approximate.
 - **One engine manager**: the plugin allows one running copy of each engine type, so requests queue in order: bot move, hint, evaluation, review.
 - Positions are validated before they reach the engine, because Stockfish 19 exits on invalid input.
 - The engine stops in the background and slows down when the phone is hot or low on battery.
@@ -212,7 +210,7 @@ This is the largest piece of work. The free opening data has names and moves but
 - **Folders**: `app/` (the app), `content/` (course sources), `tools/` (content builder, checks, calibration), `docs/`.
 - **Offline is enforced**: the Android release has no internet permission, no networking or analytics package is allowed, and engine networks are stored in the repo rather than fetched during a build.
 - **Size**: about 20 to 50 MB of data including the Maia networks, plus app and engines. Budget: under 150 MB to download.
-- **Minimum versions**: iOS 16 and Android 9 proposed, confirmed in Phase 0.
+- **Minimum versions**: iOS 15 and Android 7 (Flutter's own minimum).
 
 ## 9. Design
 
@@ -245,7 +243,7 @@ Each phase ends with a working app on both platforms and a check from you.
   - Endgame tables load through the engine. Fallback: engine play only.
   - App size stays in budget although the engine plugin includes three builds. Fallback: a trimmed copy with one.
   - Data for 100,000 puzzles and opening totals stays under 40 MB. Fallback: fewer puzzles.
-  - The board feels right on your phone. Fallback: tune it, or draw our own.
+  - The board works on an iPhone simulator and an Android emulator (your decision: no real phone). How it feels under a finger and how fast it is on a phone stay open.
   - One Italian Game line works from idea to review.
 - **Phase 1: opening trainer.** Teaching flow, memory system, quizzes, Opening Map, Today, and the first 8 courses: Italian, Ruy Lopez, Queen's Gambit, London, 1...e5, Sicilian Najdorf, Caro-Kann, Queen's Gambit Declined.
 - **Phase 2: play.** 20 levels, calibration, clocks, coach mode, two-player, game review. Private test build.
@@ -258,7 +256,7 @@ Each phase ends with a working app on both platforms and a check from you.
 - Unit tests for scheduling, grading, transpositions, bot selection and review labels.
 - Content checks (section 6) run on every change to a course.
 - Screen tests in light, dark, large text and right-to-left.
-- Full journeys on iOS simulators and Android emulators, then on real phones.
+- Full journeys on iOS simulators and Android emulators.
 - **Airplane-mode test**: fresh install with no network, then every feature used once.
 - Engine soak test: hundreds of games with no crash, leak or stuck move.
 - Upgrade test: progress survives every database change.

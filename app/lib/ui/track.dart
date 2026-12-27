@@ -40,6 +40,15 @@ class Track extends StatefulWidget {
 
   static const gap = 46.0;
 
+  /// How far the rail runs below the top edge.
+  static const railY = 15.0;
+
+  /// The height a track takes up, which grows a little with the reader's text size.
+  static double heightOf(BuildContext context) => 34 + _scaler(context).scale(16);
+
+  static TextScaler _scaler(BuildContext context) =>
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+
   @override
   State<Track> createState() => _TrackState();
 }
@@ -74,25 +83,29 @@ class _TrackState extends State<Track> {
 
   @override
   Widget build(BuildContext context) {
-    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    final scaler = Track._scaler(context);
     final position = widget.position;
     return Semantics(
       label: position == null
           ? widget.stops.map((s) => s.label).whereType<String>().join(', ')
-          : 'Move ${min(position + 1, widget.stops.length)} of ${widget.stops.length}',
-      child: ExcludeSemantics(
-        child: SingleChildScrollView(
-          controller: _scroll,
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: widget.padding),
-          child: CustomPaint(
-            size: Size(widget.stops.length * Track.gap, 34 + scaler.scale(16)),
-            painter: _TrackPainter(
-              stops: widget.stops,
-              line: widget.line,
-              position: position,
-              colors: context.colors,
-              label: context.text.labelLarge!.copyWith(fontSize: scaler.scale(13), height: 1),
+          : context.strings.moveOf(min(position + 1, widget.stops.length), widget.stops.length),
+      // Moves run from left to right in every language, like the board's files.
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: ExcludeSemantics(
+          child: SingleChildScrollView(
+            controller: _scroll,
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: widget.padding),
+            child: CustomPaint(
+              size: Size(widget.stops.length * Track.gap, Track.heightOf(context)),
+              painter: _TrackPainter(
+                stops: widget.stops,
+                line: widget.line,
+                position: position,
+                colors: context.colors,
+                label: context.text.labelLarge!.copyWith(fontSize: scaler.scale(13), height: 1),
+              ),
             ),
           ),
         ),
@@ -116,7 +129,7 @@ class _TrackPainter extends CustomPainter {
   final MapColors colors;
   final TextStyle label;
 
-  static const _y = 15.0;
+  static const _y = Track.railY;
 
   @override
   void paint(Canvas canvas, Size size) {

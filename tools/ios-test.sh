@@ -4,6 +4,6 @@
 cd "$(dirname "$0")/../app" || exit 1
 U=$(xcrun simctl list devices | grep 'Tabiya iPhone' | grep -oE '[0-9A-F-]{36}' | head -1)
 xcrun simctl boot "$U" 2>/dev/null; xcrun simctl bootstatus "$U" >/dev/null
-../../flutter-3.50.4/bin/flutter test "$@" -d "$U"; RC=$?
+../../flutter-3.50.4/bin/flutter test "$@" -d "$U" 2>&1 | ../tools/shots.sh ios "$U" build/shots; RC=${PIPESTATUS[0]}
 [ -n "$KEEP_SIM" ] || xcrun simctl shutdown "$U"
 exit $RC

@@ -8,7 +8,11 @@ free with no ads). Use simulators, not a real phone. Watch the Mac's resources s
 - Beginner bots use Maia 1100 with its variety turned up, not a weakened Stockfish. Weakened engine
   play below about 1000 was close to random and did not separate into levels.
 - One bot per Maia network was dropped. The nine networks span only about 125 points when they play
-  each other. Four of the nine are used and shipped.
+  each other. Three of the nine are used and shipped.
+- Bot ratings are anchored to maia1, maia5 and maia9 on Lichess (rapid 1468, 1582 and 1750 on
+  2026-12-27, each from more than 230,000 games against people).
+- Engines are compiled with full optimisation in debug builds too. Without it
+  level 19 took 13.6 seconds a move on the simulator. With it, 0.1 seconds.
 - Only the light Stockfish build is bundled. Fairy-Stockfish and the full network are not needed.
 - The board package is a trimmed copy, because the original bundles piece sets whose licences do
   not allow this use.

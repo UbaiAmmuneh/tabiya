@@ -1,0 +1,58 @@
+import 'package:dartchess/dartchess.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
+import 'package:tabiya/data/content_database.dart';
+import 'package:tabiya_core/tabiya_core.dart';
+
+Position after(String moves) {
+  Position position = Chess.initial;
+  for (final san in moves.split(' ')) {
+    position = position.play(position.parseSan(san)!);
+  }
+  return position;
+}
+
+void main() {
+  late final ContentDatabase content;
+  setUpAll(
+    () => content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly)),
+  );
+  tearDownAll(() => content.close());
+
+  test('openings are named, also when reached in another order', () {
+    expect(content.openingName(positionKey(after('e4 e5 Nf3 Nc6 Bc4'))), 'Italian Game');
+    expect(content.openingName(positionKey(after('Nf3 Nc6 e4 e5 Bc4'))), 'Italian Game');
+    expect(content.openingName(positionKey(after('a3 h5 b3 h4'))), isNull);
+  });
+
+  test('statistics are plausible and every counted move is legal', () {
+    final first = content.stats(positionKey(Chess.initial));
+    expect(first.first.uci, 'e2e4');
+    expect(first.fold(0, (n, m) => n + m.total), greaterThan(2000000));
+    for (final line in ['e4 e5 Nf3 Nc6 Bc4', 'd4 d5 c4', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6']) {
+      final position = after(line);
+      final moves = content.stats(positionKey(position));
+      expect(moves, isNotEmpty, reason: line);
+      for (final move in moves) {
+        expect(position.isLegal(position.normalizeMove(Move.parse(move.uci)!)), isTrue);
+      }
+    }
+  });
+
+  test('a sample of puzzles at every strength is playable to the end', () {
+    for (var rating = 500; rating < 2800; rating += 100) {
+      final puzzles = content.puzzles(rating: rating, count: 40);
+      expect(puzzles, hasLength(40));
+      for (final puzzle in puzzles) {
+        Position position = Chess.fromSetup(Setup.parseFen(puzzle.fen));
+        // The opponent moves first, so the learner always has the last word.
+        expect(puzzle.moves.length.isEven, isTrue);
+        for (final uci in puzzle.moves) {
+          final move = position.normalizeMove(Move.parse(uci)!);
+          expect(position.isLegal(move), isTrue, reason: '${puzzle.fen} $uci');
+          position = position.play(move);
+        }
+      }
+    }
+  });
+}
