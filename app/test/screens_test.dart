@@ -80,6 +80,16 @@ void main() {
       await tapMove(tester, 'f3g5');
       await settle(tester);
       await picture(tester, 'mistake_${brightness.name}');
+      for (final move in ['c2c3', 'd2d3', 'e2e4', 'g1f3']) {
+        await tapMove(tester, move);
+        await settle(tester);
+      }
+      await picture(tester, 'marked_piece_${brightness.name}');
+      for (final move in ['f1c4', 'c2c3', 'd2d3', 'e2e4', 'g1f3', 'f1c4', 'c2c3', 'd2d3']) {
+        await tapMove(tester, move);
+        await settle(tester);
+      }
+      await picture(tester, 'done_${brightness.name}');
       await app.close(tester);
     });
   }

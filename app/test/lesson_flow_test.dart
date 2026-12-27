@@ -80,6 +80,12 @@ void main() {
     await tester.tap(find.text('Review now'));
     for (final move in moves) {
       await settle(tester);
+      if (move == moves[2]) {
+        // The reason for Nf3 is still there, but clearly about Nf3 and not a hint for Bc4.
+        expect(find.text('Black played Nc6.'), findsOneWidget);
+        expect(find.text('Your last move, Nf3: ${moves[1].why}'), findsOneWidget);
+        expect(find.text(moves[1].why!), findsNothing);
+      }
       if (move == moves[2]) await tapMove(tester, 'f1b5'); // good, but not the taught move
       if (move == moves[4]) await tapMove(tester, 'a2a3'); // plain wrong
       await tapMove(tester, move.uci);
@@ -93,6 +99,10 @@ void main() {
     final answers = await tester.runAsync(() => app.database.select(app.database.reviews).get());
     expect(answers, hasLength(10));
     expect(answers!.last.wrongTries, 1);
+
+    await tester.tap(find.text('Openings'));
+    await settle(tester);
+    expect(find.text('1 of 5 lines learned'), findsOneWidget);
     await app.close(tester);
   });
 

@@ -1,5 +1,5 @@
 import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart' show Square;
+import 'package:dartchess/dartchess.dart' show Side, Square;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -256,11 +256,25 @@ class _Words extends StatelessWidget {
       Help.piece => strings.whereDoesPieceGo,
       _ => strings.yourMove,
     };
+    if (asked == null) {
+      return _Passage(
+        icon: last == null ? null : Icons.check,
+        color: context.colors.right,
+        title: prompt,
+        body: last?.why ?? strings.playFromStart,
+      );
+    }
+    // The reason for the previous move must not read like a hint for this one, so it says whose
+    // it is and stands below what the opponent just did.
+    final reply = asked.ply == 0 ? null : chapter.moves[asked.ply - 1];
     return _Passage(
-      icon: asked == null && last != null ? Icons.check : null,
-      color: context.colors.right,
       title: prompt,
-      body: last?.why ?? strings.playFromStart,
+      body: switch (reply?.mover) {
+        null => strings.playFromStart,
+        Side.white => strings.whitePlayed(reply!.san),
+        Side.black => strings.blackPlayed(reply!.san),
+      },
+      more: last?.why == null ? null : strings.yourLastMove(last!.san, last.why!),
     );
   }
 }
@@ -337,7 +351,13 @@ class _Actions extends StatelessWidget {
           Expanded(
             child: OutlinedButton(
               onPressed: onAgain,
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                foregroundColor: context.colors.ink,
+                side: BorderSide(color: context.colors.ink, width: 1.5),
+                textStyle: context.text.labelLarge,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
               child: Text(context.strings.practiseAgain),
             ),
           ),

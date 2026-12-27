@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the Strings.supportedLocales
 /// property.
 abstract class Strings {
-  Strings(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  Strings(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -82,10 +81,7 @@ abstract class Strings {
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+      <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
@@ -342,6 +338,24 @@ abstract class Strings {
   /// **'Your move'**
   String get yourMove;
 
+  /// No description provided for @whitePlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'White played {move}.'**
+  String whitePlayed(String move);
+
+  /// No description provided for @blackPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Black played {move}.'**
+  String blackPlayed(String move);
+
+  /// Repeats why the learner's previous move was right, while the next one is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last move, {move}: {reason}'**
+  String yourLastMove(String move, String reason);
+
   /// No description provided for @playFromStart.
   ///
   /// In en, this message translates to:
@@ -388,8 +402,7 @@ class _StringsDelegate extends LocalizationsDelegate<Strings> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_StringsDelegate old) => false;

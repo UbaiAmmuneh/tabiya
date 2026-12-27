@@ -162,8 +162,7 @@ class StringsEn extends Strings {
   String get notThatMove => 'Not that move';
 
   @override
-  String get tryAgain =>
-      'Think about what the last move changed, then try again.';
+  String get tryAgain => 'Think about what the last move changed, then try again.';
 
   @override
   String playMove(String move) {
@@ -183,6 +182,21 @@ class StringsEn extends Strings {
 
   @override
   String get yourMove => 'Your move';
+
+  @override
+  String whitePlayed(String move) {
+    return 'White played $move.';
+  }
+
+  @override
+  String blackPlayed(String move) {
+    return 'Black played $move.';
+  }
+
+  @override
+  String yourLastMove(String move, String reason) {
+    return 'Your last move, $move: $reason';
+  }
 
   @override
   String get playFromStart => 'Play the line from the start.';

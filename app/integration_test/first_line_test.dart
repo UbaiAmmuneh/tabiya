@@ -120,6 +120,8 @@ void main() {
     await tester.tap(find.text('Continue'));
     await waitFor(find.text('Nothing to review right now'));
 
+    // The finished review is still sliding away, and taps are ignored until it has gone.
+    await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Openings'));
     await waitFor(find.text('1 of 5 lines learned'));
     await tester.tap(find.text('Italian Game').last);
