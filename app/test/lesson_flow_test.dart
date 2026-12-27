@@ -105,10 +105,14 @@ void main() {
     await settle(tester);
 
     expect(find.text('Play 1. e4'), findsOneWidget);
+    final board = tester.widget<Chessboard>(find.byType(Chessboard)).controller;
+    expect(board.interactive, isTrue);
     await tapMove(tester, 'd2d4');
     expect(find.textContaining('The move is e4'), findsOneWidget);
     await tapMove(tester, 'e2e4');
+    expect(board.interactive, isFalse, reason: 'it is the opponent who moves now');
     await settle(tester);
+    expect(board.interactive, isTrue);
     await tapMove(tester, 'g1f3');
     await settle(tester);
     await tapMove(tester, 'f1b5');

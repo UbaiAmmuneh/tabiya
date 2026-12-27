@@ -121,6 +121,8 @@ class LessonController extends ChangeNotifier {
       if (answer.wrongTries == 0 && !answer.usedHint) answeredCleanly++;
       onAnswer(expected, answer);
     }
+    // The opponent moves next, so the board must stop accepting moves right away.
+    _busy = true;
     _show(expected);
     unawaited(_advance());
   }
