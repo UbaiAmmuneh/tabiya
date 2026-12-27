@@ -1,0 +1,97 @@
+import 'dart:async';
+
+import 'package:tabiya_core/tabiya_core.dart';
+import 'package:test/test.dart';
+
+/// An engine that answers from a script, so timing problems can be tested.
+class FakeTransport implements UciTransport {
+  final _out = StreamController<String>.broadcast();
+  final sent = <String>[];
+  bool silent = false;
+
+  @override
+  Stream<String> get lines => _out.stream;
+
+  @override
+  void send(String line) {
+    sent.add(line);
+    if (line == 'isready') _out.add('readyok');
+    if (line.startsWith('go') && !silent) {
+      _out
+        ..add('info depth 1 multipv 2 score cp 10 pv d2d4')
+        ..add('info depth 1 multipv 1 score cp 30 pv e2e4 e7e5')
+        ..add('info depth 2 multipv 1 score cp 99 lowerbound pv g1f3')
+        ..add('bestmove e2e4 ponder e7e5');
+    }
+  }
+
+  void die() => _out.close();
+
+  @override
+  Future<void> dispose() async => _out.close();
+}
+
+void main() {
+  test('reads lines in rank order and ignores unfinished bounds', () async {
+    final engine = UciEngine(FakeTransport());
+    final result = await engine.search(limit: const SearchLimit(depth: 2));
+    expect(result.bestMove, 'e2e4');
+    expect(result.lines.map((l) => l.score.value), [30, 10]);
+  });
+
+  test('searches run one after another, and options are sent only when they change', () async {
+    final transport = FakeTransport();
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    await Future.wait([
+      engine.search(limit: limit, options: {'MultiPV': '2'}),
+      engine.search(limit: limit, options: {'MultiPV': '2'}, moves: ['e2e4']),
+      engine.search(limit: limit, options: {'MultiPV': '3'}),
+    ]);
+    expect(transport.sent.where((l) => l.startsWith('setoption')), hasLength(2));
+    expect(transport.sent.where((l) => l.startsWith('go')), hasLength(3));
+  });
+
+  test('an invalid position never reaches the engine', () {
+    final transport = FakeTransport();
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    expect(() => engine.search(startFen: 'nonsense', limit: limit), throwsA(anything));
+    expect(
+      () => engine.search(startFen: '8/8/8/8/8/8/8/8 w - - 0 1', limit: limit),
+      throwsA(anything),
+    );
+    expect(() => engine.search(moves: ['e2e5'], limit: limit), throwsA(anything));
+    expect(transport.sent, isEmpty);
+  });
+
+  test('a finished game has no move and does not wake the engine', () async {
+    final transport = FakeTransport();
+    final result = await UciEngine(
+      transport,
+    ).search(moves: ['f2f3', 'e7e5', 'g2g4', 'd8h4'], limit: const SearchLimit(depth: 1));
+    expect(result.bestMove, isNull);
+    expect(transport.sent, isEmpty);
+  });
+
+  test('a silent engine and a dead engine both end in an error, not a hang', () async {
+    final silent = FakeTransport()..silent = true;
+    final first = UciEngine(silent, answerTimeout: const Duration(milliseconds: 50));
+    await expectLater(
+      first.search(limit: const SearchLimit(depth: 1)),
+      throwsA(isA<EngineFailure>()),
+    );
+    final dying = FakeTransport()..silent = true;
+    final second = UciEngine(dying);
+    final pending = second.search(limit: const SearchLimit(depth: 1));
+    Timer(const Duration(milliseconds: 20), dying.die);
+    await expectLater(pending, throwsA(isA<EngineFailure>()));
+  });
+
+  test('twenty bot levels rise steadily', () {
+    expect(botLevels.map((b) => b.number), List.generate(20, (i) => i + 1));
+    for (var i = 1; i < botLevels.length; i++) {
+      expect(botLevels[i].rating, greaterThan(botLevels[i - 1].rating));
+    }
+  });
+}

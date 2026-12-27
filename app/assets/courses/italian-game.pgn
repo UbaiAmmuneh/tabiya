@@ -1,0 +1,69 @@
+[CourseId "italian-game"]
+[Course "Italian Game"]
+[Side "white"]
+[Summary "Quick development, early castling and pressure on f7. The most natural first opening for White."]
+[ChapterId "italian-giuoco-starter"]
+[Chapter "Giuoco Piano: the first five moves"]
+[Tier "starter"]
+[Idea "Black copies you and both sides develop calmly. You aim the bishop at f7, the square only the king defends, and prepare to build a pawn centre."]
+[Plan "Castle, put a rook on e1, bring the b1 knight to d2 and then f1 to g3. Push d3-d4 when your pieces are ready."]
+[Structure "Small centre: pawns on c3, d3 and e4"]
+
+1. e4 { A pawn in the centre, and your bishop and queen can now come out. [%claim controls:d5 opens:f1,d1] || Controlling the centre matters because pieces placed there reach both sides of the board. This one move takes space, eyes d5 and opens two lines. [%cal Ge4d5,Gf1a6] } e5
+2. Nf3 { Develop a knight and attack the e5 pawn straight away. [%claim develops attacks:e5] || A move that develops and threatens something gains time. Black must now defend e5 instead of doing what they like. [%cal Gf3e5] } Nc6
+3. Bc4 { The Italian bishop. It aims at f7, which only the king protects. [%claim develops attacks:f7 can-castle:king] || f7 is Black's weakest square at the start of the game. The bishop also clears the way for you to castle next move. [%cal Gc4f7,Ge1g1] [%csl Rf7] } ( 3. Bb5 { Also a fine move: it is the Ruy Lopez, a different opening with its own course. [%claim develops attacks:c6] } ) Bc5
+4. c3 { Prepare d2-d4, so that a pawn can recapture in the centre. [%claim controls:d4] || If you push d4 now, Black takes and you want a pawn on c3 ready to take back. c3 also keeps black pieces out of b4 and d4. [%cal Gc3d4,Gd2d4] } ( 4. Ng5 $2 { Too early. Black's queen simply takes the knight, because nothing defends g5. [%claim hanging:g5] } ) Nf6
+5. d3 { Protect e4 firmly. You keep a solid centre and can still play d4 later. [%claim defends:e4 controls:e4 opens:c1] || Black's last move attacked e4. This quiet setup is popular at every level because it has no weaknesses and leaves all your plans open. [%cal Gd3e4] } *
+
+[ChapterId "italian-giuoco-club"]
+[Chapter "Giuoco Piano: castling and the slow build-up"]
+[Tier "club"]
+[Idea "Both kings are safe and nobody has traded anything. The game is about improving pieces before the centre opens."]
+[Plan "Route the knight d2-f1-g3, where it eyes f5. Then choose the right moment for d3-d4."]
+[Structure "Small centre: pawns on c3, d3 and e4"]
+
+1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bc4 { Aim at f7. } Bc5 4. c3 { Prepare d4. } Nf6 5. d3 { Hold e4. } d6
+6. O-O { King to safety before the centre opens. [%claim castles] || Your rook also joins the game and is ready to support e4 from e1. } O-O
+7. Re1 { The rook backs up e4, which frees your knight and prepares d3-d4. [%claim defends:e4 controls:e2,e3] || It also leaves f1 empty, and that is the square your knight will travel through. [%cal Ge1e4] } a6
+8. a4 { Stop Black gaining space with ...b5, which would chase your bishop. [%claim controls:b5] || Your bishop also gets a safe retreat on a2 if it is ever attacked. [%cal Ra4b5] } Ba7
+9. h3 { Keep black pieces out of g4, so your f3 knight cannot be pinned. [%claim controls:g4] || A pin by ...Bg4 would make it harder to defend d4 when you push there. [%csl Rg4] } h6
+10. Nbd2 { The last minor piece starts its trip: d2, f1, then g3. [%claim develops defends:e4,f3] || On g3 the knight eyes f5 and h5 near the black king. [%cal Gd2f1,Gf1g3,Gg3f5] } *
+
+[ChapterId "italian-two-knights-starter"]
+[Chapter "Two Knights: Black attacks e4 at once"]
+[Tier "starter"]
+[Idea "Black hits your e4 pawn instead of developing the bishop. Defend it calmly and you reach the same safe setup as before."]
+[Plan "Castle, play Re1 and c3, and aim for d3-d4 just as in the Giuoco Piano."]
+[Structure "Small centre: pawns on c3, d3 and e4"]
+
+1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bc4 { Aim at f7. } Nf6
+4. d3 { Defend e4 and open the way for your other bishop. [%claim defends:e4 opens:c1] || Protecting the pawn with another pawn is the most solid way, because no piece is tied to the job. [%cal Gd3e4] } ( 4. Ng5 { A sharp try that attacks f7 twice. It is sound, but you must know a lot of theory. [%claim attacks:f7] } ) ( 4. Nc3 $6 { Natural, but Black has the trick 4...Nxe4! 5. Nxe4 d5, forking your bishop and knight to win the piece back. [%claim develops defends:e4] } ) Be7
+5. O-O { Castle first. Nothing in the centre is in danger. [%claim castles] } O-O
+6. Re1 { Support e4 again and get ready for c3 and d4. [%claim defends:e4] [%cal Ge1e4] } d6
+7. c3 { The same plan as before: take control of d4. [%claim controls:d4] || Notice that you have reached almost the same position as in the Giuoco Piano. One setup covers both replies. [%cal Gc3d4] } *
+
+[ChapterId "italian-shilling-trap"]
+[Chapter "Punish 3...Nd4: the Blackburne Shilling trap"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Black moves the same knight twice and leaves e5 hanging. It is bait. Don't take the pawn: take the knight."]
+[Plan "You are ahead in development. Castle, then hit Black's centre with c3 or f4."]
+[Structure "Doubled black d-pawns, White ahead in development"]
+
+1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bc4 { Aim at f7. } Nd4
+4. Nxd4 { Trade the only black piece in play. The trap is gone and you are ahead. [%claim captures:d4] || Black has spent three moves on a knight that has now left the board. After the pawn retakes, Black has no pieces developed. } ( 4. Nxe5 $2 { This is the bait. 4...Qg5! hits your knight and g2 together, and White quickly gets into trouble. [%claim captures:e5 attacks:f7] || For example 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3 is checkmate. } ) ( 4. O-O { Also good. You ignore the bait and get your king safe. [%claim castles] } ) exd4
+5. O-O { You are castled while Black has nothing developed. [%claim castles] || Next comes c3 or d3. Open lines favour the side with more pieces out, and that is you. } *
+
+[ChapterId "italian-bg4-punish"]
+[Chapter "Punish an early ...Bg4 with Qb3"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "When Black's light bishop leaves c8, the b7 pawn loses its guard. One queen move attacks b7 and f7 together."]
+[Plan "You are a pawn up. Castle, play d3 and finish developing. Trades help the side with more pawns."]
+[Structure "White is a pawn up, Black has no b-pawn"]
+
+1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bc4 { Aim at f7. } d6
+4. c3 { Prepare d4 as usual, and open the d1-b3 path for your queen. [%claim controls:d4 opens:d1] [%cal Gd1b3] } Bg4
+5. Qb3 { Two targets at once: f7 through your bishop, and the loose b7 pawn. [%claim attacks:b7 hanging:b7] || The queen stands behind the bishop on the a2-g8 diagonal, so f7 is attacked twice. Black cannot cover both pawns well. [%cal Gb3b7,Gc4f7] [%csl Rb7,Rf7] } Qd7
+6. Qxb7 { Take the free pawn, and now the rook on a8 is attacked. [%claim captures:b7 attacks:a8,c6] || Black must spend a move saving the rook, and you stay a clear pawn ahead with a safe position. [%cal Gb7a8,Gb7c6] [%csl Ra8] } ( 6. Bxf7+ $4 { Tempting, but too greedy: 6...Qxf7 7. Qxb7 Kd7! and your queen gets stuck in the corner while Black attacks. [%claim captures:f7 check] } ) Rb8
+7. Qa6 { Step back to safety with the extra pawn, still watching the knight on c6. [%claim attacks:c6] || Next you can castle and play d3. Don't hunt for more pawns before your king is safe. [%cal Ga6c6] } *

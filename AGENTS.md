@@ -1,0 +1,25 @@
+# Working on Tabiya
+
+Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/PLAN.md`,
+`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md`.
+
+## Rules
+- The app must work with no network, always. No networking or analytics packages, no INTERNET
+  permission in the Android release, and no downloads during a build of engine data.
+- Test on simulators and emulators only, never on the owner's phone.
+- The owner's Mac must never run out of memory. Run anything bigger than a unit test through
+  `tools/guard.sh light` or `tools/guard.sh heavy`. Heavy jobs take turns with Daytide's.
+- Every taught move needs a true reason. Facts in lesson text are repeated as `[%claim ...]`.
+- Only use assets whose licence fits a GPL-3.0 app. Add them to `docs/LICENCES.md`.
+
+## Commands
+Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
+- Core tests: `dart test` in `packages/tabiya_core`
+- App tests: `flutter test` in `app`
+- Course check: `dart run tabiya_core:check_course --engine ../../content/courses/*.pgn`
+- Bot strength: `dart run tabiya_core:calibrate --levels=6,7,8`
+- Engines on a simulator: `tools/guard.sh heavy tools/ios-test.sh integration_test/engines_test.dart`
+- After editing a course: `tools/sync-content.sh`
+- After editing database tables: `dart run build_runner build` in `app`
+
+On this Mac `rm` and `cp` may ask for confirmation. Use `rm -f` and `/bin/cp -f` in scripts.

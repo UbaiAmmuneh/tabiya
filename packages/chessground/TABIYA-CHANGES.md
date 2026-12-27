@@ -1,0 +1,17 @@
+# Changes from upstream
+
+This is `chessground` 11.1.2 from https://github.com/lichess-org/flutter-chessground (GPL-3.0,
+see `LICENSE`), copied and changed on 2026-12-27.
+
+- Removed 38 piece sets and every board image. Several are licensed for non-commercial use only,
+  and Flutter bundles all of a package's assets into the app.
+- Removed the matching `PieceSet` values and `ChessboardColorScheme` constants.
+- No behaviour was changed.
+
+Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
+
+- cburnett: Colin M.L. Burnett, GPL-2.0-or-later
+- merida: Armando Hernandez Marroquin, GPL-2.0-or-later
+- rhosgfx: RhosGFX, CC0 1.0
+- chessnut: Alexis Luengas, Apache-2.0
+- fantasy: Maurizio Monge, MIT
