@@ -17,9 +17,18 @@ class ReviewRun {
 ///
 /// A review always starts from the first move, so the learner sees how the position arose.
 /// Asking for all due moves on the way avoids replaying the same opening moves again and again.
-List<ReviewRun> planReviews(Iterable<Course> courses, Set<String> dueCards) {
+/// [only] limits the review to some chapters, such as one line.
+List<ReviewRun> planReviews(
+  Iterable<Course> courses,
+  Set<String> dueCards, {
+  bool Function(Chapter chapter)? only,
+}) {
   final remaining = {...dueCards};
-  final candidates = [for (final course in courses) ...course.chapters];
+  final candidates = [
+    for (final course in courses)
+      for (final chapter in course.chapters)
+        if (only == null || only(chapter)) chapter,
+  ];
   final runs = <ReviewRun>[];
   while (remaining.isNotEmpty) {
     Chapter? best;

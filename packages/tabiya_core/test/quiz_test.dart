@@ -1,0 +1,98 @@
+import 'dart:io' as io;
+import 'dart:math';
+
+import 'package:dartchess/dartchess.dart';
+import 'package:tabiya_core/tabiya_core.dart';
+import 'package:test/test.dart';
+
+final courses = [
+  for (final file in io.Directory('../../content/courses').listSync().whereType<io.File>())
+    if (file.path.endsWith('.pgn')) parseCourse(file.readAsStringSync()).course!,
+];
+
+final names = () {
+  final result = <String, String>{};
+  for (final file in io.Directory('../../content/names').listSync().whereType<io.File>()) {
+    for (final line in file.readAsLinesSync().skip(1)) {
+      final [_, name, moves] = line.split('\t');
+      Position p = Chess.initial;
+      for (final word in moves.split(' ').where((w) => !w.endsWith('.'))) {
+        p = p.play(p.parseSan(word)!);
+      }
+      result[positionKey(p)] = name;
+    }
+  }
+  return result;
+}();
+
+void main() {
+  final maker = QuizMaker(courses, openingName: (key) => names[key], random: Random(1));
+  final all = [
+    for (final course in courses)
+      for (final chapter in course.chapters) ...maker.questions(course, chapter),
+  ];
+  final everything = {for (final course in courses) ...course.chapters.map((c) => c.id)};
+
+  test('every kind of question exists, and every chapter gives several kinds', () {
+    expect(all.map((q) => q.kind).toSet(), QuizKind.values.toSet());
+    for (final id in everything) {
+      final kinds = all.where((q) => q.chapter.id == id).map((q) => q.kind).toSet();
+      expect(kinds.length, greaterThanOrEqualTo(5), reason: '$id only has $kinds');
+    }
+  });
+
+  test('choices are all different and only the right one has no excuse', () {
+    for (final question in all.whereType<ChoiceQuestion>()) {
+      final texts = question.choices.map((c) => c.text).toSet();
+      expect(texts, hasLength(question.choices.length), reason: question.id);
+      expect(question.choices.length, greaterThanOrEqualTo(3), reason: question.id);
+      for (final (i, choice) in question.choices.indexed) {
+        expect(choice.whyNot == null, i == question.answer, reason: question.id);
+      }
+    }
+  });
+
+  test('threats can be played, and pieces really end on their squares', () {
+    for (final question in all.whereType<ThreatQuestion>()) {
+      final move = Move.parse(question.threat.uci)!;
+      expect(question.position.isLegal(move), isTrue, reason: question.id);
+    }
+    for (final question in all.whereType<SquareQuestion>()) {
+      final reason = '${question.id} to ${question.home.name}';
+      expect(question.chapter.end.board.pieceAt(question.home), question.piece, reason: reason);
+      expect(Chess.initial.board.pieceAt(question.start), question.piece, reason: reason);
+    }
+  });
+
+  test('a mistake is only ever compared with the move that is right there', () {
+    for (final question in all.whereType<OrderQuestion>()) {
+      expect(question.first.keyBefore, question.tooEarly.keyBefore);
+      final line = question.chapter.learnerMoves.map((m) => m.uci).toList();
+      expect(line.indexOf(question.tooEarly.uci), greaterThan(line.indexOf(question.first.uci)));
+    }
+  });
+
+  test('a quiz mixes kinds and lines and never repeats itself', () {
+    final quiz = maker.make(everything, count: 12);
+    expect(quiz, hasLength(12));
+    expect(quiz.map((q) => q.id).toSet(), hasLength(12));
+    expect(quiz.map((q) => q.kind).toSet().length, greaterThanOrEqualTo(8));
+  });
+
+  test('a quiz covers only the lines and kinds asked for', () {
+    final one = {courses.first.chapters.first.id};
+    expect(maker.make(one, count: 6).map((q) => q.chapter.id).toSet(), one);
+    final moves = maker.make(everything, count: 5, kinds: {QuizKind.findMove});
+    expect(moves.map((q) => q.kind).toSet(), {QuizKind.findMove});
+    expect(maker.make(const {}), isEmpty);
+  });
+
+  test('weak lines are asked more', () {
+    final weak = courses.first.chapters.last.id;
+    int asked(double Function(Chapter) weakness) => [
+      for (var i = 0; i < 60; i++) ...maker.make(everything, count: 4, weakness: weakness),
+    ].where((q) => q.chapter.id == weak).length;
+    final normal = asked((_) => 1);
+    expect(asked((c) => c.id == weak ? 20 : 1), greaterThan(max(1, normal) * 3));
+  });
+}

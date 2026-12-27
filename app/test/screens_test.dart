@@ -1,9 +1,12 @@
+import 'dart:math' show Random;
+
 import 'package:chessground/chessground.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tabiya/data/providers.dart';
+import 'package:tabiya/quiz/quiz_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
-import 'lesson_flow_test.dart' show settle, tapMove;
 import 'support.dart';
 
 /// Pictures of the main screens. After an intended change, look at the new pictures and then run
@@ -68,6 +71,9 @@ void main() {
 
       await tester.tap(find.text(italian.chapters.first.title));
       await settle(tester);
+      await picture(tester, 'learned_line_${brightness.name}');
+      await tester.tap(find.text('Learn it again'));
+      await settle(tester);
       await tester.tap(find.text('Start'));
       await settle(tester);
       await tapMove(tester, 'e2e4');
@@ -90,6 +96,52 @@ void main() {
         await settle(tester);
       }
       await picture(tester, 'done_${brightness.name}');
+      await app.close(tester);
+    });
+
+    testWidgets('quiz, search and settings in ${brightness.name} mode', (tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      final app = TestApp(courses: [italian, ruyLopez, openGames]);
+      await tester.runAsync(() => remember(app));
+      final questions = [
+        for (final kind in [QuizKind.why, QuizKind.threat, QuizKind.pieceHome, QuizKind.structure])
+          _question(kind),
+      ];
+      await app.pump(
+        tester,
+        home: QuizScreen(mode: QuizMode.exam, questions: questions),
+      );
+      await loadPieces(tester);
+      for (final (i, question) in questions.indexed) {
+        await settle(tester);
+        await picture(tester, 'quiz_${question.kind.name}_${brightness.name}');
+        await answer(tester, question, right: i.isEven);
+        await settle(tester);
+        await picture(tester, 'quiz_${question.kind.name}_answered_${brightness.name}');
+        await tester.tap(find.text(i == questions.length - 1 ? 'See the result' : 'Next'));
+      }
+      await settle(tester);
+      await picture(tester, 'quiz_result_${brightness.name}');
+
+      await tester.pumpWidget(const SizedBox());
+      await app.pump(tester);
+      await loadPieces(tester);
+      await tester.tap(find.byTooltip('Settings'));
+      await settle(tester);
+      await picture(tester, 'settings_${brightness.name}');
+      await tester.pageBack();
+      await settle(tester);
+      await tester.tap(find.text('Openings'));
+      await settle(tester);
+      await tester.enterText(find.byType(EditableText), 'dragon');
+      await settle(tester);
+      await picture(tester, 'search_${brightness.name}');
+      await tester.enterText(find.byType(EditableText), 'e4 e5 Nf3 Nc6 Bc4 Bc5');
+      await settle(tester);
+      await tester.tap(find.text('Italian Game: Giuoco Piano').first);
+      await settle(tester);
+      await picture(tester, 'named_opening_${brightness.name}');
       await app.close(tester);
     });
   }
@@ -143,5 +195,80 @@ void main() {
       semantics.dispose();
       await app.close(tester);
     });
+
+    testWidgets('every kind of question fits $name and is easy to tap and read', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final semantics = tester.ensureSemantics();
+      final app = TestApp(courses: [italian, ruyLopez, openGames]);
+      final questions = [for (final kind in QuizKind.values) _question(kind)];
+      await app.pump(
+        tester,
+        size: size,
+        home: QuizScreen(mode: QuizMode.exam, questions: questions),
+      );
+      await loadPieces(tester);
+      Future<void> check(String what) async {
+        await settle(tester);
+        expect(tester.takeException(), isNull, reason: what);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(textContrastGuideline), reason: what);
+      }
+
+      for (final (i, question) in questions.indexed) {
+        await check('$question before the answer');
+        await answer(tester, question, right: i.isOdd);
+        await check('$question after the answer');
+        await tester.tap(find.text(i == questions.length - 1 ? 'See the result' : 'Next'));
+      }
+      await check('the result');
+      semantics.dispose();
+      await app.close(tester);
+    });
+
+    testWidgets('settings and search fit $name', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final app = TestApp(courses: [italian, ruyLopez, openGames]);
+      await app.pump(tester, size: size);
+      await tester.tap(find.byTooltip('Settings'));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await tester.pageBack();
+      await settle(tester);
+      await tester.tap(find.text('Openings'));
+      await settle(tester);
+      await tester.enterText(find.byType(EditableText), 'C50');
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await app.close(tester);
+    });
   }
+}
+
+/// The first question of a kind in the bundled lines.
+Question _question(QuizKind kind) {
+  final maker = QuizMaker(
+    [italian, ruyLopez, openGames],
+    openingName: (key) => null,
+    random: Random(1),
+  );
+  // Without a database of names, that kind is made up from the course's own data.
+  final names = QuizMaker(
+    [italian, ruyLopez, openGames],
+    openingName: (key) => 'Opening ${key.hashCode % 9973}',
+    random: Random(1),
+  );
+  for (final course in [italian, ruyLopez, openGames]) {
+    for (final chapter in course.chapters) {
+      for (final question in (kind == QuizKind.nameOpening ? names : maker).questions(
+        course,
+        chapter,
+      )) {
+        if (question.kind == kind) return question;
+      }
+    }
+  }
+  throw StateError('No question of kind $kind');
 }

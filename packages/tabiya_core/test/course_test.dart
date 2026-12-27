@@ -4,6 +4,8 @@ import 'package:dartchess/dartchess.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 import 'package:test/test.dart';
 
+import 'fixtures.dart';
+
 Position after(String moves) {
   Position position = Chess.initial;
   for (final san in moves.split(' ')) {
@@ -17,21 +19,7 @@ String? claim(String text, String moves, String san) {
   return checkClaim(text, before, before.parseSan(san)!);
 }
 
-String course(String body, {String headers = ''}) =>
-    '''
-[CourseId "t"]
-[Course "Test"]
-[Side "white"]
-[Summary "s"]
-[ChapterId "a"]
-[Chapter "A"]
-[Tier "starter"]
-[Idea "i"]
-[Plan "p"]
-[Structure "x"]
-$headers
-$body *
-''';
+String course(String body) => courseText(body);
 
 void main() {
   group('position keys', () {
@@ -63,6 +51,24 @@ void main() {
       expect(claim('mate', 'f3 e5 g4', 'Qh4'), isNull);
       expect(claim('forks:e8,a8', 'e4 a6 Nc3 h6 Nd5 g6', 'Nxc7'), isNull);
     });
+    test('claims about lines, pawns and threats', () {
+      expect(claim('attackers:f7=2', 'e4 e5 Bc4 Nc6', 'Qh5'), isNull);
+      expect(claim('attackers:f7=2', 'e4 e5 Nf3 Nc6', 'Bc4'), contains('only 1'));
+      expect(claim('threatens:Qxf7#', 'e4 e5 Bc4 Nc6', 'Qh5'), isNull);
+      expect(claim('threatens:Qxd7', 'e4 e5 Bc4 Nc6', 'Qh5'), contains('would not be legal'));
+      expect(claim('threatens:Nxe5#', 'e4 e5', 'Nf3'), isNotNull);
+      expect(claim('reaches:c1-g5', 'e4 e5', 'd3'), isNull);
+      expect(claim('reaches:f1-c4', 'e4 e5', 'd3'), isNotNull);
+      expect(claim('blocks:h5-f7', 'e4 e5 Bc4 Nc6 Qh5', 'g6'), isNull);
+      expect(claim('blocks:h5-f7', 'e4 e5 Bc4 Nc6 Qh5', 'Nf6'), isNotNull);
+      expect(claim('blocks:b4-e1', 'd4 Nf6 c4 e6 Nf3 Bb4', 'Bd2'), isNull);
+      expect(claim('doubled:c', 'e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6', 'O-O'), isNull);
+      expect(claim('doubled:c', 'e4 e5 Nf3 Nc6 Bb5 a6', 'Bxc6'), isNotNull);
+      expect(claim('escapes', 'e4 e5 Nf3 Nc6 Bb5 a6', 'Ba4'), isNull);
+      expect(claim('escapes', 'e4 e5 Nf3 Nc6 Bb5 a6', 'Bxc6'), contains('still attacked'));
+      expect(claim('safe', 'e4 e5 Nf3 Nc6 Bb5 a6', 'Ba4'), isNull);
+      expect(claim('passed:d5', 'e4 e5 d4 exd4 e5 d6 Qxd4 dxe5', 'Qxe5'), isNotNull);
+    });
     test('false claims fail with a reason', () {
       expect(claim('attacks:f7', 'e4 e5 Nf3 Nc6', 'Bb5'), contains('does not attack f7'));
       expect(claim('pins:c6-e8', 'e4 e5 Nf3 Nc6', 'Bb5'), contains('not pinned'));
@@ -75,7 +81,9 @@ void main() {
 
   group('course files', () {
     test('a good chapter parses with no issues', () {
-      final result = parseCourse(course('1. e4 { Why. [%claim controls:d5] } e5 2. Nf3 { Why. }'));
+      final result = parseCourse(
+        course('1. e4 { Why. [%claim controls:d5] $wrongs } e5 2. Nf3 { Why. }'),
+      );
       expect(result.issues, isEmpty);
       expect(result.course!.cards, hasLength(2));
     });
@@ -87,17 +95,37 @@ void main() {
       expect(issues('1. e4 { ${'long ' * 40} }'), contains('limit'));
       expect(issues('1. e4 { Why. } e5'), contains('opponent\'s move'));
     });
+    test('wrong answers and plans have to be really wrong and playable', () {
+      String issues(String body) => parseCourse(course(body)).issues.join();
+      const good = '1. e4 { Why. $wrongs }';
+      expect(issues(good), isEmpty);
+      expect(issues('1. e4 { Why. }'), contains('two wrong reasons'));
+      expect(
+        issues('1. e4 { Why. $wrongs [%wrong controls:d5 | It eyes d5. | No.] }'),
+        contains('needs a false claim'),
+      );
+      expect(issues('1. e4 { Why. $wrongs [%oops] }'), contains('cannot read'));
+      expect(
+        issues('1. e4 { Why. $wrongs } e5 { [%threat Qd5 | x] } 2. Nf3 { Why. }'),
+        contains('threat Qd5 cannot be played'),
+      );
+      expect(issues('1. e4 { Why. $wrongs 1...e4 }'), contains('cannot be played'));
+    });
     test('two chapters may not recommend different moves in one position', () {
-      final second = course('1. d4 { Why. }').replaceAll('"a"', '"b"');
+      final second = courseText('1. d4 { Why. }', chapter: 'b');
       final result = parseCourse('${course('1. e4 { Why. }')}\n$second');
       expect(result.issues.join(), contains('recommends d2d4, but a recommends e2e4'));
     });
     test('every bundled course is valid', () {
       final files = io.Directory('../../content/courses').listSync().whereType<io.File>();
       expect(files, isNotEmpty);
+      final courses = <Course>[];
       for (final file in files.where((f) => f.path.endsWith('.pgn'))) {
-        expect(parseCourse(file.readAsStringSync()).issues, isEmpty, reason: file.path);
+        final parsed = parseCourse(file.readAsStringSync());
+        expect(parsed.issues, isEmpty, reason: file.path);
+        courses.add(parsed.course!);
       }
+      expect(checkTogether(courses), isEmpty);
     });
   });
 }

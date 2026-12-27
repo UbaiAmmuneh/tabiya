@@ -1,25 +1,82 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../engine/engine_hub.dart';
+import '../engine/move_judge.dart';
+import '../today/session.dart';
+import 'content_database.dart';
 import 'database.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase();
+  final database = AppDatabase(courses: () => ref.read(coursesProvider.future));
   ref.onDispose(database.close);
   return database;
 });
 
-final schedulerProvider = Provider((ref) => MemoryScheduler());
+/// The learner's choices, with their defaults.
+class AppSettings {
+  const AppSettings({this.recallTarget = 0.9, this.chosen = starterOpenings});
+
+  factory AppSettings.from(Map<String, String> saved) => AppSettings(
+    recallTarget: double.tryParse(saved[_recallTarget] ?? '') ?? 0.9,
+    chosen: saved[_chosen]?.split(' ').where((id) => id.isNotEmpty).toSet() ?? starterOpenings,
+  );
+
+  /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
+  static const starterOpenings = {'italian-game', 'open-games-black', 'queens-gambit-declined'};
+  static const _recallTarget = 'recallTarget';
+  static const _chosen = 'chosenOpenings';
+
+  /// The share of moves the learner should still know when they come back for review.
+  final double recallTarget;
+
+  /// Ids of the courses that new lines are taken from.
+  final Set<String> chosen;
+}
+
+final settingsProvider = StreamProvider(
+  (ref) => ref.watch(databaseProvider).watchSettings().map(AppSettings.from),
+);
+
+/// Changes the learner's choices.
+class SettingsWriter {
+  const SettingsWriter(this._database);
+
+  final AppDatabase _database;
+
+  Future<void> recallTarget(double value) =>
+      _database.saveSetting(AppSettings._recallTarget, '$value');
+
+  /// Adds an opening to the ones being learned, or takes it out.
+  Future<void> choose(String courseId, {required bool isLearning}) =>
+      _database.changeSetting(AppSettings._chosen, (saved) {
+        final ids = {
+          ...AppSettings.from({AppSettings._chosen: ?saved}).chosen,
+        };
+        isLearning ? ids.add(courseId) : ids.remove(courseId);
+        return ids.join(' ');
+      });
+}
+
+final settingsWriterProvider = Provider((ref) => SettingsWriter(ref.watch(databaseProvider)));
+
+final schedulerProvider = Provider((ref) {
+  final target = ref.watch(settingsProvider.select((s) => s.value?.recallTarget));
+  return MemoryScheduler(targetRecall: target ?? 0.9);
+});
 
 final engineHubProvider = Provider((ref) {
   final hub = EngineHub();
   ref.onDispose(hub.close);
   return hub;
 });
+
+/// Null in tests, which then behave as if there were no engine.
+final moveJudgeProvider = Provider<MoveJudge?>((ref) => MoveJudge(ref.watch(engineHubProvider)));
 
 /// The time, replaceable in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
@@ -39,29 +96,99 @@ class Now extends Notifier<DateTime> {
 
 final nowProvider = NotifierProvider<Now, DateTime>(Now.new);
 
-/// Every bundled course, in the order the library shows them.
+/// Every bundled course, in library order.
 final coursesProvider = FutureProvider<List<Course>>((ref) async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  final files = manifest.listAssets().where((a) => a.startsWith('assets/courses/')).toList()
-    ..sort();
-  final courses = <Course>[];
-  for (final file in files) {
-    final course = parseCourse(await rootBundle.loadString(file)).course;
-    if (course != null) courses.add(course);
-  }
-  return courses;
+  final texts = [
+    for (final file in manifest.listAssets())
+      if (file.startsWith('assets/courses/')) await rootBundle.loadString(file),
+  ];
+  // Reading them plays through every move and checks every claim, too much for the first frame.
+  return compute(_parseCourses, texts);
+});
+
+List<Course> _parseCourses(List<String> texts) =>
+    [for (final text in texts) parseCourse(text).course].nonNulls.toList()
+      ..sort((a, b) => a.order.compareTo(b.order));
+
+final taughtProvider = Provider((ref) => TaughtMoves(ref.watch(coursesProvider).value ?? const []));
+
+final contentProvider = FutureProvider<ContentDatabase>((ref) async {
+  final content = await ContentDatabase.open();
+  ref.onDispose(content.close);
+  return content;
+});
+
+final quizMakerProvider = FutureProvider<QuizMaker>((ref) async {
+  final courses = await ref.watch(coursesProvider.future);
+  final content = await ref.watch(contentProvider.future);
+  return QuizMaker(courses, openingName: content.openingName);
 });
 
 final cardsProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchCards());
-final learnedProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLearned());
 
-/// Line replays that cover every move due now.
-final dueRunsProvider = Provider<List<ReviewRun>>((ref) {
-  final courses = ref.watch(coursesProvider).value ?? const [];
+/// When each finished line was first learned, by chapter id.
+final learnedProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLearned());
+final quizzesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchQuizzes());
+final practiceDaysProvider = StreamProvider(
+  (ref) => ref.watch(databaseProvider).watchPracticeDays(),
+);
+
+/// The ids of every card due now.
+final dueCardsProvider = Provider<Set<String>>((ref) {
   final cards = ref.watch(cardsProvider).value ?? const {};
   final now = ref.watch(nowProvider);
-  return planReviews(courses, {
+  return {
     for (final MapEntry(:key, :value) in cards.entries)
       if (value.isDue(now)) key,
-  });
+  };
 });
+
+/// Line replays that cover every move due now.
+final dueRunsProvider = Provider<List<ReviewRun>>(
+  (ref) => planReviews(ref.watch(coursesProvider).value ?? const [], ref.watch(dueCardsProvider)),
+);
+
+/// Today's work. Null until progress has been read.
+final sessionProvider = Provider<Session?>((ref) {
+  final courses = ref.watch(coursesProvider).value;
+  final learned = ref.watch(learnedProvider).value;
+  final settings = ref.watch(settingsProvider).value;
+  final quizzes = ref.watch(quizzesProvider).value;
+  final days = ref.watch(practiceDaysProvider).value;
+  if (courses == null ||
+      learned == null ||
+      settings == null ||
+      quizzes == null ||
+      days == null ||
+      !ref.watch(cardsProvider).hasValue) {
+    return null;
+  }
+  final now = ref.watch(nowProvider);
+  return Session.of(
+    due: ref.watch(dueRunsProvider),
+    reviewedToday: days.any((d) => isSameDay(d, now)),
+    nextLine: nextLine(courses, settings.chosen, learned.keys.toSet()),
+    learned: learned,
+    quizzedToday: quizzes.any((q) => q.mode == QuizMode.daily.name && isSameDay(q.at, now)),
+    now: now,
+  );
+});
+
+/// The ways a quiz can be started.
+enum QuizMode {
+  /// Part of today's session.
+  daily,
+
+  /// Right after learning a line.
+  lesson,
+
+  /// Asked for by the learner.
+  practice,
+
+  /// Moves against the clock, until the first miss.
+  speed,
+
+  /// Everything learned, once a week.
+  exam,
+}

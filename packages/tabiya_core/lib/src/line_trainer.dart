@@ -2,6 +2,7 @@ import 'package:dartchess/dartchess.dart';
 
 import 'course.dart';
 import 'memory.dart';
+import 'taught_moves.dart';
 
 /// How much help the learner gets. Each pass over a line removes some.
 enum Help {
@@ -43,11 +44,16 @@ class TryOutcome {
 /// Holds no timers and no widgets. The screen plays [opponentMoves] with whatever animation it
 /// likes, then waits for the learner and calls [tryMove].
 class LineTrainer {
-  LineTrainer(this.chapter, {this.passes = const [Help.shown, Help.piece, Help.none]})
-    : assert(passes.isNotEmpty);
+  LineTrainer(
+    this.chapter, {
+    this.passes = const [Help.shown, Help.piece, Help.none],
+    TaughtMoves? taught,
+  }) : _taught = taught ?? TaughtMoves.none,
+       assert(passes.isNotEmpty);
 
   final Chapter chapter;
   final List<Help> passes;
+  final TaughtMoves _taught;
 
   int _pass = 0;
   int _index = 0;
@@ -120,8 +126,22 @@ class LineTrainer {
       }
       return TryOutcome(TryResult.alternative, explained: other);
     }
+    final elsewhere = _taught.instead(expected, move);
+    if (elsewhere != null) return TryOutcome(TryResult.alternative, explained: elsewhere);
     _wrongTries++;
     return const TryOutcome(TryResult.wrong);
+  }
+
+  /// Takes back the last wrong try, once the engine has found that the move was good after all.
+  void forgive() {
+    if (_wrongTries > 0) _wrongTries--;
+  }
+
+  /// Leaves out the rest of this pass.
+  void endPass() {
+    if (isFinished) return;
+    _index = chapter.moves.length - 1;
+    _step();
   }
 
   /// Moves that needed help or a second try, so the screen can offer to repeat them.

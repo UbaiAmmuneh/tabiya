@@ -1,11 +1,15 @@
 import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart' show Side, Square;
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
+import '../quiz/quiz_screen.dart';
+import '../ui/board.dart';
 import '../ui/line_button.dart';
+import '../ui/passage.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_controller.dart';
@@ -31,6 +35,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final controller = LessonController(
       chapter: widget.chapter,
       review: widget.review,
+      reteach: _forgottenTooOften(),
+      onRetaught: (move) => ref.read(databaseProvider).markRetaught(move.card),
+      judge: ref.read(moveJudgeProvider),
+      taught: ref.read(taughtProvider),
       clock: ref.read(clockProvider),
       onAnswer: (move, answer) => ref
           .read(databaseProvider)
@@ -47,6 +55,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) => controller.begin());
     }
     return controller;
+  }
+
+  Set<String> _forgottenTooOften() {
+    final cards = ref.read(cardsProvider).value ?? const {};
+    return {
+      for (final id in widget.review?.asked ?? const <String>[])
+        if (cards[id]?.needsReteaching ?? false) id,
+    };
+  }
+
+  /// A few questions about the line while it is fresh, then back to where the lesson began.
+  Future<void> _finish() async {
+    final navigator = Navigator.of(context);
+    if (widget.review == null) {
+      final finished = await openQuiz(context, ref, QuizMode.lesson, {widget.chapter.id});
+      if (!finished) return;
+    }
+    navigator.pop(true);
   }
 
   void _changed() {
@@ -106,7 +132,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                    child: _Actions(lesson: _lesson, line: line, onAgain: _again),
+                    child: _Actions(
+                      lesson: _lesson,
+                      line: line,
+                      onAgain: _again,
+                      onFinish: _finish,
+                    ),
                   ),
                 ],
               );
@@ -166,35 +197,17 @@ class _Board extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (piece, move) = lesson.pointer;
-    final shapes = <Shape>{
-      if (piece != null) Circle(color: line.color, orig: piece),
-      if (move != null) ...[
-        Arrow(
-          color: line.color,
-          orig: Square.parse(move.uci.substring(0, 2))!,
-          dest: Square.parse(move.uci.substring(2, 4))!,
-        ),
-      ],
-    };
-    return LayoutBuilder(
-      builder: (context, box) => Semantics(
-        label: context.strings.chessBoard,
-        child: Chessboard(
-          size: box.biggest.shortestSide,
-          controller: lesson.board,
-          orientation: lesson.chapter.side,
-          onMove: (move, {viaDragAndDrop}) => lesson.play(move),
-          shapes: shapes,
-          settings: ChessboardSettings(
-            colorScheme: boardColors,
-            pieceAssets: PieceSet.cburnettAssets,
-            enablePremoves: false,
-            animationDuration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 220),
-          ),
-        ),
-      ),
+    return BoardView(
+      controller: lesson.board,
+      orientation: lesson.chapter.side,
+      onMove: lesson.play,
+      shapes: {
+        if (piece != null) Circle(color: line.color, orig: piece),
+        if (move != null) ...{
+          ...courseShapes(move.shapes, context.colors.ink.withValues(alpha: 0.55)),
+          moveArrow(move.uci, line.color),
+        },
+      },
     );
   }
 }
@@ -211,13 +224,13 @@ class _Words extends StatelessWidget {
     final strings = context.strings;
     final chapter = lesson.chapter;
     if (lesson.stage == LessonStage.idea) {
-      return _Passage(title: strings.theIdea, body: chapter.idea);
+      return Passage(title: strings.theIdea, body: chapter.idea);
     }
     if (lesson.stage == LessonStage.done) {
       final all = lesson.answered;
       final clean = lesson.answeredCleanly;
       final score = clean == all ? strings.allFromMemory : strings.someFromMemory(clean, all);
-      return _Passage(title: strings.whatNextInGame, body: chapter.plan, more: score);
+      return Passage(title: strings.whatNextInGame, body: chapter.plan, more: score);
     }
 
     final feedback = lesson.feedback;
@@ -225,29 +238,42 @@ class _Words extends StatelessWidget {
     if (feedback != null && feedback.result != TryResult.correct) {
       final move = feedback.move;
       return switch (feedback.result) {
-        TryResult.alternative => _Passage(
+        TryResult.alternative => Passage(
           icon: Icons.thumb_up_outlined,
           color: context.colors.note,
-          title: strings.goodButNotThisLine(move!.san),
-          body: strings.findThisLinesMove(move.why!),
+          title: strings.goodButNotThisLine(feedback.played),
+          body: move?.why == null ? strings.goodFindOther : strings.findThisLinesMove(move!.why!),
         ),
-        TryResult.knownMistake => _Passage(
+        TryResult.knownMistake => Passage(
           icon: Icons.warning_amber_rounded,
           color: context.colors.wrong,
           title: strings.isAMistake(move!.san),
           body: move.why!,
           more: move.more,
         ),
-        _ => _Passage(
+        _ => Passage(
           icon: Icons.close,
           color: context.colors.wrong,
           title: lesson.showsAnswer ? strings.theMoveIs(asked!.san) : strings.notThatMove,
-          body: lesson.showsAnswer ? asked!.why! : strings.tryAgain,
+          body: _allows(strings, feedback) ?? (lesson.showsAnswer ? asked!.why! : strings.tryAgain),
+          more: lesson.showsAnswer && feedback.judgement != null ? asked!.why : null,
         ),
       };
     }
     if (asked != null && lesson.showsAnswer) {
-      return _Passage(title: strings.playMove(asked.numbered), body: asked.why!, more: asked.more);
+      final before = asked.ply == 0 ? null : chapter.moves[asked.ply - 1];
+      final threat = before?.threat;
+      return Passage(
+        title: lesson.isReteaching
+            ? strings.lookAgain(asked.numbered)
+            : strings.playMove(asked.numbered),
+        // Someone who keeps forgetting a move needs a different explanation, not the same one.
+        body: lesson.isReteaching && asked.more != null ? asked.more! : asked.why!,
+        more: [
+          if (threat != null) strings.threatens(before!.mover.name, threat.san, threat.text),
+          lesson.isReteaching && asked.more != null ? asked.why : asked.more,
+        ].nonNulls.join('\n\n').nullIfEmpty,
+      );
     }
     final last = feedback?.move;
     final prompt = switch (lesson.help) {
@@ -257,7 +283,7 @@ class _Words extends StatelessWidget {
       _ => strings.yourMove,
     };
     if (asked == null) {
-      return _Passage(
+      return Passage(
         icon: last == null ? null : Icons.check,
         color: context.colors.right,
         title: prompt,
@@ -267,7 +293,7 @@ class _Words extends StatelessWidget {
     // The reason for the previous move must not read like a hint for this one, so it says whose
     // it is and stands below what the opponent just did.
     final reply = asked.ply == 0 ? null : chapter.moves[asked.ply - 1];
-    return _Passage(
+    return Passage(
       title: prompt,
       body: switch (reply?.mover) {
         null => strings.playFromStart,
@@ -279,45 +305,32 @@ class _Words extends StatelessWidget {
   }
 }
 
-class _Passage extends StatelessWidget {
-  const _Passage({required this.title, required this.body, this.more, this.icon, this.color});
+/// What the engine found wrong with a move, or null when it found nothing worth saying.
+String? _allows(Strings strings, MoveFeedback feedback) {
+  final judgement = feedback.judgement;
+  final reply = judgement?.replySan;
+  if (judgement == null || reply == null) return null;
+  return judgement.mateIn == null
+      ? strings.allows(feedback.played, reply)
+      : strings.allowsMate(feedback.played, reply, judgement.mateIn!);
+}
 
-  final String title;
-  final String body;
-  final String? more;
-  final IconData? icon;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (icon != null) ...[Icon(icon, color: color, size: 26), const SizedBox(width: 8)],
-            Expanded(child: Text(title, style: context.text.titleLarge)),
-          ],
-        ),
-        const SizedBox(height: 6),
-        Text(body, style: context.text.bodyLarge),
-        if (more != null) ...[
-          const SizedBox(height: 10),
-          Text(more!, style: context.text.bodyMedium),
-        ],
-      ],
-    ),
-  );
+extension on String {
+  String? get nullIfEmpty => isEmpty ? null : this;
 }
 
 class _Actions extends StatelessWidget {
-  const _Actions({required this.lesson, required this.line, required this.onAgain});
+  const _Actions({
+    required this.lesson,
+    required this.line,
+    required this.onAgain,
+    required this.onFinish,
+  });
 
   final LessonController lesson;
   final LineStyle line;
   final VoidCallback onAgain;
+  final VoidCallback onFinish;
 
   @override
   Widget build(BuildContext context) => switch (lesson.stage) {
@@ -367,7 +380,7 @@ class _Actions extends StatelessWidget {
           child: LineButton(
             line: line,
             label: lesson.review == null ? context.strings.finish : context.strings.continueAction,
-            onPressed: () => Navigator.of(context).pop(true),
+            onPressed: onFinish,
           ),
         ),
       ],

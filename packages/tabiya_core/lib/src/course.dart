@@ -26,6 +26,35 @@ enum MoveVerdict {
   mistake,
 }
 
+/// A believable but false reason for a move, used by quizzes.
+class WrongReason {
+  const WrongReason(this.text, this.whyNot);
+
+  final String text;
+
+  /// Shown when the learner picks it.
+  final String whyNot;
+}
+
+/// What the opponent would play next if the learner did nothing about it.
+class Threat {
+  const Threat({required this.uci, required this.san, required this.text});
+
+  final String uci;
+  final String san;
+  final String text;
+}
+
+/// A plan that does not suit the position a chapter ends in.
+class WrongPlan {
+  const WrongPlan({required this.uci, required this.text, required this.whyNot});
+
+  /// Its first move, which the engine must agree is poor.
+  final String uci;
+  final String text;
+  final String whyNot;
+}
+
 /// One move in a course, with everything needed to teach it.
 class CourseMove {
   const CourseMove({
@@ -43,6 +72,9 @@ class CourseMove {
     this.shapes = const [],
     this.claims = const [],
     this.alternatives = const [],
+    this.rightReason,
+    this.wrongReasons = const [],
+    this.threat,
   });
 
   final String san;
@@ -70,6 +102,15 @@ class CourseMove {
   /// Other moves in this position that the course has something to say about.
   final List<CourseMove> alternatives;
 
+  /// The reason for this move as a short quiz answer, proven true by a claim.
+  final String? rightReason;
+
+  /// False reasons for this move, each proven false by a claim.
+  final List<WrongReason> wrongReasons;
+
+  /// For the opponent's moves: what the move threatens, if anything.
+  final Threat? threat;
+
   Position get before => Chess.fromSetup(Setup.parseFen(fenBefore));
 
   /// `3. Bc4` or `3... Bc5`.
@@ -91,6 +132,9 @@ class Chapter {
     required this.plan,
     required this.structure,
     required this.moves,
+    this.planMoves = const [],
+    this.wrongPlans = const [],
+    this.risky = false,
     this.startAt = 0,
   });
 
@@ -108,7 +152,19 @@ class Chapter {
   /// What to do once the taught moves run out.
   final String plan;
 
-  /// The pawn structure's name, used by structure quizzes.
+  /// The first sentence of the plan, short enough to stand among other answers.
+  String get shortPlan => shorten(plan);
+
+  static String shorten(String text) => text.split(RegExp(r'(?<=[a-z0-9]\.) (?=[A-Z])')).first;
+
+  /// The first moves of the plan, as if the opponent only waited.
+  final List<String> planMoves;
+  final List<WrongPlan> wrongPlans;
+
+  /// Gives up more than the engine likes in return for practical chances, as gambits do.
+  final bool risky;
+
+  /// The pawn structure in a few words.
   final String structure;
   final List<CourseMove> moves;
 
@@ -116,6 +172,27 @@ class Chapter {
   final int startAt;
 
   Iterable<CourseMove> get learnerMoves => moves.where((m) => m.mover == side);
+
+  /// The learner's moves that no earlier chapter taught.
+  Iterable<CourseMove> get newMoves => learnerMoves.where((m) => m.ply >= startAt);
+
+  Position get end => Chess.fromSetup(Setup.parseFen(moves.last.fenAfter));
+
+  Chapter withStartAt(int startAt) => Chapter(
+    id: id,
+    title: title,
+    tier: tier,
+    kind: kind,
+    side: side,
+    idea: idea,
+    plan: plan,
+    planMoves: planMoves,
+    wrongPlans: wrongPlans,
+    risky: risky,
+    structure: structure,
+    moves: moves,
+    startAt: startAt,
+  );
 }
 
 class Course {
@@ -125,15 +202,19 @@ class Course {
     required this.side,
     required this.summary,
     required this.chapters,
+    this.order = 0,
   });
 
   final String id;
+
+  /// Its place in the library, lowest first.
+  final int order;
   final String title;
   final Side side;
   final String summary;
   final List<Chapter> chapters;
 
-  /// Every position in which the learner has a taught move, each listed once.
+  /// Every move the course asks the learner to remember, by card id, each listed once.
   ///
   /// Chapters share their opening moves and may transpose, so the first chapter to reach a
   /// position supplies its card.
@@ -141,18 +222,21 @@ class Course {
     final result = <String, CourseMove>{};
     for (final chapter in chapters) {
       for (final move in chapter.learnerMoves) {
-        result.putIfAbsent(move.keyBefore, () => move);
+        result.putIfAbsent(move.card, () => move);
       }
     }
     return result;
   }
 }
 
-/// Identifies a card: a position plus the side the learner plays.
-String cardId(Side side, String key) => '${side.name}|$key';
+/// Identifies a card: the learner's side, a position, and the move to find there.
+///
+/// The move is part of it because openings disagree: after 1. e4 e5 2. Nf3 Nc6 the Italian plays
+/// Bc4 and the Ruy Lopez Bb5. Move orders and courses that agree still share one card.
+String cardId(Side side, String key, String uci) => '${side.name}|$key|$uci';
 
 extension CourseMoveCard on CourseMove {
-  String get card => cardId(mover, keyBefore);
+  String get card => cardId(mover, keyBefore, uci);
 
   /// Compares a move made on the board with this one.
   bool matches(Move move) {

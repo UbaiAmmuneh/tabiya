@@ -17,3 +17,5 @@ free with no ads). Use simulators, not a real phone. Watch the Mac's resources s
 - Only the light Stockfish build is bundled. Fairy-Stockfish and the full network are not needed.
 - The board package is a trimmed copy, because the original bundles piece sets whose licences do
   not allow this use.
+
+2026-12-27, owner: Phase 0 checked ("looks good, continue"). Phase 1 started.

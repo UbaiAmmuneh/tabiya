@@ -95,6 +95,68 @@ String? checkClaim(String claim, Position before, Move move) {
       return after.board.attacksTo(target, victim.color).isEmpty
           ? null
           : '${target.name} is defended';
+    case 'attackers':
+      // attackers:f7=2, counting pieces that stand behind one another.
+      final parts = argument.split('=');
+      final target = Square.parse(parts.first);
+      final wanted = parts.length == 2 ? int.tryParse(parts[1]) : null;
+      if (target == null || wanted == null) return 'write attackers as attackers:f7=2';
+      final count = _attackers(after.board, target, mover);
+      return count >= wanted ? null : 'only $count on ${target.name}';
+    case 'reaches':
+      final pair = squares('-');
+      if (pair == null || pair.length != 2) return 'write reaches as reaches:c1-g5';
+      final [from, target] = pair;
+      final own = after.board.pieceAt(from);
+      if (own?.color != mover) return 'no own piece on ${from.name}';
+      if (!attacks(own!, from, after.board.occupied).has(target)) {
+        return 'the piece on ${from.name} does not reach ${target.name}';
+      }
+      final was = before.board.pieceAt(from);
+      return was == own && attacks(own, from, before.board.occupied).has(target)
+          ? 'it already reached ${target.name}'
+          : null;
+    case 'blocks':
+      final pair = squares('-');
+      if (pair == null || pair.length != 2) return 'write blocks as blocks:b4-e1';
+      final [from, target] = pair;
+      final slider = after.board.pieceAt(from);
+      if (slider?.color != mover.opposite) return 'no enemy piece on ${from.name}';
+      if (!between(from, target).has(to)) return '${to.name} is not between them';
+      final open = after.board.occupied.withoutSquare(to);
+      return attacks(slider!, from, open).has(target) ? null : 'nothing was coming along there';
+    case 'safe':
+      return after.board.attacksTo(to, mover.opposite).isEmpty ? null : '${to.name} is attacked';
+    case 'escapes':
+      if (move is! NormalMove) return 'nothing to escape from';
+      if (before.board.attacksTo(move.from, mover.opposite).isEmpty) return 'it was not attacked';
+      return after.board.attacksTo(to, mover.opposite).isEmpty ? null : 'it is still attacked';
+    case 'doubled':
+      final file = 'abcdefgh'.indexOf(argument);
+      if (argument.length != 1 || file < 0) return 'write doubled as doubled:c';
+      final pawns = after.board.pawns & after.board.bySide(mover.opposite);
+      final count = pawns.squares.where((s) => s.file == file).length;
+      return count > 1 ? null : 'the enemy has $count pawns on that file';
+    case 'passed':
+      final target = Square.parse(argument);
+      if (target == null) return 'bad square in "$claim"';
+      if (after.board.pieceAt(target) != Piece(color: mover, role: Role.pawn)) {
+        return 'no own pawn on ${target.name}';
+      }
+      final stoppers = (after.board.pawns & after.board.bySide(mover.opposite)).squares.where(
+        (s) =>
+            (s.file - target.file).abs() <= 1 &&
+            (mover == Side.white ? s.rank > target.rank : s.rank < target.rank),
+      );
+      return stoppers.isEmpty ? null : 'a pawn on ${stoppers.first.name} can stop it';
+    case 'threatens':
+      final again = passTurn(after);
+      if (again == null) return 'gives check, so there is no quiet threat';
+      final threat = again.parseSan(argument);
+      if (threat == null) return '$argument would not be legal';
+      final (then, san) = again.makeSan(threat);
+      if (argument.endsWith('#') != then.isCheckmate) return '$san is what it would be';
+      return null;
     case 'castles':
       final san = before.makeSanUnchecked(move).$2;
       return san.startsWith('O-O') ? null : 'not a castling move';
@@ -107,6 +169,35 @@ String? checkClaim(String claim, Position before, Move move) {
       return after.isCheckmate ? null : 'not checkmate';
     default:
       return 'unknown claim "$name"';
+  }
+}
+
+/// The same position with the other side to move, or null when a king could then be taken.
+Position? passTurn(Position position) {
+  if (position.isCheck) return null;
+  final passed = position.copyWith(turn: position.turn.opposite, epSquare: null);
+  try {
+    // Builds it again from its text, which rejects impossible positions.
+    return Chess.fromSetup(Setup.parseFen(passed.fen));
+  } on PositionSetupException {
+    return null;
+  }
+}
+
+/// Counts attackers of [side] on [target], including pieces lined up behind each other.
+int _attackers(Board board, Square target, Side side) {
+  var occupied = board.occupied;
+  var count = 0;
+  while (true) {
+    var found = SquareSet.empty;
+    for (final from in (board.bySide(side) & occupied).squares) {
+      if (attacks(board.pieceAt(from)!, from, occupied).has(target)) {
+        found = found.withSquare(from);
+      }
+    }
+    if (found.isEmpty) return count;
+    count += found.size;
+    occupied = occupied.diff(found);
   }
 }
 

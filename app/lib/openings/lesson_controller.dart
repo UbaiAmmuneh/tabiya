@@ -6,13 +6,22 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../engine/move_judge.dart';
+import '../ui/board.dart';
+
 enum LessonStage { idea, playing, done }
 
 /// What the panel under the board says about the last thing the learner did.
-class Feedback {
-  const Feedback(this.result, this.move);
+class MoveFeedback {
+  const MoveFeedback(this.result, this.move, {required this.played, this.judgement});
 
   final TryResult result;
+
+  /// The name of the move the learner made.
+  final String played;
+
+  /// What the engine found, for a wrong move the course does not mention.
+  final Judgement? judgement;
 
   /// The move being explained: the right one, or a sideline the course knows about.
   final CourseMove? move;
@@ -24,12 +33,20 @@ class LessonController extends ChangeNotifier {
     required this.chapter,
     required this.onAnswer,
     this.review,
+    this.reteach = const {},
+    this.onRetaught,
+    this.judge,
+    TaughtMoves? taught,
     this.pause = const Duration(milliseconds: 550),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
-       _trainer = LineTrainer(chapter, passes: review == null ? _lessonPasses : const [Help.none]),
+       _trainer = LineTrainer(
+         chapter,
+         taught: taught,
+         passes: review == null ? _lessonPasses : [if (reteach.isNotEmpty) Help.shown, Help.none],
+       ),
        stage = review == null ? LessonStage.idea : LessonStage.playing {
-    board = ChessboardController(game: _gameData(Chess.initial, null));
+    board = ChessboardController(game: boardData(Chess.initial));
   }
 
   static const _lessonPasses = [Help.shown, Help.piece, Help.none];
@@ -38,6 +55,13 @@ class LessonController extends ChangeNotifier {
 
   /// Set when this is a review. Only the moves it asks for are left to the learner.
   final ReviewRun? review;
+
+  /// Cards in the review that were forgotten too often. They are taught again before being asked.
+  final Set<String> reteach;
+  final void Function(CourseMove move)? onRetaught;
+
+  /// Looks at wrong moves the course says nothing about. Null when there is no engine.
+  final MoveJudge? judge;
 
   /// Saves how a move was answered. Lessons report only the last pass, played from memory.
   final void Function(CourseMove move, Answer answer) onAnswer;
@@ -49,7 +73,7 @@ class LessonController extends ChangeNotifier {
 
   late final ChessboardController board;
   LessonStage stage;
-  Feedback? feedback;
+  MoveFeedback? feedback;
 
   /// 0: no hint asked for. 1: the piece is marked. 2: the move is shown.
   int hintLevel = 0;
@@ -74,6 +98,8 @@ class LessonController extends ChangeNotifier {
   int get revealed => _trainer.help == Help.shown ? chapter.moves.length : index;
 
   /// Whether the reason for the coming move should be on screen before it is played.
+  bool get isReteaching => review != null && _trainer.help == Help.shown;
+
   bool get showsAnswer => asked != null && (help == Help.shown || hintLevel == 2);
 
   /// Squares and arrows to draw for the move being asked.
@@ -102,16 +128,18 @@ class LessonController extends ChangeNotifier {
     final expected = asked;
     if (expected == null) return;
     // Read before the trainer steps on, which may change the amount of help.
-    final counts = review == null ? help == Help.none : review!.asked.contains(expected.card);
+    final counts = help == Help.none && (review?.asked.contains(expected.card) ?? true);
+    final retaught = isReteaching;
+    final played = _position.makeSan(_position.normalizeMove(move)).$2;
     final outcome = _trainer.tryMove(move, took: _clock().difference(_askedAt!));
-    feedback = Feedback(outcome.result, outcome.explained);
+    feedback = MoveFeedback(outcome.result, outcome.explained, played: played);
     if (outcome.result != TryResult.correct) {
       HapticFeedback.heavyImpact();
-      // Puts the piece back where it came from.
-      board.updatePosition(_gameData(_position, _lastMove));
-      final failedTwice = outcome.result == TryResult.wrong && hintLevel < 2 && ++_misses >= 2;
-      if (failedTwice) hintLevel = 2;
-      notifyListeners();
+      if (outcome.result == TryResult.wrong && judge != null) {
+        unawaited(_showWhatItAllows(move, played));
+      } else {
+        _tryAgain();
+      }
       return;
     }
     HapticFeedback.lightImpact();
@@ -120,11 +148,45 @@ class LessonController extends ChangeNotifier {
       answered++;
       if (answer.wrongTries == 0 && !answer.usedHint) answeredCleanly++;
       onAnswer(expected, answer);
+    } else if (retaught) {
+      onRetaught?.call(expected);
     }
     // The opponent moves next, so the board must stop accepting moves right away.
     _busy = true;
     _show(expected);
     unawaited(_advance());
+  }
+
+  /// Leaves the wrong move on the board, asks the engine about it, and plays the punishment.
+  Future<void> _showWhatItAllows(Move move, String played) async {
+    final started = _clock();
+    _busy = true;
+    final after = _position.play(_position.normalizeMove(move));
+    board.updatePosition(boardData(after, lastMove: move));
+    notifyListeners();
+    final judgement = await judge!.judge(_position, move);
+    if (_disposed) return;
+    if (judgement != null && judgement.isGood) {
+      _trainer.forgive();
+      feedback = MoveFeedback(TryResult.alternative, null, played: played);
+      // Waiting for the engine is not thinking time.
+      _askedAt = _askedAt!.add(_clock().difference(started));
+    } else if (judgement != null && judgement.isPunished) {
+      feedback = MoveFeedback(TryResult.wrong, null, played: played, judgement: judgement);
+      board.updatePosition(boardData(after.play(judgement.reply!), lastMove: judgement.reply));
+      notifyListeners();
+      await Future<void>.delayed(pause * 3);
+      if (_disposed) return;
+    }
+    _busy = false;
+    _tryAgain();
+  }
+
+  /// Puts the piece back where it came from and waits for another try.
+  void _tryAgain() {
+    if (feedback!.result == TryResult.wrong && hintLevel < 2 && ++_misses >= 2) hintLevel = 2;
+    board.updatePosition(_gameData());
+    notifyListeners();
   }
 
   int _misses = 0;
@@ -142,6 +204,7 @@ class LessonController extends ChangeNotifier {
         notifyListeners();
         return;
       }
+      if (_onlyRetaughtLeft) _trainer.endPass();
       // A new pass starts from the first position again.
       if (_trainer.index == 0 && _position.fen != Chess.initial.fen) {
         await Future<void>.delayed(pause * 2);
@@ -149,7 +212,7 @@ class LessonController extends ChangeNotifier {
         _position = Chess.initial;
         _lastMove = null;
         feedback = null;
-        board.updatePosition(_gameData(_position, null));
+        board.updatePosition(_gameData());
         notifyListeners();
       }
       final next = _trainer.current!;
@@ -168,15 +231,21 @@ class LessonController extends ChangeNotifier {
     _busy = false;
     if (_trainer.pass != passBefore) feedback = null;
     _askedAt = _clock();
-    board.updatePosition(_gameData(_position, _lastMove));
+    board.updatePosition(_gameData());
     notifyListeners();
   }
 
-  bool get _isOver => _trainer.isFinished || (review != null && _trainer.index > review!.lastPly);
+  bool get _isOver =>
+      _trainer.isFinished || (review != null && !isReteaching && _trainer.index > review!.lastPly);
+
+  /// Whether the teaching pass of a review has passed its last move.
+  bool get _onlyRetaughtLeft =>
+      isReteaching &&
+      !chapter.learnerMoves.any((m) => m.ply >= _trainer.index && reteach.contains(m.card));
 
   bool _playsItself(CourseMove move) {
     if (move.mover != chapter.side) return true;
-    if (review != null) return !review!.asked.contains(move.card);
+    if (review != null) return !(isReteaching ? reteach : review!.asked).contains(move.card);
     return _trainer.pass == 0 && move.ply < chapter.startAt;
   }
 
@@ -184,19 +253,11 @@ class LessonController extends ChangeNotifier {
     final played = Move.parse(move.uci)!;
     _position = _position.play(_position.normalizeMove(played));
     _lastMove = played;
-    board.updatePosition(_gameData(_position, _lastMove));
+    board.updatePosition(_gameData());
   }
 
-  GameData _gameData(Position position, Move? lastMove) => GameData(
-    fen: position.fen,
-    playerSide: asked == null
-        ? PlayerSide.none
-        : (chapter.side == Side.white ? PlayerSide.white : PlayerSide.black),
-    sideToMove: position.turn,
-    validMoves: makeLegalMoves(position),
-    lastMove: lastMove,
-    kingSquareInCheck: position.isCheck ? position.board.kingOf(position.turn) : null,
-  );
+  GameData _gameData() =>
+      boardData(_position, lastMove: _lastMove, player: asked == null ? null : chapter.side);
 
   @override
   void dispose() {

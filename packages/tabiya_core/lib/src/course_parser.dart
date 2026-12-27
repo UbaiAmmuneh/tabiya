@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:dartchess/dartchess.dart';
 
 import 'claims.dart';
 import 'course.dart';
 import 'position_key.dart';
+import 'prose_check.dart';
 
 /// Something wrong with a course file, with enough context to find it.
 class CourseIssue {
@@ -29,16 +32,9 @@ class CourseParseResult {
 const maxWhyLength = 150;
 const maxMoreLength = 420;
 
-/// Reads a course from annotated PGN.
+/// Reads a course from annotated PGN and checks everything a program can check about it.
 ///
-/// The file holds one PGN game per chapter, so any chess program can open it. The first game's
-/// headers also describe the course. Text after a move is its reason; text after `||` is the
-/// longer explanation. Three commands carry the rest:
-///
-/// * `[%claim attacks:f7 develops]` lists the facts the text relies on.
-/// * `[%cal Gc4f7]` and `[%csl Rf7]` draw arrows and circles, as in any PGN viewer.
-///
-/// A variation on the learner's move is an alternative, or a known mistake when marked `?` or `??`.
+/// The format is described in `docs/COURSE-FORMAT.md`.
 CourseParseResult parseCourse(String pgn) {
   final issues = <CourseIssue>[];
   final games = PgnGame.parseMultiGamePgn(pgn, initHeaders: PgnGame.emptyHeaders);
@@ -68,9 +64,11 @@ CourseParseResult parseCourse(String pgn) {
     title: courseTitle,
     side: side,
     summary: head['Summary'] ?? '',
+    order: int.tryParse(head['Order'] ?? '') ?? 0,
     chapters: _markNewMaterial(chapters),
   );
   if (course.summary.isEmpty) issues.add(const CourseIssue('file', 'missing Summary header'));
+  if (course.order == 0) issues.add(const CourseIssue('file', 'missing Order header'));
   issues.addAll(_consistencyIssues(course));
   return CourseParseResult(course, issues);
 }
@@ -86,7 +84,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     if ((h[name] ?? '').isEmpty) issues.add(CourseIssue(id, 'missing $name header'));
   }
 
-  ['Chapter', 'Tier', 'Idea', 'Plan', 'Structure'].forEach(need);
+  ['Chapter', 'Tier', 'Idea', 'Plan', 'PlanMoves', 'Structure'].forEach(need);
   final tier = Tier.values.asNameMap()[h['Tier']];
   if (tier == null) issues.add(CourseIssue(id, 'Tier must be starter, club or advanced'));
   final kind = ChapterKind.values.asNameMap()[h['Kind'] ?? 'line'];
@@ -94,6 +92,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
 
   final moves = <CourseMove>[];
   Position position = Chess.initial;
+  final path = [position];
   PgnNode<PgnNodeData> node = game.moves;
   var ply = 0;
   while (node.children.isNotEmpty) {
@@ -103,7 +102,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
       final wrong = data.nags?.any((n) => n == 2 || n == 4) ?? false;
       final parsed = _move(
         data,
-        position,
+        path,
         ply,
         wrong ? MoveVerdict.mistake : MoveVerdict.alternative,
         id,
@@ -116,13 +115,14 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
       alternatives.add(parsed);
     }
     final main = node.children.first;
-    final move = _move(main.data, position, ply, MoveVerdict.taught, id, issues, alternatives);
+    final move = _move(main.data, path, ply, MoveVerdict.taught, id, issues, alternatives);
     if (move == null) break;
     if (move.mover == side && move.why == null) {
       issues.add(CourseIssue('$id ${move.numbered}', 'taught move has no explanation'));
     }
     moves.add(move);
     position = position.play(position.parseSan(main.data.san)!);
+    path.add(position);
     node = main;
     ply++;
   }
@@ -133,6 +133,27 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
   if (moves.last.mover != side) {
     issues.add(CourseIssue(id, 'ends on the opponent\'s move, so nothing is learned from it'));
   }
+  void prose(String name, String text, List<Position> loose) {
+    for (final problem in checkProse(text, path, loose: loose)) {
+      issues.add(CourseIssue('$id $name', problem));
+    }
+    if (text.length > maxMoreLength) issues.add(CourseIssue('$id $name', 'is too long'));
+  }
+
+  for (final name in ['Idea', 'Plan']) {
+    prose(name, h[name] ?? '', path);
+  }
+  final (planMoves, wrongPlans) = _plans(h, position, side, id, issues);
+  for (final plan in wrongPlans) {
+    final free = position.turn == side ? position : passTurn(position)!;
+    final tried = free.play(free.normalizeMove(Move.parse(plan.uci)!));
+    prose('wrong plan ${plan.uci}', plan.text, [free, tried]);
+    prose('wrong plan ${plan.uci}', plan.whyNot, [tried]);
+  }
+  final plan = h['Plan'] ?? '';
+  if (_standsOut(Chapter.shorten(plan), [for (final p in wrongPlans) p.text])) {
+    issues.add(CourseIssue(id, 'the first sentence of the plan stands out by its length'));
+  }
   return Chapter(
     id: id,
     title: h['Chapter'] ?? id,
@@ -140,21 +161,67 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     kind: kind ?? ChapterKind.line,
     side: side,
     idea: h['Idea'] ?? '',
-    plan: h['Plan'] ?? '',
+    plan: plan,
+    planMoves: planMoves,
+    wrongPlans: wrongPlans,
+    risky: h['Risky'] == 'yes',
     structure: h['Structure'] ?? '',
     moves: moves,
   );
 }
 
+/// Reads the plan's first moves and the wrong plans, all played as if the opponent waited.
+(List<String>, List<WrongPlan>) _plans(
+  PgnHeaders h,
+  Position end,
+  Side side,
+  String id,
+  List<CourseIssue> issues,
+) {
+  final free = end.turn == side ? end : passTurn(end);
+  if (free == null) {
+    issues.add(CourseIssue(id, 'ends with a check, so no plan can be tried out'));
+    return (const [], const []);
+  }
+  final planMoves = <String>[];
+  Position? position = free;
+  for (final san in (h['PlanMoves'] ?? '').split(' ').where((w) => w.isNotEmpty)) {
+    final move = position?.parseSan(san);
+    if (move == null) {
+      issues.add(CourseIssue(id, 'PlanMoves: $san cannot be played there'));
+      break;
+    }
+    planMoves.add(standardUci(position!, move));
+    position = passTurn(position.play(move));
+  }
+  final wrongPlans = <WrongPlan>[];
+  for (final name in ['NotPlan1', 'NotPlan2']) {
+    final parts = (h[name] ?? '').split('|').map((p) => p.trim()).toList();
+    if (parts.length != 3) {
+      issues.add(CourseIssue(id, 'write $name as "move | plan | why not"'));
+      continue;
+    }
+    final move = free.parseSan(parts[0]);
+    if (move == null) {
+      issues.add(CourseIssue(id, '$name: ${parts[0]} cannot be played there'));
+      continue;
+    }
+    wrongPlans.add(WrongPlan(uci: standardUci(free, move), text: parts[1], whyNot: parts[2]));
+  }
+  return (planMoves, wrongPlans);
+}
+
+/// Reads one move with its comments. [path] ends with the position it is played in.
 CourseMove? _move(
   PgnNodeData data,
-  Position position,
+  List<Position> path,
   int ply,
   MoveVerdict verdict,
   String chapterId,
   List<CourseIssue> issues, [
   List<CourseMove> alternatives = const [],
 ]) {
+  final position = path.last;
   final number = '${ply ~/ 2 + 1}${ply.isEven ? '.' : '...'} ${data.san}';
   final where = '$chapterId $number';
   final move = position.parseSan(data.san);
@@ -166,17 +233,60 @@ CourseMove? _move(
 
   final shapes = <PgnCommentShape>[];
   final claims = <String>[];
+  final wrongReasons = <WrongReason>[];
+  String? rightReason;
+  Threat? threat;
   final prose = <String>[];
+  void checkText(String text) {
+    for (final problem in checkProse(text, [...path, after], loose: [position, after])) {
+      issues.add(CourseIssue(where, problem));
+    }
+  }
+
   for (final raw in data.comments ?? const <String>[]) {
     final comment = PgnComment.fromPgn(raw);
     shapes.addAll(comment.shapes);
     if (comment.text != null) prose.add(comment.text!);
     for (final command in comment.commands) {
-      final match = RegExp(r'^\[%claim\s+([^\]]+)\]$').firstMatch(command.trim());
-      if (match == null) {
-        issues.add(CourseIssue(where, 'unknown command $command'));
-      } else {
-        claims.addAll(match.group(1)!.trim().split(RegExp(r'\s+')));
+      final match = RegExp(
+        r'^\[%(claim|right|wrong|threat)\s+([^\]]+)\]$',
+      ).firstMatch(command.trim());
+      final body = match?.group(2)!.replaceAll(RegExp(r'\s+'), ' ').trim() ?? '';
+      final parts = body.split('|').map((p) => p.trim()).toList();
+      switch (match?.group(1)) {
+        case 'claim':
+          claims.addAll(body.split(' '));
+        case 'right' when parts.length == 2:
+          claims.add(parts[0]);
+          rightReason = parts[1];
+          checkText(parts[1]);
+        case 'wrong' when parts.length == 3:
+          // The claim behind a wrong reason has to be false, or the reason would be right.
+          final problem = checkClaim(parts[0], position, move);
+          if (problem == null || problem.contains('"') || problem.startsWith('write ')) {
+            issues.add(CourseIssue(where, 'wrong reason needs a false claim: ${parts[0]}'));
+          }
+          if (parts[1].length > maxWhyLength) {
+            issues.add(CourseIssue(where, 'wrong reason is ${parts[1].length} characters'));
+          }
+          checkText(parts[1]);
+          checkText(parts[2]);
+          wrongReasons.add(WrongReason(parts[1], parts[2]));
+        case 'threat' when parts.length == 2:
+          final again = passTurn(after);
+          final next = again?.parseSan(parts[0]);
+          if (next == null) {
+            issues.add(CourseIssue(where, 'threat ${parts[0]} cannot be played'));
+            continue;
+          }
+          checkText(parts[1]);
+          threat = Threat(
+            uci: standardUci(again!, next),
+            san: again.makeSan(next).$2,
+            text: parts[1],
+          );
+        default:
+          issues.add(CourseIssue(where, 'cannot read $command'));
       }
     }
   }
@@ -194,6 +304,14 @@ CourseMove? _move(
   if (more.length > maxMoreLength) {
     issues.add(CourseIssue(where, 'detail is ${more.length} characters, limit $maxMoreLength'));
   }
+  if ((rightReason == null) != wrongReasons.isEmpty) {
+    issues.add(CourseIssue(where, 'needs one right reason next to its wrong ones'));
+  } else if (rightReason != null &&
+      _standsOut(rightReason, [for (final wrong in wrongReasons) wrong.text])) {
+    issues.add(CourseIssue(where, 'the right reason stands out by its length'));
+  }
+  // Read together, because the detail often continues a line the reason started.
+  checkText('$why $more');
 
   return CourseMove(
     san: san,
@@ -210,7 +328,16 @@ CourseMove? _move(
     shapes: shapes,
     claims: claims,
     alternatives: alternatives,
+    rightReason: rightReason,
+    wrongReasons: wrongReasons,
+    threat: threat,
   );
+}
+
+/// Whether a learner could pick the right answer just because it is the long one.
+bool _standsOut(String right, List<String> wrong) {
+  final longest = wrong.map((w) => w.length).fold(0, max);
+  return right.length > longest + 16 && right.length > longest * 1.3;
 }
 
 /// Sets each chapter's [Chapter.startAt] to its first move that no earlier chapter showed.
@@ -221,20 +348,7 @@ List<Chapter> _markNewMaterial(List<Chapter> chapters) {
     String edge(CourseMove m) => '${m.keyBefore}>${m.uci}';
     final firstNew = chapter.moves.indexWhere((m) => !seen.contains(edge(m)));
     seen.addAll(chapter.moves.map(edge));
-    result.add(
-      Chapter(
-        id: chapter.id,
-        title: chapter.title,
-        tier: chapter.tier,
-        kind: chapter.kind,
-        side: chapter.side,
-        idea: chapter.idea,
-        plan: chapter.plan,
-        structure: chapter.structure,
-        moves: chapter.moves,
-        startAt: firstNew < 0 ? chapter.moves.length : firstNew,
-      ),
-    );
+    result.add(chapter.withStartAt(firstNew < 0 ? chapter.moves.length : firstNew));
   }
   return result;
 }
@@ -245,6 +359,9 @@ List<CourseIssue> _consistencyIssues(Course course) {
   for (final chapter in course.chapters) {
     if (chapter.startAt >= chapter.moves.length) {
       issues.add(CourseIssue(chapter.id, 'teaches nothing new'));
+    }
+    if (!chapter.newMoves.any((m) => m.wrongReasons.length >= 2)) {
+      issues.add(CourseIssue(chapter.id, 'needs a new move with two wrong reasons, for quizzes'));
     }
     for (final move in chapter.learnerMoves) {
       final earlier = taught[move.keyBefore];

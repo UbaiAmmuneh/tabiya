@@ -16,7 +16,7 @@ void main(List<String> args) {
     ..execute('PRAGMA page_size = 4096')
     ..execute('''
       CREATE TABLE openings (position INTEGER PRIMARY KEY, eco TEXT NOT NULL, name TEXT NOT NULL,
-        moves TEXT NOT NULL);
+        moves TEXT NOT NULL, search TEXT NOT NULL, line TEXT NOT NULL);
       CREATE TABLE stats (position INTEGER PRIMARY KEY, moves BLOB NOT NULL);
       CREATE TABLE themes (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
       CREATE TABLE puzzles (id INTEGER PRIMARY KEY, code TEXT NOT NULL, fen TEXT NOT NULL,
@@ -39,6 +39,9 @@ void main(List<String> args) {
   io.stdout.writeln('$names openings, $positions positions, $puzzles puzzles, $megabytes MB');
 }
 
+/// Raise this when the tables change, so that installed copies are replaced.
+const _layout = 2;
+
 /// A number that changes whenever any source file does. The app compares it to know when to replace
 /// its copy: the file's size is no help, because SQLite rounds that up to whole pages.
 int _version(String content) {
@@ -47,7 +50,7 @@ int _version(String content) {
     io.File('$content/generated/opening-stats.json'),
     io.File('$content/generated/puzzles.csv'),
   ]..sort((a, b) => a.path.compareTo(b.path));
-  var hash = 0x811c9dc5;
+  var hash = 0x811c9dc5 ^ _layout;
   for (final file in files) {
     for (final byte in file.readAsBytesSync()) {
       hash = ((hash ^ byte) * 0x01000193) & 0xffffffff;
@@ -57,7 +60,7 @@ int _version(String content) {
 }
 
 int _openings(Database db, io.Directory folder) {
-  final insert = db.prepare('INSERT OR IGNORE INTO openings VALUES (?, ?, ?, ?)');
+  final insert = db.prepare('INSERT OR IGNORE INTO openings VALUES (?, ?, ?, ?, ?, ?)');
   final files = folder.listSync().whereType<io.File>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
   for (final file in files.where((f) => f.path.endsWith('.tsv'))) {
@@ -72,7 +75,14 @@ int _openings(Database db, io.Directory folder) {
         moves.add(standardUci(position, move));
         position = position.playUnchecked(move);
       }
-      insert.execute([positionHash(positionKey(position)), eco, name, moves.join(' ')]);
+      insert.execute([
+        positionHash(positionKey(position)),
+        eco,
+        name,
+        moves.join(' '),
+        searchText('$eco $name'),
+        searchMoves(pgn),
+      ]);
     }
   }
   return db.select('SELECT count(*) AS n FROM openings').first['n'] as int;

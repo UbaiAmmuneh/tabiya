@@ -1,14 +1,21 @@
 import 'dart:io';
+import 'dart:math' show Random;
 
+import 'package:chessground/chessground.dart';
+import 'package:dartchess/dartchess.dart' hide File;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
+import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
+import 'package:tabiya/engine/move_judge.dart';
 import 'package:tabiya/main.dart';
+import 'package:tabiya/quiz/quiz_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 /// Loads the real font, so that text takes the space it takes on a phone.
@@ -29,21 +36,172 @@ Future<void> loadIcons() async {
   await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
 }
 
-final italian = parseCourse(File('assets/courses/italian-game.pgn').readAsStringSync()).course!;
+Course _course(String id) => parseCourse(File('assets/courses/$id.pgn').readAsStringSync()).course!;
+
+final italian = _course('italian-game');
+final ruyLopez = _course('ruy-lopez');
+final openGames = _course('open-games-black');
+
+/// Taps a move on the real board, the way a learner does.
+Future<void> tapMove(WidgetTester tester, String uci) async {
+  await tapSquare(tester, uci.substring(0, 2));
+  await tapSquare(tester, uci.substring(2, 4));
+}
+
+Future<void> tapSquare(WidgetTester tester, String name) async {
+  final finder = find.byType(Chessboard);
+  final board = tester.getRect(finder);
+  final square = board.width / 8;
+  var (file, rank) = (name.codeUnitAt(0) - 97, int.parse(name[1]) - 1);
+  if (tester.widget<Chessboard>(finder).orientation == Side.black) {
+    (file, rank) = (7 - file, 7 - rank);
+  }
+  await tester.tapAt(
+    Offset(board.left + (file + 0.5) * square, board.top + (7 - rank + 0.5) * square),
+  );
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+/// Lets the opponent's replies and the board animation finish.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 40; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+/// Plays a chapter three times: shown, with a hint, and from memory. Starts at the idea.
+Future<void> learnLine(WidgetTester tester, Chapter chapter) async {
+  await settle(tester);
+  expect(find.text(chapter.idea), findsOneWidget);
+  await tester.tap(find.text('Start'));
+  for (var pass = 0; pass < 3; pass++) {
+    for (final move in chapter.learnerMoves) {
+      // Moves already taught in an earlier chapter play themselves the first time.
+      if (pass == 0 && move.ply < chapter.startAt) continue;
+      await settle(tester);
+      await tapMove(tester, move.uci);
+    }
+  }
+  await settle(tester);
+}
+
+/// Taps an answer, scrolling to it first if the screen is small.
+Future<void> tapText(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isEmpty) {
+    await tester.scrollUntilVisible(find.text(text), 80, scrollable: find.byType(Scrollable).first);
+  }
+  await tester.ensureVisible(find.text(text).last);
+  await tester.pump();
+  await tester.tap(find.text(text).last);
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+/// Answers one question on the quiz screen, right or wrong, without going on to the next.
+Future<void> answer(WidgetTester tester, Question question, {bool right = true}) async {
+  switch (question) {
+    case MoveQuestion(:final moves):
+      if (!right) {
+        await tapMove(tester, _otherMove(moves.first.before, moves.first));
+        return;
+      }
+      for (var i = 0; i < moves.length; i += 2) {
+        await tapMove(tester, moves[i].uci);
+        if (i + 2 < moves.length) await settle(tester);
+      }
+    case ThreatQuestion(:final position, :final threat):
+      await tapMove(
+        tester,
+        right
+            ? threat.uci
+            : [
+                for (final MapEntry(:key, :value) in position.legalMoves.entries)
+                  for (final to in value.squares) '${key.name}${to.name}',
+              ].firstWhere((uci) => uci != threat.uci),
+      );
+    case ChoiceQuestion(:final choices, answer: final index):
+      await tapText(tester, choices[right ? index : (index + 1) % choices.length].text);
+    case VerdictQuestion(:final isGood):
+      await tapText(tester, isGood == right ? 'Good move' : 'Mistake');
+    case OrderQuestion(:final first, :final tooEarly):
+      await tapText(tester, right ? first.san : tooEarly.san);
+    case SquareQuestion(:final home):
+      await tapSquare(tester, right ? home.name : (home.name == 'a8' ? 'b8' : 'a8'));
+  }
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+/// A legal move that no course teaches here.
+String _otherMove(Position position, CourseMove move) {
+  final known = {move.uci, for (final m in move.alternatives) m.uci};
+  final taught = {
+    for (final course in [italian, ruyLopez, openGames])
+      for (final chapter in course.chapters)
+        for (final m in chapter.moves)
+          if (m.keyBefore == move.keyBefore) m.uci,
+  };
+  return [
+    for (final MapEntry(:key, :value) in position.legalMoves.entries)
+      for (final to in value.squares) '${key.name}${to.name}',
+  ].firstWhere((uci) => !known.contains(uci) && !taught.contains(uci) && !_castles(position, uci));
+}
+
+/// The board lists castling as the king taking its rook, which is not how a learner taps it.
+bool _castles(Position position, String uci) =>
+    position.board.roleAt(Square.parse(uci.substring(0, 2))!) == Role.king;
+
+/// Goes through the whole quiz on screen and closes its result. [wrong] lists questions, counted
+/// from zero, to answer wrongly.
+Future<List<Question>> takeQuiz(WidgetTester tester, {Set<int> wrong = const {}}) async {
+  await settle(tester);
+  final questions = tester.widget<QuizScreen>(find.byType(QuizScreen)).questions;
+  for (final (i, question) in questions.indexed) {
+    expect(find.text('Question ${i + 1} of ${questions.length}'), findsOneWidget);
+    await answer(tester, question, right: !wrong.contains(i));
+    await settle(tester);
+    expect(
+      find.text(wrong.contains(i) ? 'Not quite' : 'Right'),
+      findsOneWidget,
+      reason: question.id,
+    );
+    await tester.tap(find.text(i == questions.length - 1 ? 'See the result' : 'Next'));
+    await settle(tester);
+  }
+  final right = questions.length - wrong.length;
+  expect(find.text('$right of ${questions.length} right'), findsOneWidget);
+  await tester.tap(find.text('Finish'));
+  await settle(tester);
+  return questions;
+}
+
+/// Stands in for the engine, with an answer for each move.
+class FakeJudge implements MoveJudge {
+  const FakeJudge(this.answers);
+
+  final Map<String, Judgement> answers;
+
+  @override
+  Future<Judgement?> judge(Position position, Move move) async => answers[move.uci];
+}
 
 class TestApp {
-  TestApp({DateTime? start}) : now = start ?? DateTime(2027, 1, 4, 9) {
+  TestApp({DateTime? start, List<Course>? courses, this.judge})
+    : now = start ?? DateTime(2027, 1, 4, 9),
+      courses = courses ?? [italian] {
     // Every test has its own database in memory, so they cannot disturb each other.
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   }
 
-  final database = AppDatabase(NativeDatabase.memory());
+  final database = AppDatabase(executor: NativeDatabase.memory(), courses: () async => const []);
+  final content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
+  final List<Course> courses;
+  final MoveJudge? judge;
   DateTime now;
 
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(390, 844),
     TextDirection? direction,
+    Widget? home,
   }) async {
     tester.view
       ..physicalSize = size * 3
@@ -54,14 +212,26 @@ class TestApp {
         overrides: [
           databaseProvider.overrideWithValue(database),
           clockProvider.overrideWithValue(() => now),
-          coursesProvider.overrideWith((ref) => [italian]),
+          coursesProvider.overrideWith((ref) => courses),
+          contentProvider.overrideWith((ref) => content),
+          moveJudgeProvider.overrideWithValue(judge),
+          quizMakerProvider.overrideWith(
+            (ref) => QuizMaker(courses, openingName: content.openingName, random: Random(3)),
+          ),
           schedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false)),
         ],
-        child: TabiyaApp(direction: direction),
+        child: TabiyaApp(direction: direction, home: home),
       ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
+  }
+
+  /// Lets a day or more go by with the app still open.
+  Future<void> wait(WidgetTester tester, Duration time) async {
+    now = now.add(time);
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pump();
   }
 
   /// Ends the app and lets drift's stream timers finish.
@@ -69,5 +239,6 @@ class TestApp {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
     await database.close();
+    content.close();
   }
 }

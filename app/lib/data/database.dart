@@ -6,8 +6,8 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 part 'database.g.dart';
 
-/// One remembered position. The id is `side|position`, so a card belongs to the position itself
-/// and survives any change to the courses that teach it.
+/// One remembered move. The id is `side|position|move` (see `cardId`), so a card belongs to the
+/// position itself and survives any change to the courses that teach it.
 class Cards extends Table {
   TextColumn get id => text()();
   TextColumn get courseId => text()();
@@ -39,18 +39,86 @@ class LearnedChapters extends Table {
   Set<Column<Object>> get primaryKey => {chapterId};
 }
 
-@DriftDatabase(tables: [Cards, Reviews, LearnedChapters])
-class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'tabiya'));
+/// One finished quiz of any kind.
+class QuizSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// A `QuizMode` name.
+  TextColumn get mode => text()();
+  DateTimeColumn get at => dateTime()();
+  IntColumn get total => integer()();
+  IntColumn get correct => integer()();
+}
+
+/// Every quiz answer, to find weak spots.
+class QuizAnswers extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get session => integer().references(QuizSessions, #id)();
+
+  /// A `QuizKind` name.
+  TextColumn get kind => text()();
+  TextColumn get courseId => text()();
+  TextColumn get chapterId => text()();
+  BoolColumn get correct => boolean()();
+}
+
+/// The learner's choices, by name.
+class Settings extends Table {
+  TextColumn get name => text()();
+  TextColumn get value => text()();
 
   @override
-  int get schemaVersion => 1;
+  Set<Column<Object>> get primaryKey => {name};
+}
+
+@DriftDatabase(tables: [Cards, Reviews, LearnedChapters, QuizSessions, QuizAnswers, Settings])
+class AppDatabase extends _$AppDatabase {
+  /// [_courses] is only read when old progress has to be brought up to date.
+  AppDatabase({QueryExecutor? executor, required this._courses})
+    : super(executor ?? driftDatabase(name: 'tabiya'));
+
+  final Future<List<Course>> Function() _courses;
+
+  @override
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(quizSessions);
+        await m.createTable(quizAnswers);
+        await m.createTable(settings);
+        await _addMovesToCardIds(await _courses());
+      }
+    },
+  );
+
+  /// Version 1 named a card by its position only, so two openings could share one by mistake.
+  Future<void> _addMovesToCardIds(List<Course> courses) async {
+    final moves = {
+      for (final course in courses)
+        for (final MapEntry(key: id, value: move) in course.cards.entries)
+          '${course.id}|${move.mover.name}|${move.keyBefore}': id,
+    };
+    for (final row in await select(cards).get()) {
+      final id = moves['${row.courseId}|${row.id}'];
+      if (id == null) continue;
+      await (update(cards)..where((c) => c.id.equals(row.id))).write(CardsCompanion(id: Value(id)));
+      await (update(
+        reviews,
+      )..where((r) => r.cardId.equals(row.id))).write(ReviewsCompanion(cardId: Value(id)));
+    }
+  }
 
   Stream<Map<String, CardState>> watchCards() =>
       select(cards).watch().map((rows) => {for (final row in rows) row.id: _decode(row.state)});
 
-  Stream<Set<String>> watchLearned() =>
-      select(learnedChapters).watch().map((rows) => {for (final row in rows) row.chapterId});
+  /// When each finished chapter was first learned.
+  Stream<Map<String, DateTime>> watchLearned() =>
+      select(learnedChapters)
+          .watch()
+          .map((rows) => {for (final row in rows) row.chapterId: row.at});
 
   /// Saves an answer and reschedules the card, creating it on its first answer.
   Future<CardState> record(
@@ -83,9 +151,88 @@ class AppDatabase extends _$AppDatabase {
     return after;
   });
 
-  Future<void> markLearned(String chapterId, DateTime now) =>
-      into(learnedChapters)
-          .insertOnConflictUpdate(LearnedChaptersCompanion.insert(chapterId: chapterId, at: now));
+  /// Starts counting a move's lapses afresh, once it has been taught again.
+  Future<void> markRetaught(String cardId) => transaction(() async {
+    final row = await (select(cards)..where((c) => c.id.equals(cardId))).getSingleOrNull();
+    if (row == null) return;
+    await (update(cards)..where((c) => c.id.equals(cardId))).write(
+      CardsCompanion(state: Value(jsonEncode(_decode(row.state).retaught().toJson()))),
+    );
+  });
+
+  Future<void> saveQuiz(
+    String mode,
+    DateTime now,
+    List<({Question question, bool correct})> answers,
+  ) => transaction(() async {
+    final session = await into(quizSessions).insert(
+      QuizSessionsCompanion.insert(
+        mode: mode,
+        at: now,
+        total: answers.length,
+        correct: answers.where((a) => a.correct).length,
+      ),
+    );
+    await batch(
+      (b) => b.insertAll(quizAnswers, [
+        for (final (:question, :correct) in answers)
+          QuizAnswersCompanion.insert(
+            session: session,
+            kind: question.kind.name,
+            courseId: question.course.id,
+            chapterId: question.chapter.id,
+            correct: correct,
+          ),
+      ]),
+    );
+  });
+
+  /// Finished quizzes, newest first.
+  Stream<List<QuizSession>> watchQuizzes() =>
+      (select(quizSessions)..orderBy([(q) => OrderingTerm.desc(q.at)])).watch();
+
+  /// How often the latest answers about each chapter were wrong, from 0 to 1.
+  Future<Map<String, double>> quizMisses() async {
+    final rows =
+        await (select(quizAnswers)
+              ..orderBy([(a) => OrderingTerm.desc(a.id)])
+              ..limit(200))
+            .get();
+    final byChapter = <String, List<bool>>{};
+    for (final row in rows) {
+      (byChapter[row.chapterId] ??= []).add(row.correct);
+    }
+    return {
+      for (final MapEntry(:key, :value) in byChapter.entries)
+        key: value.where((right) => !right).length / value.length,
+    };
+  }
+
+  /// One time from every day on which something was practised.
+  Stream<List<DateTime>> watchPracticeDays() => customSelect(
+    "SELECT MAX(at) AS last FROM (SELECT at FROM reviews UNION ALL SELECT at FROM quiz_sessions) "
+    "GROUP BY date(at, 'unixepoch', 'localtime')",
+    readsFrom: {reviews, quizSessions},
+  ).watch().map((rows) => [for (final row in rows) row.read<DateTime>('last')]);
+
+  Stream<Map<String, String>> watchSettings() =>
+      select(settings).watch().map((rows) => {for (final row in rows) row.name: row.value});
+
+  Future<void> saveSetting(String name, String value) =>
+      into(settings).insertOnConflictUpdate(SettingsCompanion.insert(name: name, value: value));
+
+  /// Changes a setting starting from what is saved now, so that quick taps cannot undo each other.
+  Future<void> changeSetting(String name, String Function(String? saved) change) =>
+      transaction(() async {
+        final row = await (select(settings)..where((s) => s.name.equals(name))).getSingleOrNull();
+        await saveSetting(name, change(row?.value));
+      });
+
+  Future<void> markLearned(String chapterId, DateTime now) => into(learnedChapters).insert(
+    LearnedChaptersCompanion.insert(chapterId: chapterId, at: now),
+    // Learning a line again must not look like a new line learned today.
+    mode: InsertMode.insertOrIgnore,
+  );
 
   static CardState _decode(String state) =>
       CardState.fromJson(jsonDecode(state) as Map<String, dynamic>);

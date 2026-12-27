@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/tabiya_core.dart';
@@ -22,15 +23,18 @@ Future<void> main(List<String> args) async {
   if (args.contains('--engine')) {
     evaluations = _Evaluations(
       File('${File(files.first).parent.parent.path}/.engine-cache.json'),
-      number('nodes', 1000000),
+      number('nodes', 400000),
     );
     await evaluations.search({
       for (final result in results.values)
         if (result.course != null) ..._positions(result.course!),
-    }, number('engines', 4));
+    }, number('engines', 6));
   }
 
   var failed = false;
+  final together = checkTogether([for (final r in results.values) ?r.course]);
+  together.forEach(stdout.writeln);
+  failed |= together.isNotEmpty;
   for (final MapEntry(key: path, value: parsed) in results.entries) {
     final issues = [...parsed.issues];
     final notes = <String>[];
@@ -51,12 +55,49 @@ Future<void> main(List<String> args) async {
 Set<String> _positions(Course course) => {
   for (final chapter in course.chapters) ...{
     chapter.moves.last.keyAfter,
+    ..._planKeys(chapter),
     for (final move in chapter.moves) ...{
       if (move.mover == course.side) ...{move.keyBefore, move.keyAfter},
       for (final other in move.alternatives) ...{other.keyBefore, other.keyAfter},
+      if (move.threat != null) ..._threatKeys(move),
     },
   },
 };
+
+/// The end of a chapter with the learner to move again, and after each plan's first move.
+Set<String> _planKeys(Chapter chapter) {
+  final free = _free(chapter);
+  if (free == null) return const {};
+  return {
+    positionKey(free),
+    for (final uci in [
+      if (chapter.planMoves.isNotEmpty) chapter.planMoves.first,
+      ...chapter.wrongPlans.map((p) => p.uci),
+    ])
+      _after(free, uci),
+  };
+}
+
+Position? _free(Chapter chapter) {
+  final end = chapter.end;
+  return end.turn == chapter.side ? end : passTurn(end);
+}
+
+String _after(Position position, String uci) =>
+    positionKey(position.play(position.normalizeMove(Move.parse(uci)!)));
+
+/// The position the learner has to answer, the same with the opponent to move, and after the
+/// threat has been carried out.
+List<String> _threatKeys(CourseMove move) {
+  final again = passTurn(Chess.fromSetup(Setup.parseFen(move.fenAfter)))!;
+  return [move.keyAfter, positionKey(again), _after(again, move.threat!.uci)];
+}
+
+/// Whether [uci] is the engine's own choice, so that its loss is zero whatever a second search says.
+bool _isBest(Position position, String uci, _Evaluation evaluation) {
+  final best = Move.parse(evaluation.best ?? '');
+  return best != null && position.normalizeMove(best) == position.normalizeMove(Move.parse(uci)!);
+}
 
 typedef _Evaluation = ({int value, String? best});
 
@@ -131,10 +172,9 @@ void _soundness(
     return (move.uci == before.best ? 0 : before.value - played, played, san);
   }
 
-  final risky = course.summary.toLowerCase().contains('gambit');
-  final limit = risky ? 110 : 60;
   final seen = <String>{};
   for (final chapter in course.chapters) {
+    final limit = chapter.risky ? 110 : 60;
     for (final move in chapter.moves) {
       final where = '${chapter.id} ${move.numbered}';
       if (move.mover == course.side && seen.add('${move.keyBefore}>${move.uci}')) {
@@ -156,6 +196,50 @@ void _soundness(
         } else {
           notes.add('  note $at: loss ${loss}cp, now ${value}cp');
         }
+      }
+    }
+    for (final move in chapter.moves.where((m) => m.threat != null)) {
+      final where = '${chapter.id} ${move.numbered}';
+      if (!seen.add('threat ${move.keyAfter}')) continue;
+      final [now, again, done] = _threatKeys(move);
+      final best = evaluations[again].value;
+      final carriedOut = -evaluations[done].value;
+      // What the opponent gains by moving twice, compared with the learner answering well.
+      final gain = carriedOut + evaluations[now].value;
+      final position = Chess.fromSetup(Setup.parseFen(fenFromKey(again)));
+      final isBest = _isBest(position, move.threat!.uci, evaluations[again]);
+      if (gain < 70 || (!isBest && best - carriedOut > 40)) {
+        final san = position.makeSan(Move.parse(evaluations[again].best!)!).$2;
+        issues.add(
+          CourseIssue(where, 'threat ${move.threat!.san} gains ${gain}cp, best is $san by $best'),
+        );
+      }
+    }
+    final free = _free(chapter);
+    if (free != null) {
+      final best = evaluations[positionKey(free)];
+      int loss(String uci) =>
+          _isBest(free, uci, best) ? 0 : best.value + evaluations[_after(free, uci)].value;
+      final preferred = free.makeSan(free.normalizeMove(Move.parse(best.best!)!)).$2;
+      if (chapter.planMoves.isNotEmpty && loss(chapter.planMoves.first) > 60) {
+        issues.add(
+          CourseIssue(
+            chapter.id,
+            'the plan loses ${loss(chapter.planMoves.first)}cp, engine prefers $preferred',
+          ),
+        );
+      }
+      // Two searches of a lopsided position can differ by a pawn or more, so there a plan has to
+      // lose more before calling it wrong is safe.
+      final needed = min(150, 50 + max(0, best.value.abs() - 200) ~/ 3);
+      for (final plan in chapter.wrongPlans) {
+        if (loss(plan.uci) >= needed) continue;
+        issues.add(
+          CourseIssue(
+            chapter.id,
+            'wrong plan ${plan.uci} only loses ${loss(plan.uci)}cp of the $needed needed',
+          ),
+        );
       }
     }
     final end = evaluations[chapter.moves.last.keyAfter].value;

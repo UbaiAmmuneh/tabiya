@@ -8,7 +8,12 @@ import 'theme.dart';
 /// One stop on a track.
 @immutable
 class Stop {
-  const Stop({required this.label, required this.isStation, this.mastery = Mastery.unseen});
+  const Stop({
+    required this.label,
+    required this.isStation,
+    this.mastery = Mastery.unseen,
+    this.isInterchange = false,
+  });
 
   /// The move's name, or null when showing it would give an answer away.
   final String? label;
@@ -16,6 +21,9 @@ class Stop {
   /// The learner's moves are stations. The opponent's are ticks the line passes through.
   final bool isStation;
   final Mastery mastery;
+
+  /// Whether another line reaches the position after this move by a different route.
+  final bool isInterchange;
 }
 
 /// A line of moves drawn like a route on a transit map.
@@ -148,6 +156,7 @@ class _TrackPainter extends CustomPainter {
       final stop = stops[i];
       final center = Offset(x(i), _y);
       final passed = i < reached;
+      if (stop.isInterchange) _interchange(canvas, center);
       if (stop.isStation) {
         _station(canvas, center, stop, passed: passed, current: i == position);
       } else {
@@ -167,6 +176,18 @@ class _TrackPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       painter.paint(canvas, Offset(center.dx - painter.width / 2, _y + 17));
+    }
+  }
+
+  /// Two short strokes across the rail, the way maps mark where another line joins.
+  void _interchange(Canvas canvas, Offset center) {
+    final stroke = Paint()
+      ..color = colors.ink
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    for (final dx in [-Track.gap / 2 + 3, -Track.gap / 2 - 3]) {
+      final x = center.dx + dx;
+      canvas.drawLine(Offset(x, center.dy - 8), Offset(x, center.dy + 8), stroke);
     }
   }
 

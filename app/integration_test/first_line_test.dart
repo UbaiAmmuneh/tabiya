@@ -17,7 +17,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('learn the first line, then review it', (tester) async {
-    final database = AppDatabase();
+    final database = AppDatabase(courses: () async => const []);
     await database.delete(database.cards).go();
     await database.delete(database.reviews).go();
     await database.delete(database.learnedChapters).go();

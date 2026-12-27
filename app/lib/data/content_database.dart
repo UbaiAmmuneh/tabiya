@@ -17,6 +17,16 @@ class Puzzle {
   final int rating;
 }
 
+/// An entry in the library of named openings.
+class NamedOpening {
+  const NamedOpening({required this.eco, required this.name, required this.moves});
+
+  /// Its code in the Encyclopaedia of Chess Openings, such as `C50`.
+  final String eco;
+  final String name;
+  final List<String> moves;
+}
+
 /// The read-only database of openings, opening statistics and puzzles.
 class ContentDatabase {
   ContentDatabase(this._db);
@@ -54,6 +64,26 @@ class ContentDatabase {
             positionHash(key),
           ]).firstOrNull?['name']
           as String?;
+
+  /// Openings whose name or code contains [query], or whose moves begin with it. Shortest first.
+  List<NamedOpening> searchOpenings(String query, {int limit = 60}) {
+    String escape(String text) => text.replaceAllMapped(RegExp(r'[%_\\]'), (m) => '\\${m[0]}');
+    final name = escape(searchText(query.trim()));
+    final moves = escape(searchMoves(query.trim()));
+    if (name.isEmpty) return const [];
+    return [
+      for (final row in _db.select(
+        r"SELECT eco, name, moves FROM openings WHERE search LIKE ? ESCAPE '\' "
+        r"OR line LIKE ? ESCAPE '\' ORDER BY length(moves), name LIMIT ?",
+        ['%$name%', moves.isEmpty ? name : '$moves%', limit],
+      ))
+        NamedOpening(
+          eco: row['eco'] as String,
+          name: row['name'] as String,
+          moves: (row['moves'] as String).split(' '),
+        ),
+    ];
+  }
 
   /// What people play in a position, most popular first. Empty for rare positions.
   List<MoveStats> stats(String key) {

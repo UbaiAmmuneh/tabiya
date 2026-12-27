@@ -10,10 +10,13 @@ import 'ui/theme.dart';
 void main() => runApp(const ProviderScope(child: TabiyaApp()));
 
 class TabiyaApp extends StatelessWidget {
-  const TabiyaApp({super.key, @visibleForTesting this.direction});
+  const TabiyaApp({super.key, @visibleForTesting this.direction, @visibleForTesting this.home});
 
   /// Forces a reading direction, to test right-to-left layout before there is a translation.
   final TextDirection? direction;
+
+  /// Opens one screen alone, to test it without the way there.
+  final Widget? home;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -26,7 +29,7 @@ class TabiyaApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
-    home: const HomeShell(),
+    home: home ?? const HomeShell(),
   );
 }
 

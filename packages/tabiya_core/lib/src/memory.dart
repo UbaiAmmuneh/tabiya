@@ -34,6 +34,9 @@ class CardState {
   /// Forgotten so often that repeating the same review is not working.
   bool get needsReteaching => lapses >= 4;
 
+  /// The same state once the move has been taught again, so that lapses are counted afresh.
+  CardState retaught() => CardState._(_card, 0);
+
   Mastery get mastery {
     if (_card.lastReview == null) return Mastery.unseen;
     if (_card.state != fsrs.State.review || stabilityDays < 7) return Mastery.learning;

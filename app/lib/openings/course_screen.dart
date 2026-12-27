@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../quiz/quiz_screen.dart';
+import '../today/session.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
@@ -19,16 +21,56 @@ class CourseScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final line = LineStyle.of(course.id);
     final cards = ref.watch(cardsProvider).value ?? const {};
-    final learned = ref.watch(learnedProvider).value ?? const {};
-    final next = course.chapters.where((c) => !learned.contains(c.id)).firstOrNull;
-    void open(Chapter chapter) => Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final learned = ref.watch(learnedProvider).value?.keys.toSet() ?? const <String>{};
+    final next = nextChapter(course, learned);
+    final strings = context.strings;
+    final settings = ref.watch(settingsProvider).value;
+    final due = planReviews([course], ref.watch(dueCardsProvider));
+    final dueCount = due.fold(0, (n, run) => n + run.asked.length);
+    final known = {
+      for (final c in course.chapters)
+        if (learned.contains(c.id)) c.id,
+    };
+    void learn(Chapter chapter) => Navigator.of(context).push(
+      MaterialPageRoute<bool>(
         builder: (_) => LessonScreen(course: course, chapter: chapter),
       ),
     );
 
+    Future<void> open(Chapter chapter) async {
+      if (!learned.contains(chapter.id)) return learn(chapter);
+      await showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        backgroundColor: context.colors.paper,
+        builder: (sheet) => _LearnedLine(
+          chapter: chapter,
+          onReview: () => openReviews(
+            context,
+            [course],
+            [
+              ReviewRun(chapter, [for (final move in chapter.learnerMoves) move.card]),
+            ],
+          ),
+          onLearn: () => learn(chapter),
+          onQuiz: () => openQuiz(context, ref, QuizMode.practice, {chapter.id}),
+        ),
+      );
+    }
+
+    final interchanges = _interchanges(course);
     return Scaffold(
-      appBar: AppBar(title: Text(course.title)),
+      appBar: AppBar(
+        title: Text(course.title),
+        actions: [
+          if (known.isNotEmpty)
+            TextButton(
+              onPressed: () => openQuiz(context, ref, QuizMode.practice, known),
+              child: Text(strings.quizMe),
+            ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -47,6 +89,19 @@ class CourseScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  if (settings != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                      child: _ChosenSwitch(course: course, settings: settings),
+                    ),
+                  if (dueCount > 0)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                      child: LineButton(
+                        label: strings.reviewMoves(dueCount),
+                        onPressed: () => openReviews(context, [course], due),
+                      ),
+                    ),
                   for (final (i, chapter) in course.chapters.indexed)
                     _Branch(
                       chapter: chapter,
@@ -55,6 +110,7 @@ class CourseScreen extends ConsumerWidget {
                       isFirst: i == 0,
                       isLast: i == course.chapters.length - 1,
                       isLearned: learned.contains(chapter.id),
+                      interchanges: interchanges,
                       onTap: () => open(chapter),
                     ),
                 ],
@@ -68,9 +124,109 @@ class CourseScreen extends ConsumerWidget {
                   label: course.chapters.any((c) => learned.contains(c.id))
                       ? context.strings.learnNextLine
                       : context.strings.learnFirstLine,
-                  onPressed: () => open(next),
+                  onPressed: () => learn(next),
                 ),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Positions that lines of the course reach by different moves, like interchange stations.
+Set<String> _interchanges(Course course) {
+  final routes = <String, Set<String>>{};
+  for (final chapter in course.chapters) {
+    for (final move in chapter.moves) {
+      (routes[move.keyAfter] ??= {}).add(move.keyBefore);
+    }
+  }
+  return {
+    for (final MapEntry(:key, :value) in routes.entries)
+      if (value.length > 1) key,
+  };
+}
+
+/// Plays reviews one after another, until they are done or the learner closes one.
+Future<bool> openReviews(BuildContext context, List<Course> courses, List<ReviewRun> runs) async {
+  final navigator = Navigator.of(context);
+  for (final run in runs) {
+    final course = courses.firstWhere((c) => c.chapters.contains(run.chapter));
+    final finished = await navigator.push(
+      MaterialPageRoute<bool>(
+        builder: (_) => LessonScreen(course: course, chapter: run.chapter, review: run),
+      ),
+    );
+    if (finished != true) return false;
+  }
+  return true;
+}
+
+/// Decides whether Today suggests new lines from this opening.
+class _ChosenSwitch extends ConsumerWidget {
+  const _ChosenSwitch({required this.course, required this.settings});
+
+  final Course course;
+  final AppSettings settings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chosen = settings.chosen.contains(course.id);
+    return MergeSemantics(
+      child: Row(
+        children: [
+          Expanded(child: Text(context.strings.addOpening, style: context.text.bodyLarge)),
+          Switch(
+            value: chosen,
+            onChanged: (on) => ref.read(settingsWriterProvider).choose(course.id, isLearning: on),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What can be done with a line that is already learned.
+class _LearnedLine extends StatelessWidget {
+  const _LearnedLine({
+    required this.chapter,
+    required this.onReview,
+    required this.onLearn,
+    required this.onQuiz,
+  });
+
+  final Chapter chapter;
+  final VoidCallback onReview;
+  final VoidCallback onLearn;
+  final VoidCallback onQuiz;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    Widget action(IconData icon, String label, VoidCallback run) => ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      leading: Icon(icon, color: context.colors.ink),
+      title: Text(label, style: context.text.bodyLarge),
+      onTap: () {
+        Navigator.of(context).pop();
+        run();
+      },
+    );
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(chapter.title, style: context.text.titleLarge),
+            ),
+            action(Icons.replay, strings.fromMemory, onReview),
+            action(Icons.menu_book_outlined, strings.learnAgain, onLearn),
+            action(Icons.help_outline, strings.quizMe, onQuiz),
+            const SizedBox(height: 12),
           ],
         ),
       ),
@@ -87,6 +243,7 @@ class _Branch extends StatelessWidget {
     required this.isFirst,
     required this.isLast,
     required this.isLearned,
+    required this.interchanges,
     required this.onTap,
   });
 
@@ -96,6 +253,7 @@ class _Branch extends StatelessWidget {
   final bool isFirst;
   final bool isLast;
   final bool isLearned;
+  final Set<String> interchanges;
   final VoidCallback onTap;
 
   static const _bottom = 18.0;
@@ -108,6 +266,9 @@ class _Branch extends StatelessWidget {
       Tier.club => strings.tierClub,
       Tier.advanced => strings.tierAdvanced,
     };
+    final label = chapter.kind == ChapterKind.punish
+        ? strings.courseAndLine(tier, strings.punishLine)
+        : tier;
     final from = chapter.startAt > 0 ? chapter.moves[chapter.startAt - 1] : null;
     return Semantics(
       button: true,
@@ -136,21 +297,26 @@ class _Branch extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 20, bottom: 10),
                   child: Text(
-                    from == null ? tier : strings.tierAndBranch(tier, from.numbered),
+                    from == null ? label : strings.tierAndBranch(label, from.numbered),
                     style: context.text.bodyMedium,
                   ),
                 ),
-                Track(
-                  line: line,
-                  padding: 0,
-                  stops: [
-                    for (final move in chapter.moves.skip(chapter.startAt))
-                      Stop(
-                        label: move.san,
-                        isStation: move.mover == chapter.side,
-                        mastery: cards[move.card]?.mastery ?? Mastery.unseen,
-                      ),
-                  ],
+                // Moves run left to right in every language, so the track always meets the trunk.
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Track(
+                    line: line,
+                    padding: 0,
+                    stops: [
+                      for (final move in chapter.moves.skip(chapter.startAt))
+                        Stop(
+                          label: move.san,
+                          isStation: move.mover == chapter.side,
+                          mastery: cards[move.card]?.mastery ?? Mastery.unseen,
+                          isInterchange: interchanges.contains(move.keyAfter),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),

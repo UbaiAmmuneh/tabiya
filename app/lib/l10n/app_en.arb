@@ -3,27 +3,28 @@
   "close": "Close",
   "tabToday": "Today",
   "tabOpenings": "Openings",
-  "movesToReview": "{count, plural, =1{1 move to review} other{{count} moves to review}}",
-  "@movesToReview": {"placeholders": {"count": {"type": "int"}}},
-  "startWithOneLine": "Start with one line",
-  "nothingToReview": "Nothing to review right now",
-  "reviewExplained": "You will replay each line from the first move and find the ones that are due.",
-  "firstDayExplained": "Learn a few moves today. They come back for review just before you would forget them.",
-  "nothingDueExplained": "Moves you have learned will show up here when it is time to see them again.",
-  "reviewNow": "Review now",
-  "learnThisLine": "Learn this line",
-  "courseAndMoves": "{count, plural, =1{{course}, 1 move to play} other{{course}, {count} moves to play}}",
-  "@courseAndMoves": {
-    "description": "Under the suggested next line: which opening it belongs to and how long it is.",
-    "placeholders": {"course": {"type": "String"}, "count": {"type": "int"}}
-  },
   "openingsUnreadable": "The openings could not be read. Reinstall the app to repair them.",
   "whenYouPlayWhite": "When you play White",
   "whenYouPlayBlack": "When you play Black",
   "linesCount": "{count, plural, =1{1 line} other{{count} lines}}",
-  "@linesCount": {"placeholders": {"count": {"type": "int"}}},
+  "@linesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "linesLearned": "{learned} of {total} lines learned",
-  "@linesLearned": {"placeholders": {"learned": {"type": "int"}, "total": {"type": "int"}}},
+  "@linesLearned": {
+    "placeholders": {
+      "learned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "learnFirstLine": "Learn the first line",
   "learnNextLine": "Learn the next line",
   "tierStarter": "Starter line",
@@ -32,49 +33,548 @@
   "tierAndBranch": "{tier}, leaves after {move}",
   "@tierAndBranch": {
     "description": "On the Opening Map: the difficulty of a line and the move after which it differs.",
-    "placeholders": {"tier": {"type": "String"}, "move": {"type": "String"}}
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
   },
   "lineLearned": "Learned",
-  "@lineLearned": {"description": "Read aloud for a line the learner has finished."},
+  "@lineLearned": {
+    "description": "Read aloud for a line the learner has finished."
+  },
   "moveOf": "Move {number} of {total}",
-  "@moveOf": {"placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}},
+  "@moveOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "chessBoard": "Chess board",
   "theIdea": "The idea",
   "start": "Start",
   "whatNextInGame": "What to do next in the game",
   "allFromMemory": "You played every move from memory.",
   "someFromMemory": "You played {clean} of {total} moves without help. The others will come back sooner.",
-  "@someFromMemory": {"placeholders": {"clean": {"type": "int"}, "total": {"type": "int"}}},
+  "@someFromMemory": {
+    "placeholders": {
+      "clean": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "goodButNotThisLine": "{move} is good, but not this line",
-  "@goodButNotThisLine": {"placeholders": {"move": {"type": "String"}}},
+  "@goodButNotThisLine": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "findThisLinesMove": "{reason} Find the move this line plays.",
-  "@findThisLinesMove": {"placeholders": {"reason": {"type": "String"}}},
+  "@findThisLinesMove": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "isAMistake": "{move} is a mistake here",
-  "@isAMistake": {"placeholders": {"move": {"type": "String"}}},
+  "@isAMistake": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "theMoveIs": "The move is {move}",
-  "@theMoveIs": {"placeholders": {"move": {"type": "String"}}},
+  "@theMoveIs": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "notThatMove": "Not that move",
   "tryAgain": "Think about what the last move changed, then try again.",
   "playMove": "Play {move}",
-  "@playMove": {"placeholders": {"move": {"type": "String"}}},
+  "@playMove": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "watchOpeningMoves": "Watch the opening moves",
   "rightMove": "Right: {move}",
-  "@rightMove": {"placeholders": {"move": {"type": "String"}}},
+  "@rightMove": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "whereDoesPieceGo": "Where does the marked piece go?",
   "yourMove": "Your move",
   "whitePlayed": "White played {move}.",
-  "@whitePlayed": {"placeholders": {"move": {"type": "String"}}},
+  "@whitePlayed": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "blackPlayed": "Black played {move}.",
-  "@blackPlayed": {"placeholders": {"move": {"type": "String"}}},
+  "@blackPlayed": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "yourLastMove": "Your last move, {move}: {reason}",
   "@yourLastMove": {
     "description": "Repeats why the learner's previous move was right, while the next one is asked.",
-    "placeholders": {"move": {"type": "String"}, "reason": {"type": "String"}}
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "playFromStart": "Play the line from the start.",
   "showThePiece": "Show the piece",
   "showTheMove": "Show the move",
   "practiseAgain": "Practise again",
   "finish": "Finish",
-  "continueAction": "Continue"
+  "continueAction": "Continue",
+  "settings": "Settings",
+  "startWithOneLine": "Start with one line",
+  "firstDayExplained": "Learn a few moves today. They come back for review just before you would forget them.",
+  "todaysSession": "{minutes, plural, =1{About 1 minute today} other{About {minutes} minutes today}}",
+  "@todaysSession": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionExplained": "You can stop at any point and carry on later.",
+  "doneForToday": "Done for today",
+  "doneExplained": "Your moves will come back when it is time to see them again. You can always learn more under Openings.",
+  "startSession": "Start",
+  "continueSession": "Carry on",
+  "stepReview": "{count, plural, =1{Review 1 move} other{Review {count} moves}}",
+  "@stepReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepReviewDone": "Nothing left to review",
+  "stepNewLine": "Learn a new line",
+  "stepNewLineDone": "New line learned",
+  "stepQuiz": "{count, plural, =1{Answer 1 question} other{Answer {count} questions}}",
+  "@stepQuiz": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepQuizDone": "Quiz finished",
+  "courseAndLine": "{course}: {line}",
+  "@courseAndLine": {
+    "description": "A line and the opening it belongs to.",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "streak": "{days, plural, =0{Practise today to start a streak} =1{1 day of practice} other{{days} days of practice}}",
+  "@streak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakExplained": "Two rest days a week do not break it.",
+  "practise": "Practise",
+  "quickQuiz": "Quick quiz",
+  "quickQuizExplained": "Ten mixed questions on your lines",
+  "speedRun": "Speed run",
+  "speedRunExplained": "One minute, ends at the first miss",
+  "speedRunBest": "One minute, ends at the first miss. Your best: {count}",
+  "@speedRunBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyExam": "Weekly exam",
+  "weeklyExamExplained": "Twenty questions on everything you know",
+  "weeklyExamNext": "{days, plural, =1{Again tomorrow} other{Again in {days} days}}",
+  "@weeklyExamNext": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseOpenings": "Openings I am learning",
+  "chooseOpeningsExplained": "New lines come from these. One as White, one against 1. e4 and one against 1. d4 cover every game.",
+  "learning": "Learning",
+  "@learning": {
+    "description": "Marks an opening that new lines are taken from."
+  },
+  "addOpening": "Learn this opening",
+  "removeOpening": "Stop suggesting this opening",
+  "searchOpenings": "Search all openings",
+  "searchHint": "Name, code or moves",
+  "clearSearch": "Clear",
+  "noOpeningFound": "No opening matches. Try part of a name, a code like C50, or moves like e4 e5.",
+  "openingCount": "All {count} named openings",
+  "@openingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "Back one move",
+  "forward": "Forward one move",
+  "whatPeoplePlay": "What people play here",
+  "noStatistics": "Too few games reach this position to say.",
+  "shareOfGames": "{percent}%",
+  "@shareOfGames": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "taughtIn": "Learn it in {course}",
+  "@taughtIn": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMoves": "{count, plural, =1{Review 1 move} other{Review {count} moves}}",
+  "@reviewMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizMe": "Quiz me",
+  "fromMemory": "Play it from memory",
+  "learnAgain": "Learn it again",
+  "punishLine": "Punish a mistake",
+  "@punishLine": {
+    "description": "Marks a line that exploits a common mistake."
+  },
+  "threatens": "{side, select, white{White} other{Black}} threatens {move}. {text}",
+  "@threatens": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "allows": "{move} allows {reply}.",
+  "@allows": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "allowsMate": "{count, plural, =1{{move} allows {reply}, which is checkmate.} other{{move} allows {reply} and mate in {count}.}}",
+  "@allowsMate": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodFindOther": "That is a good move too. Find the one this line plays.",
+  "lookAgain": "Let us look at {move} again",
+  "@lookAgain": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "questionOf": "Question {number} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "askFindMove": "What do you play?",
+  "askCompleteLine": "Play the rest of the line",
+  "askBlindfold": "Follow the moves in your head, then play yours",
+  "askPunish": "{side, select, white{White} other{Black}} has made a mistake. Punish it",
+  "@askPunish": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "askThreat": "What does {side, select, white{White} other{Black}} threaten?",
+  "@askThreat": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "askThreatHow": "Play the move {side, select, white{White} other{Black}} would make next.",
+  "@askThreatHow": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "askWhy": "Why {move}?",
+  "@askWhy": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "askName": "Which opening is this?",
+  "askPlan": "What is your plan here?",
+  "askStructure": "Which line ends with these pawns?",
+  "askHome": "{piece, select, knight{Your knight is missing} bishop{Your bishop is missing} rook{Your rook is missing} other{Your queen is missing}}. Where does it belong?",
+  "@askHome": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "askHomeHow": "It started on {square}. Tap its square in {line}.",
+  "@askHomeHow": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "askVerdict": "Is {move} good here?",
+  "@askVerdict": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "askOrder": "You want to play both moves. Which comes first?",
+  "goodMove": "Good move",
+  "mistake": "Mistake",
+  "correct": "Right",
+  "incorrect": "Not quite",
+  "theAnswerIs": "The answer is {answer}.",
+  "@theAnswerIs": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "isThreatened": "The threat is {move}. {text}",
+  "@isThreatened": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "goodMoveIndeed": "{move} is good. {reason}",
+  "@goodMoveIndeed": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "badMoveIndeed": "{move} is a mistake here. {reason}",
+  "@badMoveIndeed": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "comesFirst": "{move} comes first. {reason}",
+  "@comesFirst": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "goesTo": "It goes to {square}. {reason}",
+  "@goesTo": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "alsoGood": "{move} is good too, but your line plays something else.",
+  "@alsoGood": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "next": "Next",
+  "seeResult": "See the result",
+  "quizResult": "{correct} of {total} right",
+  "@quizResult": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allRight": "Every answer right.",
+  "worthAnotherLook": "Worth another look",
+  "missesInLine": "{count, plural, =1{1 miss} other{{count} misses}}",
+  "@missesInLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "byKind": "By kind of question",
+  "scoreOf": "{correct} of {total}",
+  "@scoreOf": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "speedResult": "{count, plural, =0{No moves this time} =1{1 move found} other{{count} moves found}}",
+  "@speedResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speedBest": "Your best run so far is {count}.",
+  "@speedBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speedNewBest": "That is your best run yet.",
+  "secondsLeft": "{seconds} s",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "kindName": "{kind, select, findMove{Find the move} completeLine{Complete the line} why{Why this move} nameOpening{Name the opening} plan{Find the plan} punish{Punish the mistake} threat{See the threat} structure{Know the pawns} pieceHome{Place the piece} goodOrBad{Good or bad} moveOrder{Move order} other{Blindfold}}",
+  "@kindName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "recallTitle": "How well you want to remember",
+  "recallExplained": "A higher target means more reviews and fewer forgotten moves.",
+  "recallOption": "{percent}%",
+  "@recallOption": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recallLow": "Fewer reviews",
+  "recallNormal": "Recommended",
+  "recallHigh": "More reviews",
+  "licences": "Licences and credits"
 }
