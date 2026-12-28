@@ -29,6 +29,21 @@ void main() {
     await settle(tester);
   }
 
+  testWidgets('the licences are listed, in the English of the app', (tester) async {
+    final app = TestApp(courses: const []);
+    await app.pump(tester);
+    await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    await openTopic(tester, 'About Tabiya');
+    await openTopic(tester, 'Licences and credits');
+    expect(find.widgetWithText(AppBar, 'Licences'), findsOneWidget);
+    expect(find.text('0.1.0'), findsOneWidget);
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.text('About Tabiya'), findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('a new look shows at once and stays', (tester) async {
     final app = TestApp();
     await app.pump(tester);

@@ -41,10 +41,20 @@ class AboutPage extends StatelessWidget {
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
           title: Text(strings.licences, style: context.text.bodyLarge),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => showLicensePage(
-            context: context,
-            applicationName: 'Tabiya',
-            applicationVersion: appVersion,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) {
+                const page = LicensePage(applicationName: 'Tabiya', applicationVersion: appVersion);
+                // Its own words are American, unless it is told otherwise.
+                return Localizations.localeOf(context).languageCode == 'en'
+                    ? Localizations.override(
+                        context: context,
+                        locale: const Locale('en', 'GB'),
+                        child: page,
+                      )
+                    : page;
+              },
+            ),
           ),
         ),
       ],
