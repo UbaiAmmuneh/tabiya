@@ -43,11 +43,11 @@ time.
   Only mixed and theme puzzles count. A puzzle is never shown again within 60 days, except in "again".
 
 ## First run and placement
-- Four short pages, each of which can be skipped: how much chess you know, what you want, how many
-  minutes a day, and three openings suggested to match. Then the optional test.
+- Five short pages, each of which can be skipped: how much chess you know, what you want, how many
+  minutes a day, three openings suggested to match, and the optional test. Settings offers it all again.
 - The test: 12 puzzles, beginning at a guess from the first page, with steps that shrink. It sets the
   puzzle rating, the first bot level, and which lessons are offered first. Lessons are never locked.
-- Someone new to chess gets no puzzles before the rules. For them the test is not offered.
+- Someone new to chess gets no puzzles before the rules. They are asked only for their experience and minutes.
 
 ## Today
 The session follows the goal and the minutes: reviews first, then the next lesson or opening line, then

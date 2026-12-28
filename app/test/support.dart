@@ -19,6 +19,7 @@ import 'package:tabiya/engine/engine_hub.dart';
 import 'package:tabiya/engine/move_judge.dart';
 import 'package:tabiya/main.dart';
 import 'package:tabiya/quiz/quiz_screen.dart';
+import 'package:tabiya/today/session.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 /// Loads the real font, so that text takes the space it takes on a phone.
@@ -302,7 +303,8 @@ Future<void> emptyDatabase(AppDatabase database) async {
 }
 
 class TestApp {
-  TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub})
+  /// The learner has opened the app before and wants openings only, unless [isNew].
+  TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub, this.isNew = false})
     : now = start ?? DateTime(2027, 1, 4, 9),
       courses = courses ?? [italian],
       hub = hub ?? FakeHub() {
@@ -315,6 +317,8 @@ class TestApp {
   final List<Course> courses;
   final MoveJudge? judge;
   final FakeHub hub;
+  final bool isNew;
+  bool _isReady = false;
 
   /// The phone, which a test can heat up.
   final device = StreamController<DeviceState>(sync: true);
@@ -331,11 +335,21 @@ class TestApp {
       ..physicalSize = size * 3
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
+    if (!isNew && !_isReady) {
+      _isReady = true;
+      final write = SettingsWriter(database);
+      await live(tester, () async {
+        await write.goal(Goal.openings);
+        await write.minutes(5);
+        await write.welcomed();
+      });
+    }
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           databaseProvider.overrideWithValue(database),
           clockProvider.overrideWithValue(() => now),
+          randomProvider.overrideWith((ref) => Random(3)),
           coursesProvider.overrideWith((ref) => courses),
           lessonsProvider.overrideWith((ref) => allLessons),
           contentProvider.overrideWith((ref) => content),

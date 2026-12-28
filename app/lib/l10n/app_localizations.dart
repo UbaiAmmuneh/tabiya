@@ -2293,6 +2293,258 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Themes: {themes}.'**
   String puzzleThemesWere(String themes);
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @welcomeExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.'**
+  String get welcomeExplained;
+
+  /// No description provided for @howMuchChess.
+  ///
+  /// In en, this message translates to:
+  /// **'How much chess do you know?'**
+  String get howMuchChess;
+
+  /// No description provided for @experienceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'I am new to chess'**
+  String get experienceNone;
+
+  /// No description provided for @experienceNoneAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with how the pieces move.'**
+  String get experienceNoneAbout;
+
+  /// No description provided for @experienceRules.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the rules'**
+  String get experienceRules;
+
+  /// No description provided for @experienceRulesAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'I play now and then.'**
+  String get experienceRulesAbout;
+
+  /// No description provided for @experienceClub.
+  ///
+  /// In en, this message translates to:
+  /// **'I play often'**
+  String get experienceClub;
+
+  /// No description provided for @experienceClubAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'I know some openings and common tactics.'**
+  String get experienceClubAbout;
+
+  /// No description provided for @experienceAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'I play tournaments'**
+  String get experienceAdvanced;
+
+  /// No description provided for @experienceAdvancedAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'I am looking for depth.'**
+  String get experienceAdvancedAbout;
+
+  /// No description provided for @whatDoYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want most?'**
+  String get whatDoYouWant;
+
+  /// No description provided for @goalAll.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything'**
+  String get goalAll;
+
+  /// No description provided for @goalAllAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Openings, lessons and puzzles in turn.'**
+  String get goalAllAbout;
+
+  /// No description provided for @goalOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn openings'**
+  String get goalOpenings;
+
+  /// No description provided for @goalOpeningsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'A new line on most days.'**
+  String get goalOpeningsAbout;
+
+  /// No description provided for @goalSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Play better'**
+  String get goalSkills;
+
+  /// No description provided for @goalSkillsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Tactics, plans and endings before openings.'**
+  String get goalSkillsAbout;
+
+  /// No description provided for @howLongEachDay.
+  ///
+  /// In en, this message translates to:
+  /// **'How long do you want to practise each day?'**
+  String get howLongEachDay;
+
+  /// No description provided for @howLongEachDayAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'A little every day beats a lot once a week. You can change this at any time.'**
+  String get howLongEachDayAbout;
+
+  /// No description provided for @minutesADay.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String minutesADay(int minutes);
+
+  /// No description provided for @threeOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Three openings for every game'**
+  String get threeOpenings;
+
+  /// No description provided for @threeOpeningsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'These suit you to begin with. Change any of them, now or later.'**
+  String get threeOpeningsAbout;
+
+  /// No description provided for @asWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'As White'**
+  String get asWhite;
+
+  /// No description provided for @againstE4.
+  ///
+  /// In en, this message translates to:
+  /// **'As Black against 1. e4'**
+  String get againstE4;
+
+  /// No description provided for @againstD4.
+  ///
+  /// In en, this message translates to:
+  /// **'As Black against 1. d4'**
+  String get againstD4;
+
+  /// No description provided for @learnThese.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn these'**
+  String get learnThese;
+
+  /// No description provided for @findYourLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your level'**
+  String get findYourLevel;
+
+  /// No description provided for @findYourLevelAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve puzzles that get harder or easier with every answer. They decide which lessons, puzzles and opponents you start with. It takes about five minutes.'**
+  String get findYourLevelAbout;
+
+  /// No description provided for @findYourLevelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve puzzles, about five minutes'**
+  String get findYourLevelShort;
+
+  /// No description provided for @solveTwelve.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve {count} puzzles'**
+  String solveTwelve(int count);
+
+  /// No description provided for @withoutTheTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without the test'**
+  String get withoutTheTest;
+
+  /// No description provided for @iDoNotKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get iDoNotKnow;
+
+  /// No description provided for @testGoesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On to the next one.'**
+  String get testGoesOn;
+
+  /// No description provided for @levelFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating is about {rating}'**
+  String levelFound(int rating);
+
+  /// No description provided for @levelFoundAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lessons and puzzles start there. Against the computer, level {level} should suit you.'**
+  String levelFoundAbout(int level);
+
+  /// No description provided for @startWithOneLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one lesson'**
+  String get startWithOneLesson;
+
+  /// No description provided for @firstLessonExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes a few minutes, and you move the pieces yourself.'**
+  String get firstLessonExplained;
+
+  /// No description provided for @stepLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a lesson'**
+  String get stepLesson;
+
+  /// No description provided for @stepLessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson finished'**
+  String get stepLessonDone;
+
+  /// No description provided for @stepPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Solve 1 puzzle} other{Solve {count} puzzles}}'**
+  String stepPuzzles(int count);
+
+  /// No description provided for @stepPuzzlesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles solved'**
+  String get stepPuzzlesDone;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

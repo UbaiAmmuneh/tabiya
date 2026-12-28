@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tabiya_core/tabiya_core.dart';
 
 import 'data/providers.dart';
+import 'first_run/level_test.dart';
+import 'today/session.dart';
+import 'ui/choices.dart';
 import 'ui/line_badge.dart';
 import 'ui/theme.dart';
 
@@ -33,6 +37,42 @@ class SettingsScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Choices<Goal>(
+                    title: strings.whatDoYouWant,
+                    options: {
+                      Goal.all: strings.goalAll,
+                      Goal.openings: strings.goalOpenings,
+                      Goal.skills: strings.goalSkills,
+                    },
+                    value: settings.goal,
+                    onChanged: write.goal,
+                  ),
+                  Choices<int>(
+                    title: strings.howLongEachDay,
+                    options: {for (final n in DayPlan.choices) n: strings.minutesADay(n)},
+                    value: settings.minutes,
+                    onChanged: write.minutes,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+              title: Text(strings.findYourLevel, style: context.text.bodyLarge),
+              subtitle: Text(strings.findYourLevelShort, style: context.text.bodyMedium),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () async {
+                final now = ref.read(clockProvider);
+                final test = await openLevelTest(context, settings.experience ?? Experience.rules);
+                if (test != null) await write.placed(test, now());
+              },
+            ),
             heading(strings.chooseOpenings, strings.chooseOpeningsExplained),
             for (final course in courses)
               SwitchListTile(

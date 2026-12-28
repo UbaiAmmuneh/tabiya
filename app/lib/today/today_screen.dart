@@ -4,6 +4,10 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
+import '../learn/learn_screen.dart';
+import '../learn/learning_store.dart';
+import '../learn/puzzle_screen.dart';
 import '../openings/course_screen.dart';
 import '../openings/lesson_screen.dart';
 import '../play/mistakes_screen.dart';
@@ -16,7 +20,7 @@ import '../ui/track.dart';
 import 'session.dart';
 import 'week_track.dart';
 
-/// One button for today's work: reviews, a new line and a short quiz.
+/// One button for today's work: reviews, something new, a short quiz and a few puzzles.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -27,6 +31,7 @@ class TodayScreen extends ConsumerWidget {
     final strings = context.strings;
     final learned = ref.watch(learnedProvider).value ?? const {};
     final days = ref.watch(practiceDaysProvider).value ?? const [];
+    final isFirstDay = days.isEmpty && !session.isDone;
     final hasMistakes = ref.watch(mistakesProvider).value?.isNotEmpty ?? false;
     Widget inset(Widget child) =>
         Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
@@ -58,8 +63,10 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             inset(
               Text(
-                learned.isEmpty
-                    ? strings.startWithOneLine
+                isFirstDay
+                    ? (session.news?.lesson == null
+                          ? strings.startWithOneLine
+                          : strings.startWithOneLesson)
                     : session.isDone
                     ? strings.doneForToday
                     : strings.todaysSession(session.minutes),
@@ -69,8 +76,10 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: 4),
             inset(
               Text(
-                learned.isEmpty
-                    ? strings.firstDayExplained
+                isFirstDay
+                    ? (session.news?.lesson == null
+                          ? strings.firstDayExplained
+                          : strings.firstLessonExplained)
                     : session.isDone
                     ? strings.doneExplained
                     : strings.sessionExplained,
@@ -78,35 +87,12 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 14),
-            if (learned.isNotEmpty) ...[
-              inset(
-                _Step(
-                  isDone: !session.hasReview,
-                  text: session.hasReview
-                      ? strings.stepReview(session.dueMoves)
-                      : strings.stepReviewDone,
-                ),
-              ),
-              if (session.newLine != null || session.learnedToday)
-                inset(
-                  _Step(
-                    isDone: session.learnedToday,
-                    text: session.learnedToday ? strings.stepNewLineDone : strings.stepNewLine,
-                  ),
-                ),
-              if (session.quizQuestions > 0)
-                inset(
-                  _Step(
-                    isDone: session.quizzedToday,
-                    text: session.quizzedToday
-                        ? strings.stepQuizDone
-                        : strings.stepQuiz(session.quizQuestions),
-                  ),
-                ),
-            ],
-            if (session.hasNewLine) ...[
+            if (session.parts.length > 1)
+              for (final part in session.parts)
+                inset(_Step(isDone: part.isDone, text: _describe(strings, part))),
+            if (session.news case final news?) ...[
               const SizedBox(height: 14),
-              _NewLine(line: session.newLine!),
+              if (news.line case final line?) _NewLine(line: line) else _NewLesson(news.lesson!),
             ],
             if (!session.isDone) ...[
               const SizedBox(height: 18),
@@ -130,23 +116,40 @@ class TodayScreen extends ConsumerWidget {
     );
   }
 
+  static String _describe(Strings strings, SessionPart part) => switch (part.kind) {
+    SessionKind.review => part.isDone ? strings.stepReviewDone : strings.stepReview(part.count),
+    SessionKind.line => part.isDone ? strings.stepNewLineDone : strings.stepNewLine,
+    SessionKind.lesson => part.isDone ? strings.stepLessonDone : strings.stepLesson,
+    SessionKind.quiz => part.isDone ? strings.stepQuizDone : strings.stepQuiz(part.count),
+    SessionKind.puzzles => part.isDone ? strings.stepPuzzlesDone : strings.stepPuzzles(part.count),
+  };
+
   /// Works through what is left of today, and stops wherever the learner does.
   static Future<void> _run(BuildContext context, WidgetRef ref, Session session) async {
-    final navigator = Navigator.of(context);
-    if (session.hasReview) {
-      final courses = ref.read(coursesProvider).value!;
-      if (!await openReviews(context, courses, ref.read(dueRunsProvider))) return;
+    for (final part in session.left.toList()) {
+      if (!context.mounted || !await _open(context, ref, part)) return;
     }
-    if (session.newLine case (final course, final chapter) when session.hasNewLine) {
-      final finished = await navigator.push(
-        MaterialPageRoute<bool>(
-          builder: (_) => LessonScreen(course: course, chapter: chapter),
-        ),
-      );
-      if (finished != true) return;
-    }
-    if (session.hasQuiz && context.mounted) {
-      await openQuiz(context, ref, QuizMode.daily, ref.read(learnedProvider).value!.keys.toSet());
+  }
+
+  static Future<bool> _open(BuildContext context, WidgetRef ref, SessionPart part) async {
+    switch (part) {
+      case SessionPart(kind: SessionKind.review):
+        final courses = ref.read(coursesProvider).value!;
+        return openReviews(context, courses, ref.read(dueRunsProvider));
+      case SessionPart(line: (final course, final chapter)):
+        final finished = await Navigator.of(context).push(
+          MaterialPageRoute<bool>(
+            builder: (_) => LessonScreen(course: course, chapter: chapter),
+          ),
+        );
+        return finished ?? false;
+      case SessionPart(lesson: (final group, final lesson)):
+        return openLesson(context, group, lesson, isPartOfDay: true);
+      case SessionPart(kind: SessionKind.quiz):
+        final learned = ref.read(learnedProvider).value!.keys.toSet();
+        return openQuiz(context, ref, QuizMode.daily, learned);
+      default:
+        return openPuzzles(context, PuzzleMode.mixed, length: part.count, startsWithDue: true);
     }
   }
 }
@@ -226,6 +229,37 @@ class _NewLine extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The lesson that is up next.
+class _NewLesson extends StatelessWidget {
+  const _NewLesson(this.next);
+
+  final (LessonGroup, Lesson) next;
+
+  @override
+  Widget build(BuildContext context) {
+    final (group, lesson) = next;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LineBadge(LineStyle.of(group.id)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(lesson.title, style: context.text.titleMedium),
+                Text(lesson.goal, style: context.text.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -28,22 +28,41 @@ Future<bool> openPuzzles(
   String? theme,
   String? title,
   int? length,
+  bool startsWithDue = false,
 }) async =>
     await Navigator.of(context).push(
       MaterialPageRoute<bool>(
-        builder: (_) => PuzzleScreen(mode: mode, theme: theme, title: title, length: length),
+        builder: (_) => PuzzleScreen(
+          mode: mode,
+          theme: theme,
+          title: title,
+          length: length,
+          startsWithDue: startsWithDue,
+        ),
       ),
     ) ??
     false;
 
 /// Solving puzzles, in any mode.
 class PuzzleScreen extends ConsumerStatefulWidget {
-  const PuzzleScreen({super.key, required this.mode, this.theme, this.title, this.length});
+  const PuzzleScreen({
+    super.key,
+    required this.mode,
+    this.theme,
+    this.title,
+    this.length,
+    this.startsWithDue = false,
+    this.placement,
+  });
 
   final PuzzleMode mode;
   final String? theme;
   final String? title;
   final int? length;
+  final bool startsWithDue;
+
+  /// Finds the learner's level, in a test of it.
+  final Placement? placement;
 
   @override
   ConsumerState<PuzzleScreen> createState() => _PuzzleScreenState();
@@ -72,13 +91,15 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
       final run = PuzzleRun(
         mode: widget.mode,
         theme: widget.theme,
-        length: widget.length,
+        length: widget.placement == null ? widget.length : Placement.length,
+        startsWithDue: widget.startsWithDue,
+        placement: widget.placement,
         content: content,
         database: ref.read(databaseProvider),
         scheduler: ref.read(puzzleSchedulerProvider),
         clock: ref.read(clockProvider),
         onOver: (run) {
-          if (run.isRace) {
+          if (run.mode case PuzzleMode.storm || PuzzleMode.streak) {
             unawaited(ref.read(settingsWriterProvider).best(widget.mode, run.solved));
           }
         },
@@ -120,6 +141,7 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
           PuzzleMode.storm => strings.puzzleStorm,
           PuzzleMode.streak => strings.puzzleStreak,
           PuzzleMode.again => strings.puzzlesAgain,
+          PuzzleMode.placement => strings.findYourLevel,
           _ => strings.puzzles,
         };
     return Scaffold(
@@ -158,6 +180,12 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
   Widget _actions(PuzzleRun run) {
     final strings = context.strings;
     final puzzle = run.current!;
+    if (run.mode == PuzzleMode.placement) {
+      return QuietButton(
+        label: strings.iDoNotKnow,
+        onPressed: puzzle.isAsking && !run.hasMissed ? run.giveUp : null,
+      );
+    }
     if (run.isRace) return const SizedBox(height: 52);
     if (puzzle.isSolved) {
       return LineButton(
@@ -183,7 +211,7 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
   Widget _overActions(PuzzleRun run) {
     final strings = context.strings;
     final finish = Navigator.of(context).pop<bool>;
-    if (!run.isRace) {
+    if (!run.isRace || run.mode == PuzzleMode.placement) {
       return LineButton(line: _line, label: strings.finish, onPressed: () => finish(true));
     }
     return Row(
@@ -344,7 +372,7 @@ class _PuzzleWords extends StatelessWidget {
         title: puzzle.isClean ? strings.correct : strings.puzzleSolvedLate,
         body: _about(strings),
         more: switch (change) {
-          null => run.mode == PuzzleMode.again || puzzle.isClean ? null : strings.puzzleComesBack,
+          null => puzzle.isClean || run.isRepeat ? null : strings.puzzleComesBack,
           > 0 => strings.puzzleRatingUp(run.rating.value.round(), change),
           < 0 =>
             '${strings.puzzleRatingDown(run.rating.value.round(), -change)} '
@@ -358,7 +386,11 @@ class _PuzzleWords extends StatelessWidget {
         icon: Icons.close,
         color: colors.wrong,
         title: strings.notThatMove,
-        body: run.isRace ? strings.puzzleStormMiss : strings.notTheBestMove(wrong),
+        body: switch (run.mode) {
+          PuzzleMode.storm => strings.puzzleStormMiss,
+          PuzzleMode.placement => strings.testGoesOn,
+          _ => strings.notTheBestMove(wrong),
+        },
         more: run.isRace ? null : toMove,
       );
     }
@@ -367,8 +399,8 @@ class _PuzzleWords extends StatelessWidget {
       body: switch (run.mode) {
         PuzzleMode.storm => strings.puzzleStormSoFar(run.solved),
         PuzzleMode.streak => strings.puzzleStreakSoFar(run.solved),
-        PuzzleMode.again => strings.puzzleSeenBefore,
-        _ => '',
+        PuzzleMode.placement => strings.puzzleOf(run.results.length + 1, Placement.length),
+        _ => run.isRepeat ? strings.puzzleSeenBefore : '',
       },
     );
   }
@@ -384,6 +416,15 @@ class _RunWords extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.strings;
     final settings = ref.watch(settingsProvider).value;
+    if (run.placement case final test?) {
+      return Passage(
+        icon: Icons.check,
+        color: context.colors.right,
+        title: strings.levelFound(test.rating.round()),
+        body: strings.levelFoundAbout(botLevelFor(test.rating)),
+        more: strings.puzzlesSolved(run.solved, run.results.length),
+      );
+    }
     if (run.isRace) {
       final best = max(settings?.best(run.mode) ?? 0, run.solved);
       final missed = run.results.length - run.solved;

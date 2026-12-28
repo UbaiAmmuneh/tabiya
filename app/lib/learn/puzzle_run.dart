@@ -19,6 +19,8 @@ class PuzzleRun extends ChangeNotifier {
     required this._scheduler,
     this.theme,
     this.length,
+    this.startsWithDue = false,
+    this.placement,
     this.clock = DateTime.now,
     this.onOver,
     Duration? pause,
@@ -31,6 +33,12 @@ class PuzzleRun extends ChangeNotifier {
 
   /// How many puzzles there are to solve. Null when it goes on until the learner stops.
   final int? length;
+
+  /// Whether puzzles that went wrong before and are due again come first.
+  final bool startsWithDue;
+
+  /// Finds the learner's level, in a test of it.
+  final Placement? placement;
   final DateTime Function() clock;
   final void Function(PuzzleRun run)? onOver;
   final ContentDatabase _content;
@@ -48,6 +56,9 @@ class PuzzleRun extends ChangeNotifier {
   Set<String> _seen = {};
   Timer? _timer;
   bool _isSaved = false;
+
+  /// Whether the current puzzle is one that went wrong before.
+  bool isRepeat = false;
   bool _disposed = false;
 
   PuzzleController? current;
@@ -71,7 +82,8 @@ class PuzzleRun extends ChangeNotifier {
 
   /// Whether the learner is against the clock or the first miss. Then there are no hints, and the
   /// next puzzle comes by itself.
-  bool get isRace => mode == PuzzleMode.storm || mode == PuzzleMode.streak;
+  bool get isRace =>
+      mode == PuzzleMode.storm || mode == PuzzleMode.streak || mode == PuzzleMode.placement;
 
   /// Whether the current puzzle has already gone wrong.
   bool get hasMissed => !(current?.isClean ?? true);
@@ -86,7 +98,7 @@ class PuzzleRun extends ChangeNotifier {
   Future<void> start() async {
     rating = before = await _database.puzzleRating();
     _seen = await _database.puzzlesSince(clock().subtract(_rest));
-    if (mode == PuzzleMode.again) {
+    if (mode == PuzzleMode.again || startsWithDue) {
       final due = await _database.puzzlesDue(clock());
       final byCode = {for (final p in _content.puzzlesByCode(due)) p.code: p};
       _again.addAll([for (final code in due) ?byCode[code]]);
@@ -97,8 +109,12 @@ class PuzzleRun extends ChangeNotifier {
   }
 
   Puzzle? _choose() {
-    if (mode == PuzzleMode.again) return _again.isEmpty ? null : _again.removeFirst();
-    final wanted = isRace
+    isRepeat = _again.isNotEmpty;
+    if (isRepeat) return _again.removeFirst();
+    if (mode == PuzzleMode.again) return null;
+    final wanted = placement != null
+        ? placement!.nextPuzzle
+        : isRace
         ? runDifficulty(rating: rating.value, solved: solved)
         : rating.value.round();
     Puzzle? find(Set<String> seen) =>
@@ -127,6 +143,7 @@ class PuzzleRun extends ChangeNotifier {
     if (!_isSaved && (puzzle.isSolved || !puzzle.isClean)) {
       _isSaved = true;
       results.add(puzzle.isClean);
+      placement?.answer(puzzle: puzzle.puzzle.rating, wasRight: puzzle.isClean);
       unawaited(_save(puzzle, isRight: puzzle.isClean));
       if (isRace) _race(isRight: puzzle.isClean);
     }
@@ -145,10 +162,11 @@ class PuzzleRun extends ChangeNotifier {
 
   Future<void> _save(PuzzleController puzzle, {required bool isRight}) async {
     final was = rating.value;
+    final as = isRepeat ? PuzzleMode.again : mode;
     final after = await _database.savePuzzle(
       puzzle.puzzle.code,
       isCorrect: isRight,
-      mode: mode,
+      mode: as,
       now: clock(),
       difficulty: puzzle.puzzle.rating,
       answer: puzzle.answer,
@@ -156,8 +174,19 @@ class PuzzleRun extends ChangeNotifier {
     );
     if (_disposed) return;
     rating = after;
-    if (mode.isRated) change = after.value - was;
+    if (as.isRated) change = after.value - was;
     notifyListeners();
+  }
+
+  /// Counts the current puzzle as missed and goes on, for someone who has no idea.
+  void giveUp() {
+    final puzzle = current;
+    if (puzzle == null || !puzzle.isAsking || _isSaved || isOver) return;
+    _isSaved = true;
+    results.add(false);
+    placement?.answer(puzzle: puzzle.puzzle.rating, wasRight: false);
+    unawaited(_save(puzzle, isRight: false));
+    next();
   }
 
   /// Stops the clock while the app is away.

@@ -28,6 +28,7 @@ class StepScreen extends ConsumerStatefulWidget {
     required this.lesson,
     this.firstStep = 0,
     this.isAlone = false,
+    this.isPartOfDay = false,
   });
 
   final LessonGroup group;
@@ -38,6 +39,9 @@ class StepScreen extends ConsumerStatefulWidget {
 
   /// Whether only that step is worked on, for practising an ending.
   final bool isAlone;
+
+  /// Whether today's work goes on afterwards, instead of the next lesson.
+  final bool isPartOfDay;
 
   @override
   ConsumerState<StepScreen> createState() => _StepScreenState();
@@ -61,6 +65,7 @@ class _StepScreenState extends ConsumerState<StepScreen> {
       hub: ref.read(engineHubProvider),
       judge: ref.read(moveJudgeProvider),
       clock: ref.read(clockProvider),
+      random: ref.read(randomProvider),
       puzzles: (step) async => _pick(await ref.read(contentProvider.future), step),
       onEnding: (play) => unawaited(
         ref
@@ -202,7 +207,7 @@ class _StepScreenState extends ConsumerState<StepScreen> {
       body: _mistakes == 0
           ? strings.lessonFinishedClean
           : strings.lessonFinishedMistakes(_mistakes),
-      more: next == null ? null : strings.nextLessonIs(next.$2.title),
+      more: next == null || widget.isPartOfDay ? null : strings.nextLessonIs(next.$2.title),
     );
   }
 
@@ -226,6 +231,13 @@ class _StepScreenState extends ConsumerState<StepScreen> {
 
   Widget _finishedActions(Strings strings, LineStyle line) {
     final navigator = Navigator.of(context);
+    if (widget.isPartOfDay) {
+      return LineButton(
+        line: line,
+        label: strings.continueAction,
+        onPressed: () => navigator.pop(true),
+      );
+    }
     final next = _following;
     return Row(
       children: [

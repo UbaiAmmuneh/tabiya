@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../today/session.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
@@ -36,7 +37,13 @@ class LearnScreen extends ConsumerWidget {
                 children: [
                   inset(Text(strings.tabLearn, style: context.text.headlineMedium)),
                   const SizedBox(height: 20),
-                  inset(_GoOn(groups: groups, done: results.keys.toSet())),
+                  inset(
+                    _GoOn(
+                      groups: groups,
+                      done: results.keys.toSet(),
+                      from: ref.watch(settingsProvider).value?.startGroup,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   for (final group in groups) _GroupRow(group: group, done: results.keys.toSet()),
                   const SizedBox(height: 20),
@@ -51,18 +58,11 @@ class LearnScreen extends ConsumerWidget {
   }
 }
 
-/// The first lesson that is not finished yet.
-(LessonGroup, Lesson)? nextLesson(List<LessonGroup> groups, Set<String> done) {
-  for (final group in groups) {
-    for (final lesson in group.lessons) {
-      if (!done.contains(lesson.id)) return (group, lesson);
-    }
-  }
-  return null;
-}
-
 class _GoOn extends StatelessWidget {
-  const _GoOn({required this.groups, required this.done});
+  const _GoOn({required this.groups, required this.done, this.from});
+
+  /// The group of lessons that suits the learner.
+  final String? from;
 
   final List<LessonGroup> groups;
   final Set<String> done;
@@ -70,7 +70,7 @@ class _GoOn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final next = nextLesson(groups, done);
+    final next = nextLessons(groups, done, from: from).firstOrNull;
     if (next == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,12 +144,20 @@ class _Practice extends ConsumerWidget {
   }
 }
 
-Future<void> openLesson(BuildContext context, LessonGroup group, Lesson lesson) =>
-    Navigator.of(context).push(
+/// Opens a lesson. Completes with true once it is finished. With [isPartOfDay] today's work goes on
+/// afterwards, instead of the next lesson.
+Future<bool> openLesson(
+  BuildContext context,
+  LessonGroup group,
+  Lesson lesson, {
+  bool isPartOfDay = false,
+}) async =>
+    await Navigator.of(context).push(
       MaterialPageRoute<bool>(
-        builder: (_) => StepScreen(group: group, lesson: lesson),
+        builder: (_) => StepScreen(group: group, lesson: lesson, isPartOfDay: isPartOfDay),
       ),
-    );
+    ) ??
+    false;
 
 class _GroupRow extends StatelessWidget {
   const _GroupRow({required this.group, required this.done});

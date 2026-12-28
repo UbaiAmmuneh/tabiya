@@ -385,6 +385,7 @@ class AppDatabase extends _$AppDatabase {
   Stream<List<DateTime>> watchPracticeDays() => customSelect(
     "SELECT MAX(at) AS last FROM (SELECT at FROM reviews UNION ALL SELECT at FROM quiz_sessions "
     "UNION ALL SELECT at FROM lesson_results UNION ALL SELECT at FROM puzzle_attempts "
+    "WHERE mode <> 'placement' "
     "UNION ALL SELECT at FROM endgame_results) GROUP BY date(at, 'unixepoch', 'localtime')",
     readsFrom: {reviews, quizSessions, lessonResults, puzzleAttempts, endgameResults},
   ).watch().map((rows) => [for (final row in rows) row.read<DateTime>('last')]);

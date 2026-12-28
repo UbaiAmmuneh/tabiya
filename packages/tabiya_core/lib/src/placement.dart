@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'bots.dart';
 import 'puzzle.dart';
 
 /// What the learner says about themselves in the first run.
@@ -62,6 +63,14 @@ class Placement {
 
 /// About how strong a bot suits someone with this puzzle rating, on the scale of the bots.
 double botRatingFor(double puzzleRating) => max(400, puzzleRating - 400);
+
+/// The level that comes closest to it.
+int botLevelFor(double puzzleRating) {
+  final wanted = botRatingFor(puzzleRating);
+  return botLevels
+      .reduce((a, b) => (a.rating - wanted).abs() <= (b.rating - wanted).abs() ? a : b)
+      .number;
+}
 
 /// The group of lessons to offer first.
 String firstGroupFor(Experience experience, double puzzleRating) {

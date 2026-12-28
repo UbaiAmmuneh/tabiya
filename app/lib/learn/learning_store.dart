@@ -5,6 +5,9 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 
+/// The setting that holds what the learner said about their chess.
+const experienceSetting = 'experience';
+
 /// How a puzzle came up.
 enum PuzzleMode {
   /// At the learner's own rating.
@@ -146,13 +149,33 @@ extension LearningStore on AppDatabase {
               ..where((a) => a.ratingAfter.isNotNull())
               ..orderBy([(a) => OrderingTerm.desc(a.id)]))
             .get();
-    if (rated.isEmpty) return const PuzzleRating();
+    if (rated.isEmpty) {
+      // Without any puzzles yet, what the learner said about themselves is the best guess.
+      final said = await (select(
+        settings,
+      )..where((s) => s.name.equals(experienceSetting))).getSingleOrNull();
+      final experience = Experience.values.where((e) => e.name == said?.value).firstOrNull;
+      return experience == null ? const PuzzleRating() : PuzzleRating(value: experience.guess);
+    }
     // A placement test is worth as many puzzles as it had.
     final placed = rated.where((a) => a.mode == PuzzleMode.placement.name).length;
     return PuzzleRating(
       value: rated.first.ratingAfter!,
       solved: rated.length - placed + placed * Placement.length,
     );
+  }
+
+  /// How many puzzles the learner has solved or missed since [start], apart from lessons and tests.
+  Stream<int> watchPuzzleCount(DateTime start) {
+    final count = puzzleAttempts.id.count();
+    return (selectOnly(puzzleAttempts)
+          ..addColumns([count])
+          ..where(
+            puzzleAttempts.at.isBiggerOrEqualValue(start) &
+                puzzleAttempts.mode.isNotIn([PuzzleMode.lesson.name, PuzzleMode.placement.name]),
+          ))
+        .watchSingle()
+        .map((row) => row.read(count) ?? 0);
   }
 
   /// Puzzles tried since then, so that none comes back too soon.

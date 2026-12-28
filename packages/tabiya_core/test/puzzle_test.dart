@@ -174,4 +174,16 @@ void main() {
       expect(verdict, EndgameVerdict.kept);
     });
   });
+
+  test('a puzzle rating leads to a bot of about that strength', () {
+    expect(botLevelFor(Experience.none.guess), 1);
+    expect(botLevelFor(PuzzleRating.lowest), 1);
+    var last = 0;
+    for (var rating = PuzzleRating.lowest; rating <= PuzzleRating.highest; rating += 50) {
+      final level = botLevelFor(rating);
+      expect(level, greaterThanOrEqualTo(last));
+      expect((botLevels[level - 1].rating - botRatingFor(rating)).abs(), lessThanOrEqualTo(100));
+      last = level;
+    }
+  });
 }

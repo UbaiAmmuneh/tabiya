@@ -1867,4 +1867,150 @@ class StringsEn extends Strings {
   String puzzleThemesWere(String themes) {
     return 'Themes: $themes.';
   }
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get welcomeExplained =>
+      'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.';
+
+  @override
+  String get howMuchChess => 'How much chess do you know?';
+
+  @override
+  String get experienceNone => 'I am new to chess';
+
+  @override
+  String get experienceNoneAbout => 'Start with how the pieces move.';
+
+  @override
+  String get experienceRules => 'I know the rules';
+
+  @override
+  String get experienceRulesAbout => 'I play now and then.';
+
+  @override
+  String get experienceClub => 'I play often';
+
+  @override
+  String get experienceClubAbout => 'I know some openings and common tactics.';
+
+  @override
+  String get experienceAdvanced => 'I play tournaments';
+
+  @override
+  String get experienceAdvancedAbout => 'I am looking for depth.';
+
+  @override
+  String get whatDoYouWant => 'What do you want most?';
+
+  @override
+  String get goalAll => 'A bit of everything';
+
+  @override
+  String get goalAllAbout => 'Openings, lessons and puzzles in turn.';
+
+  @override
+  String get goalOpenings => 'Learn openings';
+
+  @override
+  String get goalOpeningsAbout => 'A new line on most days.';
+
+  @override
+  String get goalSkills => 'Play better';
+
+  @override
+  String get goalSkillsAbout => 'Tactics, plans and endings before openings.';
+
+  @override
+  String get howLongEachDay => 'How long do you want to practise each day?';
+
+  @override
+  String get howLongEachDayAbout =>
+      'A little every day beats a lot once a week. You can change this at any time.';
+
+  @override
+  String minutesADay(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get threeOpenings => 'Three openings for every game';
+
+  @override
+  String get threeOpeningsAbout =>
+      'These suit you to begin with. Change any of them, now or later.';
+
+  @override
+  String get asWhite => 'As White';
+
+  @override
+  String get againstE4 => 'As Black against 1. e4';
+
+  @override
+  String get againstD4 => 'As Black against 1. d4';
+
+  @override
+  String get learnThese => 'Learn these';
+
+  @override
+  String get findYourLevel => 'Find your level';
+
+  @override
+  String get findYourLevelAbout =>
+      'Twelve puzzles that get harder or easier with every answer. They decide which lessons, puzzles and opponents you start with. It takes about five minutes.';
+
+  @override
+  String get findYourLevelShort => 'Twelve puzzles, about five minutes';
+
+  @override
+  String solveTwelve(int count) {
+    return 'Solve $count puzzles';
+  }
+
+  @override
+  String get withoutTheTest => 'Start without the test';
+
+  @override
+  String get iDoNotKnow => 'I don\'t know';
+
+  @override
+  String get testGoesOn => 'On to the next one.';
+
+  @override
+  String levelFound(int rating) {
+    return 'Your puzzle rating is about $rating';
+  }
+
+  @override
+  String levelFoundAbout(int level) {
+    return 'Your lessons and puzzles start there. Against the computer, level $level should suit you.';
+  }
+
+  @override
+  String get startWithOneLesson => 'Start with one lesson';
+
+  @override
+  String get firstLessonExplained => 'It takes a few minutes, and you move the pieces yourself.';
+
+  @override
+  String get stepLesson => 'Take a lesson';
+
+  @override
+  String get stepLessonDone => 'Lesson finished';
+
+  @override
+  String stepPuzzles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Solve $count puzzles',
+      one: 'Solve 1 puzzle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stepPuzzlesDone => 'Puzzles solved';
 }

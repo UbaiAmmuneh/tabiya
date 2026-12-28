@@ -31,6 +31,11 @@ class AppSettings {
     this.play = const GameSetup(),
     this.turnsBoard = true,
     this.bests = const {},
+    this.experience,
+    this.goal = Goal.all,
+    this.minutes = 10,
+    this.startGroup,
+    this.isWelcomed = false,
   });
 
   factory AppSettings.from(Map<String, String> saved) => AppSettings(
@@ -41,6 +46,11 @@ class AppSettings {
     bests: {
       for (final mode in PuzzleMode.values) mode: ?int.tryParse(saved['$_best${mode.name}'] ?? ''),
     },
+    experience: Experience.values.where((e) => e.name == saved[experienceSetting]).firstOrNull,
+    goal: Goal.values.where((g) => g.name == saved[_goal]).firstOrNull ?? Goal.all,
+    minutes: int.tryParse(saved[_minutes] ?? '') ?? 10,
+    startGroup: saved[_startGroup],
+    isWelcomed: saved[_welcomed] == 'true',
   );
 
   /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
@@ -50,6 +60,10 @@ class AppSettings {
   static const _play = 'play';
   static const _turnsBoard = 'turnsBoard';
   static const _best = 'best.';
+  static const _goal = 'goal';
+  static const _minutes = 'minutes';
+  static const _startGroup = 'startGroup';
+  static const _welcomed = 'welcomed';
 
   /// The share of moves the learner should still know when they come back for review.
   final double recallTarget;
@@ -67,6 +81,19 @@ class AppSettings {
   final Map<PuzzleMode, int> bests;
 
   int best(PuzzleMode mode) => bests[mode] ?? 0;
+
+  /// How much chess the learner knew at the start. Null when they did not say.
+  final Experience? experience;
+  final Goal goal;
+
+  /// How long they want to practise each day.
+  final int minutes;
+
+  /// The group of lessons that suits them. Null begins at the beginning.
+  final String? startGroup;
+
+  /// Whether the questions of the first run are behind them.
+  final bool isWelcomed;
 }
 
 final settingsProvider = StreamProvider(
@@ -86,6 +113,33 @@ class SettingsWriter {
 
   Future<void> turnsBoard({required bool on}) =>
       _database.saveSetting(AppSettings._turnsBoard, '$on');
+
+  Future<void> goal(Goal value) => _database.saveSetting(AppSettings._goal, value.name);
+
+  Future<void> minutes(int value) => _database.saveSetting(AppSettings._minutes, '$value');
+
+  /// Starts the lessons and the computer at a level that suits the learner.
+  Future<void> level(Experience experience, double puzzleRating) async {
+    await _database.saveSetting(experienceSetting, experience.name);
+    await _database.saveSetting(AppSettings._startGroup, firstGroupFor(experience, puzzleRating));
+    await _database.changeSetting(
+      AppSettings._play,
+      (saved) => GameSetup.fromJson(saved).copyWith(level: botLevelFor(puzzleRating)).toJson(),
+    );
+  }
+
+  /// The same after a test of the learner's level.
+  Future<void> placed(Placement test, DateTime now) async {
+    await _database.placePuzzleRating(test.result, now);
+    await level(test.experience, test.rating);
+  }
+
+  /// Takes these openings and no others.
+  Future<void> openings(Set<String> ids) =>
+      _database.saveSetting(AppSettings._chosen, ids.join(' '));
+
+  /// Ends the first run.
+  Future<void> welcomed() => _database.saveSetting(AppSettings._welcomed, 'true');
 
   /// Keeps the best result of a run.
   Future<void> best(PuzzleMode mode, int solved) => _database.changeSetting(
@@ -132,6 +186,9 @@ final moveJudgeProvider = Provider<MoveJudge?>((ref) => MoveJudge(ref.watch(engi
 
 /// The time, replaceable in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Chance, for the order of answers. Replaceable in tests.
+final randomProvider = Provider<Random>((ref) => Random());
 
 /// The current time, refreshed every minute so that moves falling due appear by themselves.
 class Now extends Notifier<DateTime> {
@@ -196,6 +253,12 @@ final duePuzzlesProvider = Provider<int>((ref) {
   final now = ref.watch(nowProvider);
   final cards = ref.watch(_puzzleCardsProvider).value ?? const {};
   return cards.values.where((due) => !due.isAfter(now)).length;
+});
+
+/// Puzzles solved or missed today, outside lessons and tests.
+final _puzzlesTodayProvider = StreamProvider((ref) {
+  final day = ref.watch(nowProvider.select((now) => DateTime(now.year, now.month, now.day)));
+  return ref.watch(databaseProvider).watchPuzzleCount(day);
 });
 
 final taughtProvider = Provider((ref) => TaughtMoves(ref.watch(coursesProvider).value ?? const []));
@@ -280,15 +343,46 @@ final sessionProvider = Provider<Session?>((ref) {
       !ref.watch(cardsProvider).hasValue) {
     return null;
   }
+  final groups = ref.watch(lessonsProvider).value;
+  final lessons = ref.watch(lessonResultsProvider).value;
+  final puzzlesToday = ref.watch(_puzzlesTodayProvider).value;
+  if (groups == null || lessons == null || puzzlesToday == null) return null;
   final now = ref.watch(nowProvider);
   return Session.of(
-    due: ref.watch(dueRunsProvider),
-    reviewedToday: days.any((d) => isSameDay(d, now)),
-    nextLine: nextLine(courses, settings.chosen, learned.keys.toSet()),
-    learned: learned,
-    quizzedToday: quizzes.any((q) => q.mode == QuizMode.daily.name && isSameDay(q.at, now)),
+    plan: _isBeginner(settings, groups, lessons.keys.toSet())
+        ? DayPlan.forBeginner(settings.minutes)
+        : DayPlan.of(settings.goal, settings.minutes),
+    progress: Progress(
+      dueMoves: ref.watch(dueRunsProvider).fold(0, (n, run) => n + run.asked.length),
+      learned: learned,
+      lessons: {for (final result in lessons.values) result.lesson: result.at},
+      puzzlesToday: puzzlesToday,
+      quizzedToday: quizzes.any((q) => q.mode == QuizMode.daily.name && isSameDay(q.at, now)),
+      practisedToday: days.any((d) => isSameDay(d, now)),
+    ),
+    lines: nextLines(courses, settings.chosen, learned.keys.toSet(), 2),
+    lessons: nextLessons(groups, lessons.keys.toSet(), from: settings.startGroup, count: 7),
     now: now,
   );
+});
+
+/// Whether the learner is new to chess and has not finished the rules.
+bool _isBeginner(AppSettings settings, List<LessonGroup> groups, Set<String> done) =>
+    settings.experience == Experience.none &&
+    groups.where((g) => g.id == 'rules').any((g) => g.lessons.any((l) => !done.contains(l.id)));
+
+/// Whether to ask the questions of the first run. Null until that is known.
+///
+/// Someone who used the app before there were any has shown what they want already.
+final needsWelcomeProvider = Provider<bool?>((ref) {
+  final settings = ref.watch(settingsProvider).value;
+  if (settings == null) return null;
+  if (settings.isWelcomed) return false;
+  final days = ref.watch(practiceDaysProvider).value;
+  final open = ref.watch(openGamesProvider).value;
+  final finished = ref.watch(finishedGamesProvider).value;
+  if (days == null || open == null || finished == null) return null;
+  return days.isEmpty && open.isEmpty && finished.isEmpty;
 });
 
 /// The ways a quiz can be started.

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/providers.dart';
+import 'first_run/welcome_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'learn/learn_screen.dart';
 import 'openings/openings_screen.dart';
@@ -31,8 +32,31 @@ class TabiyaApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
-    home: home ?? const HomeShell(),
+    home: home ?? const _Start(),
   );
+}
+
+/// The questions of the first run, or the app itself.
+class _Start extends ConsumerStatefulWidget {
+  const _Start();
+
+  @override
+  ConsumerState<_Start> createState() => _StartState();
+}
+
+class _StartState extends ConsumerState<_Start> {
+  /// Decided once. What the learner does during the first run must not end it.
+  bool? _isNew;
+
+  @override
+  Widget build(BuildContext context) {
+    final isNew = _isNew ??= ref.watch(needsWelcomeProvider);
+    return switch (isNew) {
+      null => const Scaffold(),
+      true => WelcomeScreen(onDone: () => setState(() => _isNew = false)),
+      false => const HomeShell(),
+    };
+  }
 }
 
 class HomeShell extends ConsumerStatefulWidget {
