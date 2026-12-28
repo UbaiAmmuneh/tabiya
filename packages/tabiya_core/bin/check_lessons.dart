@@ -9,7 +9,8 @@ import 'package:tabiya_core/tabiya_core.dart';
 ///
 ///     dart run tabiya_core:check_lessons [--engine] [--nodes=N] [--engines=N] file.txt...
 ///
-/// Engine results are kept in `content/.lesson-cache.json`, so only new positions are searched.
+/// Engine results are kept in `content/.lesson-cache.json`, so only new positions are searched. Runs
+/// with the engine wait for each other, because they share that file.
 Future<void> main(List<String> args) async {
   int number(String name, int fallback) {
     final given = args.where((a) => a.startsWith('--$name=')).firstOrNull;
@@ -50,6 +51,8 @@ Future<void> main(List<String> args) async {
   });
 
   if (args.contains('--engine')) {
+    final turn = File('$content/.lesson-cache.lock').openSync(mode: FileMode.write);
+    await turn.lock(FileLock.blockingExclusive);
     final evaluations = _Evaluations(
       File('$content/.lesson-cache.json'),
       '$content/../app/assets/engines/syzygy',
@@ -61,6 +64,7 @@ Future<void> main(List<String> args) async {
     for (final check in checks) {
       check.judge(evaluations);
     }
+    await turn.close();
   }
 
   results.forEach((path, result) {

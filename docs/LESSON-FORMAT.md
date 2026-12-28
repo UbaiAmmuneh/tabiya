@@ -64,7 +64,7 @@ True facts do not make a conclusion true. An answer that says what a move leads 
 `not loses:Nxe5`, and the engine has to agree. A reason that says "stalemate" is checked on the board.
 
 ## Commands
-In `packages/tabiya_core`:
+In `packages/tabiya_core`, always through `../../tools/guard.sh light`:
 
 - `dart run tabiya_core:check_lessons --engine ../../content/lessons/*.txt` checks everything above.
 - `dart run tabiya_core:scout_puzzles fork 600 900 10 --pieces=10` prints bundled puzzles as `find` steps,
