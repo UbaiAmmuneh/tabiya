@@ -71,6 +71,8 @@ class LineStyle {
   /// Text drawn on [color].
   final Color onColor;
 
+  static const puzzles = LineStyle('Pu', Color(0xFFA62C6E));
+
   static const _ink = Color(0xFF16293D);
   static const _known = {
     'italian-game': LineStyle('It', Color(0xFFC62A35)),

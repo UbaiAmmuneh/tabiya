@@ -1569,4 +1569,302 @@ class StringsEn extends Strings {
     });
     return '$_temp0';
   }
+
+  @override
+  String get puzzles => 'Puzzles';
+
+  @override
+  String get puzzlesExplained =>
+      'Positions from real games in which one side can win something, or save the game.';
+
+  @override
+  String yourPuzzleRating(int rating) {
+    return 'Your puzzle rating: $rating';
+  }
+
+  @override
+  String puzzleRatingSettles(int rating) {
+    return 'Your puzzle rating: $rating. It is still settling.';
+  }
+
+  @override
+  String get puzzlesMixed => 'Mixed puzzles';
+
+  @override
+  String get puzzlesMixedExplained => 'All kinds, as hard as you are strong';
+
+  @override
+  String get puzzlesAgain => 'The ones you missed';
+
+  @override
+  String puzzlesDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puzzles due again',
+      one: '1 puzzle due again',
+      zero: 'Nothing due right now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get puzzleStorm => 'Three-minute run';
+
+  @override
+  String get puzzleStormExplained => 'As many as you can. They get harder.';
+
+  @override
+  String get puzzleStreak => 'Until the first miss';
+
+  @override
+  String get puzzleStreakExplained => 'No clock, but one mistake ends it.';
+
+  @override
+  String get puzzlesByTheme => 'By theme';
+
+  @override
+  String get puzzlesByThemeExplained => 'Forks, pins, mates and endings';
+
+  @override
+  String get puzzlesByOpening => 'By opening';
+
+  @override
+  String get puzzlesByOpeningExplained => 'From games that began with it';
+
+  @override
+  String puzzlesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puzzles',
+      one: '1 puzzle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noPuzzlesDue => 'Nothing to repeat right now';
+
+  @override
+  String get noPuzzlesDueExplained =>
+      'A puzzle you miss comes back the next day, and then later and later.';
+
+  @override
+  String get nextPuzzle => 'Next puzzle';
+
+  @override
+  String get newRun => 'New run';
+
+  @override
+  String puzzlesSolvedOf(int solved, int total) {
+    return '$solved of $total solved';
+  }
+
+  @override
+  String timeLeft(String time) {
+    return '$time left';
+  }
+
+  @override
+  String get puzzleSolvedLate => 'Solved, but not at the first try';
+
+  @override
+  String puzzleRated(int rating) {
+    return 'This puzzle is rated $rating.';
+  }
+
+  @override
+  String puzzleRatingUp(int rating, int change) {
+    return 'Your puzzle rating is now $rating, up $change.';
+  }
+
+  @override
+  String puzzleRatingDown(int rating, int change) {
+    return 'Your puzzle rating is now $rating, down $change.';
+  }
+
+  @override
+  String puzzleRatingSame(int rating) {
+    return 'Your puzzle rating stays at $rating.';
+  }
+
+  @override
+  String get puzzleComesBack => 'The puzzle comes back tomorrow.';
+
+  @override
+  String missedComeBack(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count you missed come back tomorrow.',
+      one: 'The one you missed comes back tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get puzzleSeenBefore => 'You have missed this one before.';
+
+  @override
+  String puzzleStormSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solved',
+      one: '1 solved',
+      zero: 'Every solved puzzle counts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String puzzleStreakSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in a row',
+      one: '1 in a row',
+      zero: 'One mistake ends the run.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runSolved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puzzles solved',
+      one: '1 puzzle solved',
+      zero: 'None solved this time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runIsBest => 'That is your best run so far.';
+
+  @override
+  String runBest(int best) {
+    return 'Your best is $best.';
+  }
+
+  @override
+  String get puzzlesDone => 'That was the last one';
+
+  @override
+  String get endings => 'Endings';
+
+  @override
+  String get endingsExplained =>
+      'Play them out against the computer, which defends as well as it can.';
+
+  @override
+  String endingsDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get endingWin => 'Win it';
+
+  @override
+  String get endingDraw => 'Hold the draw';
+
+  @override
+  String endingWon(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: 'Won in $moves moves',
+      one: 'Won in 1 move',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get endingHeld => 'Draw held';
+
+  @override
+  String themeKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tactics': 'Tactics',
+      'mates': 'Checkmates',
+      'attack': 'Attacks',
+      'pawns': 'Pawns',
+      'other': 'Endings',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String themeName(String theme) {
+    String _temp0 = intl.Intl.selectLogic(theme, {
+      'hangingPiece': 'Take what is free',
+      'fork': 'Fork',
+      'pin': 'Pin',
+      'skewer': 'Skewer',
+      'discoveredAttack': 'Discovered attack',
+      'discoveredCheck': 'Discovered check',
+      'doubleCheck': 'Double check',
+      'capturingDefender': 'Capture the defender',
+      'deflection': 'Drag a defender away',
+      'attraction': 'Lure a piece to a bad square',
+      'interference': 'Cut a line of defence',
+      'clearance': 'Clear the way',
+      'xRayAttack': 'Attack through a piece',
+      'intermezzo': 'In-between move',
+      'trappedPiece': 'Trap a piece',
+      'sacrifice': 'Sacrifice',
+      'quietMove': 'Quiet move',
+      'defensiveMove': 'Find the defence',
+      'mateIn1': 'Mate in one',
+      'mateIn2': 'Mate in two',
+      'mateIn3': 'Mate in three',
+      'mateIn4': 'Mate in four',
+      'backRankMate': 'Back-rank mate',
+      'smotheredMate': 'Smothered mate',
+      'operaMate': 'Opera mate',
+      'anastasiaMate': 'Anastasia\'\'s mate',
+      'arabianMate': 'Arabian mate',
+      'bodenMate': 'Boden\'\'s mate',
+      'hookMate': 'Hook mate',
+      'epauletteMate': 'Epaulette mate',
+      'dovetailMate': 'Dovetail mate',
+      'swallowstailMate': 'Swallow\'\'s tail mate',
+      'pillsburysMate': 'Pillsbury\'\'s mate',
+      'morphysMate': 'Morphy\'\'s mate',
+      'doubleBishopMate': 'Two-bishop mate',
+      'blindSwineMate': 'Two rooks on the seventh',
+      'kingsideAttack': 'Attack on the kingside',
+      'queensideAttack': 'Attack on the queenside',
+      'exposedKing': 'The king in the open',
+      'attackingF2F7': 'Attack on f2 or f7',
+      'advancedPawn': 'Far advanced pawn',
+      'promotion': 'Promotion',
+      'underPromotion': 'Promote to something else',
+      'enPassant': 'En passant',
+      'pawnEndgame': 'Pawn endings',
+      'rookEndgame': 'Rook endings',
+      'queenEndgame': 'Queen endings',
+      'queenRookEndgame': 'Queen and rook endings',
+      'bishopEndgame': 'Bishop endings',
+      'knightEndgame': 'Knight endings',
+      'other': 'No good move left',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String puzzleAnswerWas(String move) {
+    return 'The answer was $move. The puzzle comes back tomorrow.';
+  }
+
+  @override
+  String get puzzleStormMiss => 'That costs ten seconds.';
+
+  @override
+  String puzzleThemesWere(String themes) {
+    return 'Themes: $themes.';
+  }
 }

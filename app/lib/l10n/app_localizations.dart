@@ -1999,6 +1999,300 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{piece, select, knight{Knight} bishop{Bishop} rook{Rook} other{Queen}}'**
   String becomes(String piece);
+
+  /// No description provided for @puzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles'**
+  String get puzzles;
+
+  /// No description provided for @puzzlesExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions from real games in which one side can win something, or save the game.'**
+  String get puzzlesExplained;
+
+  /// No description provided for @yourPuzzleRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating: {rating}'**
+  String yourPuzzleRating(int rating);
+
+  /// No description provided for @puzzleRatingSettles.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating: {rating}. It is still settling.'**
+  String puzzleRatingSettles(int rating);
+
+  /// No description provided for @puzzlesMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed puzzles'**
+  String get puzzlesMixed;
+
+  /// No description provided for @puzzlesMixedExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'All kinds, as hard as you are strong'**
+  String get puzzlesMixedExplained;
+
+  /// No description provided for @puzzlesAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'The ones you missed'**
+  String get puzzlesAgain;
+
+  /// No description provided for @puzzlesDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing due right now} =1{1 puzzle due again} other{{count} puzzles due again}}'**
+  String puzzlesDue(int count);
+
+  /// No description provided for @puzzleStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Three-minute run'**
+  String get puzzleStorm;
+
+  /// No description provided for @puzzleStormExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'As many as you can. They get harder.'**
+  String get puzzleStormExplained;
+
+  /// No description provided for @puzzleStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the first miss'**
+  String get puzzleStreak;
+
+  /// No description provided for @puzzleStreakExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock, but one mistake ends it.'**
+  String get puzzleStreakExplained;
+
+  /// No description provided for @puzzlesByTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'By theme'**
+  String get puzzlesByTheme;
+
+  /// No description provided for @puzzlesByThemeExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Forks, pins, mates and endings'**
+  String get puzzlesByThemeExplained;
+
+  /// No description provided for @puzzlesByOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'By opening'**
+  String get puzzlesByOpening;
+
+  /// No description provided for @puzzlesByOpeningExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'From games that began with it'**
+  String get puzzlesByOpeningExplained;
+
+  /// No description provided for @puzzlesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 puzzle} other{{count} puzzles}}'**
+  String puzzlesCount(int count);
+
+  /// No description provided for @noPuzzlesDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to repeat right now'**
+  String get noPuzzlesDue;
+
+  /// No description provided for @noPuzzlesDueExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'A puzzle you miss comes back the next day, and then later and later.'**
+  String get noPuzzlesDueExplained;
+
+  /// No description provided for @nextPuzzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next puzzle'**
+  String get nextPuzzle;
+
+  /// No description provided for @newRun.
+  ///
+  /// In en, this message translates to:
+  /// **'New run'**
+  String get newRun;
+
+  /// No description provided for @puzzlesSolvedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{solved} of {total} solved'**
+  String puzzlesSolvedOf(int solved, int total);
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String timeLeft(String time);
+
+  /// No description provided for @puzzleSolvedLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved, but not at the first try'**
+  String get puzzleSolvedLate;
+
+  /// No description provided for @puzzleRated.
+  ///
+  /// In en, this message translates to:
+  /// **'This puzzle is rated {rating}.'**
+  String puzzleRated(int rating);
+
+  /// No description provided for @puzzleRatingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating is now {rating}, up {change}.'**
+  String puzzleRatingUp(int rating, int change);
+
+  /// No description provided for @puzzleRatingDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating is now {rating}, down {change}.'**
+  String puzzleRatingDown(int rating, int change);
+
+  /// No description provided for @puzzleRatingSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your puzzle rating stays at {rating}.'**
+  String puzzleRatingSame(int rating);
+
+  /// No description provided for @puzzleComesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The puzzle comes back tomorrow.'**
+  String get puzzleComesBack;
+
+  /// No description provided for @missedComeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The one you missed comes back tomorrow.} other{The {count} you missed come back tomorrow.}}'**
+  String missedComeBack(int count);
+
+  /// No description provided for @puzzleSeenBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'You have missed this one before.'**
+  String get puzzleSeenBefore;
+
+  /// No description provided for @puzzleStormSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Every solved puzzle counts.} =1{1 solved} other{{count} solved}}'**
+  String puzzleStormSoFar(int count);
+
+  /// No description provided for @puzzleStreakSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{One mistake ends the run.} =1{1 in a row} other{{count} in a row}}'**
+  String puzzleStreakSoFar(int count);
+
+  /// No description provided for @runSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None solved this time} =1{1 puzzle solved} other{{count} puzzles solved}}'**
+  String runSolved(int count);
+
+  /// No description provided for @runIsBest.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your best run so far.'**
+  String get runIsBest;
+
+  /// No description provided for @runBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best is {best}.'**
+  String runBest(int best);
+
+  /// No description provided for @puzzlesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the last one'**
+  String get puzzlesDone;
+
+  /// No description provided for @endings.
+  ///
+  /// In en, this message translates to:
+  /// **'Endings'**
+  String get endings;
+
+  /// No description provided for @endingsExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Play them out against the computer, which defends as well as it can.'**
+  String get endingsExplained;
+
+  /// No description provided for @endingsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String endingsDone(int done, int total);
+
+  /// No description provided for @endingWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Win it'**
+  String get endingWin;
+
+  /// No description provided for @endingDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the draw'**
+  String get endingDraw;
+
+  /// No description provided for @endingWon.
+  ///
+  /// In en, this message translates to:
+  /// **'{moves, plural, =1{Won in 1 move} other{Won in {moves} moves}}'**
+  String endingWon(int moves);
+
+  /// No description provided for @endingHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw held'**
+  String get endingHeld;
+
+  /// No description provided for @themeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, tactics{Tactics} mates{Checkmates} attack{Attacks} pawns{Pawns} other{Endings}}'**
+  String themeKind(String kind);
+
+  /// No description provided for @themeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{theme, select, hangingPiece{Take what is free} fork{Fork} pin{Pin} skewer{Skewer} discoveredAttack{Discovered attack} discoveredCheck{Discovered check} doubleCheck{Double check} capturingDefender{Capture the defender} deflection{Drag a defender away} attraction{Lure a piece to a bad square} interference{Cut a line of defence} clearance{Clear the way} xRayAttack{Attack through a piece} intermezzo{In-between move} trappedPiece{Trap a piece} sacrifice{Sacrifice} quietMove{Quiet move} defensiveMove{Find the defence} mateIn1{Mate in one} mateIn2{Mate in two} mateIn3{Mate in three} mateIn4{Mate in four} backRankMate{Back-rank mate} smotheredMate{Smothered mate} operaMate{Opera mate} anastasiaMate{Anastasia\'\'s mate} arabianMate{Arabian mate} bodenMate{Boden\'\'s mate} hookMate{Hook mate} epauletteMate{Epaulette mate} dovetailMate{Dovetail mate} swallowstailMate{Swallow\'\'s tail mate} pillsburysMate{Pillsbury\'\'s mate} morphysMate{Morphy\'\'s mate} doubleBishopMate{Two-bishop mate} blindSwineMate{Two rooks on the seventh} kingsideAttack{Attack on the kingside} queensideAttack{Attack on the queenside} exposedKing{The king in the open} attackingF2F7{Attack on f2 or f7} advancedPawn{Far advanced pawn} promotion{Promotion} underPromotion{Promote to something else} enPassant{En passant} pawnEndgame{Pawn endings} rookEndgame{Rook endings} queenEndgame{Queen endings} queenRookEndgame{Queen and rook endings} bishopEndgame{Bishop endings} knightEndgame{Knight endings} other{No good move left}}'**
+  String themeName(String theme);
+
+  /// No description provided for @puzzleAnswerWas.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was {move}. The puzzle comes back tomorrow.'**
+  String puzzleAnswerWas(String move);
+
+  /// No description provided for @puzzleStormMiss.
+  ///
+  /// In en, this message translates to:
+  /// **'That costs ten seconds.'**
+  String get puzzleStormMiss;
+
+  /// No description provided for @puzzleThemesWere.
+  ///
+  /// In en, this message translates to:
+  /// **'Themes: {themes}.'**
+  String puzzleThemesWere(String themes);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

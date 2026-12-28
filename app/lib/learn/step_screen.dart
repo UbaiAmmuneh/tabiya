@@ -22,13 +22,22 @@ import 'step_runner.dart';
 
 /// Works through the steps of one lesson. Pops with true once it is finished.
 class StepScreen extends ConsumerStatefulWidget {
-  const StepScreen({super.key, required this.group, required this.lesson, this.firstStep = 0});
+  const StepScreen({
+    super.key,
+    required this.group,
+    required this.lesson,
+    this.firstStep = 0,
+    this.isAlone = false,
+  });
 
   final LessonGroup group;
   final Lesson lesson;
 
   /// Where to begin, for opening one step by itself.
   final int firstStep;
+
+  /// Whether only that step is worked on, for practising an ending.
+  final bool isAlone;
 
   @override
   ConsumerState<StepScreen> createState() => _StepScreenState();
@@ -106,6 +115,7 @@ class _StepScreenState extends ConsumerState<StepScreen> {
   }
 
   void _next() {
+    if (widget.isAlone) return Navigator.of(context).pop(true);
     _mistakes += _runner.mistakes;
     if (_index == _steps.length - 1) {
       unawaited(
@@ -158,21 +168,25 @@ class _StepScreenState extends ConsumerState<StepScreen> {
       body: SafeArea(
         child: BoardLayout(
           scroll: _panel,
-          top: Semantics(
-            label: strings.stepOf(_index + 1, _steps.length),
-            excludeSemantics: true,
-            child: Track(
-              line: line,
-              position: _isFinished ? _steps.length : _index,
-              stops: [for (final _ in _steps) const Stop(label: null, isStation: true)],
-            ),
-          ),
+          top: widget.isAlone
+              ? const SizedBox.shrink()
+              : Semantics(
+                  label: strings.stepOf(_index + 1, _steps.length),
+                  excludeSemantics: true,
+                  child: Track(
+                    line: line,
+                    position: _isFinished ? _steps.length : _index,
+                    stops: [for (final _ in _steps) const Stop(label: null, isStation: true)],
+                  ),
+                ),
           board: StepBoard(runner: _runner, line: line),
           words: _isFinished
               ? _finishedWords(strings)
               : _StepWords(runner: _runner, title: _index == 0 ? widget.lesson.title : null),
           actions: _isFinished
               ? _finishedActions(strings, line)
+              : widget.isAlone && _runner.isDone
+              ? _againActions(strings, line)
               : _StepActions(_runner, line, _next),
         ),
       ),
@@ -190,6 +204,24 @@ class _StepScreenState extends ConsumerState<StepScreen> {
           : strings.lessonFinishedMistakes(_mistakes),
       more: next == null ? null : strings.nextLessonIs(next.$2.title),
     );
+  }
+
+  Widget _againActions(Strings strings, LineStyle line) => Row(
+    children: [
+      Expanded(
+        child: QuietButton(label: strings.playAgain, onPressed: _again),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: LineButton(line: line, label: strings.finish, onPressed: _next),
+      ),
+    ],
+  );
+
+  void _again() {
+    final old = _runner;
+    setState(() => _open(_index));
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
 
   Widget _finishedActions(Strings strings, LineStyle line) {
@@ -283,6 +315,7 @@ class _StepWords extends StatelessWidget {
             more: switch (runner) {
               CollectRunner(isShortest: true, :final moves) => strings.collectedShortest(moves),
               CollectRunner(:final moves, :final fewest) => strings.collectedLonger(moves, fewest),
+              PlayRunner(goal: PlayGoal.win, :final moves) => strings.endingWon(moves),
               FindRunner() when also != null => strings.alsoGoodInLesson(
                 also.played!,
                 step.position!.makeSan(Move.parse((step as FindStep).line.first)!).$2,

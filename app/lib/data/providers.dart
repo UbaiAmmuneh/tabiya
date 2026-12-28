@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +30,7 @@ class AppSettings {
     this.chosen = starterOpenings,
     this.play = const GameSetup(),
     this.turnsBoard = true,
+    this.bests = const {},
   });
 
   factory AppSettings.from(Map<String, String> saved) => AppSettings(
@@ -36,6 +38,9 @@ class AppSettings {
     chosen: saved[_chosen]?.split(' ').where((id) => id.isNotEmpty).toSet() ?? starterOpenings,
     play: GameSetup.fromJson(saved[_play]),
     turnsBoard: saved[_turnsBoard] != 'false',
+    bests: {
+      for (final mode in PuzzleMode.values) mode: ?int.tryParse(saved['$_best${mode.name}'] ?? ''),
+    },
   );
 
   /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
@@ -44,6 +49,7 @@ class AppSettings {
   static const _chosen = 'chosenOpenings';
   static const _play = 'play';
   static const _turnsBoard = 'turnsBoard';
+  static const _best = 'best.';
 
   /// The share of moves the learner should still know when they come back for review.
   final double recallTarget;
@@ -56,6 +62,11 @@ class AppSettings {
 
   /// Whether the board turns to the player to move when two people share it.
   final bool turnsBoard;
+
+  /// The most puzzles solved in one run, for the modes that are played as runs.
+  final Map<PuzzleMode, int> bests;
+
+  int best(PuzzleMode mode) => bests[mode] ?? 0;
 }
 
 final settingsProvider = StreamProvider(
@@ -76,6 +87,12 @@ class SettingsWriter {
   Future<void> turnsBoard({required bool on}) =>
       _database.saveSetting(AppSettings._turnsBoard, '$on');
 
+  /// Keeps the best result of a run.
+  Future<void> best(PuzzleMode mode, int solved) => _database.changeSetting(
+    '${AppSettings._best}${mode.name}',
+    (saved) => '${max(int.tryParse(saved ?? '') ?? 0, solved)}',
+  );
+
   /// Adds an opening to the ones being learned, or takes it out.
   Future<void> choose(String courseId, {required bool isLearning}) =>
       _database.changeSetting(AppSettings._chosen, (saved) {
@@ -93,6 +110,9 @@ final schedulerProvider = Provider((ref) {
   final target = ref.watch(settingsProvider.select((s) => s.value?.recallTarget));
   return MemoryScheduler(targetRecall: target ?? 0.9);
 });
+
+/// For puzzles that went wrong.
+final puzzleSchedulerProvider = Provider((ref) => MemoryScheduler(inDays: true));
 
 /// Listens to how the phone is doing.
 final effortKeeperProvider = Provider((ref) {
@@ -161,6 +181,22 @@ List<LessonGroup> _parseLessons(List<String> texts) {
 
 /// Finished lessons by id.
 final lessonResultsProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLessons());
+
+/// The fewest moves for every ending done so far, by its id.
+final endgamesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchEndgames());
+final puzzleRatingProvider = StreamProvider(
+  (ref) => ref.watch(databaseProvider).watchPuzzleRating(),
+);
+final _puzzleCardsProvider = StreamProvider(
+  (ref) => ref.watch(databaseProvider).watchPuzzleCards(),
+);
+
+/// How many puzzles that went wrong are due again.
+final duePuzzlesProvider = Provider<int>((ref) {
+  final now = ref.watch(nowProvider);
+  final cards = ref.watch(_puzzleCardsProvider).value ?? const {};
+  return cards.values.where((due) => !due.isAfter(now)).length;
+});
 
 final taughtProvider = Provider((ref) => TaughtMoves(ref.watch(coursesProvider).value ?? const []));
 

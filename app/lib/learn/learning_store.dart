@@ -85,7 +85,7 @@ extension LearningStore on AppDatabase {
     Answer? answer,
     MemoryScheduler? scheduler,
   }) => transaction(() async {
-    final before = await _latestRating();
+    final before = await puzzleRating();
     final after = mode.isRated && difficulty != null
         ? before.after(puzzle: difficulty, wasRight: isCorrect)
         : before;
@@ -105,7 +105,10 @@ extension LearningStore on AppDatabase {
     CardState? state;
     if (card != null && mode == PuzzleMode.again && answer != null && scheduler != null) {
       final saved = CardState.fromJson(jsonDecode(card.state) as Map<String, dynamic>);
-      state = scheduler.review(saved, answer, now);
+      // Thinking for a while is what a puzzle is for, so the time says nothing.
+      const usual = MemoryScheduler.fast;
+      final judged = Answer(wrongTries: answer.wrongTries, usedHint: answer.usedHint, took: usual);
+      state = scheduler.review(saved, judged, now);
     } else if (!isCorrect && mode != PuzzleMode.placement) {
       state = CardState.fresh(0, now.add(const Duration(days: 1)));
     }
@@ -135,9 +138,9 @@ extension LearningStore on AppDatabase {
 
   Stream<PuzzleRating> watchPuzzleRating() => (select(
     puzzleAttempts,
-  )..where((a) => a.ratingAfter.isNotNull())).watch().asyncMap((_) => _latestRating());
+  )..where((a) => a.ratingAfter.isNotNull())).watch().asyncMap((_) => puzzleRating());
 
-  Future<PuzzleRating> _latestRating() async {
+  Future<PuzzleRating> puzzleRating() async {
     final rated =
         await (select(puzzleAttempts)
               ..where((a) => a.ratingAfter.isNotNull())
@@ -163,6 +166,15 @@ extension LearningStore on AppDatabase {
   /// When each puzzle that went wrong is due again.
   Stream<Map<String, DateTime>> watchPuzzleCards() =>
       select(puzzleCards).watch().map((rows) => {for (final row in rows) row.puzzle: row.due});
+
+  /// The puzzles due again, the longest overdue first.
+  Future<List<String>> puzzlesDue(DateTime now) async {
+    final rows = await (select(puzzleCards)..orderBy([(c) => OrderingTerm.asc(c.due)])).get();
+    return [
+      for (final row in rows)
+        if (!row.due.isAfter(now)) row.puzzle,
+    ];
+  }
 
   Stream<List<PuzzleAttempt>> watchPuzzleAttempts() =>
       (select(puzzleAttempts)

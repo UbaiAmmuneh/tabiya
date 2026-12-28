@@ -29,6 +29,7 @@ class PuzzleController extends ChangeNotifier {
   Move? _lastMove;
   DateTime? _askedAt;
   bool _busy = true;
+  bool _hasMoved = false;
   bool _disposed = false;
 
   /// How long the learner took, once the puzzle is solved.
@@ -45,6 +46,15 @@ class PuzzleController extends ChangeNotifier {
   bool get isClean => _solver.isClean;
   int get misses => _solver.misses;
   bool get isAsking => !_busy && !isSolved;
+
+  /// Whether the learner has already found a move of this puzzle.
+  bool get hasMoved => _hasMoved;
+
+  Position get position => _solver.position;
+
+  /// The move that is asked for, or null when there is nothing left.
+  Move? get expected => _solver.expected;
+  String? get expectedSan => expected == null ? null : _solver.position.makeSan(expected!).$2;
   Answer get answer => Answer(wrongTries: misses, usedHint: hintLevel > 0 || !isClean, took: took);
 
   /// Squares and arrows to draw for the move being asked.
@@ -85,6 +95,7 @@ class PuzzleController extends ChangeNotifier {
     HapticFeedback.lightImpact();
     wrongMove = null;
     hintLevel = 0;
+    _hasMoved = true;
     _lastMove = played;
     if (result == PuzzleTry.solved) {
       took = _clock().difference(_askedAt!);

@@ -50,8 +50,17 @@ class CardState {
 
 /// Decides when each position comes back.
 class MemoryScheduler {
-  MemoryScheduler({double targetRecall = 0.9, bool fuzz = true})
-    : _scheduler = fsrs.Scheduler(desiredRetention: targetRecall, enableFuzzing: fuzz);
+  /// With [inDays], nothing comes back on the same day. That suits puzzles, which are easy to repeat
+  /// right after they were solved and prove nothing then.
+  MemoryScheduler({double targetRecall = 0.9, bool fuzz = true, bool inDays = false})
+    : _scheduler = inDays
+          ? fsrs.Scheduler(
+              desiredRetention: targetRecall,
+              enableFuzzing: fuzz,
+              learningSteps: const [],
+              relearningSteps: const [],
+            )
+          : fsrs.Scheduler(desiredRetention: targetRecall, enableFuzzing: fuzz);
 
   final fsrs.Scheduler _scheduler;
 

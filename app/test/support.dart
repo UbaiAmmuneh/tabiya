@@ -346,6 +346,7 @@ class TestApp {
             (ref) => QuizMaker(courses, openingName: content.openingName, random: Random(3)),
           ),
           schedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false)),
+          puzzleSchedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false, inDays: true)),
         ],
         child: TabiyaApp(direction: direction, home: home),
       ),

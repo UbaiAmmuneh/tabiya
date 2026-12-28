@@ -29,6 +29,9 @@ class NamedOpening {
   final List<String> moves;
 }
 
+/// An opening with puzzles from its games, and the theme they are found under.
+typedef PuzzleOpening = ({String name, String theme, int puzzles});
+
 /// The read-only database of openings, opening statistics and puzzles.
 class ContentDatabase {
   ContentDatabase(this._db);
@@ -95,20 +98,26 @@ class ContentDatabase {
     return row == null ? const [] : unpackMoves(row['moves'] as Uint8List);
   }
 
-  /// The openings that have puzzles of their own, with how many, most first.
-  List<(String name, int puzzles)> puzzleOpenings({int atLeast = 40}) => [
-    for (final row in _db.select(
-      'SELECT name, COUNT(*) AS n FROM puzzle_themes JOIN themes ON themes.id = theme '
-      'WHERE name LIKE ? GROUP BY theme HAVING n >= ? ORDER BY n DESC, name',
-      ['$_opening%', atLeast],
-    ))
-      ((row['name'] as String).substring(_opening.length), row['n'] as int),
-  ];
+  /// The openings that have puzzles of their own, most first.
+  ///
+  /// Puzzles name them without apostrophes and colons, so the list of openings gives the spelling.
+  List<PuzzleOpening> puzzleOpenings({int atLeast = 40}) {
+    final spelling = {
+      for (final row in _db.select('SELECT DISTINCT name FROM openings'))
+        (row['name'] as String).replaceAll(RegExp("['’:,.]"), ''): row['name'] as String,
+    };
+    return [
+      for (final row in _db.select(
+        'SELECT name, COUNT(*) AS n FROM puzzle_themes JOIN themes ON themes.id = theme '
+        'WHERE name LIKE ? GROUP BY theme HAVING n >= ? ORDER BY n DESC, name',
+        ['$_opening%', atLeast],
+      ))
+        if ((row['name'] as String).substring(_opening.length) case final name)
+          (name: spelling[name] ?? name, theme: row['name'] as String, puzzles: row['n'] as int),
+    ];
+  }
 
   static const _opening = 'opening:';
-
-  /// The theme under which puzzles from an opening are found.
-  static String openingTheme(String name) => '$_opening$name';
 
   /// Puzzles by their codes, in no particular order.
   List<Puzzle> puzzlesByCode(Iterable<String> codes) => [
@@ -118,6 +127,18 @@ class ContentDatabase {
     ))
       _puzzle(row),
   ];
+
+  /// What a puzzle is about.
+  Set<String> themesOf(Puzzle puzzle) => {
+    // Naming every theme lets the database go straight to the rows, instead of reading them all.
+    for (final row in _db.select(
+      'SELECT name FROM puzzle_themes JOIN themes ON themes.id = theme '
+      'WHERE theme IN (SELECT id FROM themes) AND puzzle_themes.rating = ? '
+      'AND puzzle = (SELECT id FROM puzzles WHERE rating = ? AND code = ?)',
+      [puzzle.rating, puzzle.rating, puzzle.code],
+    ))
+      row['name'] as String,
+  };
 
   /// Random puzzles near [rating], optionally with one [theme], but none of those in [seen].
   ///

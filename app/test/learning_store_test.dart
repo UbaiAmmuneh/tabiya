@@ -119,10 +119,11 @@ void main() {
 
     test('are found by opening', () {
       final openings = content.puzzleOpenings();
-      expect(openings.first.$1, 'Sicilian Defense');
-      expect(openings.map((o) => o.$1), contains('Italian Game'));
-      final theme = ContentDatabase.openingTheme('Italian Game');
-      expect(content.puzzles(rating: 1200, theme: theme), hasLength(10));
+      expect(openings.first.name, 'Sicilian Defense');
+      final names = openings.map((o) => o.name);
+      expect(names, containsAll(["Queen's Gambit Declined", "King's Gambit Accepted"]));
+      final italian = openings.firstWhere((o) => o.name == 'Italian Game');
+      expect(content.puzzles(rating: 1200, theme: italian.theme), hasLength(10));
     });
 
     test('never repeat one that was seen, and look further when few are left', () {

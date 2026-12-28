@@ -7,7 +7,9 @@ import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import 'endings_screen.dart';
 import 'group_screen.dart';
+import 'puzzles_screen.dart';
 import 'step_screen.dart';
 
 /// Everything about chess that is not an opening, as lines with one station for each lesson.
@@ -37,6 +39,10 @@ class LearnScreen extends ConsumerWidget {
                   inset(_GoOn(groups: groups, done: results.keys.toSet())),
                   const SizedBox(height: 12),
                   for (final group in groups) _GroupRow(group: group, done: results.keys.toSet()),
+                  const SizedBox(height: 20),
+                  inset(Text(strings.practise, style: context.text.titleLarge)),
+                  const SizedBox(height: 4),
+                  _Practice(endings: endingsIn(groups)),
                 ],
               ),
             ),
@@ -89,6 +95,49 @@ class _GoOn extends StatelessWidget {
           line: LineStyle.of(group.id),
           label: strings.startLesson,
           onPressed: () => openLesson(context, group, lesson),
+        ),
+      ],
+    );
+  }
+}
+
+/// Puzzles and endings, which can be practised at any time.
+class _Practice extends ConsumerWidget {
+  const _Practice({required this.endings});
+
+  final List<Ending> endings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = context.strings;
+    final rating = ref.watch(puzzleRatingProvider).value;
+    final due = ref.watch(duePuzzlesProvider);
+    final done = ref.watch(endgamesProvider).value ?? const {};
+    Widget row(LineStyle line, String title, String about, Widget page) => ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      horizontalTitleGap: 14,
+      leading: LineBadge(line),
+      title: Text(title, style: context.text.titleMedium),
+      subtitle: Text(about, style: context.text.bodyMedium),
+      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+    );
+    return Column(
+      children: [
+        row(
+          LineStyle.puzzles,
+          strings.puzzles,
+          due > 0
+              ? strings.puzzlesDue(due)
+              : rating == null || rating.solved == 0
+              ? strings.puzzlesMixedExplained
+              : strings.yourPuzzleRating(rating.value.round()),
+          const PuzzlesScreen(),
+        ),
+        row(
+          LineStyle.of('endgames'),
+          strings.endings,
+          strings.endingsDone(endings.where((e) => done.containsKey(e.id)).length, endings.length),
+          const EndingsScreen(),
         ),
       ],
     );
