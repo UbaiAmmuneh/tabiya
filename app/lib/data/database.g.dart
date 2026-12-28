@@ -1692,6 +1692,1678 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   }
 }
 
+class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GamesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta('startedAt');
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _playedAtMeta = const VerificationMeta('playedAt');
+  @override
+  late final GeneratedColumn<DateTime> playedAt = GeneratedColumn<DateTime>(
+    'played_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startFenMeta = const VerificationMeta('startFen');
+  @override
+  late final GeneratedColumn<String> startFen = GeneratedColumn<String>(
+    'start_fen',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _movesMeta = const VerificationMeta('moves');
+  @override
+  late final GeneratedColumn<String> moves = GeneratedColumn<String>(
+    'moves',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _givenMovesMeta = const VerificationMeta('givenMoves');
+  @override
+  late final GeneratedColumn<int> givenMoves = GeneratedColumn<int>(
+    'given_moves',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<int> level = GeneratedColumn<int>(
+    'level',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Side?, String> learner = GeneratedColumn<String>(
+    'learner',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<Side?>($GamesTable.$converterlearnern);
+  static const VerificationMeta _withCoachMeta = const VerificationMeta('withCoach');
+  @override
+  late final GeneratedColumn<bool> withCoach = GeneratedColumn<bool>(
+    'with_coach',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("with_coach" IN (0, 1))'),
+  );
+  static const VerificationMeta _clockMeta = const VerificationMeta('clock');
+  @override
+  late final GeneratedColumn<String> clock = GeneratedColumn<String>(
+    'clock',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _whiteLeftMsMeta = const VerificationMeta('whiteLeftMs');
+  @override
+  late final GeneratedColumn<int> whiteLeftMs = GeneratedColumn<int>(
+    'white_left_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _blackLeftMsMeta = const VerificationMeta('blackLeftMs');
+  @override
+  late final GeneratedColumn<int> blackLeftMs = GeneratedColumn<int>(
+    'black_left_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _courseIdMeta = const VerificationMeta('courseId');
+  @override
+  late final GeneratedColumn<String> courseId = GeneratedColumn<String>(
+    'course_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _chapterIdMeta = const VerificationMeta('chapterId');
+  @override
+  late final GeneratedColumn<String> chapterId = GeneratedColumn<String>(
+    'chapter_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GameEnding?, String> ending = GeneratedColumn<String>(
+    'ending',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<GameEnding?>($GamesTable.$converterendingn);
+  @override
+  late final GeneratedColumnWithTypeConverter<Side?, String> winner = GeneratedColumn<String>(
+    'winner',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<Side?>($GamesTable.$converterwinnern);
+  static const VerificationMeta _openingMeta = const VerificationMeta('opening');
+  @override
+  late final GeneratedColumn<String> opening = GeneratedColumn<String>(
+    'opening',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingBeforeMeta = const VerificationMeta('ratingBefore');
+  @override
+  late final GeneratedColumn<double> ratingBefore = GeneratedColumn<double>(
+    'rating_before',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingAfterMeta = const VerificationMeta('ratingAfter');
+  @override
+  late final GeneratedColumn<double> ratingAfter = GeneratedColumn<double>(
+    'rating_after',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    startedAt,
+    playedAt,
+    startFen,
+    moves,
+    givenMoves,
+    level,
+    learner,
+    withCoach,
+    clock,
+    whiteLeftMs,
+    blackLeftMs,
+    courseId,
+    chapterId,
+    ending,
+    winner,
+    opening,
+    ratingBefore,
+    ratingAfter,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'games';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavedGame> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('played_at')) {
+      context.handle(
+        _playedAtMeta,
+        playedAt.isAcceptableOrUnknown(data['played_at']!, _playedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_playedAtMeta);
+    }
+    if (data.containsKey('start_fen')) {
+      context.handle(
+        _startFenMeta,
+        startFen.isAcceptableOrUnknown(data['start_fen']!, _startFenMeta),
+      );
+    }
+    if (data.containsKey('moves')) {
+      context.handle(_movesMeta, moves.isAcceptableOrUnknown(data['moves']!, _movesMeta));
+    }
+    if (data.containsKey('given_moves')) {
+      context.handle(
+        _givenMovesMeta,
+        givenMoves.isAcceptableOrUnknown(data['given_moves']!, _givenMovesMeta),
+      );
+    }
+    if (data.containsKey('level')) {
+      context.handle(_levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+    }
+    if (data.containsKey('with_coach')) {
+      context.handle(
+        _withCoachMeta,
+        withCoach.isAcceptableOrUnknown(data['with_coach']!, _withCoachMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_withCoachMeta);
+    }
+    if (data.containsKey('clock')) {
+      context.handle(_clockMeta, clock.isAcceptableOrUnknown(data['clock']!, _clockMeta));
+    }
+    if (data.containsKey('white_left_ms')) {
+      context.handle(
+        _whiteLeftMsMeta,
+        whiteLeftMs.isAcceptableOrUnknown(data['white_left_ms']!, _whiteLeftMsMeta),
+      );
+    }
+    if (data.containsKey('black_left_ms')) {
+      context.handle(
+        _blackLeftMsMeta,
+        blackLeftMs.isAcceptableOrUnknown(data['black_left_ms']!, _blackLeftMsMeta),
+      );
+    }
+    if (data.containsKey('course_id')) {
+      context.handle(
+        _courseIdMeta,
+        courseId.isAcceptableOrUnknown(data['course_id']!, _courseIdMeta),
+      );
+    }
+    if (data.containsKey('chapter_id')) {
+      context.handle(
+        _chapterIdMeta,
+        chapterId.isAcceptableOrUnknown(data['chapter_id']!, _chapterIdMeta),
+      );
+    }
+    if (data.containsKey('opening')) {
+      context.handle(_openingMeta, opening.isAcceptableOrUnknown(data['opening']!, _openingMeta));
+    }
+    if (data.containsKey('rating_before')) {
+      context.handle(
+        _ratingBeforeMeta,
+        ratingBefore.isAcceptableOrUnknown(data['rating_before']!, _ratingBeforeMeta),
+      );
+    }
+    if (data.containsKey('rating_after')) {
+      context.handle(
+        _ratingAfterMeta,
+        ratingAfter.isAcceptableOrUnknown(data['rating_after']!, _ratingAfterMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SavedGame map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavedGame(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      playedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}played_at'],
+      )!,
+      startFen: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_fen'],
+      ),
+      moves: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}moves'],
+      )!,
+      givenMoves: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}given_moves'],
+      )!,
+      level: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}level']),
+      learner: $GamesTable.$converterlearnern.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}learner']),
+      ),
+      withCoach: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}with_coach'],
+      )!,
+      clock: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}clock'],
+      ),
+      whiteLeftMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}white_left_ms'],
+      ),
+      blackLeftMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}black_left_ms'],
+      ),
+      courseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}course_id'],
+      ),
+      chapterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chapter_id'],
+      ),
+      ending: $GamesTable.$converterendingn.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}ending']),
+      ),
+      winner: $GamesTable.$converterwinnern.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}winner']),
+      ),
+      opening: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}opening'],
+      ),
+      ratingBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}rating_before'],
+      ),
+      ratingAfter: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}rating_after'],
+      ),
+    );
+  }
+
+  @override
+  $GamesTable createAlias(String alias) {
+    return $GamesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<Side, String, String> $converterlearner = const EnumNameConverter<Side>(
+    Side.values,
+  );
+  static JsonTypeConverter2<Side?, String?, String?> $converterlearnern =
+      JsonTypeConverter2.asNullable($converterlearner);
+  static JsonTypeConverter2<GameEnding, String, String> $converterending =
+      const EnumNameConverter<GameEnding>(GameEnding.values);
+  static JsonTypeConverter2<GameEnding?, String?, String?> $converterendingn =
+      JsonTypeConverter2.asNullable($converterending);
+  static JsonTypeConverter2<Side, String, String> $converterwinner = const EnumNameConverter<Side>(
+    Side.values,
+  );
+  static JsonTypeConverter2<Side?, String?, String?> $converterwinnern =
+      JsonTypeConverter2.asNullable($converterwinner);
+}
+
+class SavedGame extends DataClass implements Insertable<SavedGame> {
+  final int id;
+  final DateTime startedAt;
+
+  /// When a move was last made in it.
+  final DateTime playedAt;
+
+  /// Null for the normal start.
+  final String? startFen;
+
+  /// Every move in UCI, separated by spaces.
+  final String moves;
+
+  /// How many of them were already on the board when the game began.
+  final int givenMoves;
+
+  /// The bot's level, or null when two people play.
+  final int? level;
+
+  /// Null when two people play.
+  final Side? learner;
+  final bool withCoach;
+
+  /// A `TimeControl` such as `600+5`, with what each side has left.
+  final String? clock;
+  final int? whiteLeftMs;
+  final int? blackLeftMs;
+
+  /// The course being rehearsed, and the line when it is only one.
+  final String? courseId;
+  final String? chapterId;
+
+  /// Null while the game goes on.
+  final GameEnding? ending;
+  final Side? winner;
+
+  /// The name of its opening, kept for the list and its search.
+  final String? opening;
+
+  /// The learner's rating around a serious game.
+  final double? ratingBefore;
+  final double? ratingAfter;
+  const SavedGame({
+    required this.id,
+    required this.startedAt,
+    required this.playedAt,
+    this.startFen,
+    required this.moves,
+    required this.givenMoves,
+    this.level,
+    this.learner,
+    required this.withCoach,
+    this.clock,
+    this.whiteLeftMs,
+    this.blackLeftMs,
+    this.courseId,
+    this.chapterId,
+    this.ending,
+    this.winner,
+    this.opening,
+    this.ratingBefore,
+    this.ratingAfter,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['played_at'] = Variable<DateTime>(playedAt);
+    if (!nullToAbsent || startFen != null) {
+      map['start_fen'] = Variable<String>(startFen);
+    }
+    map['moves'] = Variable<String>(moves);
+    map['given_moves'] = Variable<int>(givenMoves);
+    if (!nullToAbsent || level != null) {
+      map['level'] = Variable<int>(level);
+    }
+    if (!nullToAbsent || learner != null) {
+      map['learner'] = Variable<String>($GamesTable.$converterlearnern.toSql(learner));
+    }
+    map['with_coach'] = Variable<bool>(withCoach);
+    if (!nullToAbsent || clock != null) {
+      map['clock'] = Variable<String>(clock);
+    }
+    if (!nullToAbsent || whiteLeftMs != null) {
+      map['white_left_ms'] = Variable<int>(whiteLeftMs);
+    }
+    if (!nullToAbsent || blackLeftMs != null) {
+      map['black_left_ms'] = Variable<int>(blackLeftMs);
+    }
+    if (!nullToAbsent || courseId != null) {
+      map['course_id'] = Variable<String>(courseId);
+    }
+    if (!nullToAbsent || chapterId != null) {
+      map['chapter_id'] = Variable<String>(chapterId);
+    }
+    if (!nullToAbsent || ending != null) {
+      map['ending'] = Variable<String>($GamesTable.$converterendingn.toSql(ending));
+    }
+    if (!nullToAbsent || winner != null) {
+      map['winner'] = Variable<String>($GamesTable.$converterwinnern.toSql(winner));
+    }
+    if (!nullToAbsent || opening != null) {
+      map['opening'] = Variable<String>(opening);
+    }
+    if (!nullToAbsent || ratingBefore != null) {
+      map['rating_before'] = Variable<double>(ratingBefore);
+    }
+    if (!nullToAbsent || ratingAfter != null) {
+      map['rating_after'] = Variable<double>(ratingAfter);
+    }
+    return map;
+  }
+
+  GamesCompanion toCompanion(bool nullToAbsent) {
+    return GamesCompanion(
+      id: Value(id),
+      startedAt: Value(startedAt),
+      playedAt: Value(playedAt),
+      startFen: startFen == null && nullToAbsent ? const Value.absent() : Value(startFen),
+      moves: Value(moves),
+      givenMoves: Value(givenMoves),
+      level: level == null && nullToAbsent ? const Value.absent() : Value(level),
+      learner: learner == null && nullToAbsent ? const Value.absent() : Value(learner),
+      withCoach: Value(withCoach),
+      clock: clock == null && nullToAbsent ? const Value.absent() : Value(clock),
+      whiteLeftMs: whiteLeftMs == null && nullToAbsent ? const Value.absent() : Value(whiteLeftMs),
+      blackLeftMs: blackLeftMs == null && nullToAbsent ? const Value.absent() : Value(blackLeftMs),
+      courseId: courseId == null && nullToAbsent ? const Value.absent() : Value(courseId),
+      chapterId: chapterId == null && nullToAbsent ? const Value.absent() : Value(chapterId),
+      ending: ending == null && nullToAbsent ? const Value.absent() : Value(ending),
+      winner: winner == null && nullToAbsent ? const Value.absent() : Value(winner),
+      opening: opening == null && nullToAbsent ? const Value.absent() : Value(opening),
+      ratingBefore: ratingBefore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ratingBefore),
+      ratingAfter: ratingAfter == null && nullToAbsent ? const Value.absent() : Value(ratingAfter),
+    );
+  }
+
+  factory SavedGame.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavedGame(
+      id: serializer.fromJson<int>(json['id']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      playedAt: serializer.fromJson<DateTime>(json['playedAt']),
+      startFen: serializer.fromJson<String?>(json['startFen']),
+      moves: serializer.fromJson<String>(json['moves']),
+      givenMoves: serializer.fromJson<int>(json['givenMoves']),
+      level: serializer.fromJson<int?>(json['level']),
+      learner: $GamesTable.$converterlearnern.fromJson(
+        serializer.fromJson<String?>(json['learner']),
+      ),
+      withCoach: serializer.fromJson<bool>(json['withCoach']),
+      clock: serializer.fromJson<String?>(json['clock']),
+      whiteLeftMs: serializer.fromJson<int?>(json['whiteLeftMs']),
+      blackLeftMs: serializer.fromJson<int?>(json['blackLeftMs']),
+      courseId: serializer.fromJson<String?>(json['courseId']),
+      chapterId: serializer.fromJson<String?>(json['chapterId']),
+      ending: $GamesTable.$converterendingn.fromJson(serializer.fromJson<String?>(json['ending'])),
+      winner: $GamesTable.$converterwinnern.fromJson(serializer.fromJson<String?>(json['winner'])),
+      opening: serializer.fromJson<String?>(json['opening']),
+      ratingBefore: serializer.fromJson<double?>(json['ratingBefore']),
+      ratingAfter: serializer.fromJson<double?>(json['ratingAfter']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'playedAt': serializer.toJson<DateTime>(playedAt),
+      'startFen': serializer.toJson<String?>(startFen),
+      'moves': serializer.toJson<String>(moves),
+      'givenMoves': serializer.toJson<int>(givenMoves),
+      'level': serializer.toJson<int?>(level),
+      'learner': serializer.toJson<String?>($GamesTable.$converterlearnern.toJson(learner)),
+      'withCoach': serializer.toJson<bool>(withCoach),
+      'clock': serializer.toJson<String?>(clock),
+      'whiteLeftMs': serializer.toJson<int?>(whiteLeftMs),
+      'blackLeftMs': serializer.toJson<int?>(blackLeftMs),
+      'courseId': serializer.toJson<String?>(courseId),
+      'chapterId': serializer.toJson<String?>(chapterId),
+      'ending': serializer.toJson<String?>($GamesTable.$converterendingn.toJson(ending)),
+      'winner': serializer.toJson<String?>($GamesTable.$converterwinnern.toJson(winner)),
+      'opening': serializer.toJson<String?>(opening),
+      'ratingBefore': serializer.toJson<double?>(ratingBefore),
+      'ratingAfter': serializer.toJson<double?>(ratingAfter),
+    };
+  }
+
+  SavedGame copyWith({
+    int? id,
+    DateTime? startedAt,
+    DateTime? playedAt,
+    Value<String?> startFen = const Value.absent(),
+    String? moves,
+    int? givenMoves,
+    Value<int?> level = const Value.absent(),
+    Value<Side?> learner = const Value.absent(),
+    bool? withCoach,
+    Value<String?> clock = const Value.absent(),
+    Value<int?> whiteLeftMs = const Value.absent(),
+    Value<int?> blackLeftMs = const Value.absent(),
+    Value<String?> courseId = const Value.absent(),
+    Value<String?> chapterId = const Value.absent(),
+    Value<GameEnding?> ending = const Value.absent(),
+    Value<Side?> winner = const Value.absent(),
+    Value<String?> opening = const Value.absent(),
+    Value<double?> ratingBefore = const Value.absent(),
+    Value<double?> ratingAfter = const Value.absent(),
+  }) => SavedGame(
+    id: id ?? this.id,
+    startedAt: startedAt ?? this.startedAt,
+    playedAt: playedAt ?? this.playedAt,
+    startFen: startFen.present ? startFen.value : this.startFen,
+    moves: moves ?? this.moves,
+    givenMoves: givenMoves ?? this.givenMoves,
+    level: level.present ? level.value : this.level,
+    learner: learner.present ? learner.value : this.learner,
+    withCoach: withCoach ?? this.withCoach,
+    clock: clock.present ? clock.value : this.clock,
+    whiteLeftMs: whiteLeftMs.present ? whiteLeftMs.value : this.whiteLeftMs,
+    blackLeftMs: blackLeftMs.present ? blackLeftMs.value : this.blackLeftMs,
+    courseId: courseId.present ? courseId.value : this.courseId,
+    chapterId: chapterId.present ? chapterId.value : this.chapterId,
+    ending: ending.present ? ending.value : this.ending,
+    winner: winner.present ? winner.value : this.winner,
+    opening: opening.present ? opening.value : this.opening,
+    ratingBefore: ratingBefore.present ? ratingBefore.value : this.ratingBefore,
+    ratingAfter: ratingAfter.present ? ratingAfter.value : this.ratingAfter,
+  );
+  SavedGame copyWithCompanion(GamesCompanion data) {
+    return SavedGame(
+      id: data.id.present ? data.id.value : this.id,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      playedAt: data.playedAt.present ? data.playedAt.value : this.playedAt,
+      startFen: data.startFen.present ? data.startFen.value : this.startFen,
+      moves: data.moves.present ? data.moves.value : this.moves,
+      givenMoves: data.givenMoves.present ? data.givenMoves.value : this.givenMoves,
+      level: data.level.present ? data.level.value : this.level,
+      learner: data.learner.present ? data.learner.value : this.learner,
+      withCoach: data.withCoach.present ? data.withCoach.value : this.withCoach,
+      clock: data.clock.present ? data.clock.value : this.clock,
+      whiteLeftMs: data.whiteLeftMs.present ? data.whiteLeftMs.value : this.whiteLeftMs,
+      blackLeftMs: data.blackLeftMs.present ? data.blackLeftMs.value : this.blackLeftMs,
+      courseId: data.courseId.present ? data.courseId.value : this.courseId,
+      chapterId: data.chapterId.present ? data.chapterId.value : this.chapterId,
+      ending: data.ending.present ? data.ending.value : this.ending,
+      winner: data.winner.present ? data.winner.value : this.winner,
+      opening: data.opening.present ? data.opening.value : this.opening,
+      ratingBefore: data.ratingBefore.present ? data.ratingBefore.value : this.ratingBefore,
+      ratingAfter: data.ratingAfter.present ? data.ratingAfter.value : this.ratingAfter,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedGame(')
+          ..write('id: $id, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('playedAt: $playedAt, ')
+          ..write('startFen: $startFen, ')
+          ..write('moves: $moves, ')
+          ..write('givenMoves: $givenMoves, ')
+          ..write('level: $level, ')
+          ..write('learner: $learner, ')
+          ..write('withCoach: $withCoach, ')
+          ..write('clock: $clock, ')
+          ..write('whiteLeftMs: $whiteLeftMs, ')
+          ..write('blackLeftMs: $blackLeftMs, ')
+          ..write('courseId: $courseId, ')
+          ..write('chapterId: $chapterId, ')
+          ..write('ending: $ending, ')
+          ..write('winner: $winner, ')
+          ..write('opening: $opening, ')
+          ..write('ratingBefore: $ratingBefore, ')
+          ..write('ratingAfter: $ratingAfter')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    startedAt,
+    playedAt,
+    startFen,
+    moves,
+    givenMoves,
+    level,
+    learner,
+    withCoach,
+    clock,
+    whiteLeftMs,
+    blackLeftMs,
+    courseId,
+    chapterId,
+    ending,
+    winner,
+    opening,
+    ratingBefore,
+    ratingAfter,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavedGame &&
+          other.id == this.id &&
+          other.startedAt == this.startedAt &&
+          other.playedAt == this.playedAt &&
+          other.startFen == this.startFen &&
+          other.moves == this.moves &&
+          other.givenMoves == this.givenMoves &&
+          other.level == this.level &&
+          other.learner == this.learner &&
+          other.withCoach == this.withCoach &&
+          other.clock == this.clock &&
+          other.whiteLeftMs == this.whiteLeftMs &&
+          other.blackLeftMs == this.blackLeftMs &&
+          other.courseId == this.courseId &&
+          other.chapterId == this.chapterId &&
+          other.ending == this.ending &&
+          other.winner == this.winner &&
+          other.opening == this.opening &&
+          other.ratingBefore == this.ratingBefore &&
+          other.ratingAfter == this.ratingAfter);
+}
+
+class GamesCompanion extends UpdateCompanion<SavedGame> {
+  final Value<int> id;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> playedAt;
+  final Value<String?> startFen;
+  final Value<String> moves;
+  final Value<int> givenMoves;
+  final Value<int?> level;
+  final Value<Side?> learner;
+  final Value<bool> withCoach;
+  final Value<String?> clock;
+  final Value<int?> whiteLeftMs;
+  final Value<int?> blackLeftMs;
+  final Value<String?> courseId;
+  final Value<String?> chapterId;
+  final Value<GameEnding?> ending;
+  final Value<Side?> winner;
+  final Value<String?> opening;
+  final Value<double?> ratingBefore;
+  final Value<double?> ratingAfter;
+  const GamesCompanion({
+    this.id = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.playedAt = const Value.absent(),
+    this.startFen = const Value.absent(),
+    this.moves = const Value.absent(),
+    this.givenMoves = const Value.absent(),
+    this.level = const Value.absent(),
+    this.learner = const Value.absent(),
+    this.withCoach = const Value.absent(),
+    this.clock = const Value.absent(),
+    this.whiteLeftMs = const Value.absent(),
+    this.blackLeftMs = const Value.absent(),
+    this.courseId = const Value.absent(),
+    this.chapterId = const Value.absent(),
+    this.ending = const Value.absent(),
+    this.winner = const Value.absent(),
+    this.opening = const Value.absent(),
+    this.ratingBefore = const Value.absent(),
+    this.ratingAfter = const Value.absent(),
+  });
+  GamesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime startedAt,
+    required DateTime playedAt,
+    this.startFen = const Value.absent(),
+    this.moves = const Value.absent(),
+    this.givenMoves = const Value.absent(),
+    this.level = const Value.absent(),
+    this.learner = const Value.absent(),
+    required bool withCoach,
+    this.clock = const Value.absent(),
+    this.whiteLeftMs = const Value.absent(),
+    this.blackLeftMs = const Value.absent(),
+    this.courseId = const Value.absent(),
+    this.chapterId = const Value.absent(),
+    this.ending = const Value.absent(),
+    this.winner = const Value.absent(),
+    this.opening = const Value.absent(),
+    this.ratingBefore = const Value.absent(),
+    this.ratingAfter = const Value.absent(),
+  }) : startedAt = Value(startedAt),
+       playedAt = Value(playedAt),
+       withCoach = Value(withCoach);
+  static Insertable<SavedGame> custom({
+    Expression<int>? id,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? playedAt,
+    Expression<String>? startFen,
+    Expression<String>? moves,
+    Expression<int>? givenMoves,
+    Expression<int>? level,
+    Expression<String>? learner,
+    Expression<bool>? withCoach,
+    Expression<String>? clock,
+    Expression<int>? whiteLeftMs,
+    Expression<int>? blackLeftMs,
+    Expression<String>? courseId,
+    Expression<String>? chapterId,
+    Expression<String>? ending,
+    Expression<String>? winner,
+    Expression<String>? opening,
+    Expression<double>? ratingBefore,
+    Expression<double>? ratingAfter,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startedAt != null) 'started_at': startedAt,
+      if (playedAt != null) 'played_at': playedAt,
+      if (startFen != null) 'start_fen': startFen,
+      if (moves != null) 'moves': moves,
+      if (givenMoves != null) 'given_moves': givenMoves,
+      if (level != null) 'level': level,
+      if (learner != null) 'learner': learner,
+      if (withCoach != null) 'with_coach': withCoach,
+      if (clock != null) 'clock': clock,
+      if (whiteLeftMs != null) 'white_left_ms': whiteLeftMs,
+      if (blackLeftMs != null) 'black_left_ms': blackLeftMs,
+      if (courseId != null) 'course_id': courseId,
+      if (chapterId != null) 'chapter_id': chapterId,
+      if (ending != null) 'ending': ending,
+      if (winner != null) 'winner': winner,
+      if (opening != null) 'opening': opening,
+      if (ratingBefore != null) 'rating_before': ratingBefore,
+      if (ratingAfter != null) 'rating_after': ratingAfter,
+    });
+  }
+
+  GamesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? playedAt,
+    Value<String?>? startFen,
+    Value<String>? moves,
+    Value<int>? givenMoves,
+    Value<int?>? level,
+    Value<Side?>? learner,
+    Value<bool>? withCoach,
+    Value<String?>? clock,
+    Value<int?>? whiteLeftMs,
+    Value<int?>? blackLeftMs,
+    Value<String?>? courseId,
+    Value<String?>? chapterId,
+    Value<GameEnding?>? ending,
+    Value<Side?>? winner,
+    Value<String?>? opening,
+    Value<double?>? ratingBefore,
+    Value<double?>? ratingAfter,
+  }) {
+    return GamesCompanion(
+      id: id ?? this.id,
+      startedAt: startedAt ?? this.startedAt,
+      playedAt: playedAt ?? this.playedAt,
+      startFen: startFen ?? this.startFen,
+      moves: moves ?? this.moves,
+      givenMoves: givenMoves ?? this.givenMoves,
+      level: level ?? this.level,
+      learner: learner ?? this.learner,
+      withCoach: withCoach ?? this.withCoach,
+      clock: clock ?? this.clock,
+      whiteLeftMs: whiteLeftMs ?? this.whiteLeftMs,
+      blackLeftMs: blackLeftMs ?? this.blackLeftMs,
+      courseId: courseId ?? this.courseId,
+      chapterId: chapterId ?? this.chapterId,
+      ending: ending ?? this.ending,
+      winner: winner ?? this.winner,
+      opening: opening ?? this.opening,
+      ratingBefore: ratingBefore ?? this.ratingBefore,
+      ratingAfter: ratingAfter ?? this.ratingAfter,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (playedAt.present) {
+      map['played_at'] = Variable<DateTime>(playedAt.value);
+    }
+    if (startFen.present) {
+      map['start_fen'] = Variable<String>(startFen.value);
+    }
+    if (moves.present) {
+      map['moves'] = Variable<String>(moves.value);
+    }
+    if (givenMoves.present) {
+      map['given_moves'] = Variable<int>(givenMoves.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<int>(level.value);
+    }
+    if (learner.present) {
+      map['learner'] = Variable<String>($GamesTable.$converterlearnern.toSql(learner.value));
+    }
+    if (withCoach.present) {
+      map['with_coach'] = Variable<bool>(withCoach.value);
+    }
+    if (clock.present) {
+      map['clock'] = Variable<String>(clock.value);
+    }
+    if (whiteLeftMs.present) {
+      map['white_left_ms'] = Variable<int>(whiteLeftMs.value);
+    }
+    if (blackLeftMs.present) {
+      map['black_left_ms'] = Variable<int>(blackLeftMs.value);
+    }
+    if (courseId.present) {
+      map['course_id'] = Variable<String>(courseId.value);
+    }
+    if (chapterId.present) {
+      map['chapter_id'] = Variable<String>(chapterId.value);
+    }
+    if (ending.present) {
+      map['ending'] = Variable<String>($GamesTable.$converterendingn.toSql(ending.value));
+    }
+    if (winner.present) {
+      map['winner'] = Variable<String>($GamesTable.$converterwinnern.toSql(winner.value));
+    }
+    if (opening.present) {
+      map['opening'] = Variable<String>(opening.value);
+    }
+    if (ratingBefore.present) {
+      map['rating_before'] = Variable<double>(ratingBefore.value);
+    }
+    if (ratingAfter.present) {
+      map['rating_after'] = Variable<double>(ratingAfter.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GamesCompanion(')
+          ..write('id: $id, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('playedAt: $playedAt, ')
+          ..write('startFen: $startFen, ')
+          ..write('moves: $moves, ')
+          ..write('givenMoves: $givenMoves, ')
+          ..write('level: $level, ')
+          ..write('learner: $learner, ')
+          ..write('withCoach: $withCoach, ')
+          ..write('clock: $clock, ')
+          ..write('whiteLeftMs: $whiteLeftMs, ')
+          ..write('blackLeftMs: $blackLeftMs, ')
+          ..write('courseId: $courseId, ')
+          ..write('chapterId: $chapterId, ')
+          ..write('ending: $ending, ')
+          ..write('winner: $winner, ')
+          ..write('opening: $opening, ')
+          ..write('ratingBefore: $ratingBefore, ')
+          ..write('ratingAfter: $ratingAfter')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GameReviewsTable extends GameReviews with TableInfo<$GameReviewsTable, SavedReview> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GameReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _gameMeta = const VerificationMeta('game');
+  @override
+  late final GeneratedColumn<int> game = GeneratedColumn<int>(
+    'game',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _evalsMeta = const VerificationMeta('evals');
+  @override
+  late final GeneratedColumn<String> evals = GeneratedColumn<String>(
+    'evals',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [game, evals];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'game_reviews';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavedReview> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('game')) {
+      context.handle(_gameMeta, game.isAcceptableOrUnknown(data['game']!, _gameMeta));
+    }
+    if (data.containsKey('evals')) {
+      context.handle(_evalsMeta, evals.isAcceptableOrUnknown(data['evals']!, _evalsMeta));
+    } else if (isInserting) {
+      context.missing(_evalsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {game};
+  @override
+  SavedReview map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavedReview(
+      game: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}game'])!,
+      evals: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}evals'],
+      )!,
+    );
+  }
+
+  @override
+  $GameReviewsTable createAlias(String alias) {
+    return $GameReviewsTable(attachedDatabase, alias);
+  }
+}
+
+class SavedReview extends DataClass implements Insertable<SavedReview> {
+  final int game;
+
+  /// A JSON list with one `PositionEval` for every position, null where it has not looked yet.
+  final String evals;
+  const SavedReview({required this.game, required this.evals});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['game'] = Variable<int>(game);
+    map['evals'] = Variable<String>(evals);
+    return map;
+  }
+
+  GameReviewsCompanion toCompanion(bool nullToAbsent) {
+    return GameReviewsCompanion(game: Value(game), evals: Value(evals));
+  }
+
+  factory SavedReview.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavedReview(
+      game: serializer.fromJson<int>(json['game']),
+      evals: serializer.fromJson<String>(json['evals']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'game': serializer.toJson<int>(game),
+      'evals': serializer.toJson<String>(evals),
+    };
+  }
+
+  SavedReview copyWith({int? game, String? evals}) =>
+      SavedReview(game: game ?? this.game, evals: evals ?? this.evals);
+  SavedReview copyWithCompanion(GameReviewsCompanion data) {
+    return SavedReview(
+      game: data.game.present ? data.game.value : this.game,
+      evals: data.evals.present ? data.evals.value : this.evals,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedReview(')
+          ..write('game: $game, ')
+          ..write('evals: $evals')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(game, evals);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavedReview && other.game == this.game && other.evals == this.evals);
+}
+
+class GameReviewsCompanion extends UpdateCompanion<SavedReview> {
+  final Value<int> game;
+  final Value<String> evals;
+  const GameReviewsCompanion({this.game = const Value.absent(), this.evals = const Value.absent()});
+  GameReviewsCompanion.insert({this.game = const Value.absent(), required String evals})
+    : evals = Value(evals);
+  static Insertable<SavedReview> custom({Expression<int>? game, Expression<String>? evals}) {
+    return RawValuesInsertable({if (game != null) 'game': game, if (evals != null) 'evals': evals});
+  }
+
+  GameReviewsCompanion copyWith({Value<int>? game, Value<String>? evals}) {
+    return GameReviewsCompanion(game: game ?? this.game, evals: evals ?? this.evals);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (game.present) {
+      map['game'] = Variable<int>(game.value);
+    }
+    if (evals.present) {
+      map['evals'] = Variable<String>(evals.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GameReviewsCompanion(')
+          ..write('game: $game, ')
+          ..write('evals: $evals')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MistakesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gameMeta = const VerificationMeta('game');
+  @override
+  late final GeneratedColumn<int> game = GeneratedColumn<int>(
+    'game',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _plyMeta = const VerificationMeta('ply');
+  @override
+  late final GeneratedColumn<int> ply = GeneratedColumn<int>(
+    'ply',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fenMeta = const VerificationMeta('fen');
+  @override
+  late final GeneratedColumn<String> fen = GeneratedColumn<String>(
+    'fen',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastMoveMeta = const VerificationMeta('lastMove');
+  @override
+  late final GeneratedColumn<String> lastMove = GeneratedColumn<String>(
+    'last_move',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _playedMeta = const VerificationMeta('played');
+  @override
+  late final GeneratedColumn<String> played = GeneratedColumn<String>(
+    'played',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _beforeMeta = const VerificationMeta('before');
+  @override
+  late final GeneratedColumn<String> before = GeneratedColumn<String>(
+    'before',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _afterMeta = const VerificationMeta('after');
+  @override
+  late final GeneratedColumn<String> after = GeneratedColumn<String>(
+    'after',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueMeta = const VerificationMeta('due');
+  @override
+  late final GeneratedColumn<DateTime> due = GeneratedColumn<DateTime>(
+    'due',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    game,
+    ply,
+    fen,
+    lastMove,
+    played,
+    before,
+    after,
+    state,
+    due,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'mistakes';
+  @override
+  VerificationContext validateIntegrity(Insertable<Mistake> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('game')) {
+      context.handle(_gameMeta, game.isAcceptableOrUnknown(data['game']!, _gameMeta));
+    } else if (isInserting) {
+      context.missing(_gameMeta);
+    }
+    if (data.containsKey('ply')) {
+      context.handle(_plyMeta, ply.isAcceptableOrUnknown(data['ply']!, _plyMeta));
+    } else if (isInserting) {
+      context.missing(_plyMeta);
+    }
+    if (data.containsKey('fen')) {
+      context.handle(_fenMeta, fen.isAcceptableOrUnknown(data['fen']!, _fenMeta));
+    } else if (isInserting) {
+      context.missing(_fenMeta);
+    }
+    if (data.containsKey('last_move')) {
+      context.handle(
+        _lastMoveMeta,
+        lastMove.isAcceptableOrUnknown(data['last_move']!, _lastMoveMeta),
+      );
+    }
+    if (data.containsKey('played')) {
+      context.handle(_playedMeta, played.isAcceptableOrUnknown(data['played']!, _playedMeta));
+    } else if (isInserting) {
+      context.missing(_playedMeta);
+    }
+    if (data.containsKey('before')) {
+      context.handle(_beforeMeta, before.isAcceptableOrUnknown(data['before']!, _beforeMeta));
+    } else if (isInserting) {
+      context.missing(_beforeMeta);
+    }
+    if (data.containsKey('after')) {
+      context.handle(_afterMeta, after.isAcceptableOrUnknown(data['after']!, _afterMeta));
+    } else if (isInserting) {
+      context.missing(_afterMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(_stateMeta, state.isAcceptableOrUnknown(data['state']!, _stateMeta));
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('due')) {
+      context.handle(_dueMeta, due.isAcceptableOrUnknown(data['due']!, _dueMeta));
+    } else if (isInserting) {
+      context.missing(_dueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Mistake map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Mistake(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      game: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}game'])!,
+      ply: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}ply'])!,
+      fen: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}fen'])!,
+      lastMove: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_move'],
+      ),
+      played: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}played'],
+      )!,
+      before: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}before'],
+      )!,
+      after: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}after'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      due: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}due'])!,
+    );
+  }
+
+  @override
+  $MistakesTable createAlias(String alias) {
+    return $MistakesTable(attachedDatabase, alias);
+  }
+}
+
+class Mistake extends DataClass implements Insertable<Mistake> {
+  /// `side|position`, so that the same mistake made twice is one exercise.
+  final String id;
+  final int game;
+  final int ply;
+  final String fen;
+
+  /// The opponent's move that led here, if there was one.
+  final String? lastMove;
+  final String played;
+
+  /// `PositionEval`s before and after the mistake, as JSON.
+  final String before;
+  final String after;
+  final String state;
+  final DateTime due;
+  const Mistake({
+    required this.id,
+    required this.game,
+    required this.ply,
+    required this.fen,
+    this.lastMove,
+    required this.played,
+    required this.before,
+    required this.after,
+    required this.state,
+    required this.due,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['game'] = Variable<int>(game);
+    map['ply'] = Variable<int>(ply);
+    map['fen'] = Variable<String>(fen);
+    if (!nullToAbsent || lastMove != null) {
+      map['last_move'] = Variable<String>(lastMove);
+    }
+    map['played'] = Variable<String>(played);
+    map['before'] = Variable<String>(before);
+    map['after'] = Variable<String>(after);
+    map['state'] = Variable<String>(state);
+    map['due'] = Variable<DateTime>(due);
+    return map;
+  }
+
+  MistakesCompanion toCompanion(bool nullToAbsent) {
+    return MistakesCompanion(
+      id: Value(id),
+      game: Value(game),
+      ply: Value(ply),
+      fen: Value(fen),
+      lastMove: lastMove == null && nullToAbsent ? const Value.absent() : Value(lastMove),
+      played: Value(played),
+      before: Value(before),
+      after: Value(after),
+      state: Value(state),
+      due: Value(due),
+    );
+  }
+
+  factory Mistake.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Mistake(
+      id: serializer.fromJson<String>(json['id']),
+      game: serializer.fromJson<int>(json['game']),
+      ply: serializer.fromJson<int>(json['ply']),
+      fen: serializer.fromJson<String>(json['fen']),
+      lastMove: serializer.fromJson<String?>(json['lastMove']),
+      played: serializer.fromJson<String>(json['played']),
+      before: serializer.fromJson<String>(json['before']),
+      after: serializer.fromJson<String>(json['after']),
+      state: serializer.fromJson<String>(json['state']),
+      due: serializer.fromJson<DateTime>(json['due']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'game': serializer.toJson<int>(game),
+      'ply': serializer.toJson<int>(ply),
+      'fen': serializer.toJson<String>(fen),
+      'lastMove': serializer.toJson<String?>(lastMove),
+      'played': serializer.toJson<String>(played),
+      'before': serializer.toJson<String>(before),
+      'after': serializer.toJson<String>(after),
+      'state': serializer.toJson<String>(state),
+      'due': serializer.toJson<DateTime>(due),
+    };
+  }
+
+  Mistake copyWith({
+    String? id,
+    int? game,
+    int? ply,
+    String? fen,
+    Value<String?> lastMove = const Value.absent(),
+    String? played,
+    String? before,
+    String? after,
+    String? state,
+    DateTime? due,
+  }) => Mistake(
+    id: id ?? this.id,
+    game: game ?? this.game,
+    ply: ply ?? this.ply,
+    fen: fen ?? this.fen,
+    lastMove: lastMove.present ? lastMove.value : this.lastMove,
+    played: played ?? this.played,
+    before: before ?? this.before,
+    after: after ?? this.after,
+    state: state ?? this.state,
+    due: due ?? this.due,
+  );
+  Mistake copyWithCompanion(MistakesCompanion data) {
+    return Mistake(
+      id: data.id.present ? data.id.value : this.id,
+      game: data.game.present ? data.game.value : this.game,
+      ply: data.ply.present ? data.ply.value : this.ply,
+      fen: data.fen.present ? data.fen.value : this.fen,
+      lastMove: data.lastMove.present ? data.lastMove.value : this.lastMove,
+      played: data.played.present ? data.played.value : this.played,
+      before: data.before.present ? data.before.value : this.before,
+      after: data.after.present ? data.after.value : this.after,
+      state: data.state.present ? data.state.value : this.state,
+      due: data.due.present ? data.due.value : this.due,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Mistake(')
+          ..write('id: $id, ')
+          ..write('game: $game, ')
+          ..write('ply: $ply, ')
+          ..write('fen: $fen, ')
+          ..write('lastMove: $lastMove, ')
+          ..write('played: $played, ')
+          ..write('before: $before, ')
+          ..write('after: $after, ')
+          ..write('state: $state, ')
+          ..write('due: $due')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, game, ply, fen, lastMove, played, before, after, state, due);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Mistake &&
+          other.id == this.id &&
+          other.game == this.game &&
+          other.ply == this.ply &&
+          other.fen == this.fen &&
+          other.lastMove == this.lastMove &&
+          other.played == this.played &&
+          other.before == this.before &&
+          other.after == this.after &&
+          other.state == this.state &&
+          other.due == this.due);
+}
+
+class MistakesCompanion extends UpdateCompanion<Mistake> {
+  final Value<String> id;
+  final Value<int> game;
+  final Value<int> ply;
+  final Value<String> fen;
+  final Value<String?> lastMove;
+  final Value<String> played;
+  final Value<String> before;
+  final Value<String> after;
+  final Value<String> state;
+  final Value<DateTime> due;
+  final Value<int> rowid;
+  const MistakesCompanion({
+    this.id = const Value.absent(),
+    this.game = const Value.absent(),
+    this.ply = const Value.absent(),
+    this.fen = const Value.absent(),
+    this.lastMove = const Value.absent(),
+    this.played = const Value.absent(),
+    this.before = const Value.absent(),
+    this.after = const Value.absent(),
+    this.state = const Value.absent(),
+    this.due = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MistakesCompanion.insert({
+    required String id,
+    required int game,
+    required int ply,
+    required String fen,
+    this.lastMove = const Value.absent(),
+    required String played,
+    required String before,
+    required String after,
+    required String state,
+    required DateTime due,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       game = Value(game),
+       ply = Value(ply),
+       fen = Value(fen),
+       played = Value(played),
+       before = Value(before),
+       after = Value(after),
+       state = Value(state),
+       due = Value(due);
+  static Insertable<Mistake> custom({
+    Expression<String>? id,
+    Expression<int>? game,
+    Expression<int>? ply,
+    Expression<String>? fen,
+    Expression<String>? lastMove,
+    Expression<String>? played,
+    Expression<String>? before,
+    Expression<String>? after,
+    Expression<String>? state,
+    Expression<DateTime>? due,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (game != null) 'game': game,
+      if (ply != null) 'ply': ply,
+      if (fen != null) 'fen': fen,
+      if (lastMove != null) 'last_move': lastMove,
+      if (played != null) 'played': played,
+      if (before != null) 'before': before,
+      if (after != null) 'after': after,
+      if (state != null) 'state': state,
+      if (due != null) 'due': due,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MistakesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? game,
+    Value<int>? ply,
+    Value<String>? fen,
+    Value<String?>? lastMove,
+    Value<String>? played,
+    Value<String>? before,
+    Value<String>? after,
+    Value<String>? state,
+    Value<DateTime>? due,
+    Value<int>? rowid,
+  }) {
+    return MistakesCompanion(
+      id: id ?? this.id,
+      game: game ?? this.game,
+      ply: ply ?? this.ply,
+      fen: fen ?? this.fen,
+      lastMove: lastMove ?? this.lastMove,
+      played: played ?? this.played,
+      before: before ?? this.before,
+      after: after ?? this.after,
+      state: state ?? this.state,
+      due: due ?? this.due,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (game.present) {
+      map['game'] = Variable<int>(game.value);
+    }
+    if (ply.present) {
+      map['ply'] = Variable<int>(ply.value);
+    }
+    if (fen.present) {
+      map['fen'] = Variable<String>(fen.value);
+    }
+    if (lastMove.present) {
+      map['last_move'] = Variable<String>(lastMove.value);
+    }
+    if (played.present) {
+      map['played'] = Variable<String>(played.value);
+    }
+    if (before.present) {
+      map['before'] = Variable<String>(before.value);
+    }
+    if (after.present) {
+      map['after'] = Variable<String>(after.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (due.present) {
+      map['due'] = Variable<DateTime>(due.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MistakesCompanion(')
+          ..write('id: $id, ')
+          ..write('game: $game, ')
+          ..write('ply: $ply, ')
+          ..write('fen: $fen, ')
+          ..write('lastMove: $lastMove, ')
+          ..write('played: $played, ')
+          ..write('before: $before, ')
+          ..write('after: $after, ')
+          ..write('state: $state, ')
+          ..write('due: $due, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1701,6 +3373,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $QuizSessionsTable quizSessions = $QuizSessionsTable(this);
   late final $QuizAnswersTable quizAnswers = $QuizAnswersTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $GamesTable games = $GamesTable(this);
+  late final $GameReviewsTable gameReviews = $GameReviewsTable(this);
+  late final $MistakesTable mistakes = $MistakesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1712,6 +3387,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     quizSessions,
     quizAnswers,
     settings,
+    games,
+    gameReviews,
+    mistakes,
   ];
 }
 
@@ -2811,6 +4489,746 @@ typedef $$SettingsTableProcessedTableManager =
       Setting,
       PrefetchHooks Function()
     >;
+typedef $$GamesTableCreateCompanionBuilder = GamesCompanion Function({
+  Value<int> id,
+  required DateTime startedAt,
+  required DateTime playedAt,
+  Value<String?> startFen,
+  Value<String> moves,
+  Value<int> givenMoves,
+  Value<int?> level,
+  Value<Side?> learner,
+  required bool withCoach,
+  Value<String?> clock,
+  Value<int?> whiteLeftMs,
+  Value<int?> blackLeftMs,
+  Value<String?> courseId,
+  Value<String?> chapterId,
+  Value<GameEnding?> ending,
+  Value<Side?> winner,
+  Value<String?> opening,
+  Value<double?> ratingBefore,
+  Value<double?> ratingAfter,
+});
+typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
+  Value<int> id,
+  Value<DateTime> startedAt,
+  Value<DateTime> playedAt,
+  Value<String?> startFen,
+  Value<String> moves,
+  Value<int> givenMoves,
+  Value<int?> level,
+  Value<Side?> learner,
+  Value<bool> withCoach,
+  Value<String?> clock,
+  Value<int?> whiteLeftMs,
+  Value<int?> blackLeftMs,
+  Value<String?> courseId,
+  Value<String?> chapterId,
+  Value<GameEnding?> ending,
+  Value<Side?> winner,
+  Value<String?> opening,
+  Value<double?> ratingBefore,
+  Value<double?> ratingAfter,
+});
+
+class $$GamesTableFilterComposer extends Composer<_$AppDatabase, $GamesTable> {
+  $$GamesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get playedAt =>
+      $composableBuilder(column: $table.playedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get startFen =>
+      $composableBuilder(column: $table.startFen, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get moves =>
+      $composableBuilder(column: $table.moves, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get givenMoves =>
+      $composableBuilder(column: $table.givenMoves, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<Side?, Side, String> get learner => $composableBuilder(
+    column: $table.learner,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get withCoach =>
+      $composableBuilder(column: $table.withCoach, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get clock =>
+      $composableBuilder(column: $table.clock, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get whiteLeftMs =>
+      $composableBuilder(column: $table.whiteLeftMs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get blackLeftMs =>
+      $composableBuilder(column: $table.blackLeftMs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get courseId =>
+      $composableBuilder(column: $table.courseId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get chapterId =>
+      $composableBuilder(column: $table.chapterId, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<GameEnding?, GameEnding, String> get ending => $composableBuilder(
+    column: $table.ending,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<Side?, Side, String> get winner => $composableBuilder(
+    column: $table.winner,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get ratingBefore =>
+      $composableBuilder(column: $table.ratingBefore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get ratingAfter =>
+      $composableBuilder(column: $table.ratingAfter, builder: (column) => ColumnFilters(column));
+}
+
+class $$GamesTableOrderingComposer extends Composer<_$AppDatabase, $GamesTable> {
+  $$GamesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get playedAt =>
+      $composableBuilder(column: $table.playedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get startFen =>
+      $composableBuilder(column: $table.startFen, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get moves =>
+      $composableBuilder(column: $table.moves, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get givenMoves =>
+      $composableBuilder(column: $table.givenMoves, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get learner =>
+      $composableBuilder(column: $table.learner, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get withCoach =>
+      $composableBuilder(column: $table.withCoach, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get clock =>
+      $composableBuilder(column: $table.clock, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get whiteLeftMs =>
+      $composableBuilder(column: $table.whiteLeftMs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get blackLeftMs =>
+      $composableBuilder(column: $table.blackLeftMs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get courseId =>
+      $composableBuilder(column: $table.courseId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get chapterId =>
+      $composableBuilder(column: $table.chapterId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ending =>
+      $composableBuilder(column: $table.ending, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get winner =>
+      $composableBuilder(column: $table.winner, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get ratingBefore =>
+      $composableBuilder(column: $table.ratingBefore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get ratingAfter =>
+      $composableBuilder(column: $table.ratingAfter, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GamesTableAnnotationComposer extends Composer<_$AppDatabase, $GamesTable> {
+  $$GamesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get playedAt =>
+      $composableBuilder(column: $table.playedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get startFen =>
+      $composableBuilder(column: $table.startFen, builder: (column) => column);
+
+  GeneratedColumn<String> get moves =>
+      $composableBuilder(column: $table.moves, builder: (column) => column);
+
+  GeneratedColumn<int> get givenMoves =>
+      $composableBuilder(column: $table.givenMoves, builder: (column) => column);
+
+  GeneratedColumn<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Side?, String> get learner =>
+      $composableBuilder(column: $table.learner, builder: (column) => column);
+
+  GeneratedColumn<bool> get withCoach =>
+      $composableBuilder(column: $table.withCoach, builder: (column) => column);
+
+  GeneratedColumn<String> get clock =>
+      $composableBuilder(column: $table.clock, builder: (column) => column);
+
+  GeneratedColumn<int> get whiteLeftMs =>
+      $composableBuilder(column: $table.whiteLeftMs, builder: (column) => column);
+
+  GeneratedColumn<int> get blackLeftMs =>
+      $composableBuilder(column: $table.blackLeftMs, builder: (column) => column);
+
+  GeneratedColumn<String> get courseId =>
+      $composableBuilder(column: $table.courseId, builder: (column) => column);
+
+  GeneratedColumn<String> get chapterId =>
+      $composableBuilder(column: $table.chapterId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<GameEnding?, String> get ending =>
+      $composableBuilder(column: $table.ending, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Side?, String> get winner =>
+      $composableBuilder(column: $table.winner, builder: (column) => column);
+
+  GeneratedColumn<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => column);
+
+  GeneratedColumn<double> get ratingBefore =>
+      $composableBuilder(column: $table.ratingBefore, builder: (column) => column);
+
+  GeneratedColumn<double> get ratingAfter =>
+      $composableBuilder(column: $table.ratingAfter, builder: (column) => column);
+}
+
+class $$GamesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GamesTable,
+          SavedGame,
+          $$GamesTableFilterComposer,
+          $$GamesTableOrderingComposer,
+          $$GamesTableAnnotationComposer,
+          $$GamesTableCreateCompanionBuilder,
+          $$GamesTableUpdateCompanionBuilder,
+          (SavedGame, BaseReferences<_$AppDatabase, $GamesTable, SavedGame>),
+          SavedGame,
+          PrefetchHooks Function()
+        > {
+  $$GamesTableTableManager(_$AppDatabase db, $GamesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$GamesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$GamesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$GamesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> playedAt = const Value.absent(),
+                Value<String?> startFen = const Value.absent(),
+                Value<String> moves = const Value.absent(),
+                Value<int> givenMoves = const Value.absent(),
+                Value<int?> level = const Value.absent(),
+                Value<Side?> learner = const Value.absent(),
+                Value<bool> withCoach = const Value.absent(),
+                Value<String?> clock = const Value.absent(),
+                Value<int?> whiteLeftMs = const Value.absent(),
+                Value<int?> blackLeftMs = const Value.absent(),
+                Value<String?> courseId = const Value.absent(),
+                Value<String?> chapterId = const Value.absent(),
+                Value<GameEnding?> ending = const Value.absent(),
+                Value<Side?> winner = const Value.absent(),
+                Value<String?> opening = const Value.absent(),
+                Value<double?> ratingBefore = const Value.absent(),
+                Value<double?> ratingAfter = const Value.absent(),
+              }) => GamesCompanion(
+                id: id,
+                startedAt: startedAt,
+                playedAt: playedAt,
+                startFen: startFen,
+                moves: moves,
+                givenMoves: givenMoves,
+                level: level,
+                learner: learner,
+                withCoach: withCoach,
+                clock: clock,
+                whiteLeftMs: whiteLeftMs,
+                blackLeftMs: blackLeftMs,
+                courseId: courseId,
+                chapterId: chapterId,
+                ending: ending,
+                winner: winner,
+                opening: opening,
+                ratingBefore: ratingBefore,
+                ratingAfter: ratingAfter,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime startedAt,
+                required DateTime playedAt,
+                Value<String?> startFen = const Value.absent(),
+                Value<String> moves = const Value.absent(),
+                Value<int> givenMoves = const Value.absent(),
+                Value<int?> level = const Value.absent(),
+                Value<Side?> learner = const Value.absent(),
+                required bool withCoach,
+                Value<String?> clock = const Value.absent(),
+                Value<int?> whiteLeftMs = const Value.absent(),
+                Value<int?> blackLeftMs = const Value.absent(),
+                Value<String?> courseId = const Value.absent(),
+                Value<String?> chapterId = const Value.absent(),
+                Value<GameEnding?> ending = const Value.absent(),
+                Value<Side?> winner = const Value.absent(),
+                Value<String?> opening = const Value.absent(),
+                Value<double?> ratingBefore = const Value.absent(),
+                Value<double?> ratingAfter = const Value.absent(),
+              }) => GamesCompanion.insert(
+                id: id,
+                startedAt: startedAt,
+                playedAt: playedAt,
+                startFen: startFen,
+                moves: moves,
+                givenMoves: givenMoves,
+                level: level,
+                learner: learner,
+                withCoach: withCoach,
+                clock: clock,
+                whiteLeftMs: whiteLeftMs,
+                blackLeftMs: blackLeftMs,
+                courseId: courseId,
+                chapterId: chapterId,
+                ending: ending,
+                winner: winner,
+                opening: opening,
+                ratingBefore: ratingBefore,
+                ratingAfter: ratingAfter,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GamesTable, SavedGame>(table),
+                  BaseReferences<_$AppDatabase, $GamesTable, SavedGame>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GamesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GamesTable,
+      SavedGame,
+      $$GamesTableFilterComposer,
+      $$GamesTableOrderingComposer,
+      $$GamesTableAnnotationComposer,
+      $$GamesTableCreateCompanionBuilder,
+      $$GamesTableUpdateCompanionBuilder,
+      (SavedGame, BaseReferences<_$AppDatabase, $GamesTable, SavedGame>),
+      SavedGame,
+      PrefetchHooks Function()
+    >;
+typedef $$GameReviewsTableCreateCompanionBuilder = GameReviewsCompanion Function({
+  Value<int> game,
+  required String evals,
+});
+typedef $$GameReviewsTableUpdateCompanionBuilder = GameReviewsCompanion Function({
+  Value<int> game,
+  Value<String> evals,
+});
+
+class $$GameReviewsTableFilterComposer extends Composer<_$AppDatabase, $GameReviewsTable> {
+  $$GameReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get evals =>
+      $composableBuilder(column: $table.evals, builder: (column) => ColumnFilters(column));
+}
+
+class $$GameReviewsTableOrderingComposer extends Composer<_$AppDatabase, $GameReviewsTable> {
+  $$GameReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get evals =>
+      $composableBuilder(column: $table.evals, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GameReviewsTableAnnotationComposer extends Composer<_$AppDatabase, $GameReviewsTable> {
+  $$GameReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => column);
+
+  GeneratedColumn<String> get evals =>
+      $composableBuilder(column: $table.evals, builder: (column) => column);
+}
+
+class $$GameReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GameReviewsTable,
+          SavedReview,
+          $$GameReviewsTableFilterComposer,
+          $$GameReviewsTableOrderingComposer,
+          $$GameReviewsTableAnnotationComposer,
+          $$GameReviewsTableCreateCompanionBuilder,
+          $$GameReviewsTableUpdateCompanionBuilder,
+          (SavedReview, BaseReferences<_$AppDatabase, $GameReviewsTable, SavedReview>),
+          SavedReview,
+          PrefetchHooks Function()
+        > {
+  $$GameReviewsTableTableManager(_$AppDatabase db, $GameReviewsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$GameReviewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$GameReviewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GameReviewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> game = const Value.absent(),
+            Value<String> evals = const Value.absent(),
+          }) => GameReviewsCompanion(game: game, evals: evals),
+          createCompanionCallback: ({
+            Value<int> game = const Value.absent(),
+            required String evals,
+          }) => GameReviewsCompanion.insert(game: game, evals: evals),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GameReviewsTable, SavedReview>(table),
+                  BaseReferences<_$AppDatabase, $GameReviewsTable, SavedReview>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GameReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GameReviewsTable,
+      SavedReview,
+      $$GameReviewsTableFilterComposer,
+      $$GameReviewsTableOrderingComposer,
+      $$GameReviewsTableAnnotationComposer,
+      $$GameReviewsTableCreateCompanionBuilder,
+      $$GameReviewsTableUpdateCompanionBuilder,
+      (SavedReview, BaseReferences<_$AppDatabase, $GameReviewsTable, SavedReview>),
+      SavedReview,
+      PrefetchHooks Function()
+    >;
+typedef $$MistakesTableCreateCompanionBuilder = MistakesCompanion Function({
+  required String id,
+  required int game,
+  required int ply,
+  required String fen,
+  Value<String?> lastMove,
+  required String played,
+  required String before,
+  required String after,
+  required String state,
+  required DateTime due,
+  Value<int> rowid,
+});
+typedef $$MistakesTableUpdateCompanionBuilder = MistakesCompanion Function({
+  Value<String> id,
+  Value<int> game,
+  Value<int> ply,
+  Value<String> fen,
+  Value<String?> lastMove,
+  Value<String> played,
+  Value<String> before,
+  Value<String> after,
+  Value<String> state,
+  Value<DateTime> due,
+  Value<int> rowid,
+});
+
+class $$MistakesTableFilterComposer extends Composer<_$AppDatabase, $MistakesTable> {
+  $$MistakesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get ply =>
+      $composableBuilder(column: $table.ply, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fen =>
+      $composableBuilder(column: $table.fen, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get lastMove =>
+      $composableBuilder(column: $table.lastMove, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get played =>
+      $composableBuilder(column: $table.played, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get before =>
+      $composableBuilder(column: $table.before, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get after =>
+      $composableBuilder(column: $table.after, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => ColumnFilters(column));
+}
+
+class $$MistakesTableOrderingComposer extends Composer<_$AppDatabase, $MistakesTable> {
+  $$MistakesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get ply =>
+      $composableBuilder(column: $table.ply, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fen =>
+      $composableBuilder(column: $table.fen, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get lastMove =>
+      $composableBuilder(column: $table.lastMove, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get played =>
+      $composableBuilder(column: $table.played, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get before =>
+      $composableBuilder(column: $table.before, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get after =>
+      $composableBuilder(column: $table.after, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => ColumnOrderings(column));
+}
+
+class $$MistakesTableAnnotationComposer extends Composer<_$AppDatabase, $MistakesTable> {
+  $$MistakesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get game =>
+      $composableBuilder(column: $table.game, builder: (column) => column);
+
+  GeneratedColumn<int> get ply =>
+      $composableBuilder(column: $table.ply, builder: (column) => column);
+
+  GeneratedColumn<String> get fen =>
+      $composableBuilder(column: $table.fen, builder: (column) => column);
+
+  GeneratedColumn<String> get lastMove =>
+      $composableBuilder(column: $table.lastMove, builder: (column) => column);
+
+  GeneratedColumn<String> get played =>
+      $composableBuilder(column: $table.played, builder: (column) => column);
+
+  GeneratedColumn<String> get before =>
+      $composableBuilder(column: $table.before, builder: (column) => column);
+
+  GeneratedColumn<String> get after =>
+      $composableBuilder(column: $table.after, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => column);
+}
+
+class $$MistakesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MistakesTable,
+          Mistake,
+          $$MistakesTableFilterComposer,
+          $$MistakesTableOrderingComposer,
+          $$MistakesTableAnnotationComposer,
+          $$MistakesTableCreateCompanionBuilder,
+          $$MistakesTableUpdateCompanionBuilder,
+          (Mistake, BaseReferences<_$AppDatabase, $MistakesTable, Mistake>),
+          Mistake,
+          PrefetchHooks Function()
+        > {
+  $$MistakesTableTableManager(_$AppDatabase db, $MistakesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$MistakesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MistakesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MistakesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> game = const Value.absent(),
+                Value<int> ply = const Value.absent(),
+                Value<String> fen = const Value.absent(),
+                Value<String?> lastMove = const Value.absent(),
+                Value<String> played = const Value.absent(),
+                Value<String> before = const Value.absent(),
+                Value<String> after = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> due = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MistakesCompanion(
+                id: id,
+                game: game,
+                ply: ply,
+                fen: fen,
+                lastMove: lastMove,
+                played: played,
+                before: before,
+                after: after,
+                state: state,
+                due: due,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int game,
+                required int ply,
+                required String fen,
+                Value<String?> lastMove = const Value.absent(),
+                required String played,
+                required String before,
+                required String after,
+                required String state,
+                required DateTime due,
+                Value<int> rowid = const Value.absent(),
+              }) => MistakesCompanion.insert(
+                id: id,
+                game: game,
+                ply: ply,
+                fen: fen,
+                lastMove: lastMove,
+                played: played,
+                before: before,
+                after: after,
+                state: state,
+                due: due,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MistakesTable, Mistake>(table),
+                  BaseReferences<_$AppDatabase, $MistakesTable, Mistake>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MistakesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MistakesTable,
+      Mistake,
+      $$MistakesTableFilterComposer,
+      $$MistakesTableOrderingComposer,
+      $$MistakesTableAnnotationComposer,
+      $$MistakesTableCreateCompanionBuilder,
+      $$MistakesTableUpdateCompanionBuilder,
+      (Mistake, BaseReferences<_$AppDatabase, $MistakesTable, Mistake>),
+      Mistake,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2824,4 +5242,8 @@ class $AppDatabaseManager {
   $$QuizAnswersTableTableManager get quizAnswers =>
       $$QuizAnswersTableTableManager(_db, _db.quizAnswers);
   $$SettingsTableTableManager get settings => $$SettingsTableTableManager(_db, _db.settings);
+  $$GamesTableTableManager get games => $$GamesTableTableManager(_db, _db.games);
+  $$GameReviewsTableTableManager get gameReviews =>
+      $$GameReviewsTableTableManager(_db, _db.gameReviews);
+  $$MistakesTableTableManager get mistakes => $$MistakesTableTableManager(_db, _db.mistakes);
 }

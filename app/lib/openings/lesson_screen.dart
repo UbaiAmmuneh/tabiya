@@ -6,10 +6,12 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
+import '../play/game_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../ui/board.dart';
 import '../ui/line_button.dart';
 import '../ui/passage.dart';
+import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_controller.dart';
@@ -127,7 +129,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     child: SingleChildScrollView(
                       controller: _panel,
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                      child: _Words(lesson: _lesson, line: line),
+                      child: _Words(
+                        lesson: _lesson,
+                        line: line,
+                        onPlay: () => playLine(context, ref, widget.course, widget.chapter),
+                      ),
                     ),
                   ),
                   Padding(
@@ -214,10 +220,11 @@ class _Board extends StatelessWidget {
 
 /// The words under the board. Their place never changes, so the board never jumps.
 class _Words extends StatelessWidget {
-  const _Words({required this.lesson, required this.line});
+  const _Words({required this.lesson, required this.line, required this.onPlay});
 
   final LessonController lesson;
   final LineStyle line;
+  final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +237,18 @@ class _Words extends StatelessWidget {
       final all = lesson.answered;
       final clean = lesson.answeredCleanly;
       final score = clean == all ? strings.allFromMemory : strings.someFromMemory(clean, all);
-      return Passage(title: strings.whatNextInGame, body: chapter.plan, more: score);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Passage(title: strings.whatNextInGame, body: chapter.plan, more: score),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: onPlay,
+            icon: const Icon(Icons.castle_outlined),
+            label: Text(strings.playItOut),
+          ),
+        ],
+      );
     }
 
     final feedback = lesson.feedback;
@@ -362,17 +380,7 @@ class _Actions extends StatelessWidget {
       children: [
         if (lesson.review == null) ...[
           Expanded(
-            child: OutlinedButton(
-              onPressed: onAgain,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                foregroundColor: context.colors.ink,
-                side: BorderSide(color: context.colors.ink, width: 1.5),
-                textStyle: context.text.labelLarge,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              ),
-              child: Text(context.strings.practiseAgain),
-            ),
+            child: QuietButton(label: context.strings.practiseAgain, onPressed: onAgain),
           ),
           const SizedBox(width: 12),
         ],

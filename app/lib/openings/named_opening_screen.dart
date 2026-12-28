@@ -6,8 +6,11 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/content_database.dart';
 import '../data/providers.dart';
+import '../play/game_setup.dart';
+import '../play/setup_form.dart';
 import '../ui/board.dart';
 import '../ui/line_button.dart';
+import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'course_screen.dart';
@@ -54,6 +57,25 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
   void _go(int to) {
     setState(() => _at = to);
     _board.updatePosition(_game());
+  }
+
+  /// Leads to a game that begins with the position on the board.
+  void _play() {
+    final last = ref.read(settingsProvider).value?.play ?? const GameSetup();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => NewGameScreen(
+          title: widget.opening.name,
+          setup: GameSetup(
+            level: last.level,
+            side: last.side,
+            withCoach: last.withCoach,
+            clock: last.clock,
+            startMoves: widget.opening.moves.take(_at).toList(),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -104,6 +126,8 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
                     .push(MaterialPageRoute<void>(builder: (_) => CourseScreen(course: course))),
           ),
         ],
+        const SizedBox(height: 12),
+        QuietButton(label: strings.playFromHere, onPressed: _play),
         const SizedBox(height: 16),
         Text(strings.whatPeoplePlay, style: context.text.titleMedium),
         const SizedBox(height: 8),

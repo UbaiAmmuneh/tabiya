@@ -11,13 +11,18 @@ read_state() {
   LOAD=$(sysctl -n vm.loadavg | awk '{print int($2)}')
   FREE=$(memory_pressure -Q 2>/dev/null | awk -F': ' '/free percentage/{gsub("%","",$2);print $2}')
   SWAPFREE=$(sysctl -n vm.swapusage | sed -E 's/.*free = ([0-9]+).*/\1/')
+  # macOS makes swap when it first needs it. None at all means there was never a shortage.
+  case "$(sysctl -n vm.swapusage)" in *"total = 0.00M"*) SWAPFREE=9999 ;; esac
   DISK=$(df -g /System/Volumes/Data | awk 'NR==2{print $4}')
   : "${LOAD:=99}" "${FREE:=0}" "${SWAPFREE:=0}" "${DISK:=0}"
 }
 show() { echo "$(date +%H:%M:%S) load1=$LOAD memfree=${FREE}% swapfree=${SWAPFREE}MB disk=${DISK}GB"; }
 # Start gate: swap may be short only while plenty of real memory is free.
+# Load alone does not endanger the machine, and indexing can hold it high for an hour. So small jobs,
+# which run at low priority, may start at a higher load (LOADMAX) while 40% of the memory is free.
+LOADMAX=14
 ok_to_start() {
-  [ "$LOAD" -lt 14 ] && [ "$DISK" -ge 20 ] &&
+  { [ "$LOAD" -lt 14 ] || { [ "$LOAD" -lt "$LOADMAX" ] && [ "$FREE" -ge 40 ]; }; } && [ "$DISK" -ge 20 ] &&
     { { [ "$FREE" -ge 35 ] && [ "$SWAPFREE" -ge 1500 ]; } || [ "$FREE" -ge 55 ]; }
 }
 # Stop gate: well before the machine is in trouble.
@@ -51,7 +56,7 @@ wait_for_room() {
 case "$1" in
   check) read_state; show; ok_to_start ;;
   # Small jobs (about 4 threads, under 1 GB): engine checks, Dart tests.
-  light) shift; wait_for_room || exit 74; watch_job "$@"; exit $? ;;
+  light) shift; LOADMAX=48; wait_for_room || exit 74; watch_job "$@"; exit $? ;;
   # Native builds, simulators, full app test runs: one at a time on this Mac.
   heavy) shift; wait_for_room lock || exit 74
     trap 'rmdir "$LOCK" 2>/dev/null' EXIT; watch_job "$@"; exit $? ;;

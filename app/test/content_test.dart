@@ -84,4 +84,13 @@ void main() {
       }
     }
   });
+
+  test('no text has the same name as another, which would silently replace it', () {
+    final names = RegExp(
+      r'^  "([^"]+)":',
+      multiLine: true,
+    ).allMatches(File('lib/l10n/app_en.arb').readAsStringSync()).map((m) => m.group(1)).toList();
+    expect(names, isNotEmpty);
+    expect(names.toSet().length, names.length);
+  });
 }

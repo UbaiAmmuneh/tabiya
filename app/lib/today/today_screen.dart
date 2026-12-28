@@ -6,6 +6,7 @@ import '../data/database.dart';
 import '../data/providers.dart';
 import '../openings/course_screen.dart';
 import '../openings/lesson_screen.dart';
+import '../play/mistakes_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../settings_screen.dart';
 import '../ui/line_badge.dart';
@@ -26,6 +27,7 @@ class TodayScreen extends ConsumerWidget {
     final strings = context.strings;
     final learned = ref.watch(learnedProvider).value ?? const {};
     final days = ref.watch(practiceDaysProvider).value ?? const [];
+    final hasMistakes = ref.watch(mistakesProvider).value?.isNotEmpty ?? false;
     Widget inset(Widget child) =>
         Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
 
@@ -115,11 +117,12 @@ class TodayScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            if (learned.isNotEmpty) ...[
+            if (learned.isNotEmpty || hasMistakes) ...[
               const SizedBox(height: 36),
               inset(Text(strings.practise, style: context.text.titleLarge)),
               const SizedBox(height: 4),
-              _Practice(learned: learned.keys.toSet()),
+              if (hasMistakes) const _MistakesRow(),
+              if (learned.isNotEmpty) _Practice(learned: learned.keys.toSet()),
             ],
           ],
         ),
@@ -225,6 +228,24 @@ class _NewLine extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Leads to the mistakes from the learner's own games.
+class _MistakesRow extends ConsumerWidget {
+  const _MistakesRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ListTile(
+    contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+    leading: Icon(Icons.healing_outlined, color: context.colors.ink),
+    title: Text(context.strings.yourMistakes, style: context.text.titleMedium),
+    subtitle: Text(
+      context.strings.mistakesToSolve(ref.watch(dueMistakesProvider).length),
+      style: context.text.bodyMedium,
+    ),
+    onTap: () =>
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MistakesScreen())),
+  );
 }
 
 /// Quizzes the learner can take at any time.

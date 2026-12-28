@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -71,7 +72,99 @@ class Settings extends Table {
   Set<Column<Object>> get primaryKey => {name};
 }
 
-@DriftDatabase(tables: [Cards, Reviews, LearnedChapters, QuizSessions, QuizAnswers, Settings])
+/// One game, saved after every move so that nothing is lost when the app is closed.
+@DataClassName('SavedGame')
+class Games extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get startedAt => dateTime()();
+
+  /// When a move was last made in it.
+  DateTimeColumn get playedAt => dateTime()();
+
+  /// Null for the normal start.
+  TextColumn get startFen => text().nullable()();
+
+  /// Every move in UCI, separated by spaces.
+  TextColumn get moves => text().withDefault(const Constant(''))();
+
+  /// How many of them were already on the board when the game began.
+  IntColumn get givenMoves => integer().withDefault(const Constant(0))();
+
+  /// The bot's level, or null when two people play.
+  IntColumn get level => integer().nullable()();
+
+  /// Null when two people play.
+  TextColumn get learner => textEnum<Side>().nullable()();
+  BoolColumn get withCoach => boolean()();
+
+  /// A `TimeControl` such as `600+5`, with what each side has left.
+  TextColumn get clock => text().nullable()();
+  IntColumn get whiteLeftMs => integer().nullable()();
+  IntColumn get blackLeftMs => integer().nullable()();
+
+  /// The course being rehearsed, and the line when it is only one.
+  TextColumn get courseId => text().nullable()();
+  TextColumn get chapterId => text().nullable()();
+
+  /// Null while the game goes on.
+  TextColumn get ending => textEnum<GameEnding>().nullable()();
+  TextColumn get winner => textEnum<Side>().nullable()();
+
+  /// The name of its opening, kept for the list and its search.
+  TextColumn get opening => text().nullable()();
+
+  /// The learner's rating around a serious game.
+  RealColumn get ratingBefore => real().nullable()();
+  RealColumn get ratingAfter => real().nullable()();
+}
+
+/// What the engine found in a game.
+@DataClassName('SavedReview')
+class GameReviews extends Table {
+  IntColumn get game => integer()();
+
+  /// A JSON list with one `PositionEval` for every position, null where it has not looked yet.
+  TextColumn get evals => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {game};
+}
+
+/// Positions from the learner's own games in which they went wrong, to be solved again.
+class Mistakes extends Table {
+  /// `side|position`, so that the same mistake made twice is one exercise.
+  TextColumn get id => text()();
+  IntColumn get game => integer()();
+  IntColumn get ply => integer()();
+  TextColumn get fen => text()();
+
+  /// The opponent's move that led here, if there was one.
+  TextColumn get lastMove => text().nullable()();
+  TextColumn get played => text()();
+
+  /// `PositionEval`s before and after the mistake, as JSON.
+  TextColumn get before => text()();
+  TextColumn get after => text()();
+  TextColumn get state => text()();
+  DateTimeColumn get due => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [
+    Cards,
+    Reviews,
+    LearnedChapters,
+    QuizSessions,
+    QuizAnswers,
+    Settings,
+    Games,
+    GameReviews,
+    Mistakes,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   /// [_courses] is only read when old progress has to be brought up to date.
   AppDatabase({QueryExecutor? executor, required this._courses})
@@ -80,7 +173,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<List<Course>> Function() _courses;
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -90,6 +183,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(quizAnswers);
         await m.createTable(settings);
         await _addMovesToCardIds(await _courses());
+      }
+      if (from < 3) {
+        await m.createTable(games);
+        await m.createTable(gameReviews);
+        await m.createTable(mistakes);
       }
     },
   );

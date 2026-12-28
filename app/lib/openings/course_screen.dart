@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../play/game_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../today/session.dart';
 import '../ui/line_badge.dart';
@@ -54,6 +55,7 @@ class CourseScreen extends ConsumerWidget {
           ),
           onLearn: () => learn(chapter),
           onQuiz: () => openQuiz(context, ref, QuizMode.practice, {chapter.id}),
+          onPlay: () => playLine(context, ref, course, chapter),
         ),
       );
     }
@@ -194,12 +196,14 @@ class _LearnedLine extends StatelessWidget {
     required this.onReview,
     required this.onLearn,
     required this.onQuiz,
+    required this.onPlay,
   });
 
   final Chapter chapter;
   final VoidCallback onReview;
   final VoidCallback onLearn;
   final VoidCallback onQuiz;
+  final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +230,7 @@ class _LearnedLine extends StatelessWidget {
             action(Icons.replay, strings.fromMemory, onReview),
             action(Icons.menu_book_outlined, strings.learnAgain, onLearn),
             action(Icons.help_outline, strings.quizMe, onQuiz),
+            action(Icons.castle_outlined, strings.playItOut, onPlay),
             const SizedBox(height: 12),
           ],
         ),

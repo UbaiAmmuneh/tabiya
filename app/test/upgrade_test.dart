@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/data/database.dart';
+import 'package:tabiya/play/game_setup.dart';
+import 'package:tabiya/play/game_store.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import 'support.dart';
@@ -18,6 +21,18 @@ const _version1 = [
   'CREATE TABLE "learned_chapters" ("chapter_id" TEXT NOT NULL, "at" INTEGER NOT NULL, '
       'PRIMARY KEY ("chapter_id"))',
   'PRAGMA user_version = 1',
+];
+
+/// The tables the second version added.
+const _version2 = [
+  'CREATE TABLE "quiz_sessions" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "mode" TEXT NOT NULL, '
+      '"at" INTEGER NOT NULL, "total" INTEGER NOT NULL, "correct" INTEGER NOT NULL)',
+  'CREATE TABLE "quiz_answers" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, '
+      '"session" INTEGER NOT NULL REFERENCES quiz_sessions (id), "kind" TEXT NOT NULL, '
+      '"course_id" TEXT NOT NULL, "chapter_id" TEXT NOT NULL, '
+      '"correct" INTEGER NOT NULL CHECK ("correct" IN (0, 1)))',
+  'CREATE TABLE "settings" ("name" TEXT NOT NULL, "value" TEXT NOT NULL, PRIMARY KEY ("name"))',
+  'PRAGMA user_version = 2',
 ];
 
 void main() {
@@ -66,6 +81,36 @@ void main() {
     await database.saveSetting('a', 'b');
     expect(await database.watchSettings().first, {'a': 'b'});
     expect(await database.watchQuizzes().first, isEmpty);
+    expect(await database.watchOpenGames().first, isEmpty);
+    await database.close();
+  });
+
+  test('everything from the second version survives, and games can be saved', () async {
+    final raw = sqlite3.openInMemory();
+    [..._version1, ..._version2].forEach(raw.execute);
+    final now = DateTime.utc(2026, 12, 28);
+    final move = italian.chapters.first.learnerMoves.first;
+    final state = CardState.fresh(0, now);
+    raw
+      ..execute('INSERT INTO cards VALUES (?, ?, ?, ?)', [
+        move.card,
+        italian.id,
+        jsonEncode(state.toJson()),
+        state.due.millisecondsSinceEpoch ~/ 1000,
+      ])
+      ..execute("INSERT INTO settings VALUES ('recallTarget', '0.95')")
+      ..execute("INSERT INTO quiz_sessions (mode, at, total, correct) VALUES ('exam', 1, 20, 18)");
+    final database = AppDatabase(
+      executor: NativeDatabase.opened(raw),
+      courses: () => throw StateError('the courses are only needed for the first version'),
+    );
+    expect((await database.watchCards().first).keys, [move.card]);
+    expect(await database.watchSettings().first, {'recallTarget': '0.95'});
+    expect((await database.watchQuizzes().first).single.correct, 18);
+
+    final game = await database.startGame(const GameSetup(), learner: Side.white, now: now);
+    await database.saveMoves(game.id, ['e2e4'], now: now);
+    expect((await database.watchOpenGames().first).single.moves, 'e2e4');
     await database.close();
   });
 }

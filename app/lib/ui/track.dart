@@ -37,6 +37,7 @@ class Track extends StatefulWidget {
     required this.line,
     this.position,
     this.padding = 20,
+    this.onStop,
   });
 
   final List<Stop> stops;
@@ -45,6 +46,10 @@ class Track extends StatefulWidget {
   /// The next stop, in a lesson. Null on the map, where stops show mastery.
   final int? position;
   final double padding;
+
+  /// Called with the index of a stop that is tapped. Screens that use it need buttons as well, for
+  /// people who cannot see the track.
+  final void Function(int index)? onStop;
 
   static const gap = 46.0;
 
@@ -65,9 +70,15 @@ class _TrackState extends State<Track> {
   final _scroll = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    if ((widget.position ?? 0) > 0) WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
+  }
+
+  @override
   void didUpdateWidget(Track old) {
     super.didUpdateWidget(old);
-    if (widget.position != old.position) {
+    if (widget.position != old.position || widget.stops.length != old.stops.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
     }
   }
@@ -105,14 +116,21 @@ class _TrackState extends State<Track> {
             controller: _scroll,
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: widget.padding),
-            child: CustomPaint(
-              size: Size(widget.stops.length * Track.gap, Track.heightOf(context)),
-              painter: _TrackPainter(
-                stops: widget.stops,
-                line: widget.line,
-                position: position,
-                colors: context.colors,
-                label: context.text.labelLarge!.copyWith(fontSize: scaler.scale(13), height: 1),
+            child: GestureDetector(
+              onTapUp: widget.onStop == null || widget.stops.isEmpty
+                  ? null
+                  : (tap) => widget.onStop!(
+                      (tap.localPosition.dx ~/ Track.gap).clamp(0, widget.stops.length - 1),
+                    ),
+              child: CustomPaint(
+                size: Size(widget.stops.length * Track.gap, Track.heightOf(context)),
+                painter: _TrackPainter(
+                  stops: widget.stops,
+                  line: widget.line,
+                  position: position,
+                  colors: context.colors,
+                  label: context.text.labelLarge!.copyWith(fontSize: scaler.scale(13), height: 1),
+                ),
               ),
             ),
           ),

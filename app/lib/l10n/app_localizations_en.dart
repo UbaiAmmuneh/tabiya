@@ -626,4 +626,639 @@ class StringsEn extends Strings {
 
   @override
   String get licences => 'Licences and credits';
+
+  @override
+  String get tabPlay => 'Play';
+
+  @override
+  String levelNumber(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String levelRating(int rating) {
+    return 'About $rating points.';
+  }
+
+  @override
+  String levelAbout(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'beginner': 'It makes a beginner\'s mistakes, and many of them.',
+      'casual': 'It sees simple threats and misses others, as people do.',
+      'club': 'It plays like a club player, mistakes included.',
+      'held': 'An engine held back. It punishes most mistakes.',
+      'other': 'The engine without any handicap, thinking only briefly.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get beatenWithCoach => 'You have beaten it with the coach.';
+
+  @override
+  String get beaten => 'You have beaten it.';
+
+  @override
+  String get youPlay => 'You play';
+
+  @override
+  String get playWhite => 'White';
+
+  @override
+  String get playBlack => 'Black';
+
+  @override
+  String get playEither => 'Either';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get withCoach => 'With the coach';
+
+  @override
+  String get serious => 'Serious';
+
+  @override
+  String get coachExplained =>
+      'The coach warns you before a bad mistake, gives hints and lets you take moves back. The game is not rated.';
+
+  @override
+  String get seriousExplained => 'No help and no taking back. The result changes your rating.';
+
+  @override
+  String get clockTitle => 'Clock';
+
+  @override
+  String get noClock => 'No clock';
+
+  @override
+  String clockMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String clockWithIncrement(int minutes, int seconds) {
+    return '$minutes min + $seconds s';
+  }
+
+  @override
+  String get openingTitle => 'Opening';
+
+  @override
+  String get anyOpening => 'Any opening';
+
+  @override
+  String get rehearseExplained =>
+      'The computer follows the opening as people play it, then plays on by itself.';
+
+  @override
+  String get startPosition => 'Your own position';
+
+  @override
+  String get pastePosition => 'Paste a position';
+
+  @override
+  String get pasteExplained => 'Paste a position in FEN, the one-line format chess programs use.';
+
+  @override
+  String get positionInvalid => 'This is not a position a game can start from.';
+
+  @override
+  String get usePosition => 'Use this position';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get startGame => 'Start the game';
+
+  @override
+  String get carryOn => 'Carry on';
+
+  @override
+  String moveNumber(int move) {
+    return 'Move $move';
+  }
+
+  @override
+  String get twoPlayers => 'Two players';
+
+  @override
+  String get twoPlayersExplained => 'Take turns on this device.';
+
+  @override
+  String get yourGames => 'Your games';
+
+  @override
+  String gamesPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count finished games.',
+      one: '1 finished game.',
+      zero: 'No finished game yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yourMistakes => 'Your mistakes';
+
+  @override
+  String mistakesToSolve(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count positions from your games to solve.',
+      one: '1 position from your games to solve.',
+      zero: 'Nothing to solve right now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yourRating(int rating) {
+    return 'Your rating: $rating';
+  }
+
+  @override
+  String ratingSettles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It settles after $count more serious games.',
+      one: 'It settles after 1 more serious game.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelThinking(int number) {
+    return 'Level $number is thinking';
+  }
+
+  @override
+  String coachLooking(String move) {
+    return 'The coach is looking at $move';
+  }
+
+  @override
+  String get inCheck => 'You are in check.';
+
+  @override
+  String get makeFirstMove => 'Make the first move.';
+
+  @override
+  String sideToMove(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 to move';
+  }
+
+  @override
+  String get earlierPosition => 'An earlier position';
+
+  @override
+  String get earlierPositionExplained => 'Go forward to the last move to play on.';
+
+  @override
+  String somethingBetter(String move) {
+    return 'There is something better than $move';
+  }
+
+  @override
+  String get lookAgainExplained => 'Take it back and look for a stronger move, or play on.';
+
+  @override
+  String strongAnswer(String reply) {
+    return 'The strong answer is $reply.';
+  }
+
+  @override
+  String get takeItBack => 'Take it back';
+
+  @override
+  String get playAnyway => 'Play it anyway';
+
+  @override
+  String coursePlays(String course, String move) {
+    return 'The $course plays $move here';
+  }
+
+  @override
+  String moveBy(String side, String move) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'White\'s $move',
+      'other': 'Black\'s $move',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newGame => 'New game';
+
+  @override
+  String gainMate(String move, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$move forces mate in $count.',
+      one: '$move is checkmate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gainFree(String move, String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move takes the $_temp0 on $square for nothing.';
+  }
+
+  @override
+  String gainPiece(String move, String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move wins the $_temp0 on $square.';
+  }
+
+  @override
+  String gainTrade(String move, String won, String given) {
+    String _temp0 = intl.Intl.selectLogic(won, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(given, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move wins a $_temp0 for a $_temp1.';
+  }
+
+  @override
+  String gainFork(String move, String first, String second, String won) {
+    String _temp0 = intl.Intl.selectLogic(first, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(second, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp2 = intl.Intl.selectLogic(won, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move attacks the $_temp0 and the $_temp1 at once, and wins the $_temp2.';
+  }
+
+  @override
+  String gainForkSame(String move, String piece) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'knight': 'knights',
+      'bishop': 'bishops',
+      'rook': 'rooks',
+      'other': 'queens',
+    });
+    return '$move attacks two $_temp0 at once, and wins one.';
+  }
+
+  @override
+  String gainPin(String move, String pinned, String behind) {
+    String _temp0 = intl.Intl.selectLogic(pinned, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(behind, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move pins the $_temp0 to the $_temp1, and wins it.';
+  }
+
+  @override
+  String gainSkewer(String move, String front, String won) {
+    String _temp0 = intl.Intl.selectLogic(front, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(won, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move attacks the $_temp0. When it moves away, the $_temp1 behind it is lost.';
+  }
+
+  @override
+  String hintArea(String area) {
+    String _temp0 = intl.Intl.selectLogic(area, {
+      'queenside': 'Look at the queenside.',
+      'kingside': 'Look at the kingside.',
+      'other': 'Look at the centre.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get hintPiece => 'Move the marked piece.';
+
+  @override
+  String get hintMove => 'Play the marked move.';
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String get takeBack => 'Take back';
+
+  @override
+  String get gameMenu => 'More';
+
+  @override
+  String get resign => 'Resign';
+
+  @override
+  String get resignQuestion => 'Do you want to give up this game?';
+
+  @override
+  String get offerDraw => 'Offer a draw';
+
+  @override
+  String get agreeDraw => 'Agree to a draw';
+
+  @override
+  String drawDeclined(int number) {
+    return 'Level $number does not want a draw and plays on.';
+  }
+
+  @override
+  String get turnBoard => 'Turn the board';
+
+  @override
+  String get turnEveryMove => 'Turn the board after every move';
+
+  @override
+  String get engineFailed => 'The computer did not answer';
+
+  @override
+  String get engineFailedExplained =>
+      'Your game is saved. Try again, or close it and carry on later.';
+
+  @override
+  String get askAgain => 'Try again';
+
+  @override
+  String get youWon => 'You won';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String get draw => 'A draw';
+
+  @override
+  String sideWon(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 won';
+  }
+
+  @override
+  String endingOf(String ending) {
+    String _temp0 = intl.Intl.selectLogic(ending, {
+      'checkmate': 'Checkmate.',
+      'stalemate': 'Stalemate: there is no legal move, and the king is not in check.',
+      'insufficientMaterial': 'Neither side has enough pieces left to give mate.',
+      'repetition': 'The same position came up for the third time.',
+      'fiftyMoves': 'Fifty moves went by without a capture or a pawn move.',
+      'timeout': 'Time ran out.',
+      'resignation': 'The other side gave up.',
+      'other': 'Both sides agreed.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get youResigned => 'You gave up.';
+
+  @override
+  String get timeoutDraw => 'Time ran out, but the other side could never have given mate.';
+
+  @override
+  String ratingChanged(int before, int after) {
+    return 'Your rating went from $before to $after.';
+  }
+
+  @override
+  String get reviewGame => 'Review the game';
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get gameReview => 'Game review';
+
+  @override
+  String get reviewing => 'Looking at the game';
+
+  @override
+  String reviewProgress(int done, int total) {
+    return '$done of $total positions';
+  }
+
+  @override
+  String get reviewStopped => 'The review stopped';
+
+  @override
+  String get reviewStoppedExplained => 'What was found so far is saved.';
+
+  @override
+  String accuracy(String side, int percent) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0: $percent% accuracy';
+  }
+
+  @override
+  String get chancesGraph => 'White\'s winning chances through the game';
+
+  @override
+  String get keyMoments => 'Key moments';
+
+  @override
+  String get noKeyMoments => 'No big mistakes on your side in this game.';
+
+  @override
+  String moveLabel(String label) {
+    String _temp0 = intl.Intl.selectLogic(label, {
+      'book': 'A known opening move',
+      'best': 'The best move',
+      'good': 'A good move',
+      'inaccuracy': 'An inaccuracy',
+      'mistake': 'A mistake',
+      'other': 'A blunder',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String betterWas(String move) {
+    return 'Better was $move.';
+  }
+
+  @override
+  String get startOfGame => 'The start of the game';
+
+  @override
+  String leftOpening(String course, String move, String expected) {
+    return 'You left the $course with $move. The line plays $expected.';
+  }
+
+  @override
+  String get practiseLine => 'Practise this line';
+
+  @override
+  String mistakesKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes from this game are now exercises.',
+      one: '1 mistake from this game is now an exercise.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get solveMistakes => 'Solve them';
+
+  @override
+  String findBetter(String move) {
+    return 'You played $move here. Find something better.';
+  }
+
+  @override
+  String get showAnswer => 'Show the answer';
+
+  @override
+  String goodToo(String move, String best) {
+    return '$move is good too. The best was $best.';
+  }
+
+  @override
+  String notBetter(String move) {
+    return '$move is not the answer';
+  }
+
+  @override
+  String get mistakesDone => 'Nothing left to solve';
+
+  @override
+  String get mistakesDoneExplained =>
+      'Solved positions come back before you forget them. New ones come from reviewing your games.';
+
+  @override
+  String get searchGames => 'Search your games';
+
+  @override
+  String get searchGamesHint => 'Opening, level or result';
+
+  @override
+  String get noGameFound => 'No game matches.';
+
+  @override
+  String get noGamesYet => 'Finished games appear here, ready to be reviewed.';
+
+  @override
+  String wonAgainst(int number) {
+    return 'Won against level $number';
+  }
+
+  @override
+  String lostAgainst(int number) {
+    return 'Lost against level $number';
+  }
+
+  @override
+  String drewAgainst(int number) {
+    return 'Draw against level $number';
+  }
+
+  @override
+  String twoPlayersResult(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'Two players, White won',
+      'black': 'Two players, Black won',
+      'other': 'Two players, a draw',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String movesAndDate(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves',
+      one: '1 move',
+    );
+    return '$_temp0, $date';
+  }
+
+  @override
+  String get playItOut => 'Play it against the computer';
+
+  @override
+  String get playFromHere => 'Play from here';
+
+  @override
+  String clockLeft(String side, String time) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 has $time left';
+  }
 }

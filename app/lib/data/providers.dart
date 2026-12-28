@@ -7,6 +7,8 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
+import '../play/game_setup.dart';
+import '../play/game_store.dart';
 import '../today/session.dart';
 import 'content_database.dart';
 import 'database.dart';
@@ -19,23 +21,38 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 /// The learner's choices, with their defaults.
 class AppSettings {
-  const AppSettings({this.recallTarget = 0.9, this.chosen = starterOpenings});
+  const AppSettings({
+    this.recallTarget = 0.9,
+    this.chosen = starterOpenings,
+    this.play = const GameSetup(),
+    this.turnsBoard = true,
+  });
 
   factory AppSettings.from(Map<String, String> saved) => AppSettings(
     recallTarget: double.tryParse(saved[_recallTarget] ?? '') ?? 0.9,
     chosen: saved[_chosen]?.split(' ').where((id) => id.isNotEmpty).toSet() ?? starterOpenings,
+    play: GameSetup.fromJson(saved[_play]),
+    turnsBoard: saved[_turnsBoard] != 'false',
   );
 
   /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
   static const starterOpenings = {'italian-game', 'open-games-black', 'queens-gambit-declined'};
   static const _recallTarget = 'recallTarget';
   static const _chosen = 'chosenOpenings';
+  static const _play = 'play';
+  static const _turnsBoard = 'turnsBoard';
 
   /// The share of moves the learner should still know when they come back for review.
   final double recallTarget;
 
   /// Ids of the courses that new lines are taken from.
   final Set<String> chosen;
+
+  /// The choices for the last game, offered again for the next.
+  final GameSetup play;
+
+  /// Whether the board turns to the player to move when two people share it.
+  final bool turnsBoard;
 }
 
 final settingsProvider = StreamProvider(
@@ -50,6 +67,11 @@ class SettingsWriter {
 
   Future<void> recallTarget(double value) =>
       _database.saveSetting(AppSettings._recallTarget, '$value');
+
+  Future<void> play(GameSetup setup) => _database.saveSetting(AppSettings._play, setup.toJson());
+
+  Future<void> turnsBoard({required bool on}) =>
+      _database.saveSetting(AppSettings._turnsBoard, '$on');
 
   /// Adds an opening to the ones being learned, or takes it out.
   Future<void> choose(String courseId, {required bool isLearning}) =>
@@ -133,6 +155,35 @@ final quizzesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watc
 final practiceDaysProvider = StreamProvider(
   (ref) => ref.watch(databaseProvider).watchPracticeDays(),
 );
+
+final openGamesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchOpenGames());
+final finishedGamesProvider = StreamProvider(
+  (ref) => ref.watch(databaseProvider).watchFinishedGames(),
+);
+final ratingProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchRating());
+final mistakesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchMistakes());
+
+/// Mistakes from the learner's games that are due to be solved again.
+final dueMistakesProvider = Provider<List<Mistake>>((ref) {
+  final now = ref.watch(nowProvider);
+  final all = ref.watch(mistakesProvider).value ?? const [];
+  return [
+    for (final mistake in all)
+      if (!mistake.due.isAfter(now)) mistake,
+  ];
+});
+
+/// How far each level has been beaten.
+final beatenProvider = Provider<Map<int, Mastery>>((ref) {
+  final beaten = <int, Mastery>{};
+  for (final game in ref.watch(finishedGamesProvider).value ?? const <SavedGame>[]) {
+    if (game.level == null || game.winner == null || game.winner != game.learner) continue;
+    if (beaten[game.level] == Mastery.solid) continue;
+    // Drawn like a half and a fully remembered move on the opening map.
+    beaten[game.level!] = game.withCoach ? Mastery.familiar : Mastery.solid;
+  }
+  return beaten;
+});
 
 /// The ids of every card due now.
 final dueCardsProvider = Provider<Set<String>>((ref) {

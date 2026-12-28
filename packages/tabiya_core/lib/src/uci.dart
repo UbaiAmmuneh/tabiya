@@ -123,17 +123,19 @@ enum SearchPriority {
   review,
 }
 
-/// Lets go of a search whose answer is no longer wanted.
+/// Lets go of searches whose answers are no longer wanted.
 class Cancellation {
   bool _cancelled = false;
-  void Function()? _onCancel;
+  final List<void Function()> _onCancel = [];
 
   bool get isCancelled => _cancelled;
 
   void cancel() {
     if (_cancelled) return;
     _cancelled = true;
-    _onCancel?.call();
+    for (final letGo in _onCancel) {
+      letGo();
+    }
   }
 }
 
@@ -220,7 +222,7 @@ class UciEngine {
       memory,
       cancellation,
     );
-    cancellation?._onCancel = () => _cancel(request);
+    cancellation?._onCancel.add(() => _cancel(request));
     // After everything as urgent as itself, before everything less urgent.
     final at = _waiting.indexWhere((other) => other.priority.index > priority.index);
     _waiting.insert(at < 0 ? _waiting.length : at, request);

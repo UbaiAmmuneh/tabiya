@@ -931,6 +931,738 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Licences and credits'**
   String get licences;
+
+  /// No description provided for @tabPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get tabPlay;
+
+  /// No description provided for @levelNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number}'**
+  String levelNumber(int number);
+
+  /// No description provided for @levelRating.
+  ///
+  /// In en, this message translates to:
+  /// **'About {rating} points.'**
+  String levelRating(int rating);
+
+  /// No description provided for @levelAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, beginner{It makes a beginner\'s mistakes, and many of them.} casual{It sees simple threats and misses others, as people do.} club{It plays like a club player, mistakes included.} held{An engine held back. It punishes most mistakes.} other{The engine without any handicap, thinking only briefly.}}'**
+  String levelAbout(String kind);
+
+  /// No description provided for @beatenWithCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'You have beaten it with the coach.'**
+  String get beatenWithCoach;
+
+  /// No description provided for @beaten.
+  ///
+  /// In en, this message translates to:
+  /// **'You have beaten it.'**
+  String get beaten;
+
+  /// No description provided for @youPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'You play'**
+  String get youPlay;
+
+  /// No description provided for @playWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get playWhite;
+
+  /// No description provided for @playBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get playBlack;
+
+  /// No description provided for @playEither.
+  ///
+  /// In en, this message translates to:
+  /// **'Either'**
+  String get playEither;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
+  /// No description provided for @withCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'With the coach'**
+  String get withCoach;
+
+  /// No description provided for @serious.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious'**
+  String get serious;
+
+  /// No description provided for @coachExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach warns you before a bad mistake, gives hints and lets you take moves back. The game is not rated.'**
+  String get coachExplained;
+
+  /// No description provided for @seriousExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'No help and no taking back. The result changes your rating.'**
+  String get seriousExplained;
+
+  /// No description provided for @clockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get clockTitle;
+
+  /// No description provided for @noClock.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock'**
+  String get noClock;
+
+  /// No description provided for @clockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String clockMinutes(int minutes);
+
+  /// No description provided for @clockWithIncrement.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min + {seconds} s'**
+  String clockWithIncrement(int minutes, int seconds);
+
+  /// No description provided for @openingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get openingTitle;
+
+  /// No description provided for @anyOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Any opening'**
+  String get anyOpening;
+
+  /// No description provided for @rehearseExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer follows the opening as people play it, then plays on by itself.'**
+  String get rehearseExplained;
+
+  /// No description provided for @startPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own position'**
+  String get startPosition;
+
+  /// No description provided for @pastePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a position'**
+  String get pastePosition;
+
+  /// No description provided for @pasteExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a position in FEN, the one-line format chess programs use.'**
+  String get pasteExplained;
+
+  /// No description provided for @positionInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a position a game can start from.'**
+  String get positionInvalid;
+
+  /// No description provided for @usePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this position'**
+  String get usePosition;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @startGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the game'**
+  String get startGame;
+
+  /// No description provided for @carryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get carryOn;
+
+  /// No description provided for @moveNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {move}'**
+  String moveNumber(int move);
+
+  /// No description provided for @twoPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Two players'**
+  String get twoPlayers;
+
+  /// No description provided for @twoPlayersExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns on this device.'**
+  String get twoPlayersExplained;
+
+  /// No description provided for @yourGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Your games'**
+  String get yourGames;
+
+  /// No description provided for @gamesPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No finished game yet.} =1{1 finished game.} other{{count} finished games.}}'**
+  String gamesPlayed(int count);
+
+  /// No description provided for @yourMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mistakes'**
+  String get yourMistakes;
+
+  /// No description provided for @mistakesToSolve.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to solve right now.} =1{1 position from your games to solve.} other{{count} positions from your games to solve.}}'**
+  String mistakesToSolve(int count);
+
+  /// No description provided for @yourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating: {rating}'**
+  String yourRating(int rating);
+
+  /// No description provided for @ratingSettles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It settles after 1 more serious game.} other{It settles after {count} more serious games.}}'**
+  String ratingSettles(int count);
+
+  /// No description provided for @levelThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number} is thinking'**
+  String levelThinking(int number);
+
+  /// No description provided for @coachLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach is looking at {move}'**
+  String coachLooking(String move);
+
+  /// No description provided for @inCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in check.'**
+  String get inCheck;
+
+  /// No description provided for @makeFirstMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the first move.'**
+  String get makeFirstMove;
+
+  /// No description provided for @sideToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} to move'**
+  String sideToMove(String side);
+
+  /// No description provided for @earlierPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier position'**
+  String get earlierPosition;
+
+  /// No description provided for @earlierPositionExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Go forward to the last move to play on.'**
+  String get earlierPositionExplained;
+
+  /// No description provided for @somethingBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'There is something better than {move}'**
+  String somethingBetter(String move);
+
+  /// No description provided for @lookAgainExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back and look for a stronger move, or play on.'**
+  String get lookAgainExplained;
+
+  /// No description provided for @strongAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The strong answer is {reply}.'**
+  String strongAnswer(String reply);
+
+  /// No description provided for @takeItBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get takeItBack;
+
+  /// No description provided for @playAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Play it anyway'**
+  String get playAnyway;
+
+  /// No description provided for @coursePlays.
+  ///
+  /// In en, this message translates to:
+  /// **'The {course} plays {move} here'**
+  String coursePlays(String course, String move);
+
+  /// Names a move of the opponent at the start of a sentence, as in: Black's Nxe5 wins a knight.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White\'s {move}} other{Black\'s {move}}}'**
+  String moveBy(String side, String move);
+
+  /// No description provided for @newGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get newGame;
+
+  /// No description provided for @gainMate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{move} is checkmate.} other{{move} forces mate in {count}.}}'**
+  String gainMate(String move, int count);
+
+  /// No description provided for @gainFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} takes the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square} for nothing.'**
+  String gainFree(String move, String piece, String square);
+
+  /// No description provided for @gainPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} wins the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
+  String gainPiece(String move, String piece, String square);
+
+  /// No description provided for @gainTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} wins a {won, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} for a {given, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}.'**
+  String gainTrade(String move, String won, String given);
+
+  /// No description provided for @gainFork.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} attacks the {first, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} and the {second, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} at once, and wins the {won, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}.'**
+  String gainFork(String move, String first, String second, String won);
+
+  /// No description provided for @gainForkSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} attacks two {piece, select, knight{knights} bishop{bishops} rook{rooks} other{queens}} at once, and wins one.'**
+  String gainForkSame(String move, String piece);
+
+  /// No description provided for @gainPin.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} pins the {pinned, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} to the {behind, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}, and wins it.'**
+  String gainPin(String move, String pinned, String behind);
+
+  /// No description provided for @gainSkewer.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} attacks the {front, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}. When it moves away, the {won, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} behind it is lost.'**
+  String gainSkewer(String move, String front, String won);
+
+  /// No description provided for @hintArea.
+  ///
+  /// In en, this message translates to:
+  /// **'{area, select, queenside{Look at the queenside.} kingside{Look at the kingside.} other{Look at the centre.}}'**
+  String hintArea(String area);
+
+  /// No description provided for @hintPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the marked piece.'**
+  String get hintPiece;
+
+  /// No description provided for @hintMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the marked move.'**
+  String get hintMove;
+
+  /// No description provided for @hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hint;
+
+  /// No description provided for @takeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get takeBack;
+
+  /// No description provided for @gameMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get gameMenu;
+
+  /// No description provided for @resign.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign'**
+  String get resign;
+
+  /// No description provided for @resignQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to give up this game?'**
+  String get resignQuestion;
+
+  /// No description provided for @offerDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a draw'**
+  String get offerDraw;
+
+  /// No description provided for @agreeDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to a draw'**
+  String get agreeDraw;
+
+  /// No description provided for @drawDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number} does not want a draw and plays on.'**
+  String drawDeclined(int number);
+
+  /// No description provided for @turnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the board'**
+  String get turnBoard;
+
+  /// No description provided for @turnEveryMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the board after every move'**
+  String get turnEveryMove;
+
+  /// No description provided for @engineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer did not answer'**
+  String get engineFailed;
+
+  /// No description provided for @engineFailedExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game is saved. Try again, or close it and carry on later.'**
+  String get engineFailedExplained;
+
+  /// No description provided for @askAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get askAgain;
+
+  /// No description provided for @youWon.
+  ///
+  /// In en, this message translates to:
+  /// **'You won'**
+  String get youWon;
+
+  /// No description provided for @youLost.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost'**
+  String get youLost;
+
+  /// No description provided for @draw.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw'**
+  String get draw;
+
+  /// No description provided for @sideWon.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} won'**
+  String sideWon(String side);
+
+  /// No description provided for @endingOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ending, select, checkmate{Checkmate.} stalemate{Stalemate: there is no legal move, and the king is not in check.} insufficientMaterial{Neither side has enough pieces left to give mate.} repetition{The same position came up for the third time.} fiftyMoves{Fifty moves went by without a capture or a pawn move.} timeout{Time ran out.} resignation{The other side gave up.} other{Both sides agreed.}}'**
+  String endingOf(String ending);
+
+  /// No description provided for @youResigned.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave up.'**
+  String get youResigned;
+
+  /// No description provided for @timeoutDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ran out, but the other side could never have given mate.'**
+  String get timeoutDraw;
+
+  /// No description provided for @ratingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating went from {before} to {after}.'**
+  String ratingChanged(int before, int after);
+
+  /// No description provided for @reviewGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the game'**
+  String get reviewGame;
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @gameReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Game review'**
+  String get gameReview;
+
+  /// No description provided for @reviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at the game'**
+  String get reviewing;
+
+  /// No description provided for @reviewProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} positions'**
+  String reviewProgress(int done, int total);
+
+  /// No description provided for @reviewStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The review stopped'**
+  String get reviewStopped;
+
+  /// No description provided for @reviewStoppedExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'What was found so far is saved.'**
+  String get reviewStoppedExplained;
+
+  /// No description provided for @accuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}}: {percent}% accuracy'**
+  String accuracy(String side, int percent);
+
+  /// No description provided for @chancesGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'White\'s winning chances through the game'**
+  String get chancesGraph;
+
+  /// No description provided for @keyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Key moments'**
+  String get keyMoments;
+
+  /// No description provided for @noKeyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'No big mistakes on your side in this game.'**
+  String get noKeyMoments;
+
+  /// No description provided for @moveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label, select, book{A known opening move} best{The best move} good{A good move} inaccuracy{An inaccuracy} mistake{A mistake} other{A blunder}}'**
+  String moveLabel(String label);
+
+  /// No description provided for @betterWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Better was {move}.'**
+  String betterWas(String move);
+
+  /// No description provided for @startOfGame.
+  ///
+  /// In en, this message translates to:
+  /// **'The start of the game'**
+  String get startOfGame;
+
+  /// No description provided for @leftOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the {course} with {move}. The line plays {expected}.'**
+  String leftOpening(String course, String move, String expected);
+
+  /// No description provided for @practiseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise this line'**
+  String get practiseLine;
+
+  /// No description provided for @mistakesKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mistake from this game is now an exercise.} other{{count} mistakes from this game are now exercises.}}'**
+  String mistakesKept(int count);
+
+  /// No description provided for @solveMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve them'**
+  String get solveMistakes;
+
+  /// No description provided for @findBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'You played {move} here. Find something better.'**
+  String findBetter(String move);
+
+  /// No description provided for @showAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the answer'**
+  String get showAnswer;
+
+  /// No description provided for @goodToo.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} is good too. The best was {best}.'**
+  String goodToo(String move, String best);
+
+  /// No description provided for @notBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} is not the answer'**
+  String notBetter(String move);
+
+  /// No description provided for @mistakesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to solve'**
+  String get mistakesDone;
+
+  /// No description provided for @mistakesDoneExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved positions come back before you forget them. New ones come from reviewing your games.'**
+  String get mistakesDoneExplained;
+
+  /// No description provided for @searchGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your games'**
+  String get searchGames;
+
+  /// No description provided for @searchGamesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening, level or result'**
+  String get searchGamesHint;
+
+  /// No description provided for @noGameFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No game matches.'**
+  String get noGameFound;
+
+  /// No description provided for @noGamesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished games appear here, ready to be reviewed.'**
+  String get noGamesYet;
+
+  /// No description provided for @wonAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Won against level {number}'**
+  String wonAgainst(int number);
+
+  /// No description provided for @lostAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost against level {number}'**
+  String lostAgainst(int number);
+
+  /// No description provided for @drewAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw against level {number}'**
+  String drewAgainst(int number);
+
+  /// No description provided for @twoPlayersResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{Two players, White won} black{Two players, Black won} other{Two players, a draw}}'**
+  String twoPlayersResult(String side);
+
+  /// No description provided for @movesAndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 move} other{{count} moves}}, {date}'**
+  String movesAndDate(int count, String date);
+
+  /// No description provided for @playItOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Play it against the computer'**
+  String get playItOut;
+
+  /// No description provided for @playFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from here'**
+  String get playFromHere;
+
+  /// No description provided for @clockLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} has {time} left'**
+  String clockLeft(String side, String time);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

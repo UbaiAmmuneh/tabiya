@@ -13,6 +13,7 @@ import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
+import 'package:tabiya/engine/engine_hub.dart';
 import 'package:tabiya/engine/move_judge.dart';
 import 'package:tabiya/main.dart';
 import 'package:tabiya/quiz/quiz_screen.dart';
@@ -196,10 +197,72 @@ class FakeJudge implements MoveJudge {
   Future<Judgement?> judge(Position position, Move move) async => answers[move.uci];
 }
 
+/// Stands in for both engines. Without answers of its own, the bot plays the first legal move and
+/// every position is even.
+class FakeHub implements EngineHub {
+  FakeHub({this.bot, this.eval});
+
+  /// The bot's move after the given ones.
+  final String? Function(List<String> moves)? bot;
+
+  /// The evaluation after the given moves, for the side to move.
+  final PositionEval? Function(List<String> moves)? eval;
+
+  /// While set, nothing gets an answer.
+  bool isBroken = false;
+  int botMoves = 0;
+  int looks = 0;
+
+  static String _firstMove(String? startFen, List<String> moves) {
+    final position = ChessGame(startFen: startFen, moves: moves).position;
+    final MapEntry(:key, :value) = position.legalMoves.entries.firstWhere(
+      (e) => e.value.isNotEmpty,
+    );
+    return '${key.name}${value.first!.name}';
+  }
+
+  @override
+  Future<String?> botMove(
+    BotLevel level, {
+    String? startFen,
+    List<String> moves = const [],
+    Cancellation? cancellation,
+  }) async {
+    botMoves++;
+    if (isBroken) throw const EngineFailure('broken');
+    return bot?.call(moves) ?? _firstMove(startFen, moves);
+  }
+
+  @override
+  Future<SearchResult> analyse({
+    String? startFen,
+    List<String> moves = const [],
+    SearchLimit limit = const SearchLimit(),
+    int lines = 1,
+    void Function(List<EngineLine>)? onUpdate,
+    SearchPriority priority = SearchPriority.coach,
+    Cancellation? cancellation,
+  }) async {
+    looks++;
+    if (isBroken) throw const EngineFailure('broken');
+    if (cancellation?.isCancelled ?? false) throw const SearchCancelled();
+    final found =
+        eval?.call(moves) ?? PositionEval(const Score.centipawns(0), [_firstMove(startFen, moves)]);
+    return SearchResult(
+      bestMove: found.line.first,
+      lines: [EngineLine(rank: 1, depth: 1, score: found.score!, moves: found.line)],
+    );
+  }
+
+  @override
+  Future<void> close() async {}
+}
+
 class TestApp {
-  TestApp({DateTime? start, List<Course>? courses, this.judge})
+  TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub})
     : now = start ?? DateTime(2027, 1, 4, 9),
-      courses = courses ?? [italian] {
+      courses = courses ?? [italian],
+      hub = hub ?? FakeHub() {
     // Every test has its own database in memory, so they cannot disturb each other.
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   }
@@ -208,6 +271,7 @@ class TestApp {
   final content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
   final List<Course> courses;
   final MoveJudge? judge;
+  final FakeHub hub;
   DateTime now;
 
   Future<void> pump(
@@ -228,6 +292,7 @@ class TestApp {
           coursesProvider.overrideWith((ref) => courses),
           contentProvider.overrideWith((ref) => content),
           moveJudgeProvider.overrideWithValue(judge),
+          engineHubProvider.overrideWithValue(hub),
           quizMakerProvider.overrideWith(
             (ref) => QuizMaker(courses, openingName: content.openingName, random: Random(3)),
           ),

@@ -48,6 +48,7 @@ class PositionEval {
 /// One move of a finished game with its verdict.
 class ReviewedMove {
   const ReviewedMove({
+    required this.index,
     required this.ply,
     required this.uci,
     required this.name,
@@ -61,7 +62,10 @@ class ReviewedMove {
     required this.reason,
   });
 
-  /// Half-moves before this one. Counts from 1 when Black moves first.
+  /// Its place among the moves of the game, from zero.
+  final int index;
+
+  /// Half-moves before this one for numbering. Counts from 1 when Black moves first.
   final int ply;
   final String uci;
   final String name;
@@ -146,6 +150,7 @@ GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves =
     final reply = readMove(evals[i + 1].line.firstOrNull);
     reviewed.add(
       ReviewedMove(
+        index: i,
         ply: i + offset,
         uci: uci,
         name: game.names[i],

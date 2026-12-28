@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/providers.dart';
 import 'l10n/app_localizations.dart';
 import 'openings/openings_screen.dart';
+import 'play/play_screen.dart';
 import 'today/today_screen.dart';
 import 'ui/theme.dart';
 
@@ -62,7 +63,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(index: _tab, children: const [TodayScreen(), OpeningsScreen()]),
+    body: IndexedStack(
+      index: _tab,
+      children: const [TodayScreen(), OpeningsScreen(), PlayScreen()],
+    ),
     bottomNavigationBar: NavigationBar(
       selectedIndex: _tab,
       onDestinationSelected: (tab) => setState(() => _tab = tab),
@@ -74,6 +78,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         NavigationDestination(
           icon: const Icon(Icons.alt_route),
           label: context.strings.tabOpenings,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.castle_outlined),
+          label: context.strings.tabPlay,
         ),
       ],
     ),
