@@ -33,6 +33,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
   `tools/guard.sh heavy tools/ios-test.sh integration_test/all_test.dart` (or `android-test.sh`). It
   holds the engines, the learner's journey, a game with its review, and many games in a row. One app
   is built for all of them; name a single file to run only that.
+- To try the app by hand: `KEEP_SIM=1 tools/guard.sh heavy tools/install-simulator.sh`. A plain
+  `flutter build ios --simulator` fails, because the engines have no code for Intel.
 - Release build promises: `tools/guard.sh heavy tools/release-check.sh android` (or `ios`)
 - Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
 - After editing a course: `tools/sync-content.sh`
