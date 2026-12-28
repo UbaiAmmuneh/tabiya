@@ -23,6 +23,9 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - Core tests: `dart test` in `packages/tabiya_core`
 - App tests: `flutter test` in `app`. Add `--update-goldens` only after looking at the new pictures.
 - Course check: `dart run tabiya_core:check_course --engine ../../content/courses/*.pgn`
+- Plans against every sensible reply: `dart run tabiya_core:try_plans ../../content/courses/*.pgn`. Run it on a
+  new or changed course. The course check tries only the known and the best replies, and a plan can lose the
+  queen to the second best one.
 - Choosing lines: `dart run bin/scout.dart white "e4 e5 ..."` and `dart run bin/coverage.dart <courses>`
   in `packages/tabiya_core`. Engine checks take turns by themselves and share what they found.
 - Lesson check: `dart run tabiya_core:check_lessons --engine ../../content/lessons/*.txt`

@@ -6,6 +6,7 @@ import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/tabiya_core.dart';
 import 'package:tabiya_core/process_engine.dart';
 
+import 'src/plan_text.dart';
 import 'src/results_file.dart';
 import 'src/turns.dart';
 
@@ -163,7 +164,7 @@ bool _isPlayable(Position position, Chapter chapter) {
 /// The other checks let the opponent wait, which a real one does not.
 List<CourseIssue> _plansThatFail(Chapter chapter, _Evaluations evaluations, _Replies replies) => [
   for (final (:move, :san, :share, :after) in replies.to(chapter, evaluations))
-    if (!_speaksOf(chapter.plan, san))
+    if (!speaksOf(chapter.plan, san))
       if (!_isPlayable(after, chapter)) ...[
         if (share >= 1 / 4 && !_isPlain(chapter, move, san, after, evaluations))
           CourseIssue(
@@ -192,20 +193,6 @@ bool _isPlain(Chapter chapter, Move move, String san, Position after, _Evaluatio
   return after.isCheck ||
       san.contains('x') && best?.to == move.to ||
       !san.contains('x') && move is NormalMove && move.from == target;
-}
-
-/// Whether [plan] says what to do about the reply [san]. A square with the same name does not count.
-bool _speaksOf(String plan, String san) {
-  final reply = RegExp(
-    '(?<![A-Za-z0-9])${RegExp.escape(san.replaceAll(RegExp('[+#]'), ''))}(?![a-z0-9])',
-  );
-  return Chapter.sentencesOf(plan).any(
-    (sentence) =>
-        sentence.contains(
-          RegExp(r'\b(if|when|after|against|once|answer)\b', caseSensitive: false),
-        ) &&
-        reply.hasMatch(sentence),
-  );
 }
 
 /// The position the learner has to answer, the same with the opponent to move, and after the

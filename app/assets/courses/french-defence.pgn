@@ -25,7 +25,7 @@
 [Chapter "Exchange Variation with Nf3"]
 [Tier "starter"]
 [Idea "White trades, and your bishop on c8 is free from the start. Develop, castle and copy White's pin."]
-[Plan "Bring the b8 knight to d7. It supports the pinned knight on f6. After that, ...h6 and ...Re8 are useful moves. If White plays h3, step back to h5. If a knight comes to c3, protect d5 with ...c6 first."]
+[Plan "Bring the b8 knight to d7. It supports the pinned knight on f6. After that, ...h6 and ...Re8 are useful moves. If White plays h3, step back to h5. If a knight comes to c3, protect d5 with ...c6 first. If White plays c4, take it."]
 [PlanMoves "Nbd7 h6 Re8"]
 [NotPlan1 "Bxh2+ | Sacrifice the bishop on h2. | White's king takes it, and a check from your queen leads nowhere. You have lost a bishop for a pawn."]
 [NotPlan2 "h5 | Protect the bishop with the h-pawn. | Nothing attacks it, and your king needs that pawn at home."]
@@ -42,7 +42,7 @@
 [Chapter "Exchange with both knights"]
 [Tier "starter"]
 [Idea "White's knight looks at d5, and the pin on your own knight makes that dangerous. Protect d5 with a pawn before you castle."]
-[Plan "Pin the knight on f3 with ...Bg4. Then bring the other knight to d7 and a rook to e8."]
+[Plan "Pin the knight on f3 with ...Bg4. Then bring the other knight to d7 and a rook to e8. If White plays h3, Qd2 or Nd2, start with ...Re8+. If White plays Ne5, start with ...Nbd7."]
 [PlanMoves "Bg4 Nbd7 Re8"]
 [NotPlan1 "h5 | Take space on the king side with the h-pawn. | It weakens the side where you have just castled."]
 [NotPlan2 "Be7 | Go back to e7 and end the pin. | It costs a move, and with a pawn on c6 the pin does little harm."]
@@ -70,7 +70,7 @@
 2. Nf3 d5 { The same move against every setup. [%claim attacks:e4] }
 3. exd5 exd5 { Take back. The bishop on c8 is free. [%claim captures:d5 opens:c8] }
 4. d4 Nf6 { Now it is the Exchange Variation again. Develop and guard e4. [%claim develops controls:e4] }
-5. Bg5 { White pins your knight. } Be7 { End the pin at once. [%claim develops defends:f6 can-castle:king] || If your bishop already stood on d6, going back would cost a move. Here it goes to e7 in one step. [%cal Ge7f6] [%right defends:f6 | It protects the knight and ends the pin.] [%wrong attacks:g5 | It attacks the white bishop on g5 directly. | Your own knight on f6 stands in between.] [%wrong defends:d5 | It gives the pawn on d5 more support. | The knight and the queen protect d5.] }
+5. Bg5 { White pins your knight. } Be7 { End the pin at once. [%claim develops defends:f6 can-castle:king] || If your bishop already stood on d6, going back would cost a move. Here it goes to e7 in one step. [%cal Ge7f6] [%right defends:f6 | It protects the knight and ends the pin.] [%wrong attacks:g5 | It attacks the white bishop on g5 directly. | Your own knight on f6 stands in between.] [%wrong controls:e5 | It takes control of the square e5. | From d6 it would. From e7 it looks at d6 and f6.] }
 6. Nc3 O-O { King to safety. The knight and the queen hold d5. [%claim castles] }
 7. Bd3 Bg4 { Pin the knight that protects d4. [%claim develops pins:f3-d1] [%cal Gg4f3] } *
 
@@ -78,7 +78,7 @@
 [Chapter "Exchange with Bd3 and h3"]
 [Tier "starter"]
 [Idea "White's h-pawn keeps your bishop from g4. Use the other knight instead and go after the bishop on d3."]
-[Plan "Go to b4 and trade off the bishop on d3. If White stops this with c3, bring the knight to e7 and g6."]
+[Plan "Go to b4 and trade off the bishop on d3. If White stops this with a3 or c3, bring the knight to e7 and g6."]
 [PlanMoves "Nb4 Nxd3"]
 [NotPlan1 "Bxh3 | Sacrifice the bishop on h3 to open the king side. | White takes it, and you have too few pieces near the king."]
 [NotPlan2 "b5 | Take space with the b-pawn. | White's bishop takes the pawn for free."]
@@ -94,7 +94,7 @@
 [Chapter "2. Bc4: gain time on the bishop"]
 [Tier "starter"]
 [Idea "The bishop aims at f7, but your pawn on e6 is in its way. Push ...d5 with an attack on it, then develop."]
-[Plan "Bring the b8 knight to c6. It attacks d4, which the pinned knight has to guard. If White plays h3, step back to h5."]
+[Plan "Bring the b8 knight to c6, where it attacks d4. If White plays h3, step back to h5 first."]
 [PlanMoves "Nc6"]
 [NotPlan1 "Bxf3 | Trade the bishop for the knight at once. | White's queen takes back and joins the attack on d5."]
 [NotPlan2 "c5 | Push the c-pawn at d4. | White trades it, and your pawn on d5 has no neighbours left to protect it."]
@@ -112,7 +112,7 @@
 [Chapter "Both knights: 2. Nc3 and 3. Nf3"]
 [Tier "starter"]
 [Idea "White brings out the knights first and then pushes to e5. Step back with the knight and attack d4 with ...c5 as always."]
-[Plan "Trade pawns on d4. If White's knight takes back, it stops protecting e5, and you win that pawn."]
+[Plan "Trade pawns on d4. If White's knight takes back, it stops protecting e5, and you win that pawn. If White plays dxc5, take back with the bishop."]
 [PlanMoves "cxd4"]
 [NotPlan1 "Na5 | Move the knight to the edge. | It stops attacking d4 and e5, your two targets."]
 [NotPlan2 "Nb6 | Bring the other knight to b6. | It stops attacking e5 and no longer protects c5."]
@@ -129,7 +129,7 @@
 [Chapter "2. f4: the same targets again"]
 [Tier "starter"]
 [Idea "White supports e5 with the f-pawn before playing d4. Attack d4 as in the Advance, and bring your last knight out by way of h6."]
-[Plan "Trade pawns on d4 first. Then develop with ...Bd7, and ...Nf5 attacks d4 once more."]
+[Plan "Trade pawns on d4 first. Then develop with ...Bd7, and ...Nf5 attacks d4 once more. If White plays dxc5, take back with the bishop."]
 [PlanMoves "cxd4 Bd7 Nf5"]
 [NotPlan1 "Na5 | Move the knight to the edge. | It stops attacking d4 and e5, your two targets."]
 [NotPlan2 "Ng4 | Jump to g4 with the knight. | White chases it with the h-pawn, and it has to go back."]
@@ -163,7 +163,7 @@
 [Chapter "Advance without c3: 5. Bb5"]
 [Tier "club"]
 [Idea "White pins your knight instead of supporting d4. Your queen attacks the bishop, and your own bishop gets out on a6."]
-[Plan "Push the pawn from c6 to c5. It guards d4, and it attacks any white piece that has taken back there."]
+[Plan "Push the pawn from c6 to c5. It guards d4 and chases a knight that has taken back there. If the queen took back, trade queens first. If White plays c3, push ...d3, where your bishop protects the pawn. If White plays c4, take it with the bishop."]
 [PlanMoves "c5 Ne7"]
 [NotPlan1 "Bc4 | Put the bishop on c4. | White chases it away with the b-pawn and gains time."]
 [NotPlan2 "Qc7 | Attack e5 by moving the queen to c7. | The rook and the knight protect e5, and your pawn on d4 is left alone."]
@@ -182,7 +182,7 @@
 [Chapter "Advance with 6. Be2"]
 [Tier "club"]
 [Idea "White leaves the bishop on e2, so the queen helps to protect d4. Bring a third piece against it: the knight goes to f5."]
-[Plan "Trade the bishops on d2. If the queen takes back, you win the knight on a4. If the knight on f3 takes back, you win the pawn on d4. After Bc3, trade there and play ...Qb6."]
+[Plan "Trade the bishops on d2. If the queen takes back, you win the knight on a4. If the knight on f3 takes back, you win the pawn on d4. After Bc3, trade there and play ...Qb6. If White plays Nc3, take on d4 with the f5 knight."]
 [PlanMoves "Bxd2+"]
 [NotPlan1 "f6 | Attack e5 with the f-pawn. | It weakens e6 while your king is still in the middle."]
 [NotPlan2 "g5 | Take space with the g-pawn. | It weakens your king side, and the trade on d2 wins material at once."]
@@ -201,7 +201,7 @@
 [Chapter "Advance with 6. a3"]
 [Tier "club"]
 [Idea "White wants to gain space with b4. Trade on d4 when the pawn arrives, and put the knight on f5 as usual."]
-[Plan "Put the last bishop on e7 and castle. White's b-pawn can't guard c4 any more, so a piece of yours may use it later. If White plays g4, step back to e7 with the knight."]
+[Plan "Put the last bishop on e7 and castle. White's b-pawn can't guard c4 any more, so a piece of yours may use it later. If White plays g4, step back to e7 with the knight. If White plays Nc3, the bishop on b2 no longer guards d4: take that pawn with a knight."]
 [PlanMoves "Be7 O-O"]
 [NotPlan1 "O-O-O | Castle on the queenside, not on the king side. | White's pawns on a3 and b4 are already on their way there."]
 [NotPlan2 "f6 | Attack e5 with the f-pawn. | It weakens e6 while your king is still in the middle."]
@@ -217,7 +217,7 @@
 [Chapter "Classical: 4. Bg5"]
 [Tier "club"]
 [Idea "White pins your knight and pushes to e5. Step back, trade the bishops and attack d4 with ...c5."]
-[Plan "Push ...b5 and ...b4 at White's king. White will attack on the other side, so don't lose time."]
+[Plan "Push ...b5 and ...b4 at White's king. White will attack on the other side, so don't lose time. If White plays dxc5, take back with the knight first."]
 [PlanMoves "b5 b4"]
 [NotPlan1 "h5 | Hold up White's pawns with the h-pawn. | It weakens the side where your own king lives."]
 [NotPlan2 "Nb6 | Move the knight to b6. | It stops attacking e5 and no longer protects c5."]
@@ -257,7 +257,7 @@
 [Chapter "Exchange with c4"]
 [Tier "club"]
 [Idea "White attacks d5 at the cost of a weak pawn on d4. Pin both knights and go for that pawn."]
-[Plan "Take the knight on f3 with your bishop. If the queen takes back, d4 has no protection left. After White castles, play ...Nc6 first: it attacks d4 and shuts the queen's line to b7."]
+[Plan "Take the knight on f3 with your bishop. If the queen takes back, d4 has no protection left. After White castles or plays Be3, play ...Nc6 first: it attacks d4 and shuts the queen's line to b7."]
 [PlanMoves "Bxf3"]
 [NotPlan1 "h6 | Keep White's bishop away from g5 with the h-pawn. | It is too slow. White castles and gets out of one pin."]
 [NotPlan2 "Ba5 | Step back with the bishop. | Nothing attacks it on b4. White uses the time to castle."]
@@ -274,7 +274,7 @@
 [Chapter "King's Indian Attack: 2. d3"]
 [Tier "club"]
 [Idea "White builds up slowly for an attack on your king. Take space in the centre and on the queenside while there is time."]
-[Plan "Push the a-pawn to a5 and a4. Open lines there before White's pieces reach your king."]
+[Plan "Push the a-pawn to a5 and a4. Open lines there before White's pieces reach your king. If White plays a4 or c4, take that pawn first."]
 [PlanMoves "a5 a4"]
 [NotPlan1 "g5 | Attack White's knight with the g-pawn. | White wants to attack there. You only open your own king's cover."]
 [NotPlan2 "h5 | Hold up White's h-pawn. | It weakens the side where your own king lives."]
@@ -294,7 +294,7 @@
 [Chapter "Milner-Barry Gambit: win the pawn safely"]
 [Tier "advanced"]
 [Idea "White gives up d4 for quick development. Take the pawn, stop the knight from reaching b5, and go for e5 next."]
-[Plan "Take on e5 unless White guards it again. After f4, play ...Nb4 and trade the bishop on d3."]
+[Plan "Take on e5 with your queen. If White plays Re1 first, go to h4 with her instead. After f4, play ...Nb4 and trade the bishop on d3."]
 [PlanMoves "Qxe5"]
 [NotPlan1 "O-O-O | Castle on the queenside at once. | The c-file is open, and White's rooks will use it against your king."]
 [NotPlan2 "Qc5 | Bring the queen back to c5. | Nothing attacks her on d4, and from there she presses on e5."]
@@ -304,7 +304,7 @@
 6. Bd3 cxd4 { Trade first. } 7. cxd4 Bd7 { Cover the check on b5. }
 8. O-O Nxd4 { Now you can take. [%claim captures:d4] }
 9. Nxd4 Qxd4 { Win the pawn. [%claim captures:d4 attacks:d3,e5] || The old trick is gone: after 10. Bb5 Qxd1 11. Rxd1 Bxb5 you have won a bishop. [%cal Gd4e5,Gd4d3] [%right attacks:d3,e5 | She attacks the bishop and the e-pawn.] [%wrong attacks:d1 | She makes a direct attack on White's queen. | The bishop on d3 stands in between.] [%wrong check | She gives check to White's king. | The pawn on f2 stands in between.] }
-10. Nc3 { [%threat Nb5 | The knight attacks your queen and wants to go to c7.] } a6 { Keep the knight out of b5. [%claim controls:b5] || Don't grab a second pawn yet: 10...Qxe5 11. Re1 gains time against your queen, and the knight comes to b5 next. [%cal Ga6b5] [%csl Rb5] [%right controls:b5 | It keeps the knight out of b5.] [%wrong attacks:c3 | It attacks the white knight on c3. | It only guards b5, where that knight wants to go.] [%wrong defends:d5 | It protects the pawn on d5. | The queen and the e-pawn do that.] }
+10. Nc3 { [%threat Nb5 | The knight attacks your queen and wants to go to c7.] } a6 { Keep the knight out of b5. [%claim controls:b5] || Don't grab a second pawn yet: after 10...Qxe5 11. Re1 Qb8 12. Nxd5 White wins a pawn back, because your e-pawn is pinned. [%cal Ga6b5] [%csl Rb5] [%right controls:b5 | It keeps the knight out of b5.] [%wrong attacks:c3 | It attacks the white knight on c3. | It only guards b5, where that knight wants to go.] [%wrong defends:d5 | It protects the pawn on d5. | The queen and the e-pawn do that.] }
 11. Qe2 { White protects e5. } Ne7 { Bring the last knight towards c6. [%claim develops controls:c6] [%cal Ge7c6,Gc6e5] }
 12. Kh1 { White gets ready for f4. } Nc6 { Attack e5 a second time. [%claim attacks:e5 attackers:e5=2] [%cal Gc6e5,Gd4e5] [%right attackers:e5=2 | It adds a second attacker against e5.] [%wrong can-castle:king | It lets you castle next. | The bishop on f8 still has to move.] [%wrong attacks:d3 | It attacks the bishop on d3. | The queen does that. The knight could from b4.] } *
 
@@ -312,7 +312,7 @@
 [Chapter "Steinitz Variation: 4. e5 and 5. f4"]
 [Tier "advanced"]
 [Idea "White builds a big centre and castles queenside. Trade on d4, put your bishop on c5 and race with the b-pawn."]
-[Plan "Push ...b4 and chase the knight. Then ...a5 and ...Ba6 bring your last bishop into play. If White stops the pawn with a3, play ...Bb7 and ...Rc8 first."]
+[Plan "Push ...b4 and chase the knight. Then ...a5 and ...Ba6 bring your last bishop into play. If White stops the pawn with a3, play ...Bb7 and ...Rc8 first. If the white queen goes to e3 or f2, play ...Qc7 first."]
 [PlanMoves "b4 a5 Ba6"]
 [NotPlan1 "f6 | Attack e5 with the f-pawn. | It opens your own king's cover, where White is about to attack."]
 [NotPlan2 "h5 | Stop White's h-pawn with your own. | It gives White's pieces a target right next to your king."]
