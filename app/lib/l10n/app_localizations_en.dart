@@ -2025,4 +2025,326 @@ class StringsEn extends Strings {
 
   @override
   String get stepPuzzlesDone => 'Puzzles solved';
+
+  @override
+  String get tabAnalyse => 'Analyse';
+
+  @override
+  String get newAnalysis => 'Start from the first move';
+
+  @override
+  String get setUpPosition => 'Set up a position';
+
+  @override
+  String get setUpPositionAbout => 'Put the pieces where you want them';
+
+  @override
+  String get pasteGame => 'Paste a game or a position';
+
+  @override
+  String get pasteGameAbout => 'PGN and FEN, from any chess app';
+
+  @override
+  String get yourAnalyses => 'Your analyses';
+
+  @override
+  String get noAnalyses =>
+      'Look into any position with the engine and the statistics. What you try is kept here.';
+
+  @override
+  String get anAnalysis => 'Analysis';
+
+  @override
+  String get panelMoves => 'Moves';
+
+  @override
+  String get panelEngine => 'Engine';
+
+  @override
+  String get panelOpenings => 'Openings';
+
+  @override
+  String get noMovesYet =>
+      'Play moves on the board. If you go back and play another one, it becomes a branch.';
+
+  @override
+  String editMove(String move) {
+    return 'Comment on $move';
+  }
+
+  @override
+  String get comment => 'Comment';
+
+  @override
+  String get moveSign => 'Sign';
+
+  @override
+  String get noSign => 'None';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get makeMainLine => 'Make this the main line';
+
+  @override
+  String get deleteFromHere => 'Delete from here on';
+
+  @override
+  String get moreActions => 'More';
+
+  @override
+  String get renameAnalysis => 'Rename';
+
+  @override
+  String get nameOfAnalysis => 'Name';
+
+  @override
+  String get copyPosition => 'Copy the position';
+
+  @override
+  String get copyMoves => 'Copy the moves';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get deleteAnalysis => 'Delete this analysis';
+
+  @override
+  String get deleteAnalysisQuestion => 'Delete this analysis with all its moves?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String engineThinks(int depth) {
+    return 'Thinking, depth $depth';
+  }
+
+  @override
+  String engineLooked(int depth) {
+    return 'Depth $depth';
+  }
+
+  @override
+  String get engineStarts => 'Starting';
+
+  @override
+  String get engineOff => 'Off';
+
+  @override
+  String get engineStuck => 'It does not answer.';
+
+  @override
+  String get goDeeper => 'Look deeper';
+
+  @override
+  String get linesShown => 'Lines';
+
+  @override
+  String get showThreat => 'Show what the other side threatens';
+
+  @override
+  String get evalEqual => 'About equal';
+
+  @override
+  String evalBetter(String side, String degree) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    String _temp1 = intl.Intl.selectLogic(degree, {
+      'slightly': 'slightly better',
+      'clearly': 'clearly better',
+      'other': 'winning',
+    });
+    return '$_temp0 is $_temp1';
+  }
+
+  @override
+  String evalMate(String side, int count) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 mates in $count';
+  }
+
+  @override
+  String evalWins(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 wins';
+  }
+
+  @override
+  String get evalDraw => 'A draw';
+
+  @override
+  String get evalExact => 'With this few pieces the result is certain.';
+
+  @override
+  String gameOverMate(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return 'Checkmate. $_temp0 has won.';
+  }
+
+  @override
+  String get gameOverDraw => 'The game is over: a draw.';
+
+  @override
+  String get allPlayers => 'All players';
+
+  @override
+  String playersRated(String band) {
+    String _temp0 = intl.Intl.selectLogic(band, {
+      'under1200': 'Players under 1200',
+      'from1200': 'Players from 1200 to 1599',
+      'from1600': 'Players from 1600 to 1999',
+      'other': 'Players from 2000',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get whoseGames => 'Whose games';
+
+  @override
+  String gamesHere(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString games',
+      one: '1 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultsOf(int white, int draws, int black) {
+    return 'White won $white%, $draws% were drawn, Black won $black%';
+  }
+
+  @override
+  String get gamesRunOut => 'Too few games reach this position. The engine suggests:';
+
+  @override
+  String inYourOpening(String course) {
+    return 'In your $course';
+  }
+
+  @override
+  String get noGamesForSetup =>
+      'There are no statistics for positions you set up. The engine suggests:';
+
+  @override
+  String get analyseThis => 'Analyse';
+
+  @override
+  String get whoMoves => 'Who moves';
+
+  @override
+  String get mayCastle => 'May still castle';
+
+  @override
+  String castleShort(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0, kingside';
+  }
+
+  @override
+  String castleLong(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0, queenside';
+  }
+
+  @override
+  String get firstPosition => 'Starting position';
+
+  @override
+  String get clearBoard => 'Empty board';
+
+  @override
+  String get eraser => 'Take pieces away';
+
+  @override
+  String pieceNamed(String side, String role) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    String _temp1 = intl.Intl.selectLogic(role, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get analysePosition => 'Analyse this position';
+
+  @override
+  String get setupNeedsKings => 'Each side needs one king.';
+
+  @override
+  String get setupPawns => 'Pawns cannot stand on the first or last row.';
+
+  @override
+  String setupCheck(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    String _temp1 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 is in check, so $_temp1 has to move.';
+  }
+
+  @override
+  String get setupOver => 'The game is already over in this position.';
+
+  @override
+  String get setupImpossible => 'This position cannot arise in a game.';
+
+  @override
+  String get pasteFromClipboard => 'Paste';
+
+  @override
+  String get pasteHint => '1. e4 e5 2. Nf3 ...';
+
+  @override
+  String get openIt => 'Open';
+
+  @override
+  String get cannotReadGame => 'No game or position could be read in this text.';
+
+  @override
+  String get partlyRead => 'Some moves did not fit and were left out.';
+
+  @override
+  String severalGames(int count) {
+    return '$count games. Choose one.';
+  }
+
+  @override
+  String gameOfPlayers(String white, String black) {
+    return '$white against $black';
+  }
+
+  @override
+  String gameNumber(int number) {
+    return 'Game $number';
+  }
+
+  @override
+  String get underOnePercent => 'under 1%';
+
+  @override
+  String get newAnalysisAbout => 'An empty board for any opening';
+
+  @override
+  String engineSlow(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'hot': 'The phone is hot, so the engine takes its time.',
+      'warm': 'The phone is warm, so the engine takes its time.',
+      'saving': 'The phone is saving power, so the engine takes its time.',
+      'busy': 'The phone is busy, so the engine takes its time.',
+      'other': 'The battery is low, so the engine takes its time.',
+    });
+    return '$_temp0';
+  }
 }

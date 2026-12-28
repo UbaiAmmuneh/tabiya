@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../analyse/analysis_screen.dart';
 import '../data/content_database.dart';
 import '../data/providers.dart';
 import '../play/game_setup.dart';
@@ -131,6 +132,11 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
           const SizedBox(height: 12),
           QuietButton(label: strings.playFromHere, onPressed: _play),
         ],
+        const SizedBox(height: 8),
+        QuietButton(
+          label: strings.analyseThis,
+          onPressed: () => openAnalysis(context, moves: widget.opening.moves, at: _at),
+        ),
         const SizedBox(height: 16),
         Text(strings.whatPeoplePlay, style: context.text.titleMedium),
         const SizedBox(height: 8),

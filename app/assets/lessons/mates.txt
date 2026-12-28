@@ -1,0 +1,883 @@
+group: mates | Checkmate patterns | How pieces work together to trap a king, one picture at a time.
+
+# mates-back-rank | The back rank
+goal: Mate a king that is shut in by its own pawns, even when the back rank is guarded.
+
+## say
+fen: 3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: The back rank is the row on which a king starts. This king hides behind three pawns, and they leave it no way
+  out when a rook or a queen gives check from the side. So always ask who guards the back rank.
+fact: mate
+fact: attacks:d8-f8
+draw: Rd8g8 Yf7 Yg7 Yh7
+
+## tap
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: White would like to land on e8. Tap every black piece that guards that square.
+squares: attackers e8 black
+expect: d8
+done: Only the rook. The queen on b6 does not reach e8. White has two pieces on the e-file.
+
+## find
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: White to move. Mate in two moves.
+line: Qe8+ Rxe8 Rxe8#
+from: cvJTN
+claim: Rxe8# mate
+wrong: Qe7 | Black answers ...Rf8, and the back rank holds.
+wrong: Rd1 | The rooks are traded, and one queen alone does not get through.
+done: Two attackers against one guard. The queen goes first and is lost, but the rook behind it gives mate.
+
+## choose
+fen: 8/4R2p/6p1/kP6/8/8/5PPP/2r3K1 w - - 0 1
+ask: Now White is in check on the back rank. Is it mate?
+right: No, the rook can go to e1 | legal:Re1
+wrong: Yes, the king cannot move | mate | The king cannot, but another piece can still come in between.
+done: A piece in between only helps if it is defended. Here nothing defends e1, so Black takes the rook, and that
+  is mate.
+
+## find
+fen: 6k1/5p2/6pp/8/2r1R3/5P2/6PP/7K b - - 0 38
+ask: Black to move. Mate in two moves.
+line: Rc1+ Re1 Rxe1#
+from: EoWwi
+claim: Rxe1# mate
+wrong: Rxe4 | The pawn on f3 takes back. That is an even trade, and the chance is gone.
+done: Look for a check before you trade. The white rook could only put off the mate by one move.
+
+## puzzles
+theme: backRankMate
+rating: 500-800
+count: 5
+
+# mates-helper | The queen and its helper
+goal: Give mate with the queen right next to the king, protected by another piece.
+
+## say
+fen: 5rk1/5pQp/5P2/8/8/8/6PP/6K1 b - - 0 1
+text: A queen can give mate right next to the king if a helper protects it. Here the helper is the pawn on f6, so
+  the king may not take. The queen covers h8, and black pieces stand on the other squares.
+fact: mate
+fact: defended:g7
+fact: attacks:g7-h8
+draw: Gf6g7 Rg7g8
+
+## choose
+fen: 5rk1/5ppp/8/6Q1/8/8/6PP/6K1 w - - 0 1
+ask: The pawn on f6 is gone. Can the queen take on g7 now?
+right: No, the king takes it | loses:Qxg7+
+wrong: Yes, it is mate again | not loses:Qxg7+ | Nothing protects g7, so the king captures the queen.
+done: The queen next to the king needs a helper. Look for the helper first, then for the square.
+
+## tap
+fen: r4rk1/pp3ppp/7B/8/8/8/1Q3PPP/6K1 w - - 0 1
+ask: Tap both white pieces that attack g7.
+squares: attackers g7 white
+expect: b2 h6
+done: The queen goes to g7, and the bishop protects it there. A helper may be far away or close by.
+
+## find
+fen: 4q1k1/1b3pp1/2p5/1p3NQ1/8/7P/6P1/6K1 w - - 2 43
+ask: White to move. Mate in one.
+line: Qxg7#
+from: mGRrE
+claim: mate
+wrong: Nh6+ | The king steps to h7, and your knight no longer protects g7.
+wrong: Ne7+ | The black queen takes the knight.
+done: This time the helper is the knight on f5.
+
+## find
+fen: 8/6pk/p1q3rp/5Q2/7P/8/5PP1/4R1K1 b - - 0 34
+ask: Black to move. Mate in one.
+line: Qxg2#
+from: C6nOG
+claim: mate
+claim: attacks:f2
+done: The rook on g6 is the helper. It shields its own king and could not leave, but it still protects the queen.
+
+## find
+fen: 6k1/p1p3pp/1p1q4/8/6P1/4RbP1/2Q2P1K/8 b - - 0 27
+ask: Black to move. Find the helper, then mate in two.
+line: Qh6+ Kg1 Qh1#
+from: 7h7B4
+claim: Qh1# mate
+wrong: Qxg3+ | The pawn on f2 takes the queen. The bishop does not protect g3.
+done: The bishop on f3 covers g2 and protects h1. The first check only brings the king to the right place.
+
+## puzzles
+theme: mateIn1
+rating: 600-800
+count: 5
+
+# mates-opera | The opera mate
+goal: Mate a king in the middle with a rook and a bishop.
+
+## say
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+text: The rook gives check right next to the king. The bishop does two jobs: it protects the rook, and it covers
+  e7. The rook itself covers d7. This is called the opera mate.
+fact: mate
+fact: attacks:g5-d8,e7
+fact: attacks:d8-e8,d7
+draw: Rd8e8 Gg5d8 Ge7 Gd7
+
+## tap
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+ask: Tap the two black pieces that stand in the way of their own king.
+squares: square f7 f8
+expect: f7 f8
+done: A king that has not castled often stands between its own pieces. That is why this mate tends to come early.
+
+## choose
+fen: 3Rkb1r/5ppp/p7/4p3/8/8/PP3PPP/2K5 b - - 0 1
+ask: The same position without the bishop. Is it still mate?
+right: No, the king takes the rook | legal:Kxd8
+wrong: Yes, the king is still shut in | mate | Nothing protects the rook now, so the king may capture it.
+done: Rook and bishop have to work together. One of them alone is not enough here.
+
+## find
+fen: 2kr1b1r/ppp1pp2/7p/6p1/2P1N1b1/P3P1B1/2R2PPP/4KB1R b K - 0 15
+ask: Black to move. Mate in one.
+line: Rd1#
+from: Cxjet
+claim: mate
+wrong: Bg7 | White answers Be2. Then the bishop guards d1 and blocks your own bishop.
+wrong: Bf5 | Now your bishop attacks the knight, but no longer looks at d1.
+done: The bishop on g4 protects the rook and covers e2. White's own pieces stand on f1 and f2.
+
+## find
+fen: 2r1kb1r/5ppp/p1q5/4pPB1/B7/2p5/1P4PP/2KR4 w k - 0 23
+ask: White to move. Mate in two moves.
+line: Bxc6+ Rxc6 Rd8#
+from: uBNOQ
+claim: Rd8# mate
+wrong: Rd8+ | The rook on c8 guards that square and takes.
+done: The rook had to leave the eighth rank to take back. Now only the king touches d8, and the bishop protects the rook there.
+
+## find
+fen: 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+ask: Paul Morphy had this position at the opera in Paris in 1858. White to move. Mate in two.
+line: Qb8+ Nxb8 Rd8#
+claim: Rd8# mate
+wrong: Qxe6+ | The pawn takes back. The queens are gone, and so is the attack.
+done: The queen draws the knight away from the d-file, and the rook goes to d8. This game gave the pattern its
+  name.
+
+## puzzles
+theme: operaMate
+rating: 500-800
+count: 4
+
+# mates-smothered | The smothered mate
+goal: Mate a king with a single knight when its own pieces leave it no air.
+
+## say
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: The knight gives check, and the king cannot move at all. Nothing can come in between, because a knight jumps,
+  and no black piece can take it. This is the smothered mate.
+fact: mate
+fact: attacks:f7-h8
+fact: not attacked:f7=black
+draw: Rf7h8
+
+## tap
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+ask: Tap every square next to the black king.
+squares: attacks h8
+expect: g8 g7 h7
+done: A rook and two pawns, all of them black. The king is short of air because of its own pieces.
+
+## find
+fen: 8/p4ppk/7p/8/8/3n1P2/P3N1PP/6RK b - - 0 32
+ask: Black to move. Mate in one.
+line: Nf2#
+from: s0Ojk
+claim: mate
+wrong: Nf4 | The white knight takes yours.
+wrong: Nb4 | You go after a pawn and miss the king in the corner.
+done: The rook on g1 and the pawns on g2 and h2 shut the king in, and a knight is all you need.
+
+## find
+fen: 3N3k/p5pp/8/8/2b5/4q3/P5PP/5R1K w - - 0 25
+ask: White to move. One square next to the king is still free. Mate in two.
+line: Rf8+ Bg8 Nf7#
+from: rTdfy
+claim: Nf7# mate
+wrong: Nf7+ | The king steps to g8, the square that is still free. The bishop could even take the knight.
+done: The check forced Black to fill the last free square with a bishop. It cannot take on f7, because it shields the king from the rook.
+
+## say
+fen: 5rk1/6pp/7N/8/2Q5/8/5PPP/6K1 b - - 0 1
+text: Queen and knight give check at the same time. This is a double check. Black cannot stop both with one move,
+  so the king has to go: taking the knight with the pawn is not even legal.
+fact: check
+fact: attacks:c4-g8
+fact: attacks:h6-g8
+fact: legal:Kh8
+fact: not legal:gxh6
+draw: Rc4g8 Rh6g8
+
+## find
+fen: 5rk1/p4Npp/4Qp2/2q1p3/8/7P/5PPK/8 w - - 4 45
+ask: White to move. Begin with a double check, and let Black fill the last square. Mate in three.
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+from: ACPsa
+claim: Nf7# mate
+wrong: Nxe5+ | It wins a pawn, but only the queen gives check. A double check leaves Black no choice.
+done: Giving up a piece on purpose is called a sacrifice. The queen lands on g8, the rook has to take it, and the
+  king is walled in.
+
+## puzzles
+theme: smotheredMate
+rating: 600-1000
+count: 4
+
+# mates-anastasia | Anastasia's mate
+goal: Mate a king at the side of the board with a rook and a knight.
+
+## say
+fen: 5r2/4Nppk/8/7R/8/8/5PPP/6K1 b - - 0 1
+text: This is called Anastasia's mate. The rook gives check along the h-file. The knight on e7 covers g8 and g6,
+  and Black's own pawn on g7 blocks the last way out.
+fact: mate
+fact: attacks:e7-g8,g6
+fact: attacks:h5-h7,h6
+draw: Rh5h7 Ge7g8 Ge7g6 Yg7
+
+## tap
+fen: 5r2/4Nppk/8/2R5/8/8/5PPP/6K1 b - - 0 1
+ask: Here the rook is not on the h-file yet. Tap every square the black king can go to.
+squares: moves h7
+expect: h8 h6
+done: Both of them lie on the h-file. A rook check there takes them away together.
+
+## find
+fen: r7/pp2N1pk/1b6/8/4n3/5R2/PPP5/1K6 w - - 6 26
+ask: White to move. Mate in one.
+line: Rh3#
+from: OSAL2
+claim: mate
+wrong: Rg3 | The knight on e4 takes the rook.
+wrong: Rf7 | The rook attacks g7, but the king is not in check and Black gets a move.
+done: The knight had already done its work. Only the h-file was missing.
+
+## find
+fen: 8/pp4Q1/1k6/7P/3n1r2/8/PP4P1/6K1 b - - 0 35
+ask: Black to move. Mate in two moves.
+line: Ne2+ Kh2 Rh4#
+from: WvoDu
+claim: Rh4# mate
+wrong: Nf3+ | The pawn on g2 takes the knight.
+wrong: Rf1+ | The king takes the rook, because nothing protects it.
+done: The knight on e2 covers g1 and g3, and White's own pawn blocks g2. The same picture, seen from the other
+  side.
+
+## find
+fen: 5rk1/5ppp/2N5/3R3Q/8/5P2/qr3PKP/8 w - - 2 29
+ask: White to move. The h-file is closed. Open it, and mate in three.
+line: Ne7+ Kh8 Qxh7+ Kxh7 Rh5#
+from: ZUa1R
+claim: Rh5# mate
+wrong: Qxh7+ | The king takes, and on the rook's check it escapes to g6 and attacks the rook. The knight has to cover g6 and g8 first.
+wrong: Qxf7+ | The rook takes your queen, and there is no mate behind it.
+done: First the knight takes g8 and g6 away. Then the queen gives itself up to open the file for the rook.
+
+## puzzles
+theme: anastasiaMate
+rating: 600-1000
+count: 4
+
+# mates-arabian | The Arabian mate
+goal: Trap a king in the corner with a rook and a knight.
+
+## say
+fen: 7k/pp5R/5N2/8/8/8/5PPP/6K1 b - - 0 1
+text: Rook and knight trap a king in the corner. The knight on f6 does two jobs: it protects the rook on h7, and it
+  covers g8. The rook covers g7. This is called the Arabian mate.
+fact: mate
+fact: attacks:f6-h7,g8
+fact: attacks:h7-h8,g7
+draw: Rh7h8 Gf6h7 Gf6g8
+
+## do
+fen: 7k/1R6/p7/1p6/4N3/8/5PPP/6K1 w - - 0 1
+ask: Bring the knight to the square from which it protects h7 and covers g8.
+claim: moves:knight
+claim: controls:h7,g8
+claim: threatens:Rh7#
+wrong: Ng5 | From g5 the knight protects h7, but the king can go to g8.
+done: Now the rook threatens mate on h7. With a black king on h8, a white knight on f6 is always dangerous.
+
+## find
+fen: 7k/2R5/5N2/1p5p/2b4K/8/6rP/8 w - - 0 48
+ask: White to move. Mate in one.
+line: Rh7#
+from: pFoje
+claim: mate
+wrong: Rc8+ | The king escapes to g7, right next to your knight.
+done: The rook goes next to the king, because the knight protects it there.
+
+## find
+fen: 8/1p1N1p1k/7p/pr6/8/8/7r/2K3R1 w - - 8 53
+ask: White to move. Mate in two moves.
+line: Nf6+ Kh8 Rg8#
+from: xUNzC
+claim: Rg8# mate
+wrong: Nf8+ | The king goes to h8. From f8 the knight does not protect g8, so the rook has no support there.
+wrong: Rg7+ | The king takes the rook.
+done: The same two pieces, only the rook stands on g8 this time. The knight on f6 protects it and covers h7.
+
+## find
+fen: 8/5k2/5p2/5B2/4PN2/4rn1P/6R1/7K b - - 6 55
+ask: Black to move. Your knight is already in place. Mate in two.
+line: Re1+ Rg1 Rxg1#
+from: yYE4v
+claim: Rxg1# mate
+wrong: Rxe4 | You win a pawn, and White wins the rook: the bishop takes back.
+done: White had to put the rook in between, and yours takes it. The knight on f3 protects g1 and covers h2.
+
+## puzzles
+theme: arabianMate
+rating: 600-1000
+count: 4
+
+# mates-hook | The hook mate
+goal: Build a chain of pawn, knight and rook that ends in mate.
+
+## say
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+text: Pawn, knight and rook form a chain: the pawn on g5 protects the knight, and the knight protects the rook. So
+  the rook can give mate right next to the king. This is the hook mate.
+fact: mate
+fact: attacks:g5-f6,h6
+fact: attacks:f6-g8,h7
+draw: Gg5f6 Gf6g8 Rg8g7
+
+## choose
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+ask: Which white piece keeps the king away from h7?
+right: The knight | attacks:f6-h7
+wrong: The rook | attacks:g8-h7 | The rook looks along its rank and its file, not diagonally.
+wrong: The pawn | attacks:g5-h7 | The pawn covers f6 and h6.
+done: Every link of the chain has a second job. The pawn covers h6, the knight h7, and the rook f8 and h8.
+
+## find
+fen: 8/p7/2R5/4pk2/4Nb2/1r3P2/8/4K3 w - - 0 43
+ask: White to move. The chain also works in the middle of the board. Mate in one.
+line: Rf6#
+from: hNliR
+claim: mate
+wrong: Ng3+ | The bishop takes the knight.
+wrong: Nd6+ | The knight leaves the pawn that protects it, and the king walks away.
+done: The pawn on f3 protects the knight, and the knight protects the rook. Black's own pawn and bishop block e5
+  and f4.
+
+## find
+fen: 5r1k/1b6/5Np1/6P1/4PR2/p5K1/1q6/8 w - - 0 43
+ask: White to move. Mate in two moves.
+line: Rh4+ Kg7 Rh7#
+from: f2UFV
+claim: Rh7# mate
+wrong: e5 | The black queen takes the pawn, and your rook cannot leave: it shields your king.
+done: The pawn on g5 covers h6, and the knight covers g8. Black's own rook and pawn stand on f8 and g6.
+
+## find
+fen: 8/5k2/3R4/5p2/5B1p/7P/6P1/3r1n1K b - - 3 47
+ask: Black to move. Mate in two moves.
+line: Ng3+ Kh2 Rh1#
+from: bNIEV
+claim: Rh1# mate
+wrong: Rxd6 | The bishop takes back, and only a trade is left of your attack.
+wrong: Ne3+ | White takes your rook on d1, and your knight takes back. That is only a trade, and the mate is gone.
+done: The pawn on h4 protects the knight, and the knight protects the rook on h1. White's own pawns block g2 and
+  h3.
+
+## puzzles
+theme: hookMate
+rating: 600-1000
+count: 4
+
+# mates-boden | Boden's mate
+goal: Use two crossing bishops to mate a king that has castled long.
+
+## say
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+text: The diagonals of two bishops cross in front of a king that has castled long. One bishop gives check from a6,
+  the other covers c7 and b8. Black's own pieces stand on d7 and d8. This is Boden's mate.
+fact: mate
+fact: attacks:a6-c8,b7
+fact: attacks:f4-c7,b8
+draw: Ra6c8 Gf4b8 Yd7 Yd8
+
+## tap
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+ask: Tap the three squares next to the black king that White's bishops attack.
+squares: square b7 b8 c7
+expect: b7 b8 c7
+done: The bishop on a6 covers b7, the one on f4 covers b8 and c7. When the pawn has left b7, a king on this
+  side has to be careful.
+
+## find
+fen: 2r5/1p1k1p2/p2bpp1p/5b2/2P5/4P3/P2N1PPP/2KR3R b - - 2 20
+ask: Black to move. Mate in one.
+line: Ba3#
+from: 5vMeo
+claim: mate
+wrong: Rxc4+ | The knight takes the rook.
+done: The bishop on f5 covers b1 and c2, the one on a3 covers b2. White's own rook and knight stand
+  on d1 and d2.
+
+## find
+fen: 2kr3r/pp1n4/2q2bp1/P7/5B2/5Q1P/1PP2P2/R4BK1 w - - 0 26
+ask: White to move. One pawn is in the way of your bishop on f1. Mate in two.
+line: Qxc6+ bxc6 Ba6#
+from: 3t8c4
+claim: Ba6# mate
+wrong: Ba6 | Black takes your queen on f3. The pawn on b7 still protects its king.
+done: The pawn on b7 had to take the queen, and that opened the diagonal from a6 to c8.
+
+## find
+fen: 2r4r/pp2bpkp/8/1B3b2/8/2P5/PP1N1P1P/2KR3R b - - 0 18
+ask: Black to move. Mate in two moves.
+line: Rxc3+ bxc3 Ba3#
+from: 5LPRw
+claim: Ba3# mate
+wrong: Ba3 | The pawn on b2 takes the bishop. Draw that pawn away first.
+done: The same idea with a rook instead of a queen. The sacrifice draws the b-pawn away from its king.
+
+## puzzles
+theme: bodenMate
+rating: 700-1100
+count: 4
+
+# mates-epaulette | The epaulette mate
+goal: Mate a king that has its own rooks on both sides.
+
+## say
+fen: 3rkr2/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+text: An epaulette is an ornament on the shoulder of a uniform. This king wears two of them: its own rooks. The
+  queen covers the three squares in front. It needs no helper, because the king cannot reach it.
+fact: mate
+fact: attacks:e6-d7,e7,f7
+draw: Re6e8 Ge6d7 Ge6f7 Yd8 Yf8
+
+## choose
+fen: 3rk3/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+ask: One of the rooks is gone. Is it still mate?
+right: No, the king goes to f8 | legal:Kf8
+wrong: Yes, the queen is enough | mate | Look at f8. The queen does not cover it, and no rook stands there any
+  more.
+done: Its own rooks were what trapped the king. The queen on e6 covers neither d8 nor f8.
+
+## find
+fen: 2rkr3/8/p6Q/q7/3P2Pp/2P1P3/3n1P2/2R2RK1 w - - 3 29
+ask: White to move. Mate in one.
+line: Qd6#
+from: 5wTJN
+claim: mate
+wrong: Qf6+ | From f6 the queen does not cover c7 and d7, so the king walks away.
+wrong: Qg5+ | The black queen takes yours.
+done: The queen belongs straight in front of the king, with one square between them.
+
+## find
+fen: 5r1k/ppp3pp/3pB3/8/2P1Qq1P/5P2/PP2P3/5RKR b - - 0 23
+ask: Black to move. Mate in one.
+line: Qg3#
+from: g1tCv
+claim: mate
+wrong: Qg4+ | The pawn on f3 takes the queen.
+wrong: Qxe4 | The pawn on f3 takes back. That is a trade, and White's king is safe again.
+done: White's rooks stand on f1 and h1, right beside the king, and the queen covers f2, g2 and h2.
+
+## find
+fen: 7r/p4b1k/q5r1/1p2B1Qp/2pP4/2P5/4BKPP/8 w - - 12 31
+ask: White to move. A king at the side can wear epaulettes as well. Mate in two.
+line: Qxh5+ Rh6 Qxf7#
+from: d2fNW
+claim: Qxf7# mate
+wrong: Qxg6+ | Black takes back, and you have given a queen for a rook.
+done: The rooks stand on h8 and h6 now, above and below the king. The queen covers g6, g7
+  and g8.
+
+## puzzles
+theme: epauletteMate
+rating: 700-1100
+count: 4
+
+# mates-dovetail | The dovetail and the swallow's tail
+goal: Know which two squares a queen next to the king leaves open.
+
+## say
+fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
+text: The queen touches the king at a corner, protected by the pawn on g2. Next to the king only d4 and e5 are out
+  of its reach, and Black's own pieces stand there. This is the dovetail mate. It does not even need the edge of
+  the board.
+fact: mate
+fact: defended:f3
+fact: not attacks:f3-d4
+fact: not attacks:f3-e5
+draw: Gg2f3 Rf3e4 Yd4 Ye5
+
+## tap
+fen: 8/8/8/3k4/2Q5/1P6/8/6K1 b - - 0 1
+ask: Here nothing stands in the king's way. Tap every square it can go to.
+squares: moves d5
+expect: d6 e5
+done: The queen stands below the king and to the left. It does not reach the square above the king and the one to
+  the right. With black pieces on both of them, this would be mate.
+
+## find
+fen: 6q1/5k2/5p2/8/4PK2/5Q2/6P1/8 b - - 4 51
+ask: Black to move. Mate in one.
+line: Qg5#
+from: J9NTN
+claim: mate
+wrong: Qg4+ | The white queen or the king takes yours. Nothing protects g4.
+wrong: Qb8+ | The king slips away to g4.
+done: The pawn on f6 protects the queen. White's own queen and pawn stand on the two squares that are left.
+
+## say
+fen: 8/5r1p/6k1/6Q1/6K1/7P/8/8 b - - 0 1
+text: Now the queen stands straight in front of the king. The two squares it does not reach are the ones diagonally
+  behind the king, f7 and h7. Both are blocked, so this is mate too: the swallow's tail.
+fact: mate
+fact: defended:g5
+fact: not attacks:g5-f7
+fact: not attacks:g5-h7
+draw: Gg4g5 Rg5g6 Yf7 Yh7
+
+## find
+fen: 8/8/6pk/8/2P5/4bP1P/1P2Q1K1/1q6 b - - 9 54
+ask: Black to move. Mate in one.
+line: Qg1#
+from: Vufgn
+claim: mate
+wrong: Qxb2 | The white queen takes yours.
+wrong: Qh1+ | The king takes the queen, because nothing protects it there.
+done: The bishop on e3 protects the queen. White's pawns on f3 and h3 form the tail.
+
+## find
+fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
+ask: White to move. Dovetail or swallow's tail? Mate in two.
+line: Qg8+ Kf5 Qg4#
+from: exHVn
+claim: Qg4# mate
+wrong: Qxd4 | The bishop on e5 takes the queen.
+wrong: Qd3+ | The rook on e3 takes the queen.
+done: A dovetail: the queen touches the king at a corner, and Black's bishop and pawn stand on e5 and f6.
+
+## puzzles
+theme: dovetailMate
+rating: 800-1200
+count: 4
+
+# mates-pillsbury | Pillsbury's and Morphy's mate
+goal: Mate with a rook on the g-file and a bishop on a diagonal from corner to corner.
+
+## say
+fen: 5rk1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: Black's g-pawn is gone, and that opens two lines at once. The rook gives check on the g-file. The bishop
+  covers g7 and h8, and Black's own pieces block the rest. This is Pillsbury's mate.
+fact: mate
+fact: attacks:g4-g8
+fact: attacks:f6-g7,h8
+draw: Rg4g8 Gf6h8 Yf8 Yf7 Yh7
+
+## say
+fen: 5r1k/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: The same pieces, but now the king is in the corner. This time the bishop gives check, and the rook covers g7
+  and g8. This is Morphy's mate. Who gives the check depends on where the king stands.
+fact: mate
+fact: attacks:f6-h8
+fact: attacks:g4-g7,g8
+draw: Rf6h8 Gg4g8 Yh7
+
+## tap
+fen: 6k1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+ask: The rook on f8 is missing here. Tap every square the black king can go to.
+squares: moves g8
+expect: f8
+done: The king gets out through f8. So look at that square before you count on this mate.
+
+## find
+fen: r4rk1/p4p1p/1ppn1B2/8/6b1/6R1/P4PPP/5RK1 w - - 3 24
+ask: White to move. Mate in one.
+line: Rxg4#
+from: wZtyp
+claim: mate
+wrong: Be7 | The bishop attacks two pieces, but it no longer covers g7 and h8.
+done: The black bishop was the only thing between the rook and the king.
+
+## find
+fen: r2k4/6r1/pR6/3p4/3P2b1/P1P5/P2B3P/4R2K b - - 0 35
+ask: Black to move. Mate in one.
+line: Bf3#
+from: mJb6t
+claim: mate
+wrong: Bh3 | The bishop covers g2, but the king is not in check, and White gets a move.
+done: The rook covers g1 and g2, the bishop gives check, and White's own pawn blocks h2. That is Morphy's mate.
+
+## find
+fen: 2r3k1/4Bp1p/2p5/2R4p/p7/6K1/r5P1/8 w - - 0 32
+ask: White to move. Mate in two moves.
+line: Rg5+ Kh8 Bf6#
+from: xCFQW
+claim: Bf6# mate
+wrong: Bf6 | The king is not in check yet, so Black checks first with ...h4+.
+done: The rook takes the g-file and drives the king into the corner, and there the bishop gives mate.
+
+## puzzles
+theme: pillsburysMate
+rating: 800-1100
+count: 3
+
+## puzzles
+theme: morphysMate
+rating: 900-1200
+count: 3
+
+# mates-two-bishops | Two bishops side by side
+goal: Mate a king in the corner with two bishops on neighbouring diagonals.
+
+## say
+fen: 7k/7p/8/8/2BB4/8/5PPP/6K1 b - - 0 1
+text: In Boden's mate the two diagonals cross. Here they run side by side. One bishop gives check from d4 and
+  covers g7, the other covers g8. Black's own pawn blocks h7.
+fact: mate
+fact: attacks:d4-h8,g7
+fact: attacks:c4-g8
+draw: Rd4h8 Gc4g8 Yh7
+
+## tap
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: One bishop is not in place yet. Tap every square the black king can go to.
+squares: moves h8
+expect: g7
+done: Only g7. A bishop on the diagonal from a1 to h8 would cover it and give check at the same time.
+
+## choose
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Which bishop can give check to a king on h8?
+right: The one on dark squares | dark:h8
+wrong: The one on light squares | light:h8 | h8 is a dark square, so this bishop can never attack it.
+done: The bishop on dark squares gives check. The other one guards g8, which is a light square.
+
+## find
+fen: 7k/4B2p/3pB1p1/3P4/2n5/1r4bP/6P1/6K1 w - - 8 48
+ask: White to move. Mate in one.
+line: Bf6#
+from: PewnQ
+claim: mate
+wrong: Bxd6 | Now Black gives mate first, with the rook on b1.
+done: The bishop on e6 already covered g8, and the pawn on h7 did the rest.
+
+## find
+fen: 7k/4B3/4p1b1/1N6/3b4/8/7P/7K b - - 2 41
+ask: Black to move. Mate in one.
+line: Be4#
+from: t4gbC
+claim: mate
+wrong: Bd3 | You attack the knight, but it simply takes your other bishop on d4.
+done: The knight still attacks d4, but White is in check from e4 and has to answer that first. Nothing can stop the check.
+
+## find
+fen: 7k/4b2p/3B2p1/3B1p2/7P/8/1r4P1/3K4 w - - 0 48
+ask: White to move. Mate in two moves.
+line: Be5+ Bf6 Bxf6#
+from: f0W4T
+claim: Bxf6# mate
+wrong: Bxe7 | You win a bishop, but the king gets out to g7.
+done: Black could only put the bishop in between. The other white bishop kept g8 covered all the time.
+
+## puzzles
+theme: doubleBishopMate
+rating: 800-1200
+count: 4
+
+# mates-blind-swine | Two rooks on the seventh
+goal: Mate with two rooks that stand next to each other in front of the king.
+
+## say
+fen: 5rk1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+text: Two rooks on the seventh rank protect each other. Together they cover f7 and h8, and Black's own rook blocks
+  f8. Players call such rooks pigs, because they eat what stands on the rank. The mate is called the blind swine
+  mate.
+fact: mate
+fact: defended:g7
+fact: defended:h7
+fact: attacks:g7-g8,f7
+fact: attacks:h7-h8
+draw: Rg7g8 Gg7f7 Gh7h8 Yf8
+
+## tap
+fen: 6k1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+ask: The rook on f8 is missing here. Tap every square the black king can go to.
+squares: moves g8
+expect: f8
+done: On f8 the king is out of the net. So this mate needs a black piece on that square, or a white one that covers
+  it.
+
+## find
+fen: 2krr3/pR3R2/8/4p3/8/6p1/P4PK1/8 w - - 2 39
+ask: White to move. It works on the other side of the board too. Mate in one.
+line: Rfc7#
+from: sEv9f
+claim: mate
+wrong: Rbc7+ | The king goes to b8. The rook on b7 has to stay and cover that square.
+done: The rooks protect each other on b7 and c7, and Black's own rook blocks d8.
+
+## find
+fen: r4rk1/1R1R3p/p7/8/8/8/5PPP/6K1 w - - 0 1
+ask: White to move. Give check with every move. Mate in three.
+line: Rg7+ Kh8 Rxh7+ Kg8 Rbg7#
+claim: Rbg7# mate
+wrong: Rxh7 | That is no check, so Black has time for ...Rf6, and the king can go to f8.
+done: One rook gives two checks and clears the pawn away. Then the second rook takes its place on g7.
+
+## find
+fen: 8/p5kp/2p3p1/8/8/1N6/P3rr2/1RKR4 b - - 25 41
+ask: Black to move. The second rank is Black's seventh, seen from the other side. Mate in one.
+line: Rc2#
+from: vSHso
+claim: mate
+wrong: Rxa2 | You win a pawn, but the king is not in check, and White gets a move.
+done: The rook on f2 protects the one on c2. White's own rooks stand on both sides of their king.
+
+## find
+fen: 3Q4/5Pkp/6p1/8/7P/6P1/rr3n2/5RK1 b - - 0 34
+ask: Black to move. White threatens to promote on f8, so every move has to be a check. Mate in two.
+line: Nh3+ Kh1 Rh2#
+from: 07uNx
+claim: Rh2# mate
+wrong: Kxf7 | White answers Qd7+. The queen now guards h3 as well, so your knight check there no longer works.
+done: Rooks on this rank need only a little help. Here the knight covers g1, and the rooks do the rest.
+
+## puzzles
+theme: blindSwineMate
+rating: 900-1300
+count: 4
+
+# mates-greek-gift | The Greek gift
+goal: Know when a bishop may give itself up on h7, and when not.
+
+## say
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+text: Giving up the bishop on h7 is so common that it has a name, the Greek gift. White needs a bishop that attacks
+  h7, a knight that can jump to g5, and a queen that can follow to h5. Only the king defends h7 here.
+fact: attacks:d3-h7
+fact: attacks:f3-g5
+fact: attacks:g8-h7
+draw: Rd3h7 Gf3g5 Gd1h5
+
+## choose
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: A black knight on f6 would guard both h7 and h5. Which white piece keeps knights away from there?
+right: The pawn on e5 | attacks:e5-f6
+wrong: The knight on f3 | attacks:f3-f6 | It covers g5 and h4, among others, but not f6.
+wrong: The bishop on c1 | attacks:c1-f6 | Its diagonal runs over f4 and g5 to h6.
+done: So the pawn on e5 is part of the attack, although it never moves. The bishop on c1 helps as well: it will protect the knight on g5 from the black queen.
+
+## find
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: White to move. Play the three moves in the right order.
+line: Bxh7+ Kxh7 Ng5+ Kg8 Qh5
+claim: captures:h7
+claim: Ng5+ check
+wrong: Ng5 | Without a check Black has time for ...g6, and nothing happens on h7.
+done: The queen threatens mate on h7. The best Black has is to give up the queen for the knight on g5.
+
+## find
+fen: r1bqr1k1/pp3pp1/1bn1p3/3pP1NQ/3P4/8/PP3PPP/R1B2RK1 w - - 3 15
+ask: Black made room on f8 for the king instead. Give check with every move. Mate in five.
+line: Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#
+claim: Qxf7+ captures:f7
+claim: Qxg7# mate
+wrong: Qh7+ | The king runs over f8 to e7. The pawn on f7 still shields it there.
+done: The queen took on f7 first, so that no pawn shields the king from the last check along the rank.
+
+## find
+fen: r1bq1r2/pp3pp1/1bn1p1k1/3pP1N1/3P4/8/PP3PPP/R1BQ1RK1 w - - 2 14
+ask: Here the king went to g6 after the knight's check. The strongest move is made by a pawn. Which one?
+line: h4
+wrong: Qg4 | Good for White too, but Black answers ...f5 and can fight on. A pawn move is much stronger.
+wrong: Qd3+ | Good for White too, but Black answers ...f5 and the king gets room. A pawn move is much stronger.
+done: The threat is to go on to h5 with check. When you work out a Greek gift, look hard at this king move: it is
+  often the best defence.
+
+## choose
+fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: No pawn on e5 this time, and a knight on f6. Is taking on h7 a good idea?
+right: No, the knight takes back | loses:Bxh7+
+wrong: Yes, the king is pulled out | not loses:Bxh7+ | The king need not move. The knight on f6 takes the bishop.
+done: One defender more, and the gift is just a lost bishop. Check f6 first, then g5 and h5.
+
+## puzzles
+theme: kingsideAttack
+rating: 1100-1400
+count: 4
+
+# mates-mate-in-two | Mate in two
+goal: Look for a check first, and then for a quiet move that leaves no answer.
+
+## say
+fen: k7/6R1/1K6/P6p/8/6pr/8/8 b - - 0 1
+text: White's king has just stepped to b6. That is a quiet move: no check and no capture. But the rook now
+  threatens mate on g8, and Black can do nothing about it. Many mates in two start with a check, but some start
+  like this.
+fact: attacks:b6-a7,b7
+fact: attacks:g7-g8
+draw: Gg7g8 Gb6a7 Gb6b7
+
+## find
+fen: 8/8/5Q2/6pk/8/6PP/4p1K1/4q3 w - - 0 51
+ask: White to move. Start with a check. Mate in two moves.
+line: g4+ Kh4 Qh6#
+from: ctv0b
+claim: Qh6# mate
+wrong: Qf3+ | Black puts the pawn in between on g4.
+wrong: Qxg5+ | The king takes the queen.
+done: White had seven checks. The modest one with the pawn sends the king to h4, and there it is trapped.
+
+## tap
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: A new position. Tap every square the black king could go to now.
+squares: moves h4
+expect: g3
+done: Only g3. The bishop on c1 covers g5, and the pawns cover g4 and h3.
+
+## find
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: White to move. A check does not work here. Mate in two moves.
+line: Kh2 Bf1 g3#
+from: 02kCY
+claim: g3# mate
+wrong: g3+ | The king takes on g3 or on h3. Nothing protects these pawns yet.
+wrong: Bg5+ | The king takes the bishop.
+done: The king took away g3 and protected the pawn that goes there. Black could only move the bishop, and that did
+  not help.
+
+## find
+fen: 8/8/2k5/K1p5/2P3r1/1PR3P1/8/8 b - - 8 44
+ask: Black to move. Find the quiet move. Mate in two.
+line: Rg8 b4 Ra8#
+from: 5X0vr
+claim: Ra8# mate
+wrong: Rg7 | Nearly. But White plays Ka6, and a rook on a7 would be taken.
+wrong: Rxg3 | The white rook takes yours.
+done: The black king covers b5 and b6. From g8 the rook reaches the a-file on a square the white king cannot
+  attack.
+
+## find
+fen: 4r1k1/1p3pB1/5Pp1/8/2n1b3/R7/5KPP/8 w - - 1 39
+ask: White to move. Black has many answers, but none of them helps. Mate in two.
+line: Rh3 g5 Rh8#
+from: CuCf9
+claim: Rh8# mate
+wrong: Ra8 | The black rook takes yours.
+done: The bishop on g7 already covered f8 and protected h8. Ask what is missing for mate, and then bring exactly
+  that.
+
+## puzzles
+theme: mateIn2
+rating: 1200-1500
+count: 5

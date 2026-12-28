@@ -2563,6 +2563,480 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Puzzles solved'**
   String get stepPuzzlesDone;
+
+  /// No description provided for @tabAnalyse.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyse'**
+  String get tabAnalyse;
+
+  /// No description provided for @newAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the first move'**
+  String get newAnalysis;
+
+  /// No description provided for @setUpPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a position'**
+  String get setUpPosition;
+
+  /// No description provided for @setUpPositionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the pieces where you want them'**
+  String get setUpPositionAbout;
+
+  /// No description provided for @pasteGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a game or a position'**
+  String get pasteGame;
+
+  /// No description provided for @pasteGameAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'PGN and FEN, from any chess app'**
+  String get pasteGameAbout;
+
+  /// No description provided for @yourAnalyses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your analyses'**
+  String get yourAnalyses;
+
+  /// No description provided for @noAnalyses.
+  ///
+  /// In en, this message translates to:
+  /// **'Look into any position with the engine and the statistics. What you try is kept here.'**
+  String get noAnalyses;
+
+  /// No description provided for @anAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get anAnalysis;
+
+  /// No description provided for @panelMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get panelMoves;
+
+  /// No description provided for @panelEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine'**
+  String get panelEngine;
+
+  /// No description provided for @panelOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Openings'**
+  String get panelOpenings;
+
+  /// No description provided for @noMovesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play moves on the board. If you go back and play another one, it becomes a branch.'**
+  String get noMovesYet;
+
+  /// No description provided for @editMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment on {move}'**
+  String editMove(String move);
+
+  /// No description provided for @comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get comment;
+
+  /// No description provided for @moveSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get moveSign;
+
+  /// No description provided for @noSign.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noSign;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @makeMainLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this the main line'**
+  String get makeMainLine;
+
+  /// No description provided for @deleteFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from here on'**
+  String get deleteFromHere;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreActions;
+
+  /// No description provided for @renameAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameAnalysis;
+
+  /// No description provided for @nameOfAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameOfAnalysis;
+
+  /// No description provided for @copyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the position'**
+  String get copyPosition;
+
+  /// No description provided for @copyMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the moves'**
+  String get copyMoves;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @deleteAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this analysis'**
+  String get deleteAnalysis;
+
+  /// No description provided for @deleteAnalysisQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this analysis with all its moves?'**
+  String get deleteAnalysisQuestion;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @engineThinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking, depth {depth}'**
+  String engineThinks(int depth);
+
+  /// No description provided for @engineLooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth {depth}'**
+  String engineLooked(int depth);
+
+  /// No description provided for @engineStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get engineStarts;
+
+  /// No description provided for @engineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get engineOff;
+
+  /// No description provided for @engineStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'It does not answer.'**
+  String get engineStuck;
+
+  /// No description provided for @goDeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Look deeper'**
+  String get goDeeper;
+
+  /// No description provided for @linesShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get linesShown;
+
+  /// No description provided for @showThreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what the other side threatens'**
+  String get showThreat;
+
+  /// No description provided for @evalEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'About equal'**
+  String get evalEqual;
+
+  /// No description provided for @evalBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} is {degree, select, slightly{slightly better} clearly{clearly better} other{winning}}'**
+  String evalBetter(String side, String degree);
+
+  /// No description provided for @evalMate.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} mates in {count}'**
+  String evalMate(String side, int count);
+
+  /// No description provided for @evalWins.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} wins'**
+  String evalWins(String side);
+
+  /// No description provided for @evalDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw'**
+  String get evalDraw;
+
+  /// No description provided for @evalExact.
+  ///
+  /// In en, this message translates to:
+  /// **'With this few pieces the result is certain.'**
+  String get evalExact;
+
+  /// No description provided for @gameOverMate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate. {side, select, white{White} other{Black}} has won.'**
+  String gameOverMate(String side);
+
+  /// No description provided for @gameOverDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'The game is over: a draw.'**
+  String get gameOverDraw;
+
+  /// No description provided for @allPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'All players'**
+  String get allPlayers;
+
+  /// No description provided for @playersRated.
+  ///
+  /// In en, this message translates to:
+  /// **'{band, select, under1200{Players under 1200} from1200{Players from 1200 to 1599} from1600{Players from 1600 to 1999} other{Players from 2000}}'**
+  String playersRated(String band);
+
+  /// No description provided for @whoseGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose games'**
+  String get whoseGames;
+
+  /// No description provided for @gamesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 game} other{{count} games}}'**
+  String gamesHere(int count);
+
+  /// No description provided for @resultsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'White won {white}%, {draws}% were drawn, Black won {black}%'**
+  String resultsOf(int white, int draws, int black);
+
+  /// No description provided for @gamesRunOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Too few games reach this position. The engine suggests:'**
+  String get gamesRunOut;
+
+  /// No description provided for @inYourOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'In your {course}'**
+  String inYourOpening(String course);
+
+  /// No description provided for @noGamesForSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no statistics for positions you set up. The engine suggests:'**
+  String get noGamesForSetup;
+
+  /// No description provided for @analyseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyse'**
+  String get analyseThis;
+
+  /// No description provided for @whoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Who moves'**
+  String get whoMoves;
+
+  /// No description provided for @mayCastle.
+  ///
+  /// In en, this message translates to:
+  /// **'May still castle'**
+  String get mayCastle;
+
+  /// No description provided for @castleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}}, kingside'**
+  String castleShort(String side);
+
+  /// No description provided for @castleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}}, queenside'**
+  String castleLong(String side);
+
+  /// No description provided for @firstPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting position'**
+  String get firstPosition;
+
+  /// No description provided for @clearBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty board'**
+  String get clearBoard;
+
+  /// No description provided for @eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Take pieces away'**
+  String get eraser;
+
+  /// No description provided for @pieceNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} {role, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}'**
+  String pieceNamed(String side, String role);
+
+  /// No description provided for @analysePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyse this position'**
+  String get analysePosition;
+
+  /// No description provided for @setupNeedsKings.
+  ///
+  /// In en, this message translates to:
+  /// **'Each side needs one king.'**
+  String get setupNeedsKings;
+
+  /// No description provided for @setupPawns.
+  ///
+  /// In en, this message translates to:
+  /// **'Pawns cannot stand on the first or last row.'**
+  String get setupPawns;
+
+  /// No description provided for @setupCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} is in check, so {side, select, white{White} other{Black}} has to move.'**
+  String setupCheck(String side);
+
+  /// No description provided for @setupOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The game is already over in this position.'**
+  String get setupOver;
+
+  /// No description provided for @setupImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'This position cannot arise in a game.'**
+  String get setupImpossible;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1. e4 e5 2. Nf3 ...'**
+  String get pasteHint;
+
+  /// No description provided for @openIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openIt;
+
+  /// No description provided for @cannotReadGame.
+  ///
+  /// In en, this message translates to:
+  /// **'No game or position could be read in this text.'**
+  String get cannotReadGame;
+
+  /// No description provided for @partlyRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Some moves did not fit and were left out.'**
+  String get partlyRead;
+
+  /// No description provided for @severalGames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} games. Choose one.'**
+  String severalGames(int count);
+
+  /// No description provided for @gameOfPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'{white} against {black}'**
+  String gameOfPlayers(String white, String black);
+
+  /// No description provided for @gameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Game {number}'**
+  String gameNumber(int number);
+
+  /// No description provided for @underOnePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'under 1%'**
+  String get underOnePercent;
+
+  /// No description provided for @newAnalysisAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'An empty board for any opening'**
+  String get newAnalysisAbout;
+
+  /// No description provided for @engineSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, hot{The phone is hot, so the engine takes its time.} warm{The phone is warm, so the engine takes its time.} saving{The phone is saving power, so the engine takes its time.} busy{The phone is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}'**
+  String engineSlow(String why);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

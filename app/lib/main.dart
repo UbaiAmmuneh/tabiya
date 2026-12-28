@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'analyse/analyse_screen.dart';
 import 'data/providers.dart';
 import 'first_run/welcome_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -96,7 +97,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   Widget build(BuildContext context) => Scaffold(
     body: IndexedStack(
       index: _tab,
-      children: const [TodayScreen(), OpeningsScreen(), LearnScreen(), PlayScreen()],
+      children: const [
+        TodayScreen(),
+        OpeningsScreen(),
+        LearnScreen(),
+        PlayScreen(),
+        AnalyseScreen(),
+      ],
     ),
     bottomNavigationBar: NavigationBar(
       selectedIndex: _tab,
@@ -117,6 +124,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         NavigationDestination(
           icon: const Icon(Icons.castle_outlined),
           label: context.strings.tabPlay,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.manage_search),
+          label: context.strings.tabAnalyse,
         ),
       ],
     ),

@@ -221,10 +221,7 @@ void main() {
     });
 
     test('every theme a lesson asks for has enough', () {
-      final lessons = [
-        for (final file in ['rules', 'first-skills'])
-          ...parseLessons(readLessons(file)).group!.lessons,
-      ];
+      final lessons = allLessons.expand((group) => group.lessons);
       for (final step in lessons.expand((l) => l.steps).whereType<PuzzlesStep>()) {
         final found = content.puzzles(
           rating: (step.lowest + step.highest) ~/ 2,

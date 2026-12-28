@@ -4,10 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../analyse/analysis_screen.dart';
 import '../data/database.dart';
 import '../data/providers.dart';
 import '../engine/effort_keeper.dart';
-import '../l10n/app_localizations.dart';
+import '../engine/why_slow.dart';
 import '../openings/lesson_screen.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
@@ -17,6 +18,7 @@ import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import 'chances_graph.dart';
 import 'game_reviewer.dart';
+import 'games_screen.dart';
 import 'mistakes_screen.dart';
 import 'reason_text.dart';
 
@@ -60,19 +62,6 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     _reviewer.run();
   }
 
-  /// Why the review is slow, or null when it is not.
-  String? _whySlow(Strings strings) => switch (_keeper.effort) {
-    Effort.waiting => strings.reviewWaitsForPhone,
-    Effort.low || Effort.eased => strings.reviewSlow(switch (_keeper.device) {
-      DeviceState(heat: Heat.hot) => 'hot',
-      DeviceState(heat: Heat.warm) => 'warm',
-      DeviceState(battery: final left?, isCharging: false) when left <= 20 => 'battery',
-      DeviceState(savesPower: true) => 'saving',
-      _ => 'busy',
-    }),
-    Effort.full => null,
-  };
-
   void _changed() {
     // Once it is done, the first thing to see is the moment that mattered most.
     if (_reviewer.review case final review? when !_wasDone) {
@@ -89,6 +78,21 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     setState(() => _at = to);
     _board.updatePosition(_boardData());
     if (_panel.hasClients) _panel.jumpTo(0);
+  }
+
+  /// Leads to a board on which other moves can be tried. The review waits meanwhile.
+  Future<void> _analyse() async {
+    final side = widget.saved.learner ?? Side.white;
+    _reviewer.pause();
+    await openAnalysis(
+      context,
+      moves: _game.moves,
+      startFen: widget.saved.startFen,
+      at: _at,
+      title: gameTitle(context.strings, widget.saved),
+      side: side,
+    );
+    if (mounted) _reviewer.run();
   }
 
   GameData _boardData() =>
@@ -124,6 +128,13 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(strings.gameReview),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.manage_search),
+            tooltip: strings.analyseThis,
+            onPressed: _analyse,
+          ),
+        ],
       ),
       body: SafeArea(
         child: BoardLayout(
@@ -197,7 +208,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             title: strings.reviewing,
             body: [
               strings.reviewProgress(_reviewer.done, _reviewer.total),
-              ?_whySlow(strings),
+              if (_keeper.effort == Effort.waiting)
+                strings.reviewWaitsForPhone
+              else if (whySlow(_keeper) case final why?)
+                strings.reviewSlow(why),
             ].join('\n\n'),
           );
   }

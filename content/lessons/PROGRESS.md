@@ -7,8 +7,8 @@ A group is done when the engine check passes and someone who did not write it ha
 | rules | 13 | 13 | passed | read twice, corrected |
 | first-skills | 10 | 10 | passed | read, corrected |
 | tactics | 25 | | | |
-| mates | 15 | | | |
+| mates | 15 | 15 | passed | read, corrected |
 | strategy | 25 | | | |
 | endgames | 20 | | | |
 | calculation | 8 | | | |
-| vision | 5 | | | |
+| vision | 5 | 5 | passed | read, corrected |

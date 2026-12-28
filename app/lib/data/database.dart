@@ -223,6 +223,38 @@ class EndgameResults extends Table {
   Set<Column<Object>> get primaryKey => {endgame};
 }
 
+/// Positions and moves the learner looked into by themselves.
+@DataClassName('SavedAnalysis')
+class Analyses extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// When it was last changed.
+  DateTimeColumn get at => dateTime()();
+
+  /// The learner's name for it, or the game it came from. Null when nobody named it.
+  TextColumn get title => text().nullable()();
+
+  /// The name of its opening, kept for the list.
+  TextColumn get opening => text().nullable()();
+
+  /// Kept as text any chess program can read.
+  TextColumn get pgn => text()();
+}
+
+/// Lines the learner added to what they want to remember.
+@DataClassName('OwnLine')
+class OwnLines extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get at => dateTime()();
+
+  /// The side the learner plays.
+  TextColumn get side => textEnum<Side>()();
+  TextColumn get title => text()();
+
+  /// One line from the first move, with the learner's comments.
+  TextColumn get pgn => text()();
+}
+
 @DriftDatabase(
   tables: [
     Cards,
@@ -239,6 +271,8 @@ class EndgameResults extends Table {
     PuzzleAttempts,
     PuzzleCards,
     EndgameResults,
+    Analyses,
+    OwnLines,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -249,7 +283,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<List<Course>> Function() _courses;
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -272,6 +306,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(endgameResults);
       }
       if (from < 5) await m.createTable(replays);
+      if (from < 6) {
+        await m.createTable(analyses);
+        await m.createTable(ownLines);
+      }
     },
   );
 

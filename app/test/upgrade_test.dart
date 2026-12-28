@@ -4,6 +4,7 @@ import 'package:dartchess/dartchess.dart' show Side;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
+import 'package:tabiya/analyse/analysis_store.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/learn/learning_store.dart';
 import 'package:tabiya/play/game_setup.dart';
@@ -166,6 +167,8 @@ void main() {
     expect((await database.watchPuzzleCards().first).keys, ['TIWs0']);
     await database.saveLesson('rules-rook', mistakes: 0, now: now.add(const Duration(days: 3)));
     expect(await database.select(database.replays).get(), hasLength(1));
+    await database.saveAnalysis(id: null, pgn: '1. e4 *', title: null, opening: null, now: now);
+    expect(await database.watchAnalyses().first, hasLength(1));
     await database.close();
   });
 }

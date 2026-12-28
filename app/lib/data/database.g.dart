@@ -4732,6 +4732,628 @@ class EndgameResultsCompanion extends UpdateCompanion<EndgameResult> {
   }
 }
 
+class $AnalysesTable extends Analyses with TableInfo<$AnalysesTable, SavedAnalysis> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnalysesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _openingMeta = const VerificationMeta('opening');
+  @override
+  late final GeneratedColumn<String> opening = GeneratedColumn<String>(
+    'opening',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pgnMeta = const VerificationMeta('pgn');
+  @override
+  late final GeneratedColumn<String> pgn = GeneratedColumn<String>(
+    'pgn',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, at, title, opening, pgn];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'analyses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavedAnalysis> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    }
+    if (data.containsKey('opening')) {
+      context.handle(_openingMeta, opening.isAcceptableOrUnknown(data['opening']!, _openingMeta));
+    }
+    if (data.containsKey('pgn')) {
+      context.handle(_pgnMeta, pgn.isAcceptableOrUnknown(data['pgn']!, _pgnMeta));
+    } else if (isInserting) {
+      context.missing(_pgnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SavedAnalysis map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavedAnalysis(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      opening: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}opening'],
+      ),
+      pgn: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}pgn'])!,
+    );
+  }
+
+  @override
+  $AnalysesTable createAlias(String alias) {
+    return $AnalysesTable(attachedDatabase, alias);
+  }
+}
+
+class SavedAnalysis extends DataClass implements Insertable<SavedAnalysis> {
+  final int id;
+
+  /// When it was last changed.
+  final DateTime at;
+
+  /// The learner's name for it, or the game it came from. Null when nobody named it.
+  final String? title;
+
+  /// The name of its opening, kept for the list.
+  final String? opening;
+
+  /// Kept as text any chess program can read.
+  final String pgn;
+  const SavedAnalysis({
+    required this.id,
+    required this.at,
+    this.title,
+    this.opening,
+    required this.pgn,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at'] = Variable<DateTime>(at);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || opening != null) {
+      map['opening'] = Variable<String>(opening);
+    }
+    map['pgn'] = Variable<String>(pgn);
+    return map;
+  }
+
+  AnalysesCompanion toCompanion(bool nullToAbsent) {
+    return AnalysesCompanion(
+      id: Value(id),
+      at: Value(at),
+      title: title == null && nullToAbsent ? const Value.absent() : Value(title),
+      opening: opening == null && nullToAbsent ? const Value.absent() : Value(opening),
+      pgn: Value(pgn),
+    );
+  }
+
+  factory SavedAnalysis.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavedAnalysis(
+      id: serializer.fromJson<int>(json['id']),
+      at: serializer.fromJson<DateTime>(json['at']),
+      title: serializer.fromJson<String?>(json['title']),
+      opening: serializer.fromJson<String?>(json['opening']),
+      pgn: serializer.fromJson<String>(json['pgn']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'at': serializer.toJson<DateTime>(at),
+      'title': serializer.toJson<String?>(title),
+      'opening': serializer.toJson<String?>(opening),
+      'pgn': serializer.toJson<String>(pgn),
+    };
+  }
+
+  SavedAnalysis copyWith({
+    int? id,
+    DateTime? at,
+    Value<String?> title = const Value.absent(),
+    Value<String?> opening = const Value.absent(),
+    String? pgn,
+  }) => SavedAnalysis(
+    id: id ?? this.id,
+    at: at ?? this.at,
+    title: title.present ? title.value : this.title,
+    opening: opening.present ? opening.value : this.opening,
+    pgn: pgn ?? this.pgn,
+  );
+  SavedAnalysis copyWithCompanion(AnalysesCompanion data) {
+    return SavedAnalysis(
+      id: data.id.present ? data.id.value : this.id,
+      at: data.at.present ? data.at.value : this.at,
+      title: data.title.present ? data.title.value : this.title,
+      opening: data.opening.present ? data.opening.value : this.opening,
+      pgn: data.pgn.present ? data.pgn.value : this.pgn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedAnalysis(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('title: $title, ')
+          ..write('opening: $opening, ')
+          ..write('pgn: $pgn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, at, title, opening, pgn);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavedAnalysis &&
+          other.id == this.id &&
+          other.at == this.at &&
+          other.title == this.title &&
+          other.opening == this.opening &&
+          other.pgn == this.pgn);
+}
+
+class AnalysesCompanion extends UpdateCompanion<SavedAnalysis> {
+  final Value<int> id;
+  final Value<DateTime> at;
+  final Value<String?> title;
+  final Value<String?> opening;
+  final Value<String> pgn;
+  const AnalysesCompanion({
+    this.id = const Value.absent(),
+    this.at = const Value.absent(),
+    this.title = const Value.absent(),
+    this.opening = const Value.absent(),
+    this.pgn = const Value.absent(),
+  });
+  AnalysesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime at,
+    this.title = const Value.absent(),
+    this.opening = const Value.absent(),
+    required String pgn,
+  }) : at = Value(at),
+       pgn = Value(pgn);
+  static Insertable<SavedAnalysis> custom({
+    Expression<int>? id,
+    Expression<DateTime>? at,
+    Expression<String>? title,
+    Expression<String>? opening,
+    Expression<String>? pgn,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (at != null) 'at': at,
+      if (title != null) 'title': title,
+      if (opening != null) 'opening': opening,
+      if (pgn != null) 'pgn': pgn,
+    });
+  }
+
+  AnalysesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? at,
+    Value<String?>? title,
+    Value<String?>? opening,
+    Value<String>? pgn,
+  }) {
+    return AnalysesCompanion(
+      id: id ?? this.id,
+      at: at ?? this.at,
+      title: title ?? this.title,
+      opening: opening ?? this.opening,
+      pgn: pgn ?? this.pgn,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (opening.present) {
+      map['opening'] = Variable<String>(opening.value);
+    }
+    if (pgn.present) {
+      map['pgn'] = Variable<String>(pgn.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnalysesCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('title: $title, ')
+          ..write('opening: $opening, ')
+          ..write('pgn: $pgn')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $OwnLinesTable extends OwnLines with TableInfo<$OwnLinesTable, OwnLine> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OwnLinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Side, String> side = GeneratedColumn<String>(
+    'side',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<Side>($OwnLinesTable.$converterside);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pgnMeta = const VerificationMeta('pgn');
+  @override
+  late final GeneratedColumn<String> pgn = GeneratedColumn<String>(
+    'pgn',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, at, side, title, pgn];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'own_lines';
+  @override
+  VerificationContext validateIntegrity(Insertable<OwnLine> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('pgn')) {
+      context.handle(_pgnMeta, pgn.isAcceptableOrUnknown(data['pgn']!, _pgnMeta));
+    } else if (isInserting) {
+      context.missing(_pgnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  OwnLine map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OwnLine(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+      side: $OwnLinesTable.$converterside.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}side'])!,
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      pgn: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}pgn'])!,
+    );
+  }
+
+  @override
+  $OwnLinesTable createAlias(String alias) {
+    return $OwnLinesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<Side, String, String> $converterside = const EnumNameConverter<Side>(
+    Side.values,
+  );
+}
+
+class OwnLine extends DataClass implements Insertable<OwnLine> {
+  final int id;
+  final DateTime at;
+
+  /// The side the learner plays.
+  final Side side;
+  final String title;
+
+  /// One line from the first move, with the learner's comments.
+  final String pgn;
+  const OwnLine({
+    required this.id,
+    required this.at,
+    required this.side,
+    required this.title,
+    required this.pgn,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at'] = Variable<DateTime>(at);
+    {
+      map['side'] = Variable<String>($OwnLinesTable.$converterside.toSql(side));
+    }
+    map['title'] = Variable<String>(title);
+    map['pgn'] = Variable<String>(pgn);
+    return map;
+  }
+
+  OwnLinesCompanion toCompanion(bool nullToAbsent) {
+    return OwnLinesCompanion(
+      id: Value(id),
+      at: Value(at),
+      side: Value(side),
+      title: Value(title),
+      pgn: Value(pgn),
+    );
+  }
+
+  factory OwnLine.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OwnLine(
+      id: serializer.fromJson<int>(json['id']),
+      at: serializer.fromJson<DateTime>(json['at']),
+      side: $OwnLinesTable.$converterside.fromJson(serializer.fromJson<String>(json['side'])),
+      title: serializer.fromJson<String>(json['title']),
+      pgn: serializer.fromJson<String>(json['pgn']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'at': serializer.toJson<DateTime>(at),
+      'side': serializer.toJson<String>($OwnLinesTable.$converterside.toJson(side)),
+      'title': serializer.toJson<String>(title),
+      'pgn': serializer.toJson<String>(pgn),
+    };
+  }
+
+  OwnLine copyWith({int? id, DateTime? at, Side? side, String? title, String? pgn}) => OwnLine(
+    id: id ?? this.id,
+    at: at ?? this.at,
+    side: side ?? this.side,
+    title: title ?? this.title,
+    pgn: pgn ?? this.pgn,
+  );
+  OwnLine copyWithCompanion(OwnLinesCompanion data) {
+    return OwnLine(
+      id: data.id.present ? data.id.value : this.id,
+      at: data.at.present ? data.at.value : this.at,
+      side: data.side.present ? data.side.value : this.side,
+      title: data.title.present ? data.title.value : this.title,
+      pgn: data.pgn.present ? data.pgn.value : this.pgn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OwnLine(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('side: $side, ')
+          ..write('title: $title, ')
+          ..write('pgn: $pgn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, at, side, title, pgn);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OwnLine &&
+          other.id == this.id &&
+          other.at == this.at &&
+          other.side == this.side &&
+          other.title == this.title &&
+          other.pgn == this.pgn);
+}
+
+class OwnLinesCompanion extends UpdateCompanion<OwnLine> {
+  final Value<int> id;
+  final Value<DateTime> at;
+  final Value<Side> side;
+  final Value<String> title;
+  final Value<String> pgn;
+  const OwnLinesCompanion({
+    this.id = const Value.absent(),
+    this.at = const Value.absent(),
+    this.side = const Value.absent(),
+    this.title = const Value.absent(),
+    this.pgn = const Value.absent(),
+  });
+  OwnLinesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime at,
+    required Side side,
+    required String title,
+    required String pgn,
+  }) : at = Value(at),
+       side = Value(side),
+       title = Value(title),
+       pgn = Value(pgn);
+  static Insertable<OwnLine> custom({
+    Expression<int>? id,
+    Expression<DateTime>? at,
+    Expression<String>? side,
+    Expression<String>? title,
+    Expression<String>? pgn,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (at != null) 'at': at,
+      if (side != null) 'side': side,
+      if (title != null) 'title': title,
+      if (pgn != null) 'pgn': pgn,
+    });
+  }
+
+  OwnLinesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? at,
+    Value<Side>? side,
+    Value<String>? title,
+    Value<String>? pgn,
+  }) {
+    return OwnLinesCompanion(
+      id: id ?? this.id,
+      at: at ?? this.at,
+      side: side ?? this.side,
+      title: title ?? this.title,
+      pgn: pgn ?? this.pgn,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (side.present) {
+      map['side'] = Variable<String>($OwnLinesTable.$converterside.toSql(side.value));
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (pgn.present) {
+      map['pgn'] = Variable<String>(pgn.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OwnLinesCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('side: $side, ')
+          ..write('title: $title, ')
+          ..write('pgn: $pgn')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4749,6 +5371,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PuzzleAttemptsTable puzzleAttempts = $PuzzleAttemptsTable(this);
   late final $PuzzleCardsTable puzzleCards = $PuzzleCardsTable(this);
   late final $EndgameResultsTable endgameResults = $EndgameResultsTable(this);
+  late final $AnalysesTable analyses = $AnalysesTable(this);
+  late final $OwnLinesTable ownLines = $OwnLinesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4768,6 +5392,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     puzzleAttempts,
     puzzleCards,
     endgameResults,
+    analyses,
+    ownLines,
   ];
 }
 
@@ -7353,6 +7979,310 @@ typedef $$EndgameResultsTableProcessedTableManager =
       EndgameResult,
       PrefetchHooks Function()
     >;
+typedef $$AnalysesTableCreateCompanionBuilder = AnalysesCompanion Function({
+  Value<int> id,
+  required DateTime at,
+  Value<String?> title,
+  Value<String?> opening,
+  required String pgn,
+});
+typedef $$AnalysesTableUpdateCompanionBuilder = AnalysesCompanion Function({
+  Value<int> id,
+  Value<DateTime> at,
+  Value<String?> title,
+  Value<String?> opening,
+  Value<String> pgn,
+});
+
+class $$AnalysesTableFilterComposer extends Composer<_$AppDatabase, $AnalysesTable> {
+  $$AnalysesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => ColumnFilters(column));
+}
+
+class $$AnalysesTableOrderingComposer extends Composer<_$AppDatabase, $AnalysesTable> {
+  $$AnalysesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AnalysesTableAnnotationComposer extends Composer<_$AppDatabase, $AnalysesTable> {
+  $$AnalysesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get opening =>
+      $composableBuilder(column: $table.opening, builder: (column) => column);
+
+  GeneratedColumn<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => column);
+}
+
+class $$AnalysesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnalysesTable,
+          SavedAnalysis,
+          $$AnalysesTableFilterComposer,
+          $$AnalysesTableOrderingComposer,
+          $$AnalysesTableAnnotationComposer,
+          $$AnalysesTableCreateCompanionBuilder,
+          $$AnalysesTableUpdateCompanionBuilder,
+          (SavedAnalysis, BaseReferences<_$AppDatabase, $AnalysesTable, SavedAnalysis>),
+          SavedAnalysis,
+          PrefetchHooks Function()
+        > {
+  $$AnalysesTableTableManager(_$AppDatabase db, $AnalysesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$AnalysesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AnalysesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnalysesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+            Value<String?> title = const Value.absent(),
+            Value<String?> opening = const Value.absent(),
+            Value<String> pgn = const Value.absent(),
+          }) => AnalysesCompanion(id: id, at: at, title: title, opening: opening, pgn: pgn),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required DateTime at,
+            Value<String?> title = const Value.absent(),
+            Value<String?> opening = const Value.absent(),
+            required String pgn,
+          }) => AnalysesCompanion.insert(id: id, at: at, title: title, opening: opening, pgn: pgn),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnalysesTable, SavedAnalysis>(table),
+                  BaseReferences<_$AppDatabase, $AnalysesTable, SavedAnalysis>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AnalysesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnalysesTable,
+      SavedAnalysis,
+      $$AnalysesTableFilterComposer,
+      $$AnalysesTableOrderingComposer,
+      $$AnalysesTableAnnotationComposer,
+      $$AnalysesTableCreateCompanionBuilder,
+      $$AnalysesTableUpdateCompanionBuilder,
+      (SavedAnalysis, BaseReferences<_$AppDatabase, $AnalysesTable, SavedAnalysis>),
+      SavedAnalysis,
+      PrefetchHooks Function()
+    >;
+typedef $$OwnLinesTableCreateCompanionBuilder = OwnLinesCompanion Function({
+  Value<int> id,
+  required DateTime at,
+  required Side side,
+  required String title,
+  required String pgn,
+});
+typedef $$OwnLinesTableUpdateCompanionBuilder = OwnLinesCompanion Function({
+  Value<int> id,
+  Value<DateTime> at,
+  Value<Side> side,
+  Value<String> title,
+  Value<String> pgn,
+});
+
+class $$OwnLinesTableFilterComposer extends Composer<_$AppDatabase, $OwnLinesTable> {
+  $$OwnLinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<Side, Side, String> get side => $composableBuilder(
+    column: $table.side,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => ColumnFilters(column));
+}
+
+class $$OwnLinesTableOrderingComposer extends Composer<_$AppDatabase, $OwnLinesTable> {
+  $$OwnLinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get side =>
+      $composableBuilder(column: $table.side, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => ColumnOrderings(column));
+}
+
+class $$OwnLinesTableAnnotationComposer extends Composer<_$AppDatabase, $OwnLinesTable> {
+  $$OwnLinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Side, String> get side =>
+      $composableBuilder(column: $table.side, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get pgn =>
+      $composableBuilder(column: $table.pgn, builder: (column) => column);
+}
+
+class $$OwnLinesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OwnLinesTable,
+          OwnLine,
+          $$OwnLinesTableFilterComposer,
+          $$OwnLinesTableOrderingComposer,
+          $$OwnLinesTableAnnotationComposer,
+          $$OwnLinesTableCreateCompanionBuilder,
+          $$OwnLinesTableUpdateCompanionBuilder,
+          (OwnLine, BaseReferences<_$AppDatabase, $OwnLinesTable, OwnLine>),
+          OwnLine,
+          PrefetchHooks Function()
+        > {
+  $$OwnLinesTableTableManager(_$AppDatabase db, $OwnLinesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$OwnLinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$OwnLinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OwnLinesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+            Value<Side> side = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<String> pgn = const Value.absent(),
+          }) => OwnLinesCompanion(id: id, at: at, side: side, title: title, pgn: pgn),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required DateTime at,
+            required Side side,
+            required String title,
+            required String pgn,
+          }) => OwnLinesCompanion.insert(id: id, at: at, side: side, title: title, pgn: pgn),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OwnLinesTable, OwnLine>(table),
+                  BaseReferences<_$AppDatabase, $OwnLinesTable, OwnLine>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OwnLinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OwnLinesTable,
+      OwnLine,
+      $$OwnLinesTableFilterComposer,
+      $$OwnLinesTableOrderingComposer,
+      $$OwnLinesTableAnnotationComposer,
+      $$OwnLinesTableCreateCompanionBuilder,
+      $$OwnLinesTableUpdateCompanionBuilder,
+      (OwnLine, BaseReferences<_$AppDatabase, $OwnLinesTable, OwnLine>),
+      OwnLine,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7379,4 +8309,6 @@ class $AppDatabaseManager {
       $$PuzzleCardsTableTableManager(_db, _db.puzzleCards);
   $$EndgameResultsTableTableManager get endgameResults =>
       $$EndgameResultsTableTableManager(_db, _db.endgameResults);
+  $$AnalysesTableTableManager get analyses => $$AnalysesTableTableManager(_db, _db.analyses);
+  $$OwnLinesTableTableManager get ownLines => $$OwnLinesTableTableManager(_db, _db.ownLines);
 }

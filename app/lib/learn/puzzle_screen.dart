@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../analyse/analysis_screen.dart';
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/board.dart';
@@ -152,6 +153,21 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
           onPressed: () => Navigator.of(context).pop(run?.isOver ?? false),
         ),
         title: Text(title, maxLines: 2),
+        actions: [
+          if (run?.current case final solved? when solved.isSolved && !run!.isRace)
+            IconButton(
+              icon: const Icon(Icons.manage_search),
+              tooltip: strings.analyseThis,
+              onPressed: () => openAnalysis(
+                context,
+                startFen: solved.puzzle.fen,
+                moves: solved.puzzle.moves,
+                at: 1,
+                title: title,
+                side: solved.side,
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         child: _hasFailed

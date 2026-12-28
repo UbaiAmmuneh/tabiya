@@ -113,6 +113,18 @@ class ChessGame {
   );
 }
 
+/// The same position with the other side to move, to see what it threatens.
+///
+/// Null when that cannot be, because the side to move is in check or the game is over.
+String? afterPassing(Position position) {
+  if (position.isCheck || position.isGameOver) return null;
+  final words = position.fen.split(' ');
+  words[1] = position.turn.opposite == Side.white ? 'w' : 'b';
+  // The right to take in passing is gone after another move.
+  words[3] = '-';
+  return readFen(words.join(' '));
+}
+
 /// Reads a position someone typed or pasted. Returns null when it is not a position chess allows,
 /// or when the game would already be over in it.
 String? readFen(String text) {

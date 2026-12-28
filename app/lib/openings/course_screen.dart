@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../analyse/analysis_screen.dart';
 import '../data/providers.dart';
 import '../play/game_screen.dart';
 import '../quiz/quiz_screen.dart';
@@ -11,6 +12,22 @@ import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_screen.dart';
+
+/// The lines of a course as moves that branch, with the reasons as comments, and the end of [chapter]
+/// in it. That chapter is the main line.
+(MoveTree, MoveNode) courseTree(Course course, Chapter chapter) {
+  final tree = MoveTree();
+  var end = tree.start;
+  for (final line in [chapter, ...course.chapters.where((c) => c.id != chapter.id)]) {
+    var node = tree.start;
+    for (final move in line.moves) {
+      node = tree.play(node, readMove(move.uci)!)!;
+      if (node.comment.isEmpty) node.comment = move.why ?? '';
+    }
+    if (identical(line, chapter)) end = node;
+  }
+  return (tree, end);
+}
 
 /// The Opening Map: every line of an opening, where it branches, and how well it is remembered.
 class CourseScreen extends ConsumerWidget {
@@ -38,6 +55,15 @@ class CourseScreen extends ConsumerWidget {
       ),
     );
 
+    void analyse(Chapter chapter) => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) {
+          final (tree, at) = courseTree(course, chapter);
+          return AnalysisScreen(tree: tree, at: at, title: chapter.title, side: course.side);
+        },
+      ),
+    );
+
     Future<void> open(Chapter chapter) async {
       if (!learned.contains(chapter.id)) return learn(chapter);
       await showModalBottomSheet<void>(
@@ -56,6 +82,7 @@ class CourseScreen extends ConsumerWidget {
           onLearn: () => learn(chapter),
           onQuiz: () => openQuiz(context, ref, QuizMode.practice, {chapter.id}),
           onPlay: () => playLine(context, ref, course, chapter),
+          onAnalyse: () => analyse(chapter),
         ),
       );
     }
@@ -197,6 +224,7 @@ class _LearnedLine extends StatelessWidget {
     required this.onLearn,
     required this.onQuiz,
     required this.onPlay,
+    required this.onAnalyse,
   });
 
   final Chapter chapter;
@@ -204,6 +232,7 @@ class _LearnedLine extends StatelessWidget {
   final VoidCallback onLearn;
   final VoidCallback onQuiz;
   final VoidCallback onPlay;
+  final VoidCallback onAnalyse;
 
   @override
   Widget build(BuildContext context) {
@@ -231,6 +260,7 @@ class _LearnedLine extends StatelessWidget {
             action(Icons.menu_book_outlined, strings.learnAgain, onLearn),
             action(Icons.help_outline, strings.quizMe, onQuiz),
             action(Icons.castle_outlined, strings.playItOut, onPlay),
+            action(Icons.manage_search, strings.analyseThis, onAnalyse),
             const SizedBox(height: 12),
           ],
         ),

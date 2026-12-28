@@ -5,8 +5,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
 import '../ui/theme.dart';
 import 'review_screen.dart';
+
+/// How a finished game is called in lists: against whom, and how it ended.
+String gameTitle(Strings strings, SavedGame game) {
+  if (game.level == null) return strings.twoPlayersResult(game.winner?.name ?? 'draw');
+  if (game.winner == null) return strings.drewAgainst(game.level!);
+  return game.winner == game.learner
+      ? strings.wonAgainst(game.level!)
+      : strings.lostAgainst(game.level!);
+}
 
 /// Every finished game, with a search over openings, levels and results.
 class GamesScreen extends ConsumerStatefulWidget {
@@ -25,15 +35,6 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     super.dispose();
   }
 
-  String _title(SavedGame game) {
-    final strings = context.strings;
-    if (game.level == null) return strings.twoPlayersResult(game.winner?.name ?? 'draw');
-    if (game.winner == null) return strings.drewAgainst(game.level!);
-    return game.winner == game.learner
-        ? strings.wonAgainst(game.level!)
-        : strings.lostAgainst(game.level!);
-  }
-
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
@@ -42,7 +43,8 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     final dates = DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag());
     final shown = [
       for (final game in games)
-        if (words.every('${_title(game)} ${game.opening ?? ''}'.toLowerCase().contains)) game,
+        if (words.every('${gameTitle(strings, game)} ${game.opening ?? ''}'.toLowerCase().contains))
+          game,
     ];
     return Scaffold(
       appBar: AppBar(title: Text(strings.yourGames)),
@@ -110,7 +112,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       leading: Icon(icon, color: color),
-      title: Text(_title(game), style: context.text.titleMedium),
+      title: Text(gameTitle(context.strings, game), style: context.text.titleMedium),
       subtitle: Text(
         [
           ?game.opening,

@@ -26,6 +26,18 @@ void main() {
     expect(styles.keys, containsAll(LessonGroup.order));
   });
 
+  test('the app holds what is written and read, and nothing else', () {
+    final drafts = File('../content/DRAFTS').readAsLinesSync().toSet();
+    for (final (folder, ending) in [('courses', '.pgn'), ('lessons', '.txt')]) {
+      Map<String, String> files(String path) => {
+        for (final file in Directory(path).listSync().whereType<File>())
+          if (file.path.endsWith(ending)) file.uri.pathSegments.last: file.readAsStringSync(),
+      };
+      final written = files('../content/$folder')..removeWhere((name, _) => drafts.contains(name));
+      expect(files('assets/$folder'), written, reason: 'run tools/sync-content.sh');
+    }
+  });
+
   late final ContentDatabase content;
   setUpAll(
     () => content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly)),
