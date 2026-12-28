@@ -206,6 +206,12 @@ abstract class Strings {
   /// **'What to do next in the game'**
   String get whatNextInGame;
 
+  /// No description provided for @threatsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Always look first at what your opponent\'s move attacks. The plan can wait.'**
+  String get threatsFirst;
+
   /// No description provided for @allFromMemory.
   ///
   /// In en, this message translates to:

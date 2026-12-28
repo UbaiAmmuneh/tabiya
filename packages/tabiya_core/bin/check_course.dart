@@ -7,13 +7,14 @@ import 'package:tabiya_core/tabiya_core.dart';
 import 'package:tabiya_core/process_engine.dart';
 
 import 'src/results_file.dart';
+import 'src/turns.dart';
 
 /// Checks course files: structure and claims always, engine soundness with `--engine`.
 ///
 ///     dart run tabiya_core:check_course [--engine] [--nodes=N] [--engines=N] file.pgn...
 ///
-/// Engine results are kept in `content/.engine-cache.json`, so only new positions are searched. A second
-/// check waits for the first.
+/// Engine results are kept in `content/.engine-cache.json`, so only new positions are searched. Checks
+/// that run at the same time take turns with the engine.
 Future<void> main(List<String> args) async {
   int number(String name, int fallback) {
     final given = args.where((a) => a.startsWith('--$name=')).firstOrNull;
@@ -23,15 +24,20 @@ Future<void> main(List<String> args) async {
   final files = args.where((a) => !a.startsWith('--')).toList();
   final results = {for (final path in files) path: parseCourse(File(path).readAsStringSync())};
   _Evaluations? evaluations;
-  final replies = _Replies(
-    File('${File(files.first).parent.parent.path}/generated/authoring-stats.json'),
-  );
+  final content = File(files.first).parent.parent.path;
+  final statistics = File('$content/generated/authoring-stats.json');
+  final replies = _Replies(statistics);
   if (args.contains('--engine')) {
-    final content = File(files.first).parent.parent.path;
-    // One check at a time: they share the saved results, and all of them want the whole processor.
-    final turn = File('$content/.engine.lock').openSync(mode: FileMode.write);
-    await turn.lock(FileLock.blockingExclusive);
-    evaluations = _Evaluations(File('$content/.engine-cache.json'), number('nodes', 400000));
+    if (!statistics.existsSync()) {
+      stdout.writeln('No $statistics. Check the files in content/courses, not a copy of them.');
+      exitCode = 2;
+      return;
+    }
+    evaluations = _Evaluations(
+      File('$content/.engine-cache.json'),
+      File('$content/.engine.lock'),
+      number('nodes', 400000),
+    );
     await evaluations.search({
       for (final result in results.values)
         if (result.course != null) ..._positions(result.course!),
@@ -136,7 +142,7 @@ class _Replies {
     return [
       for (final move in {
         // A handful of games says nothing about what people play.
-        if (all >= 40)
+        if (all >= 25)
           for (final MapEntry(key: move, value: count) in played.entries)
             if (count / all >= 1 / 12) move,
         if (best != null) end.normalizeMove(best),
@@ -157,8 +163,15 @@ bool _isPlayable(Position position, Chapter chapter) {
 /// The other checks let the opponent wait, which a real one does not.
 List<CourseIssue> _plansThatFail(Chapter chapter, _Evaluations evaluations, _Replies replies) => [
   for (final (:move, :san, :share, :after) in replies.to(chapter, evaluations))
-    if (_isPlayable(after, chapter) && !_speaksOf(chapter.plan, san))
-      if (evaluations[positionKey(after)] case final best
+    if (!_speaksOf(chapter.plan, san))
+      if (!_isPlayable(after, chapter)) ...[
+        if (share >= 1 / 4 && !_isPlain(chapter, move, san, after, evaluations))
+          CourseIssue(
+            chapter.id,
+            'the plan is impossible after $san (${(share * 100).round()}% of games). '
+            'Say in it what to do then',
+          ),
+      ] else if (evaluations[positionKey(after)] case final best
           when !_isBest(after, chapter.planMoves.first, best) &&
               // Nobody has to be told to take back.
               !(san.contains('x') && Move.parse(best.best!)!.to == move.to))
@@ -170,6 +183,16 @@ List<CourseIssue> _plansThatFail(Chapter chapter, _Evaluations evaluations, _Rep
             '${after.makeSan(after.normalizeMove(Move.parse(best.best!)!)).$2}. Say so in the plan',
           ),
 ];
+
+/// Whether everybody sees what became of the plan after [move]: a check to answer, a piece to take back,
+/// or one that ran away before it could be taken.
+bool _isPlain(Chapter chapter, Move move, String san, Position after, _Evaluations evaluations) {
+  final target = Move.parse(chapter.planMoves.first)!.to;
+  final best = Move.parse(evaluations[positionKey(after)].best ?? '');
+  return after.isCheck ||
+      san.contains('x') && best?.to == move.to ||
+      !san.contains('x') && move is NormalMove && move.from == target;
+}
 
 /// Whether [plan] says what to do about the reply [san]. A square with the same name does not count.
 bool _speaksOf(String plan, String san) {
@@ -204,23 +227,39 @@ typedef _Evaluation = ({int value, String? best});
 
 /// Stockfish results by position, from the side to move's point of view.
 class _Evaluations {
-  _Evaluations(this._file, this.nodes) {
+  _Evaluations(this._file, this._lock, this.nodes) {
+    _read();
+  }
+
+  final File _file;
+  final File _lock;
+  final int nodes;
+  final Map<String, _Evaluation> _known = {};
+
+  void _read() {
     for (final MapEntry(:key, :value) in savedResults(_file, nodes: nodes).entries) {
       final [score, best] = value;
       _known[key] = (value: score as int, best: best as String?);
     }
   }
 
-  final File _file;
-  final int nodes;
-  final Map<String, _Evaluation> _known = {};
-
   _Evaluation operator [](String key) => _known[key]!;
 
   Future<void> search(Set<String> wanted, int engines) async {
-    final todo = wanted.where((key) => !_known.containsKey(key)).toList();
-    stdout.writeln('engine: ${todo.length} new positions, ${wanted.length - todo.length} cached');
-    if (todo.isEmpty) return;
+    List<String> missing() => wanted.where((key) => !_known.containsKey(key)).toList();
+    final all = missing().length;
+    stdout.writeln('engine: $all new positions, ${wanted.length - all} cached');
+    await takeTurns(
+      _lock,
+      missing: () {
+        _read();
+        return missing();
+      },
+      search: (part) => _searchNow(part, engines),
+    );
+  }
+
+  Future<void> _searchNow(List<String> todo, int engines) async {
     await Future.wait([
       for (var i = 0; i < engines && i < todo.length; i++)
         () async {

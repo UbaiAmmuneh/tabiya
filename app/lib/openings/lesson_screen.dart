@@ -248,7 +248,15 @@ class _Words extends StatelessWidget {
         children: [
           chapter.plan.isEmpty
               ? Passage(title: strings.endOfLine, body: score)
-              : Passage(title: strings.whatNextInGame, body: chapter.plan, more: score),
+              : Passage(
+                  title: strings.whatNextInGame,
+                  body: chapter.plan,
+                  more: strings.threatsFirst,
+                ),
+          if (chapter.plan.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(score, style: context.text.bodyMedium),
+          ],
           const SizedBox(height: 8),
           TextButton.icon(
             onPressed: onPlay,

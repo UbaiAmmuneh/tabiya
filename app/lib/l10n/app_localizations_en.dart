@@ -85,6 +85,10 @@ class StringsEn extends Strings {
   String get whatNextInGame => 'What to do next in the game';
 
   @override
+  String get threatsFirst =>
+      'Always look first at what your opponent\'s move attacks. The plan can wait.';
+
+  @override
   String get allFromMemory => 'You played every move from memory.';
 
   @override

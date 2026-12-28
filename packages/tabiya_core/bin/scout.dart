@@ -5,6 +5,8 @@ import 'package:dartchess/dartchess.dart';
 import 'package:tabiya_core/process_engine.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import 'src/turns.dart';
+
 /// Shows the facts needed to write a chapter: how common each reply is, what the opponent
 /// threatens, which moves are mistakes, and which plans are good or bad at the end.
 ///
@@ -47,53 +49,61 @@ Future<void> main(List<String> args) async {
     final end = idle(line.last.$1);
     if (end != null) jobs[positionKey(end)] = 60;
   }
-  // Several people may write courses at the same time. The engine takes one of them after the other.
-  final turn = io.File('../../content/.engine.lock').openSync(mode: io.FileMode.write);
-  await turn.lock(io.FileLock.blockingExclusive);
   final cacheFile = io.File('../../content/.scout-cache.json');
-  final cache = cacheFile.existsSync()
-      ? jsonDecode(cacheFile.readAsStringSync()) as Map<String, dynamic>
-      : <String, dynamic>{};
+  var cache = <String, dynamic>{};
   final found = <String, List<EngineLine>>{};
-  final todo = <MapEntry<String, int>>[];
-  for (final job in jobs.entries) {
-    final saved = cache['${job.value}|${job.key}'] as List<dynamic>?;
-    if (saved == null) {
-      todo.add(job);
-    } else {
-      found[job.key] = [
-        for (final line in saved.cast<List<dynamic>>())
-          EngineLine(
-            rank: 1,
-            depth: 0,
-            score: Score.centipawns(line[1] as int),
-            moves: [line[0] as String],
-          ),
-      ];
+  List<MapEntry<String, int>> missing() {
+    if (cacheFile.existsSync()) {
+      cache = jsonDecode(cacheFile.readAsStringSync()) as Map<String, dynamic>;
     }
+    final todo = <MapEntry<String, int>>[];
+    for (final job in jobs.entries) {
+      final saved = cache['${job.value}|${job.key}'] as List<dynamic>?;
+      if (saved == null) {
+        todo.add(job);
+      } else {
+        found[job.key] = [
+          for (final line in saved.cast<List<dynamic>>())
+            EngineLine(
+              rank: 1,
+              depth: 0,
+              score: Score.centipawns(line[1] as int),
+              moves: [line[0] as String],
+            ),
+        ];
+      }
+    }
+    return todo;
   }
-  await Future.wait([
-    for (var i = 0; i < 6 && i < todo.length; i++)
-      () async {
-        final engine = UciEngine(await ProcessTransport.start('stockfish'));
-        while (todo.isNotEmpty) {
-          final MapEntry(:key, :value) = todo.removeLast();
-          final result = await engine.search(
-            startFen: fenFromKey(key),
-            limit: SearchLimit(nodes: const {1: 150000, 7: 400000}[value] ?? 600000),
-            options: {'Threads': '1', 'Hash': '64', 'MultiPV': '$value'},
-          );
-          found[key] = result.lines;
-          cache['$value|$key'] = [
-            for (final line in result.lines) [line.moves.first, line.score.value],
-          ];
-        }
-        await engine.dispose();
-      }(),
-  ]);
 
-  cacheFile.writeAsStringSync(jsonEncode(cache));
-  turn.closeSync();
+  Future<void> search(List<MapEntry<String, int>> todo) async {
+    await Future.wait([
+      for (var i = 0; i < 6 && i < todo.length; i++)
+        () async {
+          final engine = UciEngine(await ProcessTransport.start('stockfish'));
+          while (todo.isNotEmpty) {
+            final MapEntry(:key, :value) = todo.removeLast();
+            final result = await engine.search(
+              startFen: fenFromKey(key),
+              limit: SearchLimit(nodes: const {1: 150000, 7: 400000}[value] ?? 600000),
+              options: {'Threads': '1', 'Hash': '64', 'MultiPV': '$value'},
+            );
+            found[key] = result.lines;
+            cache['$value|$key'] = [
+              for (final line in result.lines) [line.moves.first, line.score.value],
+            ];
+          }
+          await engine.dispose();
+        }(),
+    ]);
+
+    // In one step, so that nobody ever reads half a file.
+    io.File('${cacheFile.path}.new')
+      ..writeAsStringSync(jsonEncode(cache))
+      ..renameSync(cacheFile.path);
+  }
+
+  await takeTurns(io.File('../../content/.engine.lock'), missing: missing, search: search);
 
   String san(Position p, String uci) => p.makeSan(p.normalizeMove(Move.parse(uci)!)).$2;
   final shown = <String>{};
