@@ -3025,4 +3025,9 @@ class StringsEn extends Strings {
 
   @override
   String get replace => 'Bring it back';
+
+  @override
+  String sourceAt(String address) {
+    return 'The source of this version is at $address';
+  }
 }

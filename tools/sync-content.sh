@@ -11,3 +11,7 @@ copy() {
 }
 copy app/assets/courses content/courses/*.pgn
 copy app/assets/lessons content/lessons/*.txt
+
+# The store pages say how many openings there are.
+COUNT=$(ls app/assets/courses/*.pgn | wc -l | tr -d ' ')
+sed -i '' "s/^- [0-9]* opening courses/- $COUNT opening courses/" store/apple/description.txt store/play/full-description.txt

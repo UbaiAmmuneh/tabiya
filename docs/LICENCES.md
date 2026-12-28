@@ -5,7 +5,8 @@
 - Lc0 0.32.1 through the `lc0` plugin: GPL-3.0
 - Maia-1 networks (`app/assets/engines/maia`), CSSLab, University of Toronto: GPL-3.0
 - chessground, dartchess, multistockfish by lichess-org: GPL-3.0
-- Piece sets: see `packages/chessground/TABIYA-CHANGES.md`
+- Piece sets: Cburnett and Merida GPL-2.0-or-later, Chessnut Apache-2.0, Fantasy MIT, RhosGFX CC0-1.0
+  (`packages/chessground/TABIYA-CHANGES.md`)
 - Syzygy endgame tables, 3 and 4 pieces (`app/assets/engines/syzygy`), Ronald de Man: freely
   redistributable
 - Puzzles, opening names and opening statistics (`app/assets/content.db`, `content/names`), made from
@@ -14,4 +15,10 @@
 - FSRS scheduler (`fsrs`): MIT
 - Barlow typeface (`app/assets/fonts`), The Barlow Project Authors: SIL Open Font License 1.1
 
-The course texts in `content/courses` are original.
+- Dart and Flutter packages: each brings its own licence, and Flutter lists them all
+
+The texts in `content/courses` and `content/lessons`, the sounds (`tools/make-sounds.py`) and the icon
+(`tools/make-icons.swift`) are original.
+
+In the app, under Settings, About Tabiya, Licences, stand the same parts with their full texts. Those that are not
+packages come from `app/assets/licences`.

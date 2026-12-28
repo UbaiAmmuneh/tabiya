@@ -11,13 +11,17 @@ import 'learn/learn_screen.dart';
 import 'openings/openings_screen.dart';
 import 'phone/reminders.dart';
 import 'play/play_screen.dart';
+import 'settings/licences.dart';
 import 'today/today_screen.dart';
 import 'ui/feel.dart';
 import 'ui/look.dart';
 import 'ui/theme.dart';
 import 'ui/trouble.dart';
 
-void main() => runApp(const ProviderScope(child: TabiyaApp()));
+void main() {
+  registerLicences();
+  runApp(const ProviderScope(child: TabiyaApp()));
+}
 
 class TabiyaApp extends ConsumerWidget {
   const TabiyaApp({super.key, @visibleForTesting this.direction, @visibleForTesting this.home});

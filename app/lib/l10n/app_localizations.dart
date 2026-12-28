@@ -3907,6 +3907,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Bring it back'**
   String get replace;
+
+  /// No description provided for @sourceAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The source of this version is at {address}'**
+  String sourceAt(String address);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
