@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:dartchess/dartchess.dart' show Side;
@@ -246,18 +247,25 @@ class Now extends Notifier<DateTime> {
 
 final nowProvider = NotifierProvider<Now, DateTime>(Now.new);
 
+/// All files of one folder, asked for at once.
+Future<List<ByteData>> _bundled(String folder) async {
+  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  return Future.wait([
+    for (final file in manifest.listAssets())
+      if (file.startsWith(folder)) rootBundle.load(file),
+  ]);
+}
+
+String _textOf(ByteData file) => utf8.decode(Uint8List.sublistView(file));
+
 /// Every bundled course, in library order.
 final bundledCoursesProvider = FutureProvider<List<Course>>((ref) async {
-  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  final texts = [
-    for (final file in manifest.listAssets())
-      if (file.startsWith('assets/courses/')) await rootBundle.loadString(file),
-  ];
+  final files = await _bundled('assets/courses/');
   // Reading them plays through thousands of moves. Side by side it is done before anyone waits for it.
   const helpers = 3;
   final parts = await Future.wait([
     for (var i = 0; i < helpers; i++)
-      compute(_parseCourses, [for (var n = i; n < texts.length; n += helpers) texts[n]]),
+      compute(_parseCourses, [for (var n = i; n < files.length; n += helpers) files[n]]),
   ]);
   return parts.expand((part) => part).toList()..sort((a, b) => a.order.compareTo(b.order));
 });
@@ -303,23 +311,18 @@ final chosenProvider = Provider<Set<String>>(
   },
 );
 
-List<Course> _parseCourses(List<String> texts) => [
-  for (final text in texts) ?parseCourse(text, isProven: true).course,
+List<Course> _parseCourses(List<ByteData> files) => [
+  for (final file in files) ?parseCourse(_textOf(file), isProven: true).course,
 ];
 
 /// Every bundled group of lessons, in the order they are meant to be learned.
-final lessonsProvider = FutureProvider<List<LessonGroup>>((ref) async {
-  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-  final texts = [
-    for (final file in manifest.listAssets())
-      if (file.startsWith('assets/lessons/')) await rootBundle.loadString(file),
-  ];
-  return compute(_parseLessons, texts);
-});
+final lessonsProvider = FutureProvider<List<LessonGroup>>(
+  (ref) async => compute(_parseLessons, await _bundled('assets/lessons/')),
+);
 
-List<LessonGroup> _parseLessons(List<String> texts) {
+List<LessonGroup> _parseLessons(List<ByteData> files) {
   int place(LessonGroup group) => LessonGroup.order.indexOf(group.id);
-  return [for (final text in texts) parseLessons(text).group].nonNulls.toList()
+  return [for (final file in files) parseLessons(_textOf(file)).group].nonNulls.toList()
     ..sort((a, b) => place(a).compareTo(place(b)));
 }
 
