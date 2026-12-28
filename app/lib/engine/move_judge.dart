@@ -38,20 +38,30 @@ class MoveJudge {
 
   /// Null when the engine is not available or too slow. Lessons work without it.
   Future<Judgement?> judge(Position position, Move move) async {
+    // Without letting go, a search nobody waits for any more would hold up the next one.
+    final cancellation = Cancellation();
     try {
-      return await _judge(position, position.normalizeMove(move)).timeout(_patience);
+      return await _judge(position, position.normalizeMove(move), cancellation).timeout(_patience);
     } catch (_) {
       return null;
+    } finally {
+      cancellation.cancel();
     }
   }
 
-  Future<Judgement?> _judge(Position position, Move move) async {
+  Future<Judgement?> _judge(Position position, Move move, Cancellation cancellation) async {
+    Future<EngineLine?> look(String fen) async => (await _hub.analyse(
+      startFen: fen,
+      limit: _limit,
+      cancellation: cancellation,
+    )).lines.firstOrNull;
+
     final after = position.play(move);
     if (after.isGameOver) return after.isCheckmate ? const Judgement(loss: 0) : null;
-    final before = (await _hub.analyse(startFen: position.fen, limit: _limit)).lines.firstOrNull;
-    final then = (await _hub.analyse(startFen: after.fen, limit: _limit)).lines.firstOrNull;
+    final before = await look(position.fen);
+    final then = await look(after.fen);
     if (before == null || then == null) return null;
-    final reply = Move.parse(then.moves.firstOrNull ?? '');
+    final reply = readMove(then.moves.firstOrNull);
     final mate = then.score.mateIn;
     return Judgement(
       loss: before.score.value + then.score.value,

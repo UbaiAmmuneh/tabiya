@@ -24,6 +24,9 @@ String standardUci(Position position, Move move) {
   return move.uci;
 }
 
+/// Reads a move in UCI. Null for anything that is not one, the empty text included.
+Move? readMove(String? uci) => uci == null || uci.length < 4 ? null : Move.parse(uci);
+
 /// Whether two moves are the same move, treating both castling notations as equal.
 bool sameMove(Position position, Move a, Move b) =>
     position.normalizeMove(a) == position.normalizeMove(b);

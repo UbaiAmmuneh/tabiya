@@ -9,6 +9,9 @@ class FakeTransport implements UciTransport {
   final sent = <String>[];
   bool silent = false;
 
+  /// When set, a search only ends once this is called or the engine is told to stop.
+  bool holds = false;
+
   @override
   Stream<String> get lines => _out.stream;
 
@@ -16,14 +19,17 @@ class FakeTransport implements UciTransport {
   void send(String line) {
     sent.add(line);
     if (line == 'isready') _out.add('readyok');
+    if (line == 'stop') finish();
     if (line.startsWith('go') && !silent) {
-      _out
-        ..add('info depth 1 multipv 2 score cp 10 pv d2d4')
-        ..add('info depth 1 multipv 1 score cp 30 pv e2e4 e7e5')
-        ..add('info depth 2 multipv 1 score cp 99 lowerbound pv g1f3')
-        ..add('bestmove e2e4 ponder e7e5');
+      if (!holds) return finish();
     }
   }
+
+  void finish() => _out
+    ..add('info depth 1 multipv 2 score cp 10 pv d2d4')
+    ..add('info depth 1 multipv 1 score cp 30 pv e2e4 e7e5')
+    ..add('info depth 2 multipv 1 score cp 99 lowerbound pv g1f3')
+    ..add('bestmove e2e4 ponder e7e5');
 
   void die() => _out.close();
 
@@ -50,6 +56,86 @@ void main() {
     ]);
     expect(transport.sent.where((l) => l.startsWith('setoption')), hasLength(2));
     expect(transport.sent.where((l) => l.startsWith('go')), hasLength(3));
+  });
+
+  test('a bot move goes ahead of everything that waits', () async {
+    final transport = FakeTransport()..holds = true;
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    final order = <String>[];
+    Future<void> ask(String name, SearchPriority priority) =>
+        engine.search(limit: limit, priority: priority).then((_) => order.add(name));
+    final all = [
+      ask('review 1', SearchPriority.review),
+      ask('review 2', SearchPriority.review),
+      ask('hint', SearchPriority.hint),
+      ask('bot', SearchPriority.bot),
+      ask('coach', SearchPriority.coach),
+    ];
+    for (var i = 0; i < all.length; i++) {
+      await pumpEventQueue();
+      transport.finish();
+    }
+    await Future.wait(all);
+    // The first was already running when the others came.
+    expect(order, ['review 1', 'bot', 'coach', 'hint', 'review 2']);
+  });
+
+  test('a cancelled search ends at once, whether it runs or waits', () async {
+    final transport = FakeTransport()..holds = true;
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    final (running, waiting) = (Cancellation(), Cancellation());
+    final first = engine.search(limit: limit, cancellation: running);
+    final second = engine.search(limit: limit, cancellation: waiting);
+    final third = engine.search(limit: limit);
+    final ends = [
+      expectLater(first, throwsA(isA<SearchCancelled>())),
+      expectLater(second, throwsA(isA<SearchCancelled>())),
+    ];
+    await pumpEventQueue();
+    waiting.cancel();
+    running.cancel();
+    await Future.wait(ends);
+    expect(transport.sent.where((l) => l == 'stop'), hasLength(1));
+    // The engine is free for the next one.
+    await pumpEventQueue();
+    transport.finish();
+    expect((await third).bestMove, 'e2e4');
+    expect(transport.sent.where((l) => l.startsWith('go')), hasLength(2));
+    // Cancelling again, or too late, does nothing.
+    running.cancel();
+    expect(transport.sent.where((l) => l == 'stop'), hasLength(1));
+    await expectLater(
+      engine.search(limit: limit, cancellation: waiting),
+      throwsA(isA<SearchCancelled>()),
+    );
+  });
+
+  test('the engine forgets only when somebody else uses it', () async {
+    final transport = FakeTransport();
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    int forgotten() => transport.sent.where((l) => l == 'ucinewgame').length;
+    await engine.search(limit: limit, memory: 'bot');
+    await engine.search(limit: limit, memory: 'bot');
+    expect(forgotten(), 0);
+    await engine.search(limit: limit, memory: 'coach');
+    await engine.search(limit: limit, memory: 'bot');
+    expect(forgotten(), 2);
+  });
+
+  test('closing the engine ends every search that waits', () async {
+    final engine = UciEngine(FakeTransport()..holds = true);
+    const limit = SearchLimit(depth: 1);
+    final ends = [
+      for (var i = 0; i < 3; i++)
+        expectLater(engine.search(limit: limit), throwsA(isA<EngineFailure>())),
+    ];
+    await pumpEventQueue();
+    await engine.dispose();
+    await Future.wait(ends);
+    await expectLater(engine.search(limit: limit), throwsA(isA<EngineFailure>()));
   });
 
   test('an invalid position never reaches the engine', () {

@@ -39,3 +39,17 @@ Moved to a later phase:
   the Italian Game, 1...e5 and the Queen's Gambit Declined, which can be changed in the settings.
 - The full opening explorer and the coverage figure inside the app: Phase 4. Phase 1 already shows
   what people play in every named opening.
+
+2026-12-28, owner: Phase 1 checked ("yes continue"). Phase 2 started. Design in `docs/PHASE-2-DESIGN.md`.
+
+Narrower than the plan, told to the owner on 2026-12-28:
+- Custom positions in Phase 2 start from a named opening or a pasted FEN. The board editor comes with the
+  analysis board in Phase 4.
+- The private test build is an Android package to install directly, and a simulator build. iPhones need an
+  Apple developer account.
+
+Open, for the owner before any build is handed out:
+- An Apple developer account, for test builds on iPhones.
+- A release signing key for Android. The release build still uses the debug key. The key is the owner's
+  secret and never goes into this repository.
+- The application id, now `com.ubai.tabiya`. It cannot change once people have data in the app.

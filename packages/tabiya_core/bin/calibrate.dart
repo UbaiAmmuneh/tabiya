@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io' as io;
 import 'dart:math';
 
+import 'package:collection/collection.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:tabiya_core/process_engine.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -13,6 +15,10 @@ import 'package:tabiya_core/tabiya_core.dart';
 /// `--levels` measures rungs of the ladder and `--bots` tries out settings: `m:network:variety`
 /// or `s:elo:nodes`. Each bot plays its next [span] neighbours. Ratings come
 /// from all games together and are relative: the bot at index `--anchor` is fixed at 1500.
+///
+/// Every game is written to `--log` as it ends, under the settings of both bots, and the report
+/// counts all games found there. So short runs add up, and a stopped run loses nothing.
+/// `--seconds=0` only reports.
 Future<void> main(List<String> args) async {
   String option(String name, String fallback) => args
       .firstWhere((a) => a.startsWith('--$name='), orElse: () => '--$name=$fallback')
@@ -40,13 +46,27 @@ Future<void> main(List<String> args) async {
     for (var round = 0; round < int.parse(option('games', '40')) ~/ (2 * batch); round++)
       for (final (a, b) in pairings)
         [
-          for (var game = 0; game < batch; game++)
-            for (final forward in [true, false])
-              (a: a, b: b, forward: forward, opening: _openings[(round * batch + game) % 12]),
+          for (final opening in _openings.sample(batch))
+            for (final forward in [true, false]) (a: a, b: b, forward: forward, opening: opening),
         ],
   ].reversed.toList();
 
+  final log = io.File(option('log', '../../build/calibration.jsonl'))
+    ..parent.createSync(recursive: true);
   final results = <(int, int), List<double>>{};
+  final index = {for (final i in numbers) bots[i].$2.spec: i};
+  void count(String a, String b, double score) {
+    if ((index[a], index[b]) case (final x?, final y?)) {
+      x < y ? (results[(x, y)] ??= []).add(score) : (results[(y, x)] ??= []).add(1 - score);
+    }
+  }
+
+  if (log.existsSync()) {
+    for (final line in log.readAsLinesSync()) {
+      final game = jsonDecode(line) as Map<String, dynamic>;
+      count(game['a'] as String, game['b'] as String, (game['score'] as num).toDouble());
+    }
+  }
   var played = 0, plies = 0;
   await Future.wait([
     for (var w = 0; w < int.parse(option('workers', '4')); w++)
@@ -64,7 +84,12 @@ Future<void> main(List<String> args) async {
             );
             played++;
             plies += length;
-            (results[(a, b)] ??= []).add(forward ? score : 1 - score);
+            final (first, second) = (bots[a].$2.spec, bots[b].$2.spec);
+            count(first, second, forward ? score : 1 - score);
+            log.writeAsStringSync(
+              '${jsonEncode({'a': first, 'b': second, 'score': forward ? score : 1 - score})}\n',
+              mode: io.FileMode.append,
+            );
           }
         }
         for (final seat in seats) {
@@ -81,7 +106,7 @@ Future<void> main(List<String> args) async {
     final games = results.entries.where((e) => e.key.$1 == i || e.key.$2 == i);
     final count = games.fold(0, (n, e) => n + e.value.length);
     io.stdout.writeln(
-      '${'$i'.padLeft(2)}  ${bots[i].$1.padRight(16)} measured ${'${ratings[i]!.round()}'.padLeft(5)}'
+      '${'$i'.padLeft(2)}  ${bots[i].$1.padRight(9)} ${bots[i].$2.spec.padRight(15)} measured ${'${ratings[i]!.round()}'.padLeft(5)}'
       '  ($count games)',
     );
   }
@@ -123,20 +148,25 @@ List<(String, BotStyle)> _bots(String custom, String levels) {
   ];
 }
 
-const _openings = [
-  'e2e4 e7e5 g1f3 b8c6',
-  'd2d4 d7d5 c2c4 e7e6',
-  'e2e4 c7c5 g1f3 d7d6',
-  'd2d4 g8f6 c2c4 g7g6',
-  'e2e4 e7e6 d2d4 d7d5',
-  'c2c4 e7e5 b1c3 g8f6',
-  'e2e4 c7c6 d2d4 d7d5',
-  'g1f3 d7d5 g2g3 g8f6',
-  'e2e4 d7d5 e4d5 d8d5',
-  'd2d4 d7d5 c1f4 g8f6',
-  'e2e4 e7e5 f1c4 g8f6',
-  'd2d4 f7f5 g2g3 g8f6',
-];
+/// Named openings of two to four moves each side.
+///
+/// Drawn at random for every pair of games: strong bots play alike each time, so a short list would
+/// only repeat the same games. Both bots get each opening once with each colour, so it may favour one.
+final _openings = () {
+  final result = <String>[];
+  for (final file in io.Directory('../../content/names').listSync().whereType<io.File>()) {
+    for (final line in file.readAsLinesSync().skip(1)) {
+      final words = line.split('\t')[2].split(' ').where((w) => !w.endsWith('.')).toList();
+      if (words.length < 4 || words.length > 8) continue;
+      final game = ChessGame();
+      for (final san in words) {
+        game.play(game.position.parseSan(san)!);
+      }
+      result.add(game.moves.join(' '));
+    }
+  }
+  return result..shuffle();
+}();
 
 /// The app's own engine, built by `tools/build-light-engine.sh`.
 ///

@@ -45,6 +45,9 @@ class Score {
     return mate > 0 ? 100000 - mate : -100000 - mate;
   }
 
+  /// The same evaluation from the other side.
+  Score get flipped => mateIn == null ? Score.centipawns(-centipawns!) : Score.mate(-mateIn!);
+
   @override
   String toString() => mateIn != null ? '#$mateIn' : '${centipawns}cp';
 }
@@ -106,7 +109,63 @@ class EngineFailure implements Exception {
   String toString() => 'EngineFailure: $message';
 }
 
-/// Runs searches on one engine, one at a time and in order.
+/// Who is waiting for the engine, most urgent first.
+enum SearchPriority {
+  /// The opponent's move. Everything else waits for it.
+  bot,
+
+  /// Whether the learner's move is a blunder, asked while the move is on the board.
+  coach,
+
+  hint,
+
+  /// Going through a finished game, which nobody is waiting for move by move.
+  review,
+}
+
+/// Lets go of a search whose answer is no longer wanted.
+class Cancellation {
+  bool _cancelled = false;
+  void Function()? _onCancel;
+
+  bool get isCancelled => _cancelled;
+
+  void cancel() {
+    if (_cancelled) return;
+    _cancelled = true;
+    _onCancel?.call();
+  }
+}
+
+/// How a cancelled search ends.
+class SearchCancelled implements Exception {
+  const SearchCancelled();
+}
+
+class _Request {
+  _Request(
+    this.startFen,
+    this.moves,
+    this.limit,
+    this.options,
+    this.onUpdate,
+    this.priority,
+    this.memory,
+    this.cancellation,
+  );
+
+  final String? startFen;
+  final List<String> moves;
+  final SearchLimit limit;
+  final Map<String, String> options;
+  final void Function(List<EngineLine>)? onUpdate;
+  final SearchPriority priority;
+  final String memory;
+  final Cancellation? cancellation;
+  final done = Completer<SearchResult>();
+}
+
+/// Runs searches on one engine, one at a time and the most urgent first.
 class UciEngine {
   UciEngine(this._transport, {this.answerTimeout = const Duration(seconds: 30)}) {
     _subscription = _transport.lines.listen(_onLine, onDone: _onClosed);
@@ -118,47 +177,80 @@ class UciEngine {
   final Duration answerTimeout;
 
   late final StreamSubscription<String> _subscription;
-  Future<void> _queue = Future.value();
+  final List<_Request> _waiting = [];
+  bool _working = false;
   Completer<void>? _ready;
   Completer<SearchResult>? _search;
   final Map<int, EngineLine> _lines = {};
   void Function(List<EngineLine>)? _onUpdate;
   final Map<String, String> _applied = {};
+  String? _memory;
   bool _closed = false;
 
   /// Searches the position reached by [moves] from [startFen].
   ///
   /// The position is checked first: Stockfish 19 exits on an invalid position, which on a phone
   /// would take the app with it.
+  ///
+  /// Searches with the same [memory] may use what earlier ones found. The engine forgets it when
+  /// the name changes, so that a bot cannot play better for what the coach has just looked at.
   Future<SearchResult> search({
     String? startFen,
     List<String> moves = const [],
     required SearchLimit limit,
     Map<String, String> options = const {},
     void Function(List<EngineLine>)? onUpdate,
+    SearchPriority priority = SearchPriority.coach,
+    String memory = '',
+    Cancellation? cancellation,
   }) {
     final position = _validate(startFen, moves);
     if (position.legalMoves.values.every((targets) => targets.isEmpty)) {
       return Future.value(const SearchResult(bestMove: null, lines: []));
     }
-    final result = _queue.then((_) => _run(startFen, moves, limit, options, onUpdate));
-    _queue = result.then((_) {}, onError: (_) {});
-    return result;
+    if (_closed) return Future.error(const EngineFailure('engine closed'));
+    if (cancellation?.isCancelled ?? false) return Future.error(const SearchCancelled());
+    final request = _Request(
+      startFen,
+      moves,
+      limit,
+      options,
+      onUpdate,
+      priority,
+      memory,
+      cancellation,
+    );
+    cancellation?._onCancel = () => _cancel(request);
+    // After everything as urgent as itself, before everything less urgent.
+    final at = _waiting.indexWhere((other) => other.priority.index > priority.index);
+    _waiting.insert(at < 0 ? _waiting.length : at, request);
+    unawaited(_work());
+    return request.done.future;
   }
 
-  /// Ends the running search early. It still completes, with the best move so far.
-  void stop() {
-    if (_search != null && !_closed) _transport.send('stop');
+  void _cancel(_Request request) {
+    if (_waiting.remove(request)) {
+      request.done.completeError(const SearchCancelled());
+    } else if (!request.done.isCompleted && _search != null && !_closed) {
+      // The engine has to finish before it can take the next search.
+      _transport.send('stop');
+    }
   }
 
-  /// Clears what the engine remembers from the previous game.
-  Future<void> newGame() {
-    final done = _queue.then((_) async {
-      _transport.send('ucinewgame');
-      await _sync();
-    });
-    _queue = done.then((_) {}, onError: (_) {});
-    return done;
+  Future<void> _work() async {
+    if (_working) return;
+    _working = true;
+    while (_waiting.isNotEmpty) {
+      final request = _waiting.removeAt(0);
+      try {
+        final result = await _run(request);
+        if (request.cancellation?.isCancelled ?? false) throw const SearchCancelled();
+        request.done.complete(result);
+      } catch (error, stack) {
+        request.done.completeError(error, stack);
+      }
+    }
+    _working = false;
   }
 
   Future<void> dispose() async {
@@ -181,29 +273,27 @@ class UciEngine {
     return position;
   }
 
-  Future<SearchResult> _run(
-    String? startFen,
-    List<String> moves,
-    SearchLimit limit,
-    Map<String, String> options,
-    void Function(List<EngineLine>)? onUpdate,
-  ) async {
+  Future<SearchResult> _run(_Request request) async {
     if (_closed) throw const EngineFailure('engine closed');
-    for (final MapEntry(:key, :value) in options.entries) {
+    for (final MapEntry(:key, :value) in request.options.entries) {
       if (_applied[key] == value) continue;
       _transport.send('setoption name $key value $value');
       _applied[key] = value;
     }
+    if (_memory != null && _memory != request.memory) _transport.send('ucinewgame');
+    _memory = request.memory;
     await _sync();
+    if (request.cancellation?.isCancelled ?? false) throw const SearchCancelled();
     _lines.clear();
-    _onUpdate = onUpdate;
+    _onUpdate = request.onUpdate;
     final search = _search = Completer<SearchResult>();
-    final from = startFen == null ? 'startpos' : 'fen $startFen';
+    final from = request.startFen == null ? 'startpos' : 'fen ${request.startFen}';
+    final moves = request.moves;
     _transport.send('position $from${moves.isEmpty ? '' : ' moves ${moves.join(' ')}'}');
-    _transport.send(limit.command);
+    _transport.send(request.limit.command);
     try {
       return await search.future.timeout(
-        answerTimeout + (limit.time ?? Duration.zero),
+        answerTimeout + (request.limit.time ?? Duration.zero),
         onTimeout: () => throw const EngineFailure('no answer from the engine'),
       );
     } finally {
