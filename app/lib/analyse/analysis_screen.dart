@@ -22,6 +22,7 @@ import 'engine_panel.dart';
 import 'engine_watch.dart';
 import 'evaluation.dart';
 import 'explorer_panel.dart';
+import 'learn_moves.dart';
 import 'moves_panel.dart';
 
 /// Opens the moves of a game, an opening or a puzzle for a closer look.
@@ -140,6 +141,9 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
     if (mounted) _engine.resume();
   }
 
+  /// Lines begin with the first move of a game, like those of every opening.
+  bool get _canLearn => !_analysis.tree.isEmpty && _analysis.tree.startFen == null;
+
   void _playFromHere() {
     final last = ref.read(settingsProvider).value?.play ?? const GameSetup();
     final node = _analysis.at;
@@ -159,6 +163,16 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
       ),
     );
   }
+
+  void _learn() => unawaited(
+    learnMoves(
+      context,
+      tree: _analysis.tree,
+      at: _analysis.at,
+      side: _side,
+      openingOf: _analysis.openingOf,
+    ),
+  );
 
   Future<void> _copy(String text) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -234,7 +248,10 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
             shapes: _shapes(context, opinion),
           ),
           words: switch (_panel) {
-            AnalysisPanel.moves => MovesPanel(analysis: _analysis),
+            AnalysisPanel.moves => MovesPanel(
+              analysis: _analysis,
+              onLearn: _canLearn ? _learn : null,
+            ),
             AnalysisPanel.engine => EnginePanel(
               analysis: _analysis,
               engine: _engine,
@@ -320,6 +337,7 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
           () => setState(() => _side = _side == Side.white ? Side.black : Side.white),
         ),
         if (!_analysis.at.position.isGameOver) item(strings.playFromHere, _playFromHere),
+        if (_canLearn) item(strings.learnMoves, _learn),
         item(strings.copyPosition, () => _copy(_analysis.at.position.fen)),
         if (!_analysis.tree.isEmpty) ...[
           item(strings.copyMoves, () => _copy(_analysis.tree.toPgn())),

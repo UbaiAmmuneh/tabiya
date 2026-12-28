@@ -91,7 +91,7 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
     final key = positionKey(_position);
     final moves = ref.watch(contentProvider).value?.stats(key) ?? const <MoveStats>[];
     final all = moves.fold(0, (n, m) => n + m.total);
-    final courses = ref.watch(coursesProvider).value ?? const <Course>[];
+    final courses = ref.watch(bundledCoursesProvider).value ?? const <Course>[];
     // The course that follows this opening furthest along its moves.
     final course = courses
         .where((c) => c.chapters.any((ch) => ch.moves.any((m) => m.keyAfter == key && m.ply > 2)))

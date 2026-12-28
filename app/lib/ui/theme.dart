@@ -83,6 +83,7 @@ class LineStyle {
   static const _teal = Color(0xFF0F7F86);
   static const _brown = Color(0xFF7C4A2D);
   static const _pink = Color(0xFFA62C6E);
+  static const _slate = Color(0xFF52667A);
   static const _olive = Color(0xFF5E6B1E);
 
   /// Colours come back, because there are more lines than colours that can be told apart. The letters
@@ -139,6 +140,9 @@ class LineStyle {
     'against-english-reti': LineStyle('Ve', _green),
     'survival-black': LineStyle('Tb', _red),
     'survival-white': LineStyle('Tw', _blue),
+    // The learner's own lines.
+    'own-white': LineStyle('Yw', _slate),
+    'own-black': LineStyle('Yb', _slate),
     // The groups of lessons.
     'rules': LineStyle('Ru', _blue),
     'first-skills': LineStyle('Fs', _green),

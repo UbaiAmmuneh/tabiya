@@ -84,7 +84,7 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
     final strings = context.strings;
     final learned = ref.watch(learnedProvider).value ?? const {};
     final due = ref.watch(dueCardsProvider);
-    final chosen = ref.watch(settingsProvider).value?.chosen ?? const <String>{};
+    final chosen = ref.watch(chosenProvider);
     return [
       for (final side in Side.values)
         if (all.where((c) => c.side == side).toList() case final courses

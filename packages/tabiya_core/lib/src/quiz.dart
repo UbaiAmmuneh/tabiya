@@ -244,6 +244,8 @@ class QuizMaker {
   /// Every question a chapter can give.
   Iterable<Question> questions(Course course, Chapter chapter) sync* {
     final fresh = chapter.newMoves.toList();
+    // A line of the learner's own may be part of a longer one.
+    if (fresh.isEmpty) return;
     final punish = chapter.kind == ChapterKind.punish;
     for (final move in fresh) {
       if (move.ply == 0) continue;
@@ -375,11 +377,14 @@ class QuizMaker {
         ], explanation: chapter.plan);
 
   ChoiceQuestion? _structure(Course course, Chapter chapter) {
+    if (chapter.structure.isEmpty) return null;
     final pawns = _pawns(chapter.moves.last.fenAfter);
     final others = [
       for (final other in courses)
         for (final candidate in other.chapters)
-          if (candidate.side == chapter.side && !_skeletons[candidate]!.contains(pawns))
+          if (candidate.structure.isNotEmpty &&
+              candidate.side == chapter.side &&
+              !_skeletons[candidate]!.contains(pawns))
             (other, candidate),
     ]..shuffle(_random);
     // Different openings where possible, because two lines of one opening can look alike.

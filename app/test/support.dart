@@ -105,7 +105,8 @@ Future<void> settle(WidgetTester tester) async {
 /// Plays a chapter three times: shown, with a hint, and from memory. Starts at the idea.
 Future<void> learnLine(WidgetTester tester, Chapter chapter) async {
   await settle(tester);
-  expect(find.text(chapter.idea), findsOneWidget);
+  // Nobody wrote an idea for lines of the learner's own.
+  if (chapter.idea.isNotEmpty) expect(find.text(chapter.idea), findsOneWidget);
   await tester.tap(find.text('Start'));
   for (var pass = 0; pass < 3; pass++) {
     for (final move in chapter.learnerMoves) {
@@ -362,14 +363,18 @@ class TestApp {
           databaseProvider.overrideWithValue(database),
           clockProvider.overrideWithValue(() => now),
           randomProvider.overrideWith((ref) => Random(3)),
-          coursesProvider.overrideWith((ref) => courses),
+          bundledCoursesProvider.overrideWith((ref) => courses),
           lessonsProvider.overrideWith((ref) => readLessons?.call() ?? allLessons),
           contentProvider.overrideWith((ref) => content),
           moveJudgeProvider.overrideWithValue(judge),
           engineHubProvider.overrideWithValue(hub),
           effortKeeperProvider.overrideWithValue(keeper),
           quizMakerProvider.overrideWith(
-            (ref) => QuizMaker(courses, openingName: content.openingName, random: Random(3)),
+            (ref) => QuizMaker(
+              [...ref.watch(ownCoursesProvider), ...courses],
+              openingName: content.openingName,
+              random: Random(3),
+            ),
           ),
           schedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false)),
           puzzleSchedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false, inDays: true)),

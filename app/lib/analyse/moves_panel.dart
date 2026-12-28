@@ -7,9 +7,12 @@ import 'edit_move.dart';
 
 /// The moves of an analysis as a text one can tap, with every branch set in under its move.
 class MovesPanel extends StatefulWidget {
-  const MovesPanel({super.key, required this.analysis});
+  const MovesPanel({super.key, required this.analysis, this.onLearn});
 
   final AnalysisController analysis;
+
+  /// Makes a line to learn out of these moves. Null when that is not possible.
+  final VoidCallback? onLearn;
 
   @override
   State<MovesPanel> createState() => _MovesPanelState();
@@ -57,6 +60,15 @@ class _MovesPanelState extends State<MovesPanel> {
       children: [
         if (start.comment.isNotEmpty) _comment(context, start),
         ..._line(context, start.children.first, 0),
+        if (widget.onLearn case final learn?)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: learn,
+              icon: const Icon(Icons.bookmark_add_outlined),
+              label: Text(context.strings.learnMoves),
+            ),
+          ),
       ],
     );
   }

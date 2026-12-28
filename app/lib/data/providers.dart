@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show basicLocaleListResolution;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
@@ -10,7 +12,9 @@ import '../engine/device.dart';
 import '../engine/effort_keeper.dart';
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
+import '../l10n/app_localizations.dart';
 import '../learn/learning_store.dart';
+import '../openings/own_lines_store.dart';
 import '../play/game_setup.dart';
 import '../play/game_store.dart';
 import '../today/session.dart';
@@ -18,7 +22,7 @@ import 'content_database.dart';
 import 'database.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase(courses: () => ref.read(coursesProvider.future));
+  final database = AppDatabase(courses: () => ref.read(bundledCoursesProvider.future));
   ref.onDispose(database.close);
   return database;
 });
@@ -220,7 +224,7 @@ class Now extends Notifier<DateTime> {
 final nowProvider = NotifierProvider<Now, DateTime>(Now.new);
 
 /// Every bundled course, in library order.
-final coursesProvider = FutureProvider<List<Course>>((ref) async {
+final bundledCoursesProvider = FutureProvider<List<Course>>((ref) async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final texts = [
     for (final file in manifest.listAssets())
@@ -234,6 +238,47 @@ final coursesProvider = FutureProvider<List<Course>>((ref) async {
   ]);
   return parts.expand((part) => part).toList()..sort((a, b) => a.order.compareTo(b.order));
 });
+
+/// The texts, for the few that are made outside a screen.
+final stringsProvider = Provider<Strings>((ref) {
+  final wanted = PlatformDispatcher.instance.locales;
+  return lookupStrings(basicLocaleListResolution(wanted, Strings.supportedLocales));
+});
+
+/// The learner's own lines, as one course for each colour.
+final ownCoursesProvider = Provider<List<Course>>((ref) {
+  final lines = ref.watch(_ownLinesProvider).value ?? const [];
+  final strings = ref.watch(stringsProvider);
+  return [
+    for (final side in Side.values)
+      ?ownCourse(
+        side: side,
+        title: strings.yourLines(side.name),
+        summary: strings.yourLinesAbout,
+        lines: [
+          for (final line in lines)
+            if (line.side == side) (id: line.id, title: line.title, pgn: line.pgn),
+        ],
+      ),
+  ];
+});
+
+final _ownLinesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchOwnLines());
+
+/// Everything there is to learn: the learner's own lines, then the bundled courses.
+final coursesProvider = Provider<AsyncValue<List<Course>>>((ref) {
+  final own = ref.watch(ownCoursesProvider);
+  if (ref.watch(_ownLinesProvider) case AsyncLoading(hasValue: false)) return const AsyncLoading();
+  return ref.watch(bundledCoursesProvider).whenData((bundled) => [...own, ...bundled]);
+});
+
+/// The openings new lines come from. Nobody adds a line of their own without wanting to learn it.
+final chosenProvider = Provider<Set<String>>(
+  (ref) => {
+    ...?ref.watch(settingsProvider).value?.chosen,
+    for (final course in ref.watch(ownCoursesProvider)) course.id,
+  },
+);
 
 List<Course> _parseCourses(List<String> texts) => [
   for (final text in texts) ?parseCourse(text, isProven: true).course,
@@ -289,9 +334,10 @@ final contentProvider = FutureProvider<ContentDatabase>((ref) async {
 });
 
 final quizMakerProvider = FutureProvider<QuizMaker>((ref) async {
-  final courses = await ref.watch(coursesProvider.future);
+  final own = ref.watch(ownCoursesProvider);
+  final bundled = await ref.watch(bundledCoursesProvider.future);
   final content = await ref.watch(contentProvider.future);
-  return QuizMaker(courses, openingName: content.openingName);
+  return QuizMaker([...own, ...bundled], openingName: content.openingName);
 });
 
 final cardsProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchCards());
@@ -379,7 +425,7 @@ final sessionProvider = Provider<Session?>((ref) {
       quizzedToday: quizzes.any((q) => q.mode == QuizMode.daily.name && isSameDay(q.at, now)),
       practisedToday: days.any((d) => isSameDay(d, now)),
     ),
-    lines: nextLines(courses, settings.chosen, learned.keys.toSet(), 2),
+    lines: nextLines(courses, ref.watch(chosenProvider), learned.keys.toSet(), 2),
     lessons: nextLessons(groups, lessons.keys.toSet(), from: settings.startGroup, count: 7),
     now: now,
   );

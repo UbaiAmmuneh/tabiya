@@ -27,7 +27,7 @@ class Trouble extends ConsumerWidget {
                   label: strings.askAgain,
                   onPressed: () => ref
                     ..invalidate(databaseProvider)
-                    ..invalidate(coursesProvider)
+                    ..invalidate(bundledCoursesProvider)
                     ..invalidate(lessonsProvider),
                 ),
               ],

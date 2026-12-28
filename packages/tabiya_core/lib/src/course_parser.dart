@@ -67,7 +67,7 @@ CourseParseResult parseCourse(String pgn, {bool isProven = false}) {
     side: side,
     summary: head['Summary'] ?? '',
     order: int.tryParse(head['Order'] ?? '') ?? 0,
-    chapters: _markNewMaterial(chapters),
+    chapters: markNewMaterial(chapters),
   );
   if (course.summary.isEmpty) issues.add(const CourseIssue('file', 'missing Summary header'));
   if (course.order == 0) issues.add(const CourseIssue('file', 'missing Order header'));
@@ -350,19 +350,6 @@ CourseMove? _move(
 bool _standsOut(String right, List<String> wrong) {
   final longest = wrong.map((w) => w.length).fold(0, max);
   return right.length > longest + 16 && right.length > longest * 1.3;
-}
-
-/// Sets each chapter's [Chapter.startAt] to its first move that no earlier chapter showed.
-List<Chapter> _markNewMaterial(List<Chapter> chapters) {
-  final seen = <String>{};
-  final result = <Chapter>[];
-  for (final chapter in chapters) {
-    String edge(CourseMove m) => '${m.keyBefore}>${m.uci}';
-    final firstNew = chapter.moves.indexWhere((m) => !seen.contains(edge(m)));
-    seen.addAll(chapter.moves.map(edge));
-    result.add(chapter.withStartAt(firstNew < 0 ? chapter.moves.length : firstNew));
-  }
-  return result;
 }
 
 List<CourseIssue> _consistencyIssues(Course course) {

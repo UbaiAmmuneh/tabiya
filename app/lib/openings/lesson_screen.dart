@@ -231,7 +231,9 @@ class _Words extends StatelessWidget {
     final strings = context.strings;
     final chapter = lesson.chapter;
     if (lesson.stage == LessonStage.idea) {
-      return Passage(title: strings.theIdea, body: chapter.idea);
+      return chapter.idea.isEmpty
+          ? Passage(title: chapter.title, body: strings.ownIdea)
+          : Passage(title: strings.theIdea, body: chapter.idea);
     }
     if (lesson.stage == LessonStage.done) {
       final all = lesson.answered;
@@ -240,7 +242,9 @@ class _Words extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Passage(title: strings.whatNextInGame, body: chapter.plan, more: score),
+          chapter.plan.isEmpty
+              ? Passage(title: strings.endOfLine, body: score)
+              : Passage(title: strings.whatNextInGame, body: chapter.plan, more: score),
           const SizedBox(height: 8),
           TextButton.icon(
             onPressed: onPlay,
@@ -273,7 +277,9 @@ class _Words extends StatelessWidget {
           icon: Icons.close,
           color: context.colors.wrong,
           title: lesson.showsAnswer ? strings.theMoveIs(asked!.san) : strings.notThatMove,
-          body: _allows(strings, feedback) ?? (lesson.showsAnswer ? asked!.why! : strings.tryAgain),
+          body:
+              _allows(strings, feedback) ??
+              (lesson.showsAnswer ? asked!.why ?? strings.ownMove : strings.tryAgain),
           more: lesson.showsAnswer && feedback.judgement != null ? asked!.why : null,
         ),
       };
@@ -286,7 +292,9 @@ class _Words extends StatelessWidget {
             ? strings.lookAgain(asked.numbered)
             : strings.playMove(asked.numbered),
         // Someone who keeps forgetting a move needs a different explanation, not the same one.
-        body: lesson.isReteaching && asked.more != null ? asked.more! : asked.why!,
+        body: lesson.isReteaching && asked.more != null
+            ? asked.more!
+            : asked.why ?? strings.ownMove,
         more: [
           if (threat != null) strings.threatens(before!.mover.name, threat.san, threat.text),
           lesson.isReteaching && asked.more != null ? asked.why : asked.more,

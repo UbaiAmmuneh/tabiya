@@ -3037,6 +3037,132 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{why, select, hot{The phone is hot, so the engine takes its time.} warm{The phone is warm, so the engine takes its time.} saving{The phone is saving power, so the engine takes its time.} busy{The phone is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}'**
   String engineSlow(String why);
+
+  /// No description provided for @yourLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{Your lines as White} other{Your lines as Black}}'**
+  String yourLines(String side);
+
+  /// No description provided for @yourLinesAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines you added yourself. They come up for review like all others.'**
+  String get yourLinesAbout;
+
+  /// No description provided for @learnMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn these moves'**
+  String get learnMoves;
+
+  /// No description provided for @whichLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Which moves'**
+  String get whichLines;
+
+  /// No description provided for @allBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The whole line} other{All {count} lines}}'**
+  String allBranches(int count);
+
+  /// No description provided for @firstMoveCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you have two moves in one position, only the first is learned.'**
+  String get firstMoveCounts;
+
+  /// No description provided for @nothingToLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no move of {side, select, white{White} other{Black}} in it.'**
+  String nothingToLearn(String side);
+
+  /// No description provided for @nameOfLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the line'**
+  String get nameOfLine;
+
+  /// No description provided for @addToMyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my lines'**
+  String get addToMyLines;
+
+  /// No description provided for @linesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You have these lines already.} =1{1 line added. You find it under Openings.} other{{count} lines added. You find them under Openings.}}'**
+  String linesAdded(int count);
+
+  /// No description provided for @lineAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {move}'**
+  String lineAfter(String title, String move);
+
+  /// No description provided for @ownIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'You added this line yourself. Watch the moves first, then play them from memory.'**
+  String get ownIdea;
+
+  /// No description provided for @ownMove.
+  ///
+  /// In en, this message translates to:
+  /// **'You chose this move yourself.'**
+  String get ownMove;
+
+  /// No description provided for @endOfLine.
+  ///
+  /// In en, this message translates to:
+  /// **'That is the whole line'**
+  String get endOfLine;
+
+  /// No description provided for @deleteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this line'**
+  String get deleteLine;
+
+  /// No description provided for @deleteLineQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this line? Moves that other lines share are still reviewed.'**
+  String get deleteLineQuestion;
+
+  /// No description provided for @upToHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to the move on the board'**
+  String get upToHere;
+
+  /// No description provided for @yourLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your line'**
+  String get yourLine;
+
+  /// No description provided for @branchesAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves after {move}'**
+  String branchesAfter(String move);
+
+  /// No description provided for @lineOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, options'**
+  String lineOptions(String title);
+
+  /// No description provided for @learnThisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn this line'**
+  String get learnThisLine;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

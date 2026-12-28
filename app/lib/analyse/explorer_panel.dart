@@ -54,7 +54,7 @@ class ExplorerPanel extends ConsumerWidget {
     final stats = ref.watch(contentProvider).value?.stats(positionKey(position));
     final moves = popularMoves(stats ?? const [], band);
     final total = moves.fold(0, (sum, move) => sum + move.games.total);
-    final chosen = ref.watch(settingsProvider).value?.chosen ?? const <String>{};
+    final chosen = ref.watch(chosenProvider);
     final taught = ref.watch(taughtProvider).at(position.turn, positionKey(position));
     final opening = analysis.opening;
     return Column(

@@ -2347,4 +2347,102 @@ class StringsEn extends Strings {
     });
     return '$_temp0';
   }
+
+  @override
+  String yourLines(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'Your lines as White',
+      'other': 'Your lines as Black',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get yourLinesAbout => 'Lines you added yourself. They come up for review like all others.';
+
+  @override
+  String get learnMoves => 'Learn these moves';
+
+  @override
+  String get whichLines => 'Which moves';
+
+  @override
+  String allBranches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count lines',
+      one: 'The whole line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get firstMoveCounts =>
+      'Where you have two moves in one position, only the first is learned.';
+
+  @override
+  String nothingToLearn(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return 'There is no move of $_temp0 in it.';
+  }
+
+  @override
+  String get nameOfLine => 'Name of the line';
+
+  @override
+  String get addToMyLines => 'Add to my lines';
+
+  @override
+  String linesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines added. You find them under Openings.',
+      one: '1 line added. You find it under Openings.',
+      zero: 'You have these lines already.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lineAfter(String title, String move) {
+    return '$title, $move';
+  }
+
+  @override
+  String get ownIdea =>
+      'You added this line yourself. Watch the moves first, then play them from memory.';
+
+  @override
+  String get ownMove => 'You chose this move yourself.';
+
+  @override
+  String get endOfLine => 'That is the whole line';
+
+  @override
+  String get deleteLine => 'Delete this line';
+
+  @override
+  String get deleteLineQuestion =>
+      'Delete this line? Moves that other lines share are still reviewed.';
+
+  @override
+  String get upToHere => 'Up to the move on the board';
+
+  @override
+  String get yourLine => 'Your line';
+
+  @override
+  String branchesAfter(String move) {
+    return 'Leaves after $move';
+  }
+
+  @override
+  String lineOptions(String title) {
+    return '$title, options';
+  }
+
+  @override
+  String get learnThisLine => 'Learn this line';
 }

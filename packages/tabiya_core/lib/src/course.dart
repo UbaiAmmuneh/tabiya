@@ -214,6 +214,12 @@ class Course {
   final String summary;
   final List<Chapter> chapters;
 
+  /// The id of the course that holds the learner's own lines.
+  static String ownId(Side side) => 'own-${side.name}';
+
+  /// Whether the learner put it together. Its moves have no written reasons.
+  bool get isOwn => id == ownId(side);
+
   /// Every move the course asks the learner to remember, by card id, each listed once.
   ///
   /// Chapters share their opening moves and may transpose, so the first chapter to reach a
@@ -243,4 +249,17 @@ extension CourseMoveCard on CourseMove {
     final expected = Move.parse(uci);
     return expected != null && sameMove(before, expected, move);
   }
+}
+
+/// Sets each chapter's [Chapter.startAt] to its first move that no earlier chapter showed.
+List<Chapter> markNewMaterial(List<Chapter> chapters) {
+  final seen = <String>{};
+  final result = <Chapter>[];
+  for (final chapter in chapters) {
+    String edge(CourseMove m) => '${m.keyBefore}>${m.uci}';
+    final firstNew = chapter.moves.indexWhere((m) => !seen.contains(edge(m)));
+    seen.addAll(chapter.moves.map(edge));
+    result.add(chapter.withStartAt(firstNew < 0 ? chapter.moves.length : firstNew));
+  }
+  return result;
 }

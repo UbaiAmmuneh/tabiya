@@ -274,9 +274,10 @@ class GameController extends ChangeNotifier {
     if (was == null || now == null) return null;
     final position = game.positions[ply];
     final move = readMove(game.moves[ply])!;
-    // What the courses teach is never called wrong, gambits included.
+    // What the courses teach is never called wrong, gambits included. The learner's own lines were
+    // checked by nobody.
     final taught = _taught.at(position.turn, positionKey(position));
-    if (taught.any((t) => t.$2.matches(move))) return null;
+    if (taught.any((t) => !t.$1.isOwn && t.$2.matches(move))) return null;
     final best = readMove(before.line.firstOrNull);
     if (best == null || sameMove(position, best, move)) return null;
     final loss = judgeLoss(was, now.flipped);

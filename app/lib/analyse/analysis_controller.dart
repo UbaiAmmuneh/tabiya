@@ -52,9 +52,10 @@ class AnalysisController extends ChangeNotifier {
   bool _disposed = false;
 
   /// The opening on the board: the last named position on the way here.
-  String? get opening => _named(_at);
+  String? get opening => openingOf(_at);
 
-  String? _named(MoveNode node) {
+  /// The last named position on the way to [node].
+  String? openingOf(MoveNode node) {
     if (tree.startFen != null) return null;
     for (final step in node.path.reversed) {
       if (openingName(positionKey(step.position)) case final name?) return name;
@@ -119,7 +120,7 @@ class AnalysisController extends ChangeNotifier {
 
   void _changed() {
     notifyListeners();
-    final (pgn, title, opening) = (tree.toPgn(), _title, _named(tree.start.last));
+    final (pgn, title, opening) = (tree.toPgn(), _title, openingOf(tree.start.last));
     _saving = _saving.then((_) async {
       if (_isDeleted) return;
       _id = await save(_id, pgn: pgn, title: title, opening: opening);

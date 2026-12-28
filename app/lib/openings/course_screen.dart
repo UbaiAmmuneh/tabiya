@@ -12,6 +12,7 @@ import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_screen.dart';
+import 'own_lines_store.dart';
 
 /// The lines of a course as moves that branch, with the reasons as comments, and the end of [chapter]
 /// in it. That chapter is the main line.
@@ -31,12 +32,17 @@ import 'lesson_screen.dart';
 
 /// The Opening Map: every line of an opening, where it branches, and how well it is remembered.
 class CourseScreen extends ConsumerWidget {
-  const CourseScreen({super.key, required this.course});
+  const CourseScreen({super.key, required this._course});
 
-  final Course course;
+  final Course _course;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Lines of the learner's own come and go while their course is open.
+    final course = _course.isOwn
+        ? ref.watch(ownCoursesProvider).where((c) => c.id == _course.id).firstOrNull
+        : _course;
+    if (course == null) return Scaffold(appBar: AppBar(title: Text(_course.title)));
     final line = LineStyle.of(course.id);
     final cards = ref.watch(cardsProvider).value ?? const {};
     final learned = ref.watch(learnedProvider).value?.keys.toSet() ?? const <String>{};
@@ -65,13 +71,15 @@ class CourseScreen extends ConsumerWidget {
     );
 
     Future<void> open(Chapter chapter) async {
-      if (!learned.contains(chapter.id)) return learn(chapter);
+      final isLearned = learned.contains(chapter.id);
+      if (!isLearned && !course.isOwn) return learn(chapter);
       await showModalBottomSheet<void>(
         context: context,
         showDragHandle: true,
         backgroundColor: context.colors.paper,
-        builder: (sheet) => _LearnedLine(
+        builder: (sheet) => _LineActions(
           chapter: chapter,
+          isLearned: isLearned,
           onReview: () => openReviews(
             context,
             [course],
@@ -83,6 +91,7 @@ class CourseScreen extends ConsumerWidget {
           onQuiz: () => openQuiz(context, ref, QuizMode.practice, {chapter.id}),
           onPlay: () => playLine(context, ref, course, chapter),
           onAnalyse: () => analyse(chapter),
+          onDelete: course.isOwn ? () => _delete(context, ref, chapter) : null,
         ),
       );
     }
@@ -118,7 +127,7 @@ class CourseScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  if (settings != null)
+                  if (settings != null && !course.isOwn)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                       child: _ChosenSwitch(course: course, settings: settings),
@@ -134,6 +143,7 @@ class CourseScreen extends ConsumerWidget {
                   for (final (i, chapter) in course.chapters.indexed)
                     _Branch(
                       chapter: chapter,
+                      isOwn: course.isOwn,
                       line: line,
                       cards: cards,
                       isFirst: i == 0,
@@ -161,6 +171,24 @@ class CourseScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Takes one of the learner's own lines out again, once they are sure.
+Future<void> _delete(BuildContext context, WidgetRef ref, Chapter chapter) async {
+  final strings = context.strings;
+  final database = ref.read(databaseProvider);
+  final sure = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      backgroundColor: context.colors.paper,
+      content: Text(strings.deleteLineQuestion, style: context.text.bodyLarge),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(strings.cancel)),
+        TextButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(strings.delete)),
+      ],
+    ),
+  );
+  if (sure ?? false) await database.deleteOwnLine(ownLineId(chapter));
 }
 
 /// Positions that lines of the course reach by different moves, like interchange stations.
@@ -216,23 +244,27 @@ class _ChosenSwitch extends ConsumerWidget {
   }
 }
 
-/// What can be done with a line that is already learned.
-class _LearnedLine extends StatelessWidget {
-  const _LearnedLine({
+/// What can be done with a line that is already learned, or that the learner added.
+class _LineActions extends StatelessWidget {
+  const _LineActions({
     required this.chapter,
+    required this.isLearned,
     required this.onReview,
     required this.onLearn,
     required this.onQuiz,
     required this.onPlay,
     required this.onAnalyse,
+    required this.onDelete,
   });
 
   final Chapter chapter;
+  final bool isLearned;
   final VoidCallback onReview;
   final VoidCallback onLearn;
   final VoidCallback onQuiz;
   final VoidCallback onPlay;
   final VoidCallback onAnalyse;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -256,11 +288,17 @@ class _LearnedLine extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(chapter.title, style: context.text.titleLarge),
             ),
-            action(Icons.replay, strings.fromMemory, onReview),
-            action(Icons.menu_book_outlined, strings.learnAgain, onLearn),
-            action(Icons.help_outline, strings.quizMe, onQuiz),
+            if (isLearned) action(Icons.replay, strings.fromMemory, onReview),
+            action(
+              Icons.menu_book_outlined,
+              isLearned ? strings.learnAgain : strings.learnThisLine,
+              onLearn,
+            ),
+            if (isLearned) action(Icons.help_outline, strings.quizMe, onQuiz),
             action(Icons.castle_outlined, strings.playItOut, onPlay),
             action(Icons.manage_search, strings.analyseThis, onAnalyse),
+            if (onDelete case final delete?)
+              action(Icons.delete_outline, strings.deleteLine, delete),
             const SizedBox(height: 12),
           ],
         ),
@@ -273,6 +311,7 @@ class _LearnedLine extends StatelessWidget {
 class _Branch extends StatelessWidget {
   const _Branch({
     required this.chapter,
+    required this.isOwn,
     required this.line,
     required this.cards,
     required this.isFirst,
@@ -283,6 +322,9 @@ class _Branch extends StatelessWidget {
   });
 
   final Chapter chapter;
+
+  /// Lines of the learner's own belong to no level.
+  final bool isOwn;
   final LineStyle line;
   final Map<String, CardState> cards;
   final bool isFirst;
@@ -305,6 +347,12 @@ class _Branch extends StatelessWidget {
         ? strings.courseAndLine(tier, strings.punishLine)
         : tier;
     final from = chapter.startAt > 0 ? chapter.moves[chapter.startAt - 1] : null;
+    final place = switch ((isOwn, from?.numbered)) {
+      (true, null) => null,
+      (true, final move?) => strings.branchesAfter(move),
+      (_, null) => label,
+      (_, final move?) => strings.tierAndBranch(label, move),
+    };
     return Semantics(
       button: true,
       value: isLearned ? strings.lineLearned : null,
@@ -329,13 +377,12 @@ class _Branch extends StatelessWidget {
                   child: Text(chapter.title, style: context.text.titleMedium),
                 ),
                 const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsets.only(right: 20, bottom: 10),
-                  child: Text(
-                    from == null ? label : strings.tierAndBranch(label, from.numbered),
-                    style: context.text.bodyMedium,
+                if (place != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 20),
+                    child: Text(place, style: context.text.bodyMedium),
                   ),
-                ),
+                const SizedBox(height: 10),
                 // Moves run left to right in every language, so the track always meets the trunk.
                 Align(
                   alignment: Alignment.centerLeft,

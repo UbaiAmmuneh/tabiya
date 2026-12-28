@@ -356,7 +356,7 @@ class _Panel extends StatelessWidget {
     switch (question) {
       case MoveQuestion():
         final move = quiz.expected!;
-        return '${strings.theAnswerIs(move.san)} ${move.why!}';
+        return [strings.theAnswerIs(move.san), ?move.why].join(' ');
       case ThreatQuestion(:final threat):
         return strings.isThreatened(threat.san, threat.text);
       case ChoiceQuestion(:final choices, :final answer, :final explanation):
@@ -369,7 +369,7 @@ class _Panel extends StatelessWidget {
       case OrderQuestion(:final first, :final tooEarly):
         return strings.comesFirst(first.san, tooEarly.why!);
       case SquareQuestion(:final home, :final last):
-        return strings.goesTo(home.name, last.why!);
+        return strings.goesTo(home.name, last.why ?? '').trim();
     }
   }
 

@@ -17,7 +17,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.strings;
     final settings = ref.watch(settingsProvider).value ?? const AppSettings();
-    final courses = ref.watch(coursesProvider).value ?? const [];
+    final courses = ref.watch(bundledCoursesProvider).value ?? const [];
     final write = ref.read(settingsWriterProvider);
     Widget heading(String title, String explained) => Padding(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
