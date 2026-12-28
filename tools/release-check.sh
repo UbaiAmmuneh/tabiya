@@ -6,6 +6,9 @@
 cd "$(dirname "$0")/../app" || exit 1
 FLUTTER=../../flutter-3.50.4/bin/flutter; SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"; LIMIT=150; BAD=0
 fail() { echo "FAIL: $1"; BAD=1; }
+# Not a mistake while the app stays on the owner's devices, but it has to be done before anyone else gets it.
+open() { echo "BEFORE THE STORE: $1"; }
+grep -q 'String? sourceAddress = null' lib/settings/about_page.dart && open "the About page has no address for the source"
 mb() { stat -f %z "$1" | awk '{printf "%.1f", $1/1000000}'; }
 size() { echo "SIZE $1: $2 MB (limit $LIMIT)"; awk "BEGIN{exit !($2 > $LIMIT)}" && fail "$1 is too big"; }
 case "$1" in
@@ -18,6 +21,7 @@ android)
   EXTRA=$("$AAPT/aapt2" dump permissions "$APK" | sed -n "s/^uses-permission: name='\\(.*\\)'.*/\\1/p" | grep -vxE \
     'android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)|com.ubai.tabiya.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION')
   [ -z "$EXTRA" ] || fail "asks for more than it should: $EXTRA"
+  "$AAPT/apksigner" verify --print-certs "$APK" | grep -q 'CN=Android Debug' && open "signed with the test key"
   "$AAPT/zipalign" -c -P 16 4 "$APK" >/dev/null && echo "PAGES: libraries are 16 KB aligned in the package" || fail "libraries not 16 KB aligned in the package"
   LIBS=$(mktemp -d); unzip -qo "$APK" 'lib/*' -d "$LIBS"
   READELF=$(ls -d "$SDK"/ndk/28*/toolchains/llvm/prebuilt/*/bin/llvm-readelf | tail -1)
@@ -30,6 +34,7 @@ android)
 ios)
   $FLUTTER build ios --release --no-codesign 2>&1 | tail -4
   APP=build/ios/iphoneos/Runner.app; [ -d "$APP" ] || { fail "no build"; exit 1; }
+  [ -f "$APP/PrivacyInfo.xcprivacy" ] || fail "the privacy manifest is not in the app"
   ls "$APP/Frameworks"; ZIP=$(mktemp -d)/app.zip; ditto -c -k --keepParent "$APP" "$ZIP"
   size "iPhone download, zipped" "$(mb "$ZIP")"; rm -f "$ZIP" ;;
 *) echo "usage: release-check.sh android|ios"; exit 2 ;;
