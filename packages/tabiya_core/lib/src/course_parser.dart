@@ -4,6 +4,7 @@ import 'package:dartchess/dartchess.dart';
 
 import 'claims.dart';
 import 'course.dart';
+import 'pgn_comment.dart';
 import 'position_key.dart';
 import 'prose_check.dart';
 
@@ -70,7 +71,7 @@ CourseParseResult parseCourse(String pgn, {bool isProven = false}) {
   );
   if (course.summary.isEmpty) issues.add(const CourseIssue('file', 'missing Summary header'));
   if (course.order == 0) issues.add(const CourseIssue('file', 'missing Order header'));
-  issues.addAll(_consistencyIssues(course));
+  if (!isProven) issues.addAll(_consistencyIssues(course));
   return CourseParseResult(course, issues);
 }
 
@@ -258,18 +259,14 @@ CourseMove? _move(
   }
 
   for (final raw in data.comments ?? const <String>[]) {
-    final comment = PgnComment.fromPgn(raw);
+    final comment = readComment(raw);
     shapes.addAll(comment.shapes);
-    if (comment.text != null) prose.add(comment.text!);
+    if (comment.text.isNotEmpty) prose.add(comment.text);
     for (final command in comment.commands) {
-      final match = RegExp(
-        r'^\[%(claim|right|wrong|threat)\s+([^\]]+)\]$',
-      ).firstMatch(command.trim());
-      final body = match?.group(2)!.replaceAll(RegExp(r'\s+'), ' ').trim() ?? '';
-      final parts = body.split('|').map((p) => p.trim()).toList();
-      switch (match?.group(1)) {
-        case 'claim':
-          claims.addAll(body.split(' '));
+      final (name, parts) = readCommand(command);
+      switch (name) {
+        case 'claim' when parts.length == 1:
+          claims.addAll(parts[0].split(' '));
         case 'right' when parts.length == 2:
           claims.add(parts[0]);
           rightReason = parts[1];
@@ -309,7 +306,7 @@ CourseMove? _move(
     if (problem != null) issues.add(CourseIssue(where, 'false claim "$claim": $problem'));
   }
 
-  final parts = prose.join(' ').replaceAll(RegExp(r'\s+'), ' ').split('||');
+  final parts = prose.join(' ').split('||');
   final why = parts.first.trim();
   final more = parts.length > 1 ? parts[1].trim() : '';
   if (why.length > maxWhyLength) {
@@ -327,13 +324,14 @@ CourseMove? _move(
   // Read together, because the detail often continues a line the reason started.
   checkText('$why $more');
 
+  final (fenBefore, fenAfter) = (position.fen, after.fen);
   return CourseMove(
     san: san,
     uci: standardUci(position, move),
-    fenBefore: position.fen,
-    fenAfter: after.fen,
-    keyBefore: positionKey(position),
-    keyAfter: positionKey(after),
+    fenBefore: fenBefore,
+    fenAfter: fenAfter,
+    keyBefore: keyFromFen(fenBefore),
+    keyAfter: keyFromFen(fenAfter),
     mover: position.turn,
     ply: ply,
     verdict: verdict,

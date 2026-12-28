@@ -226,13 +226,18 @@ final coursesProvider = FutureProvider<List<Course>>((ref) async {
     for (final file in manifest.listAssets())
       if (file.startsWith('assets/courses/')) await rootBundle.loadString(file),
   ];
-  // Reading them plays through every move and checks every claim, too much for the first frame.
-  return compute(_parseCourses, texts);
+  // Reading them plays through thousands of moves. Side by side it is done before anyone waits for it.
+  const helpers = 3;
+  final parts = await Future.wait([
+    for (var i = 0; i < helpers; i++)
+      compute(_parseCourses, [for (var n = i; n < texts.length; n += helpers) texts[n]]),
+  ]);
+  return parts.expand((part) => part).toList()..sort((a, b) => a.order.compareTo(b.order));
 });
 
-List<Course> _parseCourses(List<String> texts) =>
-    [for (final text in texts) parseCourse(text, isProven: true).course].nonNulls.toList()
-      ..sort((a, b) => a.order.compareTo(b.order));
+List<Course> _parseCourses(List<String> texts) => [
+  for (final text in texts) ?parseCourse(text, isProven: true).course,
+];
 
 /// Every bundled group of lessons, in the order they are meant to be learned.
 final lessonsProvider = FutureProvider<List<LessonGroup>>((ref) async {

@@ -4,7 +4,10 @@ import 'package:dartchess/dartchess.dart';
 ///
 /// The FEN without its two move counters. dartchess only writes the en passant square when the
 /// capture is legal, so two move orders reaching the same position share one key.
-String positionKey(Position position) => position.fen.split(' ').take(4).join(' ');
+String positionKey(Position position) => keyFromFen(position.fen);
+
+/// The same for a position given as text by dartchess.
+String keyFromFen(String fen) => fen.split(' ').take(4).join(' ');
 
 /// Rebuilds a full FEN from a [positionKey].
 String fenFromKey(String key) => '$key 0 1';
