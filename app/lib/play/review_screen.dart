@@ -63,8 +63,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   /// Why the review is slow, or null when it is not.
   String? _whySlow(Strings strings) => switch (_keeper.effort) {
     Effort.waiting => strings.reviewWaitsForPhone,
-    Effort.low => strings.reviewSlow(_keeper.device.heat == Heat.hot ? 'hot' : 'battery'),
-    _ => null,
+    Effort.low || Effort.eased => strings.reviewSlow(switch (_keeper.device) {
+      DeviceState(heat: Heat.hot) => 'hot',
+      DeviceState(heat: Heat.warm) => 'warm',
+      DeviceState(battery: final left?, isCharging: false) when left <= 20 => 'battery',
+      DeviceState(savesPower: true) => 'saving',
+      _ => 'busy',
+    }),
+    Effort.full => null,
   };
 
   void _changed() {

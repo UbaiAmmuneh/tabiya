@@ -1,13 +1,14 @@
 # Working on Tabiya
 
 Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/PLAN.md`,
-`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md`, `docs/PHASE-1.md`. How courses are written:
+`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md` to `docs/PHASE-2.md`. How courses are written:
 `docs/COURSE-FORMAT.md`.
 
 ## Rules
 - The app must work with no network, always. No networking or analytics packages, no INTERNET
   permission in the Android release, and no downloads during a build of engine data.
-- Test on simulators and emulators only, never on the owner's phone.
+- Test on simulators and emulators. The owner's iPhone may be used for this app only, and never with
+  `integration_test`, which empties the app's database.
 - The owner's Mac must never run out of memory. Run anything bigger than a unit test through
   `tools/guard.sh light` or `tools/guard.sh heavy`. Heavy jobs take turns with Daytide's.
 - Nothing may run without end. Set `GUARD_MAX_SEC` to a few times what the job should take (40 minutes

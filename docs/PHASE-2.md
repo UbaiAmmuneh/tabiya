@@ -50,9 +50,9 @@ Measured on an iPhone 14 on 2026-12-28, after the rest of this report, with `too
 | Situation | What the engine does | Measured |
 |---|---|---|
 | All is well | Two threads, no pauses | 10 review positions a second, so a whole game takes about 8 seconds |
-| Other work fills the cores | One thread, and a pause after each step | Noticed within about a second. Full speed again after 30 seconds of calm |
+| Other work fills the cores | One thread, a pause after each step, and the review says why | Noticed within about a second. Full speed again after 30 seconds of calm |
 | The phone is warm | The same | At work less than half the time, on one thread |
-| Hot, or battery at 10% or less | One thread, and longer pauses. The review says why it is slow | Tested with a pretend phone only |
+| Hot, or battery at 10% or less | One thread, and longer pauses | Tested with a pretend phone only |
 | Too hot | Reviews wait and go on by themselves. The coach and the bots still answer | Tested with a pretend phone only |
 
 It took a full minute of work on all six cores, far more than the app ever does, before the phone called
@@ -78,7 +78,7 @@ keep their level.
 ## Known limits
 - The coach and the review judge with the small engine in the app. It sees tactics well and may miss a
   deep plan. The lessons are checked with the full engine.
-- Android's own heat signal is read but was only tried on the emulator, which never gets warm.
+- Android's heat signal was only tried with pretend heat on the emulator, where every level arrived.
 - When the app is closed within about a second after "Play it anyway", the coach gives the same warning
   once more.
 - Positions of one's own are pasted as text. The board editor comes with the analysis board in Phase 4.

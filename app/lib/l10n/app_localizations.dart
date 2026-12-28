@@ -1523,7 +1523,7 @@ abstract class Strings {
   /// No description provided for @reviewSlow.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, hot{The phone is hot, so the review takes its time.} other{The battery is low, so the review takes its time.}}'**
+  /// **'{why, select, hot{The phone is hot, so the review takes its time.} warm{The phone is warm, so the review takes its time.} saving{The phone is saving power, so the review takes its time.} busy{The phone is busy, so the review takes its time.} other{The battery is low, so the review takes its time.}}'**
   String reviewSlow(String why);
 
   /// No description provided for @reviewProgress.

@@ -165,6 +165,9 @@ void main() {
     app.device.add(const DeviceState(battery: 9));
     await tester.pump();
     expect(shown(), contains('The battery is low, so the review takes its time.'));
+    app.device.add(const DeviceState(battery: 60, savesPower: true));
+    await tester.pump();
+    expect(shown(), contains('The phone is saving power, so the review takes its time.'));
     hub.gate!.complete();
     hub.gate = null;
     await app.close(tester);

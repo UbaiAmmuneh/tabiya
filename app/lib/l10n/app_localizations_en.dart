@@ -1173,6 +1173,9 @@ class StringsEn extends Strings {
   String reviewSlow(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
       'hot': 'The phone is hot, so the review takes its time.',
+      'warm': 'The phone is warm, so the review takes its time.',
+      'saving': 'The phone is saving power, so the review takes its time.',
+      'busy': 'The phone is busy, so the review takes its time.',
       'other': 'The battery is low, so the review takes its time.',
     });
     return '$_temp0';
