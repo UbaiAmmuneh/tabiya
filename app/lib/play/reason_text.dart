@@ -40,3 +40,7 @@ String areaOf(Square square) => switch (square.file) {
   > 4 => 'kingside',
   _ => 'centre',
 };
+
+/// Says that a move ended the game in a draw, and why.
+String drawText(Strings strings, GameEnding ending) =>
+    '${strings.wouldBeDraw} ${strings.endingOf(ending.name)}';

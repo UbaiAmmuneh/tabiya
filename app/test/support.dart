@@ -212,6 +212,9 @@ class FakeHub implements EngineHub {
   /// While set, evaluations wait for it, as on a slow phone.
   Completer<void>? gate;
 
+  /// The same for the bot's moves.
+  Completer<void>? botGate;
+
   /// While set, nothing gets an answer.
   bool isBroken = false;
   int botMoves = 0;
@@ -233,6 +236,7 @@ class FakeHub implements EngineHub {
     Cancellation? cancellation,
   }) async {
     botMoves++;
+    if (botGate case final gate?) await gate.future;
     if (isBroken) throw const EngineFailure('broken');
     return bot?.call(moves) ?? _firstMove(startFen, moves);
   }

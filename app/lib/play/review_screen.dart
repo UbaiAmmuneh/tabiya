@@ -315,6 +315,7 @@ class _MoveVerdict extends StatelessWidget {
       body: !move.isError
           ? ''
           : [
+              if (move.draw case final draw?) drawText(strings, draw),
               if (reason != null && !reason.isMissed)
                 gainText(strings, reason.gain, by: move.side.opposite),
               if (reason == null && move.reply != null) strings.strongAnswer(move.reply!),

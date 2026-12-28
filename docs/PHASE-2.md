@@ -11,7 +11,7 @@ Goal: play against the computer at every level, learn from it, and review the ga
 | Do the engines last? | Yes. In 75 seconds of playing without a pause, 58 games on Android and 35 on the iPhone, with the coach looking on and the engines closed now and then: no failure and no illegal move. Measured each time the engines had just closed, memory stayed level: 362 to 401 MB on Android, 397 to 415 MB on the iPhone. |
 | How fast is it? | A bot answers in 0.5 to 1.4 seconds, on purpose. The longest think took 0.2 seconds on Android and 0.9 seconds on the iPhone, while the Mac was busy with other work. Reviewing a game of 16 moves takes about 1 second on the simulators. |
 | Release app | Android 44.1 MB, iPhone 28.7 MB zipped; the limit is 150 MB. Android asks for no internet permission. It starts in 1.7 seconds on the emulator, middle value of five; the limit is 2. The first start after installing took 2.3 seconds. The Android package itself was also played by tapping on the screen, in airplane mode: both kinds of bot answered and the coach explained a lost bishop. |
-| Automated tests | 99 core tests and 89 app tests pass. The app tests cover light, dark, large text, a phone on its side and a tablet. |
+| Automated tests | 101 core tests and 94 app tests pass. The app tests cover light, dark, large text, a phone on its side and a tablet. |
 
 ## The levels
 
@@ -49,6 +49,9 @@ Every disagreement with the puzzles' own labels that was read by hand was still 
   the rating could be lost, a game with one move could be deleted, the learner was blamed for moves the
   opening had given, and the coach let a won game end in stalemate without a word. All are fixed, and
   all but one have a test of their own.
+- A second review of those fixes found eight more. The worst: an even trade was explained as a lost
+  piece, and a good move that repeated the position became an exercise that called it wrong. Six are
+  fixed, each with a test. The other two are a known limit, below, and a matter of old test data only.
 - The tool that measures the bots could show a stronger bot below a weaker one. It is fixed, and the
   ratings above come from the corrected version.
 
@@ -63,6 +66,8 @@ Every disagreement with the puzzles' own labels that was read by hand was still 
 - Simulators do not show heat, battery use or the speed of a real phone. The engine closes in the
   background, but does not slow down yet on a hot phone or a low battery, as the plan promises. That
   needs a real phone to test.
+- When the app is closed within about a second after "Play it anyway", the coach gives the same warning
+  once more.
 - Positions of one's own are pasted as text. The board editor comes with the analysis board in Phase 4.
 
 Screenshots from both platforms are in `docs/phase-2`.

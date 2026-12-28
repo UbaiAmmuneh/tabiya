@@ -127,9 +127,7 @@ extension GameStore on AppDatabase {
           ply: at,
           fen: position.fen,
           lastMove: Value(at == 0 ? null : played.moves[at - 1]),
-          lastTaken: Value(
-            at == 0 ? null : takenBy(played.positions[at - 1], played.moves[at - 1])?.$1,
-          ),
+          lastTaken: Value(stillLost(played.positions, played.moves, at)?.$1),
           played: move.uci,
           before: jsonEncode(evals[at].toJson()),
           after: jsonEncode(evals[at + 1].toJson()),

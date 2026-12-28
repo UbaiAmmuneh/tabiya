@@ -60,6 +60,7 @@ class ReviewedMove {
     required this.bestName,
     required this.reply,
     required this.reason,
+    required this.draw,
   });
 
   /// Its place among the moves of the game, from zero.
@@ -86,6 +87,9 @@ class ReviewedMove {
   /// Set for inaccuracies and worse, when something can be proven.
   final Reason? reason;
 
+  /// How this move ended the game in a draw, if it did.
+  final GameEnding? draw;
+
   double get lost => before > after ? before - after : 0;
   bool get isError => label.index >= MoveLabel.inaccuracy.index;
 
@@ -110,10 +114,14 @@ class GameReview {
     return errors.take(count).toList()..sort((a, b) => a.ply.compareTo(b.ply));
   }
 
-  /// Mistakes worth solving again. Losing more of a lost game teaches little.
+  /// Mistakes worth solving again. Losing more of a lost game teaches little. A repetition is only
+  /// wrong because of the moves before it, which an exercise does not show.
   List<ReviewedMove> lessons(Side side) => [
     for (final move in moves)
-      if (move.side == side && move.label.index >= MoveLabel.mistake.index && move.before >= 20)
+      if (move.side == side &&
+          move.label.index >= MoveLabel.mistake.index &&
+          move.before >= 20 &&
+          move.draw != GameEnding.repetition)
         move,
   ];
 
@@ -144,6 +152,7 @@ GameReview reviewGame(
   final whiteStarts = positions.first.turn == Side.white;
   final offset = whiteStarts ? 0 : 1;
 
+  final result = game.result;
   final reviewed = <ReviewedMove>[];
   for (var i = 0; i < game.length; i++) {
     final position = positions[i];
@@ -181,8 +190,9 @@ GameReview reviewGame(
                 reply: evals[i + 1].line,
                 bestScore: before,
                 replyScore: scores[i + 1],
-                justLost: i == 0 ? null : takenBy(positions[i - 1], game.moves[i - 1]),
+                justLost: stillLost(positions, game.moves, i),
               ),
+        draw: i == game.length - 1 && result?.winner == null ? result?.ending : null,
       ),
     );
   }

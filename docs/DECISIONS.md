@@ -63,6 +63,8 @@ Narrower than the plan, told to the owner on 2026-12-28:
   start at a load of up to 48, before 14, while 40% of the memory is free. And while macOS has made no
   swap, as after a restart, any job may start at 45% free memory, before 55%. The limits that stop a
   running job are the original ones.
+- Database version 3 is the one in the Phase 2 test build. Any later change needs version 4, with a
+  step in the upgrade and a test for it.
 
 Open, for the owner before any build is handed out:
 - An Apple developer account, for test builds on iPhones.

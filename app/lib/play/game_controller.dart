@@ -123,6 +123,7 @@ class GameController extends ChangeNotifier {
   /// 0: no hint, 1: the area, 2: the piece, 3: the move.
   int hintStep = 0;
   String? hintMove;
+  bool _isFindingHint = false;
 
   /// Changes many times a second while a clock runs, for the clocks alone.
   final ticks = ValueNotifier(0);
@@ -187,6 +188,8 @@ class GameController extends ChangeNotifier {
     _letGo();
     _looks.cancel();
     _looks = Cancellation();
+    // The next check must not wait for a search that was given up.
+    _evals.clear();
     _save();
     _update();
   }
@@ -291,7 +294,7 @@ class GameController extends ChangeNotifier {
         reply: after.line,
         bestScore: was,
         replyScore: now,
-        justLost: ply == 0 ? null : takenBy(game.positions[ply - 1], game.moves[ply - 1]),
+        justLost: stillLost(game.positions, game.moves, ply),
       ),
     );
   }
@@ -350,13 +353,16 @@ class GameController extends ChangeNotifier {
 
   /// Helps a little more each time: the area, the piece, the move.
   Future<void> hint() async {
-    if (!canHint) return;
+    if (!canHint || _isFindingHint) return;
+    _isFindingHint = true;
     final ticket = _ticket;
     var move = hintMove ?? _rehearsal?.expected(game.position).firstOrNull?.uci;
     try {
       move ??= (await _look(game.length)).line.firstOrNull;
     } catch (_) {
       return;
+    } finally {
+      _isFindingHint = false;
     }
     // The learner may have moved or taken back in the meantime.
     if (ticket != _ticket || move == null || !canHint) return;
@@ -421,7 +427,14 @@ class GameController extends ChangeNotifier {
     hasFailed = false;
     isThinking = true;
     _update();
-    final pause = Future<void>.delayed(_thinkingTime());
+    final side = game.position.turn;
+    // From then on only the engine is slow, and nobody should win on time because of that.
+    var isWaiting = false;
+    final pause = Future<void>.delayed(_thinkingTime()).then((_) {
+      if (ticket != _ticket || clock?.running != side) return;
+      isWaiting = true;
+      clock?.pause(_now());
+    });
     String? uci;
     for (var tries = 0; tries < 2 && uci == null; tries++) {
       try {
@@ -434,15 +447,14 @@ class GameController extends ChangeNotifier {
     await pause;
     if (ticket != _ticket) return;
     isThinking = false;
-    final side = game.position.turn;
     final move = readMove(uci);
     if (move == null || !game.play(move)) {
       hasFailed = true;
-      // Nobody should win because an engine did not start.
       clock?.pause(_now());
       _update();
       return;
     }
+    if (isWaiting) clock?.run(side, _now());
     _moved(side);
     _next();
   }
@@ -473,16 +485,18 @@ class GameController extends ChangeNotifier {
   Future<PositionEval> _look(int length) => _evals[length] ??= _analyse(length)..ignore();
 
   Future<PositionEval> _analyse(int length) async {
+    final looks = _looks;
     try {
       final result = await _hub.analyse(
         startFen: game.startFen,
         moves: game.moves.sublist(0, length),
         limit: _coachLimit,
-        cancellation: _looks,
+        cancellation: looks,
       );
       return PositionEval.of(result);
     } catch (_) {
-      unawaited(_evals.remove(length));
+      // After a trip to the background a newer search may have taken this place.
+      if (!looks.isCancelled) unawaited(_evals.remove(length));
       rethrow;
     }
   }

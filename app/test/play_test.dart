@@ -329,6 +329,36 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('a stalemate is explained in the review and in the exercise', (tester) async {
+    const start = '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1';
+    final app = TestApp(hub: FakeHub(eval: (_) => const PositionEval(Score.mate(2), ['g1g3'])));
+    await live(tester, () async {
+      final saved = await app.database.startGame(
+        const GameSetup(side: Side.white, startFen: start),
+        learner: Side.white,
+        now: app.now,
+      );
+      await app.database.saveMoves(saved.id, ['g1g6'], now: app.now);
+      await app.database.finishGame(saved.id, const GameResult(GameEnding.stalemate));
+    });
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Play');
+    await tapAndSettle(tester, 'Your games');
+    await tapAndSettle(tester, 'Draw against level 3');
+    expect(find.textContaining('This ends the game in a draw. Stalemate:'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await settle(tester);
+    await tester.pageBack();
+    await settle(tester);
+    await tapAndSettle(tester, 'Today');
+    await tapAndSettle(tester, 'Your mistakes');
+    await tapMove(tester, 'g1g6');
+    await settle(tester);
+    expect(find.text('Qg6 is not the answer'), findsOneWidget);
+    expect(find.textContaining('This ends the game in a draw. Stalemate:'), findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('a pawn becomes the piece the learner chooses, and the bot promotes too', (
     tester,
   ) async {

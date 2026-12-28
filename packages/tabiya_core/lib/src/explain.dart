@@ -82,8 +82,8 @@ class Reason {
 
 /// Explains why [played] is worse than the best move, or returns null when nothing can be proven.
 ///
-/// [best] is the engine's line from [before], and [reply] its line after [played]. [justLost] is the
-/// piece the opponent took with the move before, and where: winning it back is no gain.
+/// [best] is the engine's line from [before], and [reply] its line after [played]. [justLost] comes
+/// from [stillLost]: winning that back is no gain.
 Reason? explain({
   required Position before,
   required Move played,
@@ -116,6 +116,7 @@ Reason? explain({
       ? provenGain(after, reply, answers: taken == null ? null : (taken, (move as NormalMove).to))
       : null;
   if (allowed != null) return Reason.allows(allowed);
+  if (justLost?.$1 == Role.king) return null;
   final missed = provenGain(before, best, answers: justLost) ?? _takesBack(before, best, justLost);
   return missed == null ? null : Reason.misses(missed);
 }
@@ -127,6 +128,33 @@ Reason? explain({
   if (normal is! NormalMove) return null;
   final taken = _taken(before, normal);
   return taken == null ? null : (taken, normal.to);
+}
+
+/// What a player is still behind in the exchange that the opponent's last move belongs to, and the
+/// square it happens on. [at] is the number of moves played.
+///
+/// Counts all captures on that square in a row, so an even trade leaves nothing. When the difference
+/// is not one piece, such as a knight and a bishop for a rook, the answer is [Role.king], which
+/// [explain] says nothing about.
+(Role, Square)? stillLost(List<Position> positions, List<String> moves, int at) {
+  final last = at == 0 ? null : takenBy(positions[at - 1], moves[at - 1]);
+  if (last == null) return null;
+  final (lost, won) = (<Role>[], <Role>[]);
+  for (var i = at - 1; i >= 0; i--) {
+    final taken = takenBy(positions[i], moves[i]);
+    if (taken == null || taken.$2 != last.$2) break;
+    ((at - i).isOdd ? lost : won).add(taken.$1);
+  }
+  for (final piece in [...won]) {
+    final same = lost.indexOf(piece);
+    final match = same >= 0 ? same : lost.indexWhere((l) => _values[l] == _values[piece]);
+    if (match < 0) continue;
+    lost.removeAt(match);
+    won.remove(piece);
+  }
+  int worth(List<Role> pieces) => pieces.fold(0, (sum, piece) => sum + _values[piece]!);
+  if (worth(lost) <= worth(won)) return null;
+  return (won.isEmpty && lost.length == 1 ? lost.single : Role.king, last.$2);
 }
 
 Gain? _takesBack(Position before, List<String> best, (Role, Square)? justLost) {

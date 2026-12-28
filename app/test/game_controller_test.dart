@@ -514,6 +514,64 @@ void main() {
       await close(tester, game);
     });
 
+    testWidgets('a bot loses no time while its engine is silent', (tester) async {
+      final hub = FakeHub()..botGate = Completer();
+      final game = await start(
+        tester,
+        const GameSetup(
+          level: 20,
+          side: Side.white,
+          withCoach: false,
+          clock: TimeControl(Duration(minutes: 3), Duration(seconds: 2)),
+        ),
+        hub: hub,
+      );
+      await play(tester, game, 'e2e4');
+      now = now.add(const Duration(minutes: 5));
+      await wait(tester);
+      expect((game.result, game.isThinking), (null, true));
+      hub.botGate!.complete();
+      await wait(tester);
+      expect((game.game.length, game.clock!.running), (2, Side.white));
+      // The bot still gets its increment.
+      expect(game.clock!.left(Side.black, now), const Duration(minutes: 3, seconds: 2));
+      await close(tester, game);
+    });
+
+    testWidgets('the coach looks again after a quick trip to the background', (tester) async {
+      final hub = FakeHub(
+        eval: (moves) => moves.length == 1 ? _eval(900, 'e7e5') : _eval(0, 'd2d4'),
+        bot: (_) => 'e7e5',
+      );
+      final game = await start(tester, coached, hub: hub);
+      final gate = hub.gate = Completer();
+      game.play(Move.parse('g2g4')!);
+      await tester.pump(const Duration(milliseconds: 100));
+      // Back before the engine has let go of the search.
+      game
+        ..pause()
+        ..resume();
+      await tester.pump(const Duration(milliseconds: 20));
+      hub.gate = null;
+      gate.complete();
+      await wait(tester);
+      expect(game.note, isA<MistakeNote>());
+      await close(tester, game);
+    });
+
+    testWidgets('impatient taps on Hint give one hint', (tester) async {
+      final hub = FakeHub(eval: (_) => _eval(20, 'g1f3'))..gate = Completer();
+      final game = await start(tester, coached, hub: hub);
+      final taps = [game.hint(), game.hint(), game.hint()];
+      hub.gate!.complete();
+      hub.gate = null;
+      await taps.wait;
+      expect(game.hintStep, 1);
+      await game.hint();
+      expect(game.hintStep, 2);
+      await close(tester, game);
+    });
+
     testWidgets('the failure is forgotten when the bot answers after all', (tester) async {
       final hub = FakeHub()..isBroken = true;
       final game = await start(tester, serious, hub: hub);
@@ -653,6 +711,32 @@ void main() {
       await reviewer.run();
       expect(reviewer.review!.whiteChances.last, 50);
       expect(hub.looks, 8);
+      reviewer.dispose();
+      await store.close();
+    });
+
+    test('a move that repeats the position is told as a draw and is no exercise', () async {
+      const moves = ['g8h8', 'd1e1', 'h8g8', 'e1d1', 'g8h8', 'd1e1', 'h8g8', 'e1d1'];
+      final row = await store.startGame(
+        const GameSetup(side: Side.white, startFen: '5rk1/5ppp/8/8/8/8/5PPP/R2R2K1 b - - 0 1'),
+        learner: Side.white,
+        now: now,
+      );
+      await store.saveMoves(row.id, moves, now: now);
+      final saved = await store.finishGame(row.id, const GameResult(GameEnding.repetition));
+      final hub = FakeHub(
+        eval: (played) => _eval(
+          played.length.isOdd ? 600 : -600,
+          played.length == 7 ? 'a1a7 g7g6' : moves[played.length],
+        ),
+      );
+      final reviewer = GameReviewer(saved: saved, store: store, hub: hub, now: () => now);
+      await reviewer.run();
+      final last = reviewer.review!.moves.last;
+      expect((last.label, last.draw), (MoveLabel.blunder, GameEnding.repetition));
+      // From the position alone it is a good move, so asking for a better one would be wrong.
+      expect(reviewer.kept, 0);
+      expect(await store.watchMistakes().first, isEmpty);
       reviewer.dispose();
       await store.close();
     });

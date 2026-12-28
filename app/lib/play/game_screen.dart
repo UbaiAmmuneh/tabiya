@@ -366,7 +366,7 @@ class _Words extends StatelessWidget {
           icon: Icons.warning_amber_rounded,
           color: colors.wrong,
           title: strings.isAMistake(played),
-          body: '${strings.wouldBeDraw} ${strings.endingOf(ending.name)}',
+          body: drawText(strings, ending),
         );
       case LeftLineNote(:final course, :final expected):
         return Passage(

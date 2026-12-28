@@ -223,6 +223,8 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
     final why = reason == null
         ? null
         : gainText(strings, reason.gain, by: reason.isMissed ? null : _position.turn.opposite);
+    final end = ChessGame(startFen: mistake.fen, moves: [mistake.played]).result;
+    final draw = end == null || end.winner != null ? null : drawText(strings, end.ending);
     final prompt = strings.findBetter(_name(played));
     switch (_stage) {
       case _Stage.solved:
@@ -232,6 +234,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
           color: context.colors.right,
           title: _tried == best ? strings.rightMove(best) : strings.goodToo(_tried, best),
           body: switch (reason) {
+            _ when draw != null => '${strings.isAMistake(_name(played))}. $draw',
             null => '',
             Reason(isMissed: true) => why!,
             _ => '${strings.isAMistake(_name(played))}. $why',
@@ -244,7 +247,11 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
           icon: Icons.close,
           color: context.colors.wrong,
           title: strings.notBetter(_tried),
-          body: isOld && reason != null && !reason.isMissed ? why! : strings.tryAgain,
+          body: switch (reason) {
+            _ when isOld && draw != null => draw,
+            Reason(isMissed: false) when isOld => why!,
+            _ => strings.tryAgain,
+          },
         );
       case _Stage.asking || _Stage.checking:
         return Passage(

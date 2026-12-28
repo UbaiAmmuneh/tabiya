@@ -145,7 +145,7 @@ class Mistakes extends Table {
   /// The opponent's move that led here, if there was one.
   TextColumn get lastMove => text().nullable()();
 
-  /// The piece that move took.
+  /// What the learner was still behind in the exchange that move belongs to, from `stillLost`.
   TextColumn get lastTaken => textEnum<Role>().nullable()();
   TextColumn get played => text()();
 

@@ -147,9 +147,7 @@ void main() {
 
   group('a piece that was just taken', () {
     /// Black answers 4. Bxc6 with 4... h6 instead of taking back.
-    final game = ChessGame(
-      moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5c6', 'h7h6'],
-    );
+    final game = ChessGame(moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5c6', 'h7h6']);
     Reason? reason({required bool isKnown}) => explain(
       before: game.positions[7],
       played: Move.parse('h7h6')!,
@@ -171,6 +169,43 @@ void main() {
       expect(known.isMissed, isTrue);
       final gain = known.gain as TakesBack;
       expect((gain.move, gain.won, gain.lost), ('dxc6', Role.bishop, Role.knight));
+    });
+
+    test('counts only as far as the exchange on that square was lost', () {
+      (Role, Square)? lost(String fen, String moves) {
+        final game = ChessGame(startFen: fen, moves: moves.split(' '));
+        return stillLost(game.positions, game.moves, game.length);
+      }
+
+      // Knights were traded, and White is still a pawn down.
+      expect(lost(Chess.initial.fen, 'e2e4 e7e5 g1f3 b8c6 d2d4 c6d4 f3d4 e5d4'), (
+        Role.pawn,
+        Square.d4,
+      ));
+      // An even trade leaves nothing to take back, also of a bishop for a knight.
+      const trade = '4k2r/pp3p1p/4p3/3n4/3Q4/2N5/PP3PPP/4K3 w - - 0 1';
+      expect(lost(trade, 'c3d5 e6d5'), isNull);
+      expect(lost(trade.replaceFirst('3n4', '3b4'), 'c3d5 e6d5'), isNull);
+      // A knight and a bishop for a rook: true to say of no single piece.
+      const uneven = '3rk3/8/4p3/3N4/2B5/8/8/3K4 b - - 0 1';
+      expect(lost(uneven, 'd8d5 c4d5 e6d5'), (Role.king, Square.d5));
+      expect(lost(uneven, 'd8d5'), (Role.knight, Square.d5));
+      expect(lost(uneven, 'e8f8'), isNull);
+    });
+
+    test('hides nothing that hangs after an even trade', () {
+      final game = ChessGame(
+        startFen: '4k2r/pp3p1p/4p3/3n4/3Q4/2N5/PP3PPP/4K3 w - - 0 1',
+        moves: ['c3d5', 'e6d5', 'h2h3'],
+      );
+      final evals = [
+        const PositionEval(Score.centipawns(0), ['c3d5']),
+        const PositionEval(Score.centipawns(0), ['e6d5']),
+        const PositionEval(Score.centipawns(900), ['d4h8', 'e8e7']),
+        const PositionEval(Score.centipawns(0), ['h8g8']),
+      ];
+      final gain = reviewGame(game, evals).moves.last.reason!.gain as WinsPiece;
+      expect((gain.move, gain.piece), ('Qxh8+', Role.rook));
     });
   });
 }

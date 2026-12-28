@@ -87,6 +87,9 @@ void main() {
       'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3',
       // Already a draw by the fifty-move rule.
       '4k3/8/8/8/8/8/4R3/4K3 w - - 100 90',
+      // Castling with a king or a rook that is not at home.
+      '4k3/8/8/8/8/8/8/5K1R w K - 0 1',
+      '4k3/8/8/8/8/8/8/4K1R1 w G - 0 1',
     ]) {
       expect(readFen(bad), isNull, reason: bad);
     }

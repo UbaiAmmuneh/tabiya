@@ -119,6 +119,12 @@ String? readFen(String text) {
   try {
     final setup = Setup.parseFen(text.trim());
     final position = Chess.fromSetup(setup);
+    // Shuffled starting positions castle differently, and moves are saved as in the usual game.
+    for (final rook in position.castles.castlingRights.squares) {
+      final side = rook.rank == Rank.first ? Side.white : Side.black;
+      final isAtHome = rook.file == File.a || rook.file == File.h;
+      if (!isAtHome || position.board.kingOf(side)?.file != File.e) return null;
+    }
     return ChessGame(startFen: position.fen).result == null ? position.fen : null;
   } catch (_) {
     return null;
