@@ -59,6 +59,9 @@ Facts are about a position. Claims, listed in `claims.dart`, are about a move. B
 `packages/tabiya_core` and a false one stops the build. One that makes no sense, such as a pawn that is
 not there, is an error and never counts as proof that a wrong answer is false.
 
+True facts do not make a conclusion true. An answer that says what a move leads to uses `loses:Nxe5` or
+`not loses:Nxe5`, and the engine has to agree. A reason that says "stalemate" is checked on the board.
+
 ## Commands
 In `packages/tabiya_core`:
 

@@ -43,7 +43,9 @@ Future<void> main(List<String> args) async {
           case PuzzlesStep():
             final found = puzzles.count(step.theme, step.lowest, step.highest);
             if (found < step.count * 10) problem('only $found puzzles for ${step.count}');
-          case SayStep() || TapStep() || DoStep() || ChooseStep() || CollectStep():
+          case ChooseStep():
+            checks.addAll(_judgedChecks(step, problem));
+          case SayStep() || TapStep() || DoStep() || CollectStep():
         }
       }
     }
@@ -132,6 +134,25 @@ Iterable<_EngineCheck> _findChecks(FindStep step, _Problem problem) sync* {
           : -evaluations[after.fen].first.value;
       if (best - played < margin) {
         problem('${start.makeSan(Move.parse(uci)!).$2} only loses ${best - played}');
+      }
+    });
+  }
+}
+
+/// Moves that an answer calls bad or fine.
+Iterable<_EngineCheck> _judgedChecks(ChooseStep step, _Problem problem) sync* {
+  for (final MapEntry(key: uci, value: shouldLose) in step.judged.entries) {
+    final start = step.position!;
+    final after = start.play(Move.parse(uci)!);
+    yield _EngineCheck({start.fen: 1, if (!after.isGameOver) after.fen: 1}, (evaluations) {
+      final played = after.isCheckmate
+          ? 100000
+          : after.isGameOver
+          ? 0
+          : -evaluations[after.fen].first.value;
+      final loss = evaluations[start.fen].first.value - played;
+      if (shouldLose ? loss < FindStep.defaultMargin : loss > 50) {
+        problem('${start.makeSan(Move.parse(uci)!).$2} loses $loss');
       }
     });
   }

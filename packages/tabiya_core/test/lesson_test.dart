@@ -115,6 +115,40 @@ void main() {
     );
   });
 
+  test('what a move leads to is left to the engine, and answers may not contradict', () {
+    const step =
+        '## choose\nfen: 4k3/1p6/2n5/8/8/8/8/2R1K3 w - - 0 1\nask: Take the knight?\n'
+        'right: No, a pawn takes back | loses:Rxc6\ndone: No.\n';
+    final fine = _first<ChooseStep>('${step}wrong: Yes, it is free | not loses:Rxc6 | See b7.');
+    expect(fine.judged, {'c1c6': true});
+    expect(
+      _problems('${step}wrong: Yes, it is free | loses:Rxc6 | See b7.'),
+      contains('says the opposite'),
+    );
+    expect(
+      _problems('${step}wrong: Yes, it is free | not loses:Rxc7 | See b7.'),
+      contains('cannot be played'),
+    );
+  });
+
+  test('a move called stalemate has to be stalemate', () {
+    String find(String wrong) => _problems(
+      '## find\nfen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1\nask: Mate.\nline: Qa8#\nwrong: $wrong\n'
+      'done: Mate.',
+    );
+    expect(find('Qe6 | This is stalemate.'), isEmpty);
+    expect(find('Qb7 | This is stalemate.'), contains('is not stalemate'));
+  });
+
+  test('moves in a text are numbered as in the position', () {
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3';
+    String find(String why) =>
+        _problems('## find\nfen: $fen\nask: Stop it.\nline: g6\nwrong: Nf6 | $why\ndone: Ok.');
+    expect(find('Then 4. Qxf7# is mate.'), isEmpty);
+    expect(find('Then 4. Qxf8# is mate.'), contains('cannot be played'));
+    expect(find('Then 5. Qxf7# is mate.'), contains('beyond the moves'));
+  });
+
   test('a question may do without a board', () {
     final step = _first<ChooseStep>(
       '## choose\nask: What is a rook worth?\nright: Five pawns | value:rook=5\n'

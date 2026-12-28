@@ -201,8 +201,7 @@ LessonStep? _step(_Reader read) {
   void legal(String text) {
     final from = position;
     if (from == null) return;
-    final path = [if (from.turn == Side.black) from, from];
-    checkProse(text, path, loose: spoken).forEach(read.problem);
+    checkProse(text, _path(from), loose: spoken).forEach(read.problem);
   }
 
   String done() {
@@ -225,8 +224,14 @@ LessonStep? _step(_Reader read) {
         _uci(whole(), san(move)): () {
           if (why.length > maxWhyNotLength) read.problem('the reason against $move is too long');
           final after = whole().play(san(move));
-          final path = [if (whole().turn == Side.black) whole(), whole(), after];
-          checkProse(why, path, loose: [whole(), after]).forEach(read.problem);
+          checkProse(
+            why,
+            [..._path(whole()), after],
+            loose: [whole(), after],
+          ).forEach(read.problem);
+          if (why.contains('stalemate') && !after.isStalemate) {
+            read.problem('$move is not stalemate');
+          }
           return why;
         }(),
   };
@@ -279,13 +284,26 @@ LessonStep? _step(_Reader read) {
 
     case 'choose':
       read.allow({'fen', 'ask', 'right', 'wrong', 'done', 'draw'});
+      final judged = <String, bool>{};
+      // `loses:Nxe5` is left to the engine. Whether an answer is right decides what it has to say.
+      String? check(String fact, {required bool isRight}) {
+        final match = RegExp(r'^(not )?loses:(\S+)$').firstMatch(fact);
+        if (match == null) return checkFact(fact, board, position);
+        final loses = (match[1] == null) == isRight;
+        if (judged[_uci(whole(), san(match[2]!))] case final said? when said != loses) {
+          throw FormatException('another answer says the opposite about ${match[2]}');
+        }
+        judged[_uci(whole(), san(match[2]!))] = loses;
+        return isRight ? null : 'left to the engine';
+      }
+
       final [right, rightFact] = read.parted(read.need('right'), 2);
-      final untrue = checkFact(rightFact, board, position);
+      final untrue = check(rightFact, isRight: true);
       if (untrue != null) read.problem('the right answer is not true: $untrue');
       final wrong = read.all('wrong').map((line) => read.parted(line, 3)).toList();
       if (wrong.isEmpty || wrong.length > 3) read.problem('one to three wrong answers are needed');
       for (final [text, fact, why] in wrong) {
-        if (checkFact(fact, board, position) == null) read.problem('"$text" is right as well');
+        if (check(fact, isRight: false) == null) read.problem('"$text" is right as well');
         if (why.length > maxWhyNotLength) read.problem('the reason against "$text" is too long');
         legal(why);
       }
@@ -304,6 +322,7 @@ LessonStep? _step(_Reader read) {
           LessonOption(right),
           for (final [text, _, why] in wrong) LessonOption(text, whyNot: why),
         ],
+        judged: judged,
       );
 
     case 'collect':
@@ -417,6 +436,10 @@ PuzzlesStep _puzzles(_Reader read) {
   }
   throw const FormatException('write the rating as 600-900');
 }
+
+/// Fills the places before a position with itself, so that a text can number moves as its FEN does.
+List<Position> _path(Position from) =>
+    List.filled((from.fullmoves - 1) * 2 + (from.turn == Side.white ? 1 : 2), from);
 
 /// Every legal move, with each promotion on its own.
 List<Move> legalMovesOf(Position position) => [

@@ -150,10 +150,14 @@ class ChooseStep extends AskStep {
     required super.ask,
     required super.done,
     required this.options,
+    this.judged = const {},
   });
 
   /// The right one comes first. The app shuffles them.
   final List<LessonOption> options;
+
+  /// Moves the answers are about, and whether the engine has to agree that they lose something.
+  final Map<String, bool> judged;
 }
 
 /// Walk one piece to every star. Nobody moves in between.
