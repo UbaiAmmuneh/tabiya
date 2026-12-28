@@ -40,6 +40,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   late final EffortKeeper _keeper;
   bool _wasDone = false;
 
+  /// The review waits while the app is away, and while the analysis board is on top.
+  bool _isAway = false;
+  bool _isCovered = false;
+
   /// The number of moves behind the position on the board.
   late int _at;
 
@@ -57,7 +61,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     )..addListener(_changed);
     _at = _game.length;
     _board = ChessboardController(game: _boardData());
-    _lifecycle = AppLifecycleListener(onPause: _reviewer.pause, onResume: _reviewer.run);
+    _lifecycle = AppLifecycleListener(
+      onPause: () {
+        _isAway = true;
+        _waitOrGoOn();
+      },
+      onResume: () {
+        _isAway = false;
+        _waitOrGoOn();
+      },
+    );
     _keeper = ref.read(effortKeeperProvider)..addListener(_changed);
     _reviewer.run();
   }
@@ -80,10 +93,13 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (_panel.hasClients) _panel.jumpTo(0);
   }
 
+  void _waitOrGoOn() => _isAway || _isCovered ? _reviewer.pause() : _reviewer.run();
+
   /// Leads to a board on which other moves can be tried. The review waits meanwhile.
   Future<void> _analyse() async {
     final side = widget.saved.learner ?? Side.white;
-    _reviewer.pause();
+    _isCovered = true;
+    _waitOrGoOn();
     await openAnalysis(
       context,
       moves: _game.moves,
@@ -92,7 +108,8 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       title: gameTitle(context.strings, widget.saved),
       side: side,
     );
-    if (mounted) _reviewer.run();
+    _isCovered = false;
+    if (mounted) _waitOrGoOn();
   }
 
   GameData _boardData() =>
@@ -254,7 +271,9 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         if (left != null && line != null) ...[
           gap(20),
           Text(
-            strings.leftOpening(line.$1.title, _game.names[left.ply], left.expected.san),
+            line.$1.isOwn
+                ? strings.leftOwnLine(_game.names[left.ply], left.expected.san)
+                : strings.leftOpening(line.$1.title, _game.names[left.ply], left.expected.san),
             style: context.text.bodyLarge,
           ),
           gap(8),

@@ -95,6 +95,43 @@ void main() {
     }
   });
 
+  group('an engine may only see a position it does not refuse', () {
+    /// Each of these makes Stockfish 19 end the app, or cannot arise.
+    const refused = {
+      'rnbqkbnr/pppppppp/8/8/8/3P4/PPPPPPPP/RNBQKBNR w KQkq - 0 1': (SetupFault.pawns, Side.white),
+      '4k3/pppppppp/7p/8/8/8/8/4K3 b - - 0 1': (SetupFault.pawns, Side.black),
+      '4k3/8/8/8/8/2N5/PPPPPPPP/RNBQKBNR w - - 0 1': (SetupFault.pieces, Side.white),
+      '4k3/8/8/8/8/8/PPPPPPP1/QQQ1K3 w - - 0 1': (SetupFault.pieces, Side.white),
+      'rrrr1b1k/bbbppppp/8/8/8/8/8/4K3 b - - 0 1': (SetupFault.pieces, Side.black),
+      'P3k3/8/8/8/8/8/8/4K3 w - - 0 1': (SetupFault.pawnRows, Side.white),
+      '4k3/8/8/8/8/8/8/p3K3 w - - 0 1': (SetupFault.pawnRows, Side.black),
+      '8/8/8/8/8/8/8/8 w - - 0 1': (SetupFault.kings, Side.white),
+      '4k2k/8/8/8/8/8/8/4K3 w - - 0 1': (SetupFault.kings, Side.black),
+      '4k3/4R3/8/8/8/8/8/4K3 w - - 0 1': (SetupFault.check, Side.black),
+      'k7/8/8/b3r3/8/3n4/8/4K3 w - - 0 1': (SetupFault.impossible, Side.white),
+    };
+
+    test('and every fault is named', () {
+      for (final MapEntry(key: fen, value: (what, side)) in refused.entries) {
+        expect(faultIn(Setup.parseFen(fen)), (what: what, side: side), reason: fen);
+        expect(readFen(fen), isNull, reason: fen);
+        expect(MoveTree.fromPgn('[FEN "$fen"]\n\n*'), isNull, reason: fen);
+      }
+    });
+
+    test('but pieces that pawns have become are fine', () {
+      for (final fen in [
+        Chess.initial.fen,
+        '4k3/8/8/8/8/8/PPPPPP2/QQQ1K3 w - - 0 1',
+        '4k3/8/8/8/8/8/QQ6/QQQQKQQQ w - - 0 1',
+        '4k3/8/8/8/8/2N5/PPPPPPP1/RNBQKBNR w KQ - 0 1',
+      ]) {
+        expect(faultIn(Setup.parseFen(fen)), isNull, reason: fen);
+        expect(readFen(fen), fen, reason: fen);
+      }
+    });
+  });
+
   group('clocks', () {
     final start = DateTime(2027);
     DateTime at(int seconds) => start.add(Duration(seconds: seconds));

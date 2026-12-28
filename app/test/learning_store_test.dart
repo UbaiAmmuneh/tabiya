@@ -203,6 +203,7 @@ void main() {
       expect(names, containsAll(["Queen's Gambit Declined", "King's Gambit Accepted"]));
       final italian = openings.firstWhere((o) => o.name == 'Italian Game');
       expect(content.puzzles(rating: 1200, theme: italian.theme), hasLength(10));
+      expect(content.puzzleOpenings(), same(openings), reason: 'finding them takes a while');
     });
 
     test('never repeat one that was seen, and look further when few are left', () {

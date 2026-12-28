@@ -756,6 +756,14 @@
   },
   "takeItBack": "Take it back",
   "playAnyway": "Play it anyway",
+  "ownLinePlays": "Your own line plays {move} here",
+  "@ownLinePlays": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
   "coursePlays": "The {course} plays {move} here",
   "@coursePlays": {
     "placeholders": {
@@ -1022,6 +1030,17 @@
     }
   },
   "startOfGame": "The start of the game",
+  "leftOwnLine": "You left your own line with {move}. It plays {expected}.",
+  "@leftOwnLine": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
   "leftOpening": "You left the {course} with {move}. The line plays {expected}.",
   "@leftOpening": {
     "placeholders": {
@@ -1675,6 +1694,7 @@
   "copied": "Copied",
   "deleteAnalysis": "Delete this analysis",
   "deleteAnalysisQuestion": "Delete this analysis with all its moves?",
+  "analysisUnreadable": "This analysis cannot be read any more. Delete it?",
   "delete": "Delete",
   "engineThinks": "Thinking, depth {depth}",
   "@engineThinks": {
@@ -1774,6 +1794,7 @@
     }
   },
   "gamesRunOut": "Too few games reach this position. The engine suggests:",
+  "inYourOwnLines": "In your own lines",
   "inYourOpening": "In your {course}",
   "@inYourOpening": {
     "placeholders": {
@@ -1827,11 +1848,28 @@
       }
     }
   },
+  "setupTooManyPawns": "{side, select, white{White} other{Black}} has more than eight pawns.",
+  "@setupTooManyPawns": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "setupTooManyPieces": "{side, select, white{White} other{Black}} has more pieces than a game allows. Every extra queen, rook, bishop or knight was a pawn once, so take away a pawn for it.",
+  "@setupTooManyPieces": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
   "setupOver": "The game is already over in this position.",
   "setupImpossible": "This position cannot arise in a game.",
   "pasteFromClipboard": "Paste",
   "pasteHint": "1. e4 e5 2. Nf3 ...",
   "openIt": "Open",
+  "readingText": "Reading",
   "cannotReadGame": "No game or position could be read in this text.",
   "partlyRead": "Some moves did not fit and were left out.",
   "severalGames": "{count} games. Choose one.",

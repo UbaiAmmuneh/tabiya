@@ -20,6 +20,25 @@ void main() {
       );
   List<SessionKind> kinds(Session session) => [for (final part in session.parts) part.kind];
 
+  test('lines that were deleted are not asked about', () {
+    final plan = DayPlan.of(Goal.openings, 20);
+    final [first, second, ...] = italian.chapters;
+    final progress = Progress(learned: {'own-1': before, first.id: yesterday, second.id: now});
+    final existing = existingLines([italian], progress.learned);
+    expect(existing, {first.id: yesterday, second.id: now});
+    final session = day(plan, progress);
+    expect(kinds(session.about(existing, now)), kinds(session));
+    // The quiz would ask about the line that was learned a moment ago.
+    expect(
+      kinds(session.about({second.id: now}, now)),
+      [...kinds(session)]..remove(SessionKind.quiz),
+    );
+    final none = kinds(session.about(const {}, now));
+    expect(none, isNot(contains(SessionKind.quiz)));
+    expect(none, isNot(contains(SessionKind.review)));
+    expect(none, containsAll([SessionKind.lesson, SessionKind.puzzles]));
+  });
+
   test('a line and a lesson take turns when there is time for only one', () {
     final plan = DayPlan.of(Goal.all, 10);
     expect(kinds(day(plan, const Progress())), [SessionKind.line, SessionKind.puzzles]);

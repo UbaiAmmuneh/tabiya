@@ -189,7 +189,7 @@ class _MoveRow extends StatelessWidget {
               ),
               if (course case final mine?)
                 Semantics(
-                  label: strings.inYourOpening(mine.title),
+                  label: mine.isOwn ? strings.inYourOwnLines : strings.inYourOpening(mine.title),
                   child: LineBadge(LineStyle.of(mine.id), size: 26),
                 )
               else

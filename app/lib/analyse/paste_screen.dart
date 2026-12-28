@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -19,6 +20,16 @@ class PasteScreen extends StatefulWidget {
 class _PasteScreenState extends State<PasteScreen> {
   final _text = TextEditingController();
 
+  /// From this length on, a text is read beside the screen. Shorter ones are done in no time.
+  static const _long = 20000;
+  bool _isReading = false;
+
+  /// The text that was read last, with its games. They hold what was changed in them meanwhile.
+  (String, List<MoveTree>)? _last;
+
+  /// The rows and names of the games that were opened and changed, so that they are not kept twice.
+  final Map<MoveTree, ({int? id, String? title})> _saved = {};
+
   /// Whether the text was tried and nothing was found in it.
   bool _isUnreadable = false;
 
@@ -35,13 +46,32 @@ class _PasteScreenState extends State<PasteScreen> {
     final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
     if (text == null || !mounted) return;
     _text.text = text;
-    _read();
+    await _read();
   }
 
-  void _read() {
-    final text = _text.text.trim();
+  static List<MoveTree> _gamesIn(String text) {
     final fen = readFen(text);
-    final games = fen != null ? [MoveTree(startFen: fen)] : MoveTree.allFromPgn(text);
+    return fen != null ? [MoveTree(startFen: fen)] : MoveTree.allFromPgn(text);
+  }
+
+  Future<List<MoveTree>> _readBeside(String text) async {
+    setState(() => _isReading = true);
+    try {
+      return await compute(_gamesIn, text);
+    } finally {
+      if (mounted) setState(() => _isReading = false);
+    }
+  }
+
+  Future<void> _read() async {
+    final text = _text.text.trim();
+    final games = text == _last?.$1
+        ? _last!.$2
+        : text.length < _long
+        ? _gamesIn(text)
+        : await _readBeside(text);
+    if (!mounted) return;
+    _last = (text, games);
     setState(() {
       _isUnreadable = games.isEmpty;
       _games = games.length > 1 ? games : const [];
@@ -54,13 +84,16 @@ class _PasteScreenState extends State<PasteScreen> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.strings.partlyRead)));
     }
+    final saved = _saved[tree];
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => AnalysisScreen(
           tree: tree,
-          title: _players(tree),
+          id: saved?.id,
+          title: saved == null ? _players(tree) : saved.title,
           side: tree.start.position.turn,
           panel: tree.isEmpty ? AnalysisPanel.engine : AnalysisPanel.moves,
+          onSaved: (id, title) => _saved[tree] = (id: id, title: title),
         ),
       ),
     );
@@ -90,6 +123,7 @@ class _PasteScreenState extends State<PasteScreen> {
           children: [
             TextField(
               controller: _text,
+              readOnly: _isReading,
               minLines: 4,
               maxLines: 10,
               autocorrect: false,
@@ -109,9 +143,12 @@ class _PasteScreenState extends State<PasteScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            QuietButton(label: strings.pasteFromClipboard, onPressed: _paste),
+            QuietButton(label: strings.pasteFromClipboard, onPressed: _isReading ? null : _paste),
             const SizedBox(height: 8),
-            LineButton(label: strings.openIt, onPressed: _text.text.trim().isEmpty ? null : _read),
+            LineButton(
+              label: _isReading ? strings.readingText : strings.openIt,
+              onPressed: _isReading || _text.text.trim().isEmpty ? null : _read,
+            ),
             if (_games.isNotEmpty) ...[
               const SizedBox(height: 24),
               Text(strings.severalGames(_games.length), style: context.text.titleMedium),

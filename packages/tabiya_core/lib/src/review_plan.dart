@@ -23,30 +23,46 @@ List<ReviewRun> planReviews(
   Set<String> dueCards, {
   bool Function(Chapter chapter)? only,
 }) {
-  final remaining = {...dueCards};
-  final candidates = [
-    for (final course in courses)
-      for (final chapter in course.chapters)
-        if (only == null || only(chapter)) chapter,
-  ];
-  final runs = <ReviewRun>[];
-  while (remaining.isNotEmpty) {
-    Chapter? best;
-    var bestCards = const <String>[];
-    for (final chapter in candidates) {
+  if (dueCards.isEmpty) return [];
+  // The due cards of every line, and for every card the lines it is in, once for each time it comes up.
+  final lines = <(Chapter, List<String>)>[];
+  final places = <String, List<int>>{};
+  for (final course in courses) {
+    for (final chapter in course.chapters) {
+      if (only != null && !only(chapter)) continue;
       final cards = [
         for (final move in chapter.learnerMoves)
-          if (remaining.contains(move.card)) move.card,
+          if (move.card case final card when dueCards.contains(card)) card,
       ];
-      if (cards.length > bestCards.length) {
-        best = chapter;
-        bestCards = cards;
+      for (final card in cards) {
+        (places[card] ??= []).add(lines.length);
       }
+      lines.add((chapter, cards));
+    }
+  }
+  // How many cards of each line no run asks for yet. Counting them anew for every run would take a
+  // noticeable time once a thousand moves are due.
+  final left = [for (final (_, cards) in lines) cards.length];
+  final planned = <String>{};
+  final runs = <ReviewRun>[];
+  while (true) {
+    var best = -1;
+    for (final (i, count) in left.indexed) {
+      if (count > (best < 0 ? 0 : left[best])) best = i;
     }
     // Cards from a course that is no longer installed have no line to replay.
-    if (best == null) break;
-    runs.add(ReviewRun(best, bestCards));
-    remaining.removeAll(bestCards);
+    if (best < 0) return runs;
+    final (chapter, cards) = lines[best];
+    final asked = [
+      for (final card in cards)
+        if (!planned.contains(card)) card,
+    ];
+    runs.add(ReviewRun(chapter, asked));
+    for (final card in asked) {
+      if (!planned.add(card)) continue;
+      for (final line in places[card]!) {
+        left[line]--;
+      }
+    }
   }
-  return runs;
 }

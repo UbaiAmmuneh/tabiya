@@ -75,6 +75,16 @@ void main() {
     expect(two.share, greaterThanOrEqualTo(one.share));
   });
 
+  test('of two known moves the better prepared one counts, whichever was learned first', () {
+    // After 2. Nf3 the learner knows nothing more, after 2. f4 the statistics end.
+    const lines = ['1. e4 e5 2. Nf3 *', '1. e4 e5 2. f4 *'];
+    for (final pgns in [lines, lines.reversed.toList()]) {
+      final coverage = cover(Side.white, pgns);
+      expect(coverage.share, closeTo(0.5, 1e-9));
+      expect(coverage.gaps.map((gap) => gap.moves.last), ['c7c5', 'e7e6']);
+    }
+  });
+
   test('someone who knows nothing has one gap: the first move', () {
     final white = coverageOf(side: Side.white, known: const [], stats: stats);
     expect(white.share, 0);

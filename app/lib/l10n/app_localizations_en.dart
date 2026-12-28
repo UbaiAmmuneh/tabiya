@@ -877,6 +877,11 @@ class StringsEn extends Strings {
   String get playAnyway => 'Play it anyway';
 
   @override
+  String ownLinePlays(String move) {
+    return 'Your own line plays $move here';
+  }
+
+  @override
   String coursePlays(String course, String move) {
     return 'The $course plays $move here';
   }
@@ -1227,6 +1232,11 @@ class StringsEn extends Strings {
 
   @override
   String get startOfGame => 'The start of the game';
+
+  @override
+  String leftOwnLine(String move, String expected) {
+    return 'You left your own line with $move. It plays $expected.';
+  }
 
   @override
   String leftOpening(String course, String move, String expected) {
@@ -2115,6 +2125,9 @@ class StringsEn extends Strings {
   String get deleteAnalysisQuestion => 'Delete this analysis with all its moves?';
 
   @override
+  String get analysisUnreadable => 'This analysis cannot be read any more. Delete it?';
+
+  @override
   String get delete => 'Delete';
 
   @override
@@ -2226,6 +2239,9 @@ class StringsEn extends Strings {
   String get gamesRunOut => 'Too few games reach this position. The engine suggests:';
 
   @override
+  String get inYourOwnLines => 'In your own lines';
+
+  @override
   String inYourOpening(String course) {
     return 'In your $course';
   }
@@ -2295,6 +2311,18 @@ class StringsEn extends Strings {
   }
 
   @override
+  String setupTooManyPawns(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 has more than eight pawns.';
+  }
+
+  @override
+  String setupTooManyPieces(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 has more pieces than a game allows. Every extra queen, rook, bishop or knight was a pawn once, so take away a pawn for it.';
+  }
+
+  @override
   String get setupOver => 'The game is already over in this position.';
 
   @override
@@ -2308,6 +2336,9 @@ class StringsEn extends Strings {
 
   @override
   String get openIt => 'Open';
+
+  @override
+  String get readingText => 'Reading';
 
   @override
   String get cannotReadGame => 'No game or position could be read in this text.';

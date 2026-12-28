@@ -44,13 +44,14 @@ void main() {
     SavedGame saved, {
     FakeHub? hub,
     Course? course,
+    List<Course>? taught,
   }) async {
     final game = GameController(
       saved: saved,
       store: store,
       hub: hub ?? FakeHub(),
       now: () => now,
-      taught: TaughtMoves([italian]),
+      taught: TaughtMoves(taught ?? [italian]),
       course: course,
       random: Random(1),
     )..begin();
@@ -63,11 +64,13 @@ void main() {
     GameSetup setup, {
     FakeHub? hub,
     Course? course,
+    List<Course>? taught,
   }) async => open(
     tester,
     await live(tester, () => store.startGame(setup, learner: setup.side, now: now)),
     hub: hub,
     course: course,
+    taught: taught,
   );
 
   Future<void> play(WidgetTester tester, GameController game, String uci) async {
@@ -141,8 +144,8 @@ void main() {
       },
     );
 
-    Future<GameController> blunder(WidgetTester tester, FakeHub hub) async {
-      final game = await start(tester, coached, hub: hub);
+    Future<GameController> blunder(WidgetTester tester, FakeHub hub, {List<Course>? taught}) async {
+      final game = await start(tester, coached, hub: hub, taught: taught);
       await play(tester, game, 'e2e4');
       await play(tester, game, 'd1h5');
       await play(tester, game, 'h5e5');
@@ -204,6 +207,18 @@ void main() {
       await play(tester, game, 'e2e4');
       expect(game.note, isNull);
       expect(game.game.length, 2);
+      await close(tester, game);
+    });
+
+    testWidgets('may call a move wrong that only a line of one\'s own plays', (tester) async {
+      final own = ownCourse(
+        side: Side.white,
+        title: '',
+        summary: '',
+        lines: [(id: 1, title: '', pgn: '1. e4 e5 2. Qh5 Nc6 3. Qxe5+ *')],
+      )!;
+      final game = await blunder(tester, hub(), taught: [own, italian]);
+      expect((game.note! as MistakeNote).played, 'Qxe5+');
       await close(tester, game);
     });
 

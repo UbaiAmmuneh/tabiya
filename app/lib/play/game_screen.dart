@@ -380,7 +380,9 @@ class _Words extends StatelessWidget {
         return Passage(
           icon: Icons.alt_route,
           color: colors.note,
-          title: strings.coursePlays(course.title, expected.san),
+          title: course.isOwn
+              ? strings.ownLinePlays(expected.san)
+              : strings.coursePlays(course.title, expected.san),
           body: expected.why ?? '',
         );
       case null:

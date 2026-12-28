@@ -29,10 +29,13 @@ class TodayScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(sessionProvider);
+    final learned = existingLines(
+      ref.watch(coursesProvider).value ?? const [],
+      ref.watch(learnedProvider).value ?? const {},
+    );
+    final session = ref.watch(sessionProvider)?.about(learned, ref.watch(nowProvider));
     if (session == null) return ref.watch(hasTroubleProvider) ? const Trouble() : const Scaffold();
     final strings = context.strings;
-    final learned = ref.watch(learnedProvider).value ?? const {};
     final days = ref.watch(practiceDaysProvider).value ?? const [];
     final isFirstDay = days.isEmpty && !session.isDone;
     final hasMistakes = ref.watch(mistakesProvider).value?.isNotEmpty ?? false;
@@ -157,8 +160,11 @@ class TodayScreen extends ConsumerWidget {
       case SessionPart(lesson: (final group, final lesson)):
         return openLesson(context, group, lesson, isPartOfDay: true);
       case SessionPart(kind: SessionKind.quiz):
-        final learned = ref.read(learnedProvider).value!.keys.toSet();
-        return openQuiz(context, ref, QuizMode.daily, learned, length: part.count);
+        final learned = existingLines(
+          ref.read(coursesProvider).value!,
+          ref.read(learnedProvider).value!,
+        );
+        return openQuiz(context, ref, QuizMode.daily, learned.keys.toSet(), length: part.count);
       default:
         return openPuzzles(context, PuzzleMode.mixed, length: part.count, startsWithDue: true);
     }

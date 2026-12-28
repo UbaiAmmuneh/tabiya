@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:chessground/chessground.dart';
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart' hide Evaluation;
 import 'package:tabiya/analyse/analysis_screen.dart';
 import 'package:tabiya/analyse/analysis_store.dart';
 import 'package:tabiya/analyse/position_editor.dart';
+import 'package:tabiya/play/game_setup.dart';
+import 'package:tabiya/play/game_store.dart';
+import 'package:tabiya/play/review_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import 'support.dart';
@@ -37,6 +43,43 @@ void main() {
   Future<void> panel(WidgetTester tester, String name) async {
     await tester.tap(find.text(name).last);
     await settle(tester);
+  }
+
+  /// Taps a square of the editor's board.
+  Future<void> put(WidgetTester tester, String square) async {
+    final board = tester.getRect(find.byType(ChessboardEditor));
+    final size = board.width / 8;
+    final (file, rank) = (square.codeUnitAt(0) - 97, int.parse(square[1]) - 1);
+    await tester.tapAt(board.topLeft + Offset((file + 0.5) * size, (7.5 - rank) * size));
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  Future<void> brush(WidgetTester tester, String name) async {
+    await tester.ensureVisible(find.bySemanticsLabel(name));
+    await tester.tap(find.bySemanticsLabel(name));
+    await tester.pump();
+  }
+
+  /// Sends the app to the background, or brings it back.
+  Future<void> move(WidgetTester tester, {required bool away}) async {
+    const way = [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused];
+    for (final state in away ? way : [...way.reversed.skip(1), AppLifecycleState.resumed]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+      await tester.pump();
+    }
+    await settle(tester);
+  }
+
+  /// Lets every tap on "Paste" find this text.
+  void Function(String) clipboard(WidgetTester tester) {
+    var held = '';
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async => call.method == 'Clipboard.getData' ? {'text': held} : null,
+    );
+    addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    return (text) => held = text;
   }
 
   testWidgets('a new analysis is kept, found again and deleted', (tester) async {
@@ -104,42 +147,279 @@ void main() {
     final app = TestApp(hub: engine());
     await app.pump(tester, home: const PositionEditor());
     await settle(tester);
-    Future<void> put(String square) async {
-      final board = tester.getRect(find.byType(ChessboardEditor));
-      final size = board.width / 8;
-      final (file, rank) = (square.codeUnitAt(0) - 97, int.parse(square[1]) - 1);
-      await tester.tapAt(board.topLeft + Offset((file + 0.5) * size, (7.5 - rank) * size));
-      await tester.pump(const Duration(milliseconds: 400));
-    }
-
-    Future<void> brush(String name) async {
-      await tester.ensureVisible(find.bySemanticsLabel(name));
-      await tester.tap(find.bySemanticsLabel(name));
-      await tester.pump();
-    }
-
     await tester.ensureVisible(find.text('Empty board'));
     await tester.tap(find.text('Empty board'));
     await tester.pump();
     expect(find.text('Each side needs one king.'), findsOneWidget);
-    await brush('White king');
-    await put('e1');
+    await brush(tester, 'White king');
+    await put(tester, 'e1');
     // The king moves, it does not become two.
-    await put('d3');
-    await brush('Black king');
-    await put('d5');
-    await brush('White queen');
-    await put('a5');
+    await put(tester, 'd3');
+    await brush(tester, 'Black king');
+    await put(tester, 'd5');
+    await brush(tester, 'White queen');
+    await put(tester, 'a5');
     expect(find.textContaining('Black is in check'), findsOneWidget);
     // A second tap takes the piece away.
-    await put('a5');
-    await put('a1');
+    await put(tester, 'a5');
+    await put(tester, 'a1');
     expect(find.textContaining('in check'), findsNothing);
     await tester.tap(find.text('Analyse this position'));
     await settle(tester);
     expect(find.byType(AnalysisScreen), findsOneWidget);
     final board = tester.widget<Chessboard>(find.byType(Chessboard));
     expect(board.controller.fen, startsWith('8/8/8/3k4/8/3K4/8/Q7'));
+    await app.close(tester);
+  });
+
+  testWidgets('a position that would end the engine cannot be opened, and is told why', (
+    tester,
+  ) async {
+    final app = TestApp(hub: engine());
+    await app.pump(tester, home: const PositionEditor());
+    await settle(tester);
+    // A ninth pawn beside the eight that are there.
+    await put(tester, 'd3');
+    expect(find.text('White has more than eight pawns.'), findsOneWidget);
+    await tester.tap(find.text('Analyse this position'));
+    await settle(tester);
+    expect(find.byType(AnalysisScreen), findsNothing);
+    expect(app.hub.looks, 0);
+    // The third knight needs a pawn that has become it.
+    await put(tester, 'd3');
+    await brush(tester, 'Black knight');
+    await put(tester, 'e5');
+    expect(find.textContaining('Black has more pieces than a game allows.'), findsOneWidget);
+    await brush(tester, 'Take pieces away');
+    await put(tester, 'a7');
+    expect(find.textContaining('more pieces than'), findsNothing);
+    await tester.tap(find.text('Analyse this position'));
+    await settle(tester);
+    expect(find.byType(AnalysisScreen), findsOneWidget);
+    await app.close(tester);
+  });
+
+  testWidgets('an analysis that cannot be read can be deleted', (tester) async {
+    final app = TestApp();
+    await live(
+      tester,
+      () => app.database.saveAnalysis(
+        id: null,
+        pgn: '*',
+        title: 'Nothing in it',
+        opening: null,
+        now: app.now,
+      ),
+    );
+    await app.pump(tester);
+    await tester.tap(find.text('Analyse'));
+    await settle(tester);
+    await tester.tap(find.text('Nothing in it'));
+    await settle(tester);
+    expect(find.textContaining('cannot be read'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await settle(tester);
+    expect(find.text('Nothing in it'), findsOneWidget);
+    await tester.tap(find.text('Nothing in it'));
+    await settle(tester);
+    await tester.tap(find.text('Delete'));
+    await settle(tester);
+    expect(find.text('Nothing in it'), findsNothing);
+    expect(await live(tester, () => app.database.watchAnalyses().first), isEmpty);
+    await app.close(tester);
+  });
+
+  group('the engine on the board stops', () {
+    /// Opens the board above the app, with a search that does not end by itself.
+    Future<(TestApp, _Searches)> open(WidgetTester tester) async {
+      final hub = _Searches()..gate = Completer<void>();
+      final app = TestApp(hub: hub);
+      await app.pump(tester);
+      unawaited(
+        openAnalysis(
+          tester.element(find.text('Openings')),
+          moves: ['e2e4', 'e7e5'],
+          panel: AnalysisPanel.engine,
+        ),
+      );
+      await settle(tester);
+      expect(hub.running, [SearchPriority.hint]);
+      return (app, hub);
+    }
+
+    Future<void> end(WidgetTester tester, TestApp app, _Searches hub) async {
+      hub.gate!.complete();
+      await settle(tester);
+      await app.close(tester);
+    }
+
+    testWidgets('while the app is away', (tester) async {
+      final (app, hub) = await open(tester);
+      await move(tester, away: true);
+      expect(hub.running, isEmpty);
+      await move(tester, away: false);
+      expect(hub.running, hasLength(1));
+      await end(tester, app, hub);
+    });
+
+    testWidgets('while another page is on top, wherever the app has been meanwhile', (
+      tester,
+    ) async {
+      final (app, hub) = await open(tester);
+      await tester.tap(find.byTooltip('More'));
+      await settle(tester);
+      await tester.tap(find.text('Play from here'));
+      await settle(tester);
+      expect(hub.running, isEmpty);
+      await move(tester, away: true);
+      await move(tester, away: false);
+      expect(hub.running, isEmpty, reason: 'the other page is still there');
+      await tester.pageBack();
+      await settle(tester);
+      expect(hub.running, hasLength(1));
+      await end(tester, app, hub);
+    });
+
+    testWidgets('when it is closed', (tester) async {
+      final (app, hub) = await open(tester);
+      await tester.tap(find.byTooltip('Close'));
+      await settle(tester);
+      expect(find.byType(AnalysisScreen), findsNothing);
+      expect(hub.running, isEmpty);
+      await end(tester, app, hub);
+    });
+  });
+
+  testWidgets('a review waits under the analysis board, wherever the app has been meanwhile', (
+    tester,
+  ) async {
+    final hub = _Searches()..gate = Completer<void>();
+    final app = TestApp(hub: hub);
+    final saved = await live(tester, () async {
+      final game = await app.database.startGame(
+        const GameSetup(side: Side.white),
+        learner: Side.white,
+        now: app.now,
+      );
+      await app.database.saveMoves(game.id, ['e2e4', 'e7e5', 'g1f3'], now: app.now);
+      return app.database.finishGame(
+        game.id,
+        const GameResult(GameEnding.resignation, winner: Side.black),
+      );
+    });
+    await app.pump(tester, home: ReviewScreen(saved: saved));
+    // What was found before is read from the database first.
+    await live(tester, () => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await settle(tester);
+    expect(hub.running, [SearchPriority.review]);
+    await tester.tap(find.byTooltip('Analyse'));
+    await settle(tester);
+    expect(find.byType(AnalysisScreen), findsOneWidget);
+    expect(hub.running, isEmpty);
+    // The search that was given up has ended, as it does with a real engine.
+    hub.gate!.complete();
+    hub.gate = Completer<void>();
+    await settle(tester);
+    await move(tester, away: true);
+    await move(tester, away: false);
+    await live(tester, () => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await settle(tester);
+    expect(hub.running, isEmpty, reason: 'the board is still on top');
+    await tester.tap(find.byTooltip('Close').last);
+    await settle(tester);
+    await live(tester, () => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await settle(tester);
+    expect(hub.running, [SearchPriority.review]);
+    hub.gate!.complete();
+    await settle(tester);
+    await app.close(tester);
+  });
+
+  testWidgets('a pasted game that is opened again goes on where it was left', (tester) async {
+    final app = TestApp();
+    clipboard(tester)(
+      '[White "Anna"]\n[Black "Ben"]\n\n1. e4 e5 *\n\n[White "Cleo"]\n[Black "Dan"]\n\n1. d4 d5 *',
+    );
+    await app.pump(tester);
+    await tester.tap(find.text('Analyse'));
+    await settle(tester);
+    await tester.tap(find.text('Paste a game or a position'));
+    await settle(tester);
+    await tester.tap(find.text('Paste'));
+    await settle(tester);
+
+    Future<void> playInFirst(String uci) async {
+      await tester.tap(find.text('Anna against Ben'));
+      await settle(tester);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byTooltip('Forward one move'));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      await tapMove(tester, uci);
+      await settle(tester);
+    }
+
+    Future<List<String>> rows() async => [
+      for (final row in await live(tester, () => app.database.watchAnalyses().first))
+        row.pgn.trim().split('\n').last,
+    ];
+
+    Future<void> leave() async {
+      await tester.tap(find.byTooltip('Close'));
+      await settle(tester);
+    }
+
+    await playInFirst('g1f3');
+    await leave();
+    await playInFirst('f1c4');
+    await leave();
+    expect(await rows(), ['1. e4 e5 2. Nf3 ( 2. Bc4 ) *']);
+    // Reading the same text again changes nothing.
+    await tester.tap(find.text('Open'));
+    await settle(tester);
+    await playInFirst('b1c3');
+    expect(await rows(), ['1. e4 e5 2. Nf3 ( 2. Bc4 ) ( 2. Nc3 ) *']);
+    // Once it is deleted there is no row to go on with, so the next change makes one.
+    await tester.tap(find.byTooltip('More'));
+    await settle(tester);
+    await tester.tap(find.text('Delete this analysis'));
+    await settle(tester);
+    await tester.tap(find.text('Delete'));
+    await settle(tester);
+    expect(await rows(), isEmpty);
+    await playInFirst('d2d4');
+    expect(await rows(), hasLength(1));
+    await app.close(tester);
+  });
+
+  testWidgets('a long text is read beside the screen, and the button says so', (tester) async {
+    final app = TestApp();
+    final copy = clipboard(tester);
+    final games = [
+      for (var i = 1; i <= 400; i++) '[White "Player $i"]\n[Black "Other"]\n\n1. e4 e5 2. Nf3 *',
+    ].join('\n\n');
+    copy(games);
+    expect(games.length, greaterThan(20000));
+    await app.pump(tester);
+    await tester.tap(find.text('Analyse'));
+    await settle(tester);
+    await tester.tap(find.text('Paste a game or a position'));
+    await settle(tester);
+    await tester.tap(find.text('Paste'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Reading'), findsOneWidget);
+    expect(find.text('Open'), findsNothing);
+    for (var i = 0; i < 100 && find.text('Reading').evaluate().isNotEmpty; i++) {
+      await live(tester, () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    expect(find.text('Open'), findsOneWidget);
+    expect(find.text('400 games. Choose one.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Player 1 against Other'));
+    await tester.tap(find.text('Player 1 against Other'));
+    await settle(tester);
+    expect(find.text('1. e4'), findsOneWidget);
     await app.close(tester);
   });
 
@@ -353,5 +633,29 @@ class _ThreeLines extends FakeHub {
       ),
     ];
     return SearchResult(bestMove: 'f1b5', lines: found.take(lines).toList());
+  }
+}
+
+/// Remembers every search, to tell which of them are still wanted.
+class _Searches extends FakeHub {
+  final _all = <(SearchPriority, Cancellation)>[];
+
+  List<SearchPriority> get running => [
+    for (final (priority, cancellation) in _all)
+      if (!cancellation.isCancelled) priority,
+  ];
+
+  @override
+  Future<SearchResult> analyse({
+    String? startFen,
+    List<String> moves = const [],
+    SearchLimit limit = const SearchLimit(),
+    int lines = 1,
+    void Function(List<EngineLine>)? onUpdate,
+    SearchPriority priority = SearchPriority.coach,
+    Cancellation? cancellation,
+  }) {
+    _all.add((priority, cancellation!));
+    return super.analyse(startFen: startFen, moves: moves, cancellation: cancellation);
   }
 }

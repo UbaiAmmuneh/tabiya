@@ -1,6 +1,8 @@
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
+import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/first_run/welcome_screen.dart';
 import 'package:tabiya/learn/learning_store.dart';
@@ -145,7 +147,7 @@ void main() {
   });
 
   testWidgets('the test finds the level of someone who solves everything', (tester) async {
-    final app = TestApp(courses: allCourses, isNew: true);
+    final app = _CloseApp();
     await app.pump(tester);
     await settle(tester);
     await choose(tester, 'I know the rules');
@@ -362,4 +364,34 @@ void main() {
       handle.dispose();
     });
   }
+}
+
+/// The app with puzzles that are as hard as was asked for. Usually they are drawn from all within a
+/// hundred points of it, so an easier one may turn out harder than the one before.
+class _CloseApp extends TestApp {
+  _CloseApp() : super(courses: allCourses, isNew: true);
+
+  final _close = _ClosePuzzles(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
+
+  @override
+  ContentDatabase get content => _close;
+
+  @override
+  Future<void> close(WidgetTester tester) async {
+    await super.close(tester);
+    super.content.close();
+  }
+}
+
+class _ClosePuzzles extends ContentDatabase {
+  _ClosePuzzles(super.db);
+
+  @override
+  List<Puzzle> puzzles({
+    required int rating,
+    String? theme,
+    int count = 10,
+    int spread = 5,
+    Set<String> seen = const {},
+  }) => super.puzzles(rating: rating, theme: theme, count: count, spread: spread, seen: seen);
 }

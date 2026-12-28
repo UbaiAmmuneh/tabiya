@@ -4,6 +4,7 @@ import 'package:dartchess/dartchess.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart' hide Evaluation;
 import 'package:tabiya/analyse/analysis_controller.dart';
+import 'package:tabiya/analyse/analysis_screen.dart';
 import 'package:tabiya/analyse/analysis_store.dart';
 import 'package:tabiya/analyse/engine_watch.dart';
 import 'package:tabiya/analyse/evaluation.dart';
@@ -37,6 +38,7 @@ void main() {
         openingName: (key) => key.startsWith('rnbqkbnr/pppp1ppp/8/4p3/4P3/') ? "King's Pawn" : null,
         save: (id, {required pgn, required title, opening}) =>
             database.saveAnalysis(id: id, pgn: pgn, title: title, opening: opening, now: now),
+        delete: database.deleteAnalysis,
       );
       addTearDown(analysis.dispose);
       return analysis;
@@ -105,6 +107,65 @@ void main() {
       analysis.play(move('e7e5'));
       await analysis.saved;
       expect(await rows(), isEmpty);
+    });
+
+    test('leaves no row once every move is taken out, and gets one again with the next', () async {
+      final analysis = open()..play(move('e2e4'));
+      await analysis.saved;
+      expect(await rows(), hasLength(1));
+      analysis.remove(analysis.at);
+      await analysis.saved;
+      expect(await rows(), isEmpty);
+      expect(analysis.id, isNull);
+      analysis.play(move('d2d4'));
+      await analysis.saved;
+      final saved = (await rows()).single;
+      expect(saved.pgn, contains('1. d4'));
+      expect(analysis.id, saved.id);
+    });
+
+    test('stays without a move while there is a comment, and can be opened again', () async {
+      final analysis = open(tree: MoveTree.fromPgn('{ My plan } 1. e4 *'));
+      analysis.remove(analysis.tree.start.next!);
+      await analysis.saved;
+      final page = savedAnalysis((await rows()).single)! as AnalysisScreen;
+      expect(page.tree.isEmpty, isTrue);
+      expect(page.tree.start.comment, 'My plan');
+    });
+
+    test('goes on saving after a save that failed, and can still be deleted', () async {
+      var isFull = true;
+      AnalysisController failing() {
+        final analysis = AnalysisController(
+          tree: MoveTree(),
+          openingName: (_) => null,
+          save: (id, {required pgn, required title, opening}) async {
+            if (isFull) throw StateError('disk full');
+            return database.saveAnalysis(
+              id: id,
+              pgn: pgn,
+              title: title,
+              opening: opening,
+              now: now,
+            );
+          },
+          delete: database.deleteAnalysis,
+        );
+        addTearDown(analysis.dispose);
+        return analysis;
+      }
+
+      final lost = failing()..play(move('e2e4'));
+      expect(await lost.forget(), isNull);
+      final analysis = failing()..play(move('e2e4'));
+      final first = expectLater(analysis.saved, throwsStateError);
+      analysis.play(move('e7e5'));
+      await first;
+      isFull = false;
+      analysis.play(move('g1f3'));
+      await analysis.saved;
+      expect((await rows()).single.pgn, contains('1. e4 e5 2. Nf3'));
+      expect(await analysis.forget(), analysis.id);
     });
 
     test('the one changed last comes first', () async {
@@ -215,6 +276,19 @@ void main() {
       expect((engine.isBroken, engine.opinion != null), (false, true));
     });
 
+    test('says so too when the engine cannot even start', () async {
+      final hub = _CannotStart();
+      final engine = watch(hub)
+        ..turn(on: true)
+        ..look(e4, startFen: null);
+      await wait();
+      expect((engine.isBroken, engine.isThinking), (true, false));
+      hub.isMissing = false;
+      engine.retry();
+      await wait();
+      expect((engine.isBroken, engine.opinion != null), (false, true));
+    });
+
     test('shows what the other side would do if it could move', () async {
       final position = tree.start.last.position;
       final engine = watch(FakeHub())
@@ -277,4 +351,23 @@ void main() {
       expect(lines.any((line) => line.startsWith(moves)), isTrue, reason: chapter.id);
     }
   });
+}
+
+/// An engine whose plugin fails, which is no `EngineFailure`.
+class _CannotStart extends FakeHub {
+  bool isMissing = true;
+
+  @override
+  Future<SearchResult> analyse({
+    String? startFen,
+    List<String> moves = const [],
+    SearchLimit limit = const SearchLimit(),
+    int lines = 1,
+    void Function(List<EngineLine>)? onUpdate,
+    SearchPriority priority = SearchPriority.coach,
+    Cancellation? cancellation,
+  }) async {
+    if (isMissing) throw StateError('the plugin could not start');
+    return super.analyse(startFen: startFen, moves: moves, cancellation: cancellation);
+  }
 }

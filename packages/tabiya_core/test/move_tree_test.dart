@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dartchess/dartchess.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 import 'package:test/test.dart';
@@ -87,6 +89,99 @@ void main() {
     expect(broken.isCutShort, isTrue);
     expect(MoveTree.fromPgn('[FEN "nonsense"]\n\n1. e4 *'), isNull);
     expect(MoveTree.fromPgn('[Variant "Atomic"]\n\n1. e4 *'), isNull);
+  });
+
+  test('a move that cannot be read ends its line like one that does not fit', () {
+    // dartchess throws at these instead of saying that they are no moves.
+    for (final text in ['1. e4 d5 2. xd5 *', '1. e4 d5 2. xd5 Qxd5 3. Nc3 *']) {
+      final tree = MoveTree.fromPgn(text)!;
+      expect(names(tree.start.last.path), ['e4', 'd5'], reason: text);
+      expect(tree.isCutShort, isTrue, reason: text);
+    }
+  });
+
+  test('damaged text never throws, wherever it is read', () {
+    const good =
+        '[Event "A \\"B\\" C"]\n[FEN "8/8/8/3k4/8/3K4/8/Q7 w - - 0 1"]\n\n'
+        '1. Qa5+ {x [%csl Ga1][%cal Ra1h8]} (1. Qb1 \$3 (1. Qc1 Ke5)) 1... Kd6 2. Qb4+! Kc7 *\n\n'
+        '[White "B"]\n\n1. e4 d5 2. exd5 (2. f4 exf4 {}) 2... Nc6 3. Bb5 a6 1-0\n';
+    const junk = '{}()[];%\$"\\ \n/&x1.eN#+=O-@\u0000';
+    const moves = ['Nf3', 'exd5', 'O-O', 'knight f3', 'e2 to e4', 'e7e8q', 'bxc3', 'N1d2', 'a8=Q'];
+    final random = Random(7);
+    String damage(String text) {
+      final codes = text.codeUnits.toList();
+      for (var n = 0; n <= random.nextInt(6); n++) {
+        final at = random.nextInt(codes.length + 1);
+        final other = junk.codeUnitAt(random.nextInt(junk.length));
+        switch (random.nextInt(3)) {
+          case 0 when at < codes.length:
+            codes.removeAt(at);
+          case 1 when at < codes.length:
+            codes[at] = other;
+          default:
+            codes.insert(at, other);
+        }
+      }
+      return String.fromCharCodes(codes);
+    }
+
+    for (var i = 0; i < 3000; i++) {
+      final text = damage(good);
+      for (final tree in MoveTree.allFromPgn(text)) {
+        // What was read can be written, and read again.
+        final again = MoveTree.fromPgn(tree.toPgn());
+        expect(again?.start.all.length, tree.start.all.length, reason: text);
+      }
+      final fen = damage('r3k2r/pppq1ppp/8/3pP3/8/8/PPP2PPP/R3K2R w KQkq d6 0 1');
+      if (readFen(fen) case final read?) expect(readFen(read), read, reason: fen);
+      final typed = damage(moves[i % moves.length]);
+      readTypedMove(Chess.initial, typed, words: const {'knight': Role.knight});
+      if (readMove(typed) case final move?) MoveTree().play(MoveTree().start, move);
+    }
+  });
+
+  test('whatever is typed in a comment comes back unchanged', () {
+    String? kept(String comment, {List<PgnCommentShape> shapes = const []}) {
+      final tree = MoveTree();
+      tree.play(tree.start, move('e2e4'))!
+        ..comment = comment
+        ..shapes = shapes;
+      tree.play(tree.start, move('d2d4'));
+      tree.start.comment = comment;
+      final games = MoveTree.allFromPgn(tree.toPgn());
+      expect(games, hasLength(1), reason: comment);
+      final again = games.single.start;
+      expect(names(again.children), ['e4', 'd4'], reason: comment);
+      expect(again.next!.shapes, shapes, reason: comment);
+      expect(again.comment, again.next!.comment);
+      return again.next!.comment;
+    }
+
+    const arrow = PgnCommentShape(color: CommentShapeColor.green, from: Square.e2, to: Square.e4);
+    for (final comment in [
+      'A set {e4, d4} of moves}',
+      '}',
+      'See [%cal Ge2e4] and [%x y] here',
+      '[%clk 0:01:00]',
+      '[%',
+      'one\n\n[Event "x"]\n\n1. d4',
+      'written as &#125; or &#38;#125; or &#91;%',
+      '1. e4 e5 (2. Nf3) ; \$1 * "x" \\ & # 100%',
+    ]) {
+      expect(kept(comment), comment);
+      expect(kept(comment, shapes: [arrow]), comment);
+    }
+    final random = Random(3);
+    const signs = '{}[]%&#;\n 1239x5)(';
+    for (var i = 0; i < 3000; i++) {
+      final comment = [
+        for (var n = 0; n < 12; n++) signs[random.nextInt(signs.length)],
+      ].join().trim();
+      expect(kept(comment), comment);
+    }
+    // Other programs see their own commands as before.
+    final tree = MoveTree()..start.comment = 'Plain [text]';
+    expect(tree.toPgn(), contains('{ Plain [text] }'));
   });
 
   test('a file with several games gives several trees', () {

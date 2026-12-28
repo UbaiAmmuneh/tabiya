@@ -160,17 +160,20 @@ class MoveTree {
   ];
 
   /// Reads the first game of a PGN. Null when there is no move and no position in it.
-  static MoveTree? fromPgn(String text) => allFromPgn(text).firstOrNull;
+  ///
+  /// With [orComment] a comment alone is enough, as for an analysis whose moves were all taken out.
+  static MoveTree? fromPgn(String text, {bool orComment = false}) =>
+      _games(text).map((game) => _read(game, orComment: orComment)).nonNulls.firstOrNull;
 
   /// Reads every game of a PGN, leaving out the empty ones.
   ///
   /// People paste all kinds of text, so whatever cannot be read is skipped and never throws.
-  static List<MoveTree> allFromPgn(String text) => [
-    for (final game in PgnGame.parseMultiGamePgn(text.trim(), initHeaders: PgnGame.emptyHeaders))
-      ?_read(game),
-  ];
+  static List<MoveTree> allFromPgn(String text) => _games(text).map(_read).nonNulls.toList();
 
-  static MoveTree? _read(PgnGame<PgnNodeData> game) {
+  static List<PgnGame<PgnNodeData>> _games(String text) =>
+      PgnGame.parseMultiGamePgn(text.trim(), initHeaders: PgnGame.emptyHeaders);
+
+  static MoveTree? _read(PgnGame<PgnNodeData> game, {bool orComment = false}) {
     String? fen;
     if (game.headers['FEN'] case final given?) {
       fen = readFen(given);
@@ -185,7 +188,7 @@ class MoveTree {
       final (at, source) = waiting.removeLast();
       final added = <(MoveNode, PgnNode<PgnNodeData>)>[];
       for (final child in source.children) {
-        final move = at.position.parseSan(child.data.san);
+        final move = _parseSan(at.position, child.data.san);
         final node = move == null ? null : tree.play(at, move);
         if (node == null) {
           tree.isCutShort = true;
@@ -198,14 +201,31 @@ class MoveTree {
       }
       waiting.addAll(added.reversed);
     }
-    return tree.isEmpty && fen == null ? null : tree;
+    final isEnough = fen != null || (orComment && tree.start.comment.isNotEmpty);
+    return tree.isEmpty && !isEnough ? null : tree;
+  }
+
+  /// dartchess throws at some texts that are no moves, such as `xd5`.
+  static Move? _parseSan(Position position, String san) {
+    try {
+      return position.parseSan(san);
+    } catch (_) {
+      return null;
+    }
   }
 
   static String _comment(MoveNode node, List<String> raw) {
     final parsed = raw.map(PgnComment.fromPgn);
     node.shapes = [for (final comment in parsed) ...comment.shapes];
-    return [for (final comment in parsed) ?comment.text].join(' ');
+    return [
+      for (final comment in parsed) ?comment.text,
+    ].join(' ').replaceAllMapped(_numbered, (sign) => String.fromCharCode(int.parse(sign[1]!)));
   }
+
+  /// What would end a comment, or the whole game, or be taken for a command such as `[%clk 0:01:00]`.
+  /// A PGN has no way to write these signs, so they are written as numbers, the way web pages do it.
+  static final _unsafe = RegExp(r'\}|\[(?=%)|(?<=\n\s+)\[|&(?=#)');
+  static final _numbered = RegExp('&#(38|91|125);');
 
   /// The whole tree as a PGN that any chess program can open.
   String toPgn() {
@@ -240,7 +260,9 @@ class MoveTree {
       ? null
       : [
           PgnComment(
-            text: node.comment.isEmpty ? null : node.comment,
+            text: node.comment.isEmpty
+                ? null
+                : node.comment.replaceAllMapped(_unsafe, (sign) => '&#${sign[0]!.codeUnitAt(0)};'),
             shapes: node.shapes,
           ).makeComment(),
         ];

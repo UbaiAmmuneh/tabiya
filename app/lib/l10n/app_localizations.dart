@@ -1274,6 +1274,12 @@ abstract class Strings {
   /// **'Play it anyway'**
   String get playAnyway;
 
+  /// No description provided for @ownLinePlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own line plays {move} here'**
+  String ownLinePlays(String move);
+
   /// No description provided for @coursePlays.
   ///
   /// In en, this message translates to:
@@ -1585,6 +1591,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'The start of the game'**
   String get startOfGame;
+
+  /// No description provided for @leftOwnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You left your own line with {move}. It plays {expected}.'**
+  String leftOwnLine(String move, String expected);
 
   /// No description provided for @leftOpening.
   ///
@@ -2732,6 +2744,12 @@ abstract class Strings {
   /// **'Delete this analysis with all its moves?'**
   String get deleteAnalysisQuestion;
 
+  /// No description provided for @analysisUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This analysis cannot be read any more. Delete it?'**
+  String get analysisUnreadable;
+
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:
@@ -2870,6 +2888,12 @@ abstract class Strings {
   /// **'Too few games reach this position. The engine suggests:'**
   String get gamesRunOut;
 
+  /// No description provided for @inYourOwnLines.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own lines'**
+  String get inYourOwnLines;
+
   /// No description provided for @inYourOpening.
   ///
   /// In en, this message translates to:
@@ -2960,6 +2984,18 @@ abstract class Strings {
   /// **'{side, select, white{White} other{Black}} is in check, so {side, select, white{White} other{Black}} has to move.'**
   String setupCheck(String side);
 
+  /// No description provided for @setupTooManyPawns.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} has more than eight pawns.'**
+  String setupTooManyPawns(String side);
+
+  /// No description provided for @setupTooManyPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} has more pieces than a game allows. Every extra queen, rook, bishop or knight was a pawn once, so take away a pawn for it.'**
+  String setupTooManyPieces(String side);
+
   /// No description provided for @setupOver.
   ///
   /// In en, this message translates to:
@@ -2989,6 +3025,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Open'**
   String get openIt;
+
+  /// No description provided for @readingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get readingText;
 
   /// No description provided for @cannotReadGame.
   ///

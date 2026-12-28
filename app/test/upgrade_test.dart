@@ -7,6 +7,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/analyse/analysis_store.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/learn/learning_store.dart';
+import 'package:tabiya/openings/own_lines_store.dart';
 import 'package:tabiya/play/game_setup.dart';
 import 'package:tabiya/play/game_store.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -54,6 +55,26 @@ const _version3 = [
       '"played" TEXT NOT NULL, "before" TEXT NOT NULL, "after" TEXT NOT NULL, "state" TEXT '
       'NOT NULL, "due" INTEGER NOT NULL, PRIMARY KEY ("id"))',
   'PRAGMA user_version = 3',
+];
+
+/// The tables of the fourth version, for lessons, puzzles and endings.
+const _version4 = [
+  'CREATE TABLE "lesson_results" ("lesson" TEXT NOT NULL, "at" INTEGER NOT NULL, "mistakes" '
+      'INTEGER NOT NULL, PRIMARY KEY ("lesson"))',
+  'CREATE TABLE "puzzle_attempts" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "puzzle" TEXT '
+      'NOT NULL, "at" INTEGER NOT NULL, "correct" INTEGER NOT NULL CHECK ("correct" IN (0, 1)), '
+      '"mode" TEXT NOT NULL, "took_ms" INTEGER NOT NULL, "rating_after" REAL NULL)',
+  'CREATE TABLE "puzzle_cards" ("puzzle" TEXT NOT NULL, "state" TEXT NOT NULL, "due" INTEGER NOT '
+      'NULL, PRIMARY KEY ("puzzle"))',
+  'CREATE TABLE "endgame_results" ("endgame" TEXT NOT NULL, "at" INTEGER NOT NULL, "moves" INTEGER '
+      'NOT NULL, PRIMARY KEY ("endgame"))',
+  'PRAGMA user_version = 4',
+];
+
+/// The table the fifth version added.
+const _version5 = [
+  'CREATE TABLE "replays" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "at" INTEGER NOT NULL)',
+  'PRAGMA user_version = 5',
 ];
 
 void main() {
@@ -171,4 +192,32 @@ void main() {
     expect(await database.watchAnalyses().first, hasLength(1));
     await database.close();
   });
+
+  test(
+    'everything from the fifth version survives, and lines of one\'s own can be added',
+    () async {
+      final raw = sqlite3.openInMemory();
+      [..._version1, ..._version2, ..._version3, ..._version4, ..._version5].forEach(raw.execute);
+      final now = DateTime.utc(2026, 12, 28);
+      raw
+        ..execute("INSERT INTO learned_chapters VALUES ('italian-main', 1)")
+        ..execute("INSERT INTO lesson_results VALUES ('rules-rook', 1, 2)")
+        ..execute('INSERT INTO replays (at) VALUES (1)');
+      final database = AppDatabase(
+        executor: NativeDatabase.opened(raw),
+        courses: () => throw StateError('the courses are only needed for the first version'),
+      );
+      expect((await database.watchLearned().first).keys, ['italian-main']);
+      expect((await database.watchLessons().first).keys, ['rules-rook']);
+      expect(await database.select(database.replays).get(), hasLength(1));
+
+      final line = MoveTree.fromPgn('1. e4 e5 2. Nf3 *')!.start.last.path;
+      expect(await database.addOwnLines(Side.white, [(title: 'Mine', moves: line)], now), 1);
+      final own = (await database.watchOwnLines().first).single;
+      expect((own.title, own.side), ('Mine', Side.white));
+      await database.saveAnalysis(id: null, pgn: '1. e4 *', title: null, opening: null, now: now);
+      expect(await database.watchAnalyses().first, hasLength(1));
+      await database.close();
+    },
+  );
 }

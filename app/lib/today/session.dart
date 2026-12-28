@@ -146,6 +146,17 @@ class Session {
     ], isStarted: progress.practisedToday);
   }
 
+  /// The same without asking about lines when none of the [learned] ones is left to ask about.
+  Session about(Map<String, DateTime> learned, DateTime now) => Session([
+    for (final part in parts)
+      if (switch (part.kind) {
+        SessionKind.review => learned.isNotEmpty,
+        SessionKind.quiz => learned.values.any((at) => !isSameDay(at, now)),
+        _ => true,
+      })
+        part,
+  ], isStarted: isStarted);
+
   /// The one that was not learned last. What was learned today keeps its turn until tomorrow.
   static bool _isLineNext(Progress progress, DateTime now) {
     DateTime? latest(Map<String, DateTime> done) =>
@@ -175,6 +186,12 @@ bool isSameDay(DateTime a, DateTime b) {
   final (x, y) = (a.toLocal(), b.toLocal());
   return x.year == y.year && x.month == y.month && x.day == y.day;
 }
+
+/// The [learned] lines that still exist. Those the learner added can be deleted again.
+Map<String, DateTime> existingLines(Iterable<Course> courses, Map<String, DateTime> learned) => {
+  for (final course in courses)
+    for (final chapter in course.chapters) chapter.id: ?learned[chapter.id],
+};
 
 /// The lines to learn next: the easiest ones left in the openings the learner has chosen, taking
 /// turns between them. Once those are finished, other openings.

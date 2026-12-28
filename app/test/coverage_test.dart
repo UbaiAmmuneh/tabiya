@@ -49,6 +49,20 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('the library does not wait for the figure', (tester) async {
+    final app = TestApp(courses: allCourses);
+    await learn(tester, app, italian, 4);
+    await app.pump(tester);
+    await tester.tap(find.text('Openings'));
+    await tester.pump();
+    final figure = find.textContaining('of what people play in the first five moves');
+    expect(find.text('Italian Game'), findsOneWidget);
+    expect(figure, findsNothing);
+    await settle(tester);
+    expect(figure, findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('openings nobody chose wait under their first moves, and the search finds them', (
     tester,
   ) async {

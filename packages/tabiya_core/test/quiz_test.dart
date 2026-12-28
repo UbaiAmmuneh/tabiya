@@ -41,6 +41,38 @@ void main() {
     }
   });
 
+  test('a line of one\'s own can be as short as one move', () {
+    const texts = {
+      Side.white: ['1. e4 *', '1. e4 e5 *', '1. e4 e5 2. Nf3 *'],
+      Side.black: ['1. d4 *', '1. d4 d5 *', '1. d4 d5 2. c4 *'],
+    };
+    for (final MapEntry(key: side, value: lines) in texts.entries) {
+      for (final (i, pgn) in lines.indexed) {
+        final own = ownCourse(
+          side: side,
+          title: '',
+          summary: '',
+          lines: [(id: i, title: '', pgn: pgn)],
+        )!;
+        final maker = QuizMaker(
+          [own, ...courses],
+          openingName: (key) => names[key],
+          random: Random(1),
+        );
+        for (final kind in QuizKind.values) {
+          expect(
+            () => maker.make({own.chapters.single.id}, kinds: {kind}),
+            returnsNormally,
+            reason: '$pgn, ${kind.name}',
+          );
+        }
+        // It also stands among the wrong answers to questions about other lines.
+        final other = courses.firstWhere((c) => c.side == side);
+        expect(() => maker.make({other.chapters.first.id}), returnsNormally, reason: pgn);
+      }
+    }
+  });
+
   test('choices are all different and only the right one has no excuse', () {
     for (final question in all.whereType<ChoiceQuestion>()) {
       final texts = question.choices.map((c) => c.text).toSet();

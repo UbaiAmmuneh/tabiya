@@ -86,8 +86,10 @@ class AnalyseScreen extends ConsumerWidget {
                 style: context.text.bodyMedium,
               ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                if (savedAnalysis(analysis) case final page?) show(page);
+              onTap: () async {
+                if (savedAnalysis(analysis) case final page?) return show(page);
+                if (!await askToDelete(context, strings.analysisUnreadable)) return;
+                if (context.mounted) await ref.read(databaseProvider).deleteAnalysis(analysis.id);
               },
             );
           },

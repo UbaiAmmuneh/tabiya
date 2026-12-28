@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:dartchess/dartchess.dart';
 
+import 'game.dart';
+import 'position_key.dart';
+
 /// A running UCI engine: a plugin on the phone, a process on the Mac.
 abstract interface class UciTransport {
   Stream<String> get lines;
@@ -217,15 +220,15 @@ class UciEngine {
     String memory = '',
     Cancellation? cancellation,
   }) {
-    final position = _validate(startFen, moves);
-    if (position.legalMoves.values.every((targets) => targets.isEmpty)) {
+    final checked = _validate(startFen, moves);
+    if (checked.position.legalMoves.values.every((targets) => targets.isEmpty)) {
       return Future.value(const SearchResult(bestMove: null, lines: []));
     }
     if (_closed) return Future.error(const EngineFailure('engine closed'));
     if (cancellation?.isCancelled ?? false) return Future.error(const SearchCancelled());
     final request = _Request(
-      startFen,
-      moves,
+      checked.startFen,
+      checked.moves,
       limit,
       options,
       onUpdate,
@@ -274,16 +277,29 @@ class UciEngine {
     _fail('engine closed');
   }
 
-  static Position _validate(String? startFen, List<String> moves) {
-    Position position = startFen == null
-        ? Chess.initial
-        : Chess.fromSetup(Setup.parseFen(startFen));
-    for (final uci in moves) {
-      final move = Move.parse(uci);
-      if (move == null) throw ArgumentError.value(uci, 'moves', 'not a move');
-      position = position.play(position.normalizeMove(move));
+  /// What to tell the engine, written anew: dartchess reads texts at which Stockfish gives up.
+  static ({String? startFen, List<String> moves, Position position}) _validate(
+    String? startFen,
+    List<String> moves,
+  ) {
+    Position position = Chess.initial;
+    if (startFen != null) {
+      final setup = Setup.parseFen(startFen);
+      if (faultIn(setup) case final fault?) {
+        throw ArgumentError.value(startFen, 'startFen', fault.what.name);
+      }
+      position = Chess.fromSetup(setup);
     }
-    return position;
+    final fen = startFen == null ? null : position.fen;
+    final played = <String>[];
+    for (final uci in moves) {
+      final move = readMove(uci);
+      if (move == null) throw ArgumentError.value(uci, 'moves', 'not a move');
+      final normal = position.normalizeMove(move);
+      played.add(standardUci(position, normal));
+      position = position.play(normal);
+    }
+    return (startFen: fen, moves: played, position: position);
   }
 
   Future<SearchResult> _run(_Request request) async {

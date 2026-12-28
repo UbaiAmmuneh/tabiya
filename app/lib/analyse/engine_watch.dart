@@ -183,7 +183,8 @@ class EngineWatch extends ChangeNotifier {
       }
     } on SearchCancelled {
       return;
-    } on EngineFailure {
+    } catch (_) {
+      // Whatever it is, such as a plugin that cannot start: asking again is all there is to do.
       if (identical(running, _running)) _isBroken = true;
     }
     if (!identical(running, _running)) return;

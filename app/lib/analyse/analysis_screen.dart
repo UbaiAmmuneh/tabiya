@@ -65,6 +65,7 @@ class AnalysisScreen extends ConsumerStatefulWidget {
     this.title,
     this.side = Side.white,
     this.panel = AnalysisPanel.moves,
+    this.onSaved,
   });
 
   final MoveTree tree;
@@ -77,6 +78,10 @@ class AnalysisScreen extends ConsumerStatefulWidget {
   /// The side at the bottom of the board.
   final Side side;
   final AnalysisPanel panel;
+
+  /// Told the row and the name of the analysis whenever they may have changed, for a page that opens
+  /// the same tree again. The row is null when there is none any more.
+  final void Function(int? id, String? title)? onSaved;
 
   @override
   ConsumerState<AnalysisScreen> createState() => _AnalysisScreenState();
@@ -91,23 +96,51 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
   late AnalysisPanel _panel = widget.panel;
   late Side _side = widget.side;
 
+  /// The engine rests while the app is away, and while another page is on top.
+  bool _isAway = false;
+  bool _isCovered = false;
+
   @override
   void initState() {
     super.initState();
     final store = ref.read(databaseProvider);
     final now = ref.read(clockProvider);
+    // The last save may end after the screen is gone.
+    final onSaved = widget.onSaved;
     _analysis = AnalysisController(
       tree: widget.tree,
       at: widget.at,
       id: widget.id,
       title: widget.title,
       openingName: (key) => ref.read(contentProvider).value?.openingName(key),
-      save: (id, {required pgn, required title, opening}) =>
-          store.saveAnalysis(id: id, pgn: pgn, title: title, opening: opening, now: now()),
+      save: (id, {required pgn, required title, opening}) async {
+        final saved = await store.saveAnalysis(
+          id: id,
+          pgn: pgn,
+          title: title,
+          opening: opening,
+          now: now(),
+        );
+        onSaved?.call(saved, title);
+        return saved;
+      },
+      delete: (id) async {
+        await store.deleteAnalysis(id);
+        onSaved?.call(null, _analysis.title);
+      },
     )..addListener(_look);
     _engine = EngineWatch(ref.read(engineHubProvider))..addListener(_changed);
     _keeper = ref.read(effortKeeperProvider)..addListener(_changed);
-    _lifecycle = AppLifecycleListener(onPause: _engine.pause, onResume: _engine.resume);
+    _lifecycle = AppLifecycleListener(
+      onPause: () {
+        _isAway = true;
+        _restOrGoOn();
+      },
+      onResume: () {
+        _isAway = false;
+        _restOrGoOn();
+      },
+    );
     if (_panel == AnalysisPanel.engine) _engine.turn(on: true);
     _look();
   }
@@ -137,11 +170,15 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
     _look();
   }
 
+  void _restOrGoOn() => _isAway || _isCovered ? _engine.pause() : _engine.resume();
+
   /// Shows another page while the engine rests.
   Future<void> _visit(Widget page) async {
-    _engine.pause();
+    _isCovered = true;
+    _restOrGoOn();
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
-    if (mounted) _engine.resume();
+    _isCovered = false;
+    if (mounted) _restOrGoOn();
   }
 
   /// Lines begin with the first move of a game, like those of every opening.
@@ -193,21 +230,10 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
   }
 
   Future<void> _delete() async {
-    final strings = context.strings;
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        backgroundColor: context.colors.paper,
-        content: Text(strings.deleteAnalysisQuestion, style: context.text.bodyLarge),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(strings.cancel)),
-          TextButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(strings.delete)),
-        ],
-      ),
-    );
-    if (!(sure ?? false)) return;
+    if (!await askToDelete(context, context.strings.deleteAnalysisQuestion)) return;
     final id = await _analysis.forget();
     if (id != null) await ref.read(databaseProvider).deleteAnalysis(id);
+    widget.onSaved?.call(null, _analysis.title);
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -418,9 +444,26 @@ class _NameDialogState extends State<_NameDialog> {
   }
 }
 
+/// Asks before an analysis is deleted for good.
+Future<bool> askToDelete(BuildContext context, String question) async {
+  final strings = context.strings;
+  final sure = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      backgroundColor: context.colors.paper,
+      content: Text(question, style: context.text.bodyLarge),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(strings.cancel)),
+        TextButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(strings.delete)),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
+
 /// Opens one the learner made earlier, at the end of its main line. Null when it cannot be read.
 Widget? savedAnalysis(SavedAnalysis saved) {
-  final tree = MoveTree.fromPgn(saved.pgn);
+  final tree = MoveTree.fromPgn(saved.pgn, orComment: true);
   if (tree == null) return null;
   return AnalysisScreen(tree: tree, at: tree.start.last, id: saved.id, title: saved.title);
 }

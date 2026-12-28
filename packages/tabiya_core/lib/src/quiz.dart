@@ -341,9 +341,13 @@ class QuizMaker {
     final onTheWay = _names[chapter]!.map(_family).toSet();
     bool related(String a, String b) => a.contains(b) || b.contains(a);
     // How many of the first two moves an opening shares with this one: more is harder to rule out.
-    int alike(Chapter other) => other.moves.first.uci != chapter.moves.first.uci
-        ? 0
-        : (other.moves[1].uci == chapter.moves[1].uci ? 2 : 1);
+    // A line of the learner's own may have only one.
+    int alike(Chapter other) {
+      final (mine, theirs) = (chapter.moves, other.moves);
+      if (theirs.first.uci != mine.first.uci) return 0;
+      return mine.length > 1 && theirs.length > 1 && theirs[1].uci == mine[1].uci ? 2 : 1;
+    }
+
     final others = [
       for (final other in courses)
         if (other.id != course.id)

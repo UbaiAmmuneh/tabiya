@@ -151,6 +151,35 @@ void main() {
     expect(transport.sent, isEmpty);
   });
 
+  test('a position that Stockfish would end the app for never reaches it', () {
+    final transport = FakeTransport();
+    final engine = UciEngine(transport);
+    for (final fen in [
+      // Nine pawns, three knights with all pawns still there, and a king with company.
+      'rnbqkbnr/pppppppp/8/8/8/3P4/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+      '4k3/8/8/8/8/2N5/PPPPPPPP/RNBQKBNR w - - 0 1',
+      '4k2k/8/8/8/8/8/8/4K3 w - - 0 1',
+    ]) {
+      expect(
+        () => engine.search(startFen: fen, limit: const SearchLimit(depth: 1)),
+        throwsArgumentError,
+        reason: fen,
+      );
+    }
+    expect(transport.sent, isEmpty);
+  });
+
+  test('the engine gets what was checked, not the text it was read from', () async {
+    final transport = FakeTransport();
+    final engine = UciEngine(transport);
+    const limit = SearchLimit(depth: 1);
+    await engine.search(startFen: '4k3/8/8/8/8/8/8/4K2R_w_K', moves: ['e1h1'], limit: limit);
+    expect(
+      transport.sent.singleWhere((line) => line.startsWith('position')),
+      'position fen 4k3/8/8/8/8/8/8/4K2R w K - 0 1 moves e1g1',
+    );
+  });
+
   test('a finished game has no move and does not wake the engine', () async {
     final transport = FakeTransport();
     final result = await UciEngine(

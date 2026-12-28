@@ -23,9 +23,16 @@ class TaughtMoves {
   List<(Course, CourseMove)> at(Side side, String key) => _moves['${side.name}|$key'] ?? const [];
 
   /// The course move matching [played] where [expected] was asked for, if a course teaches it.
+  ///
+  /// What the course says about its own position counts first. Lines of the learner's own prove
+  /// nothing, because nobody has checked them.
   CourseMove? instead(CourseMove expected, Move played) {
-    for (final (_, move) in at(expected.mover, expected.keyBefore)) {
-      if (move.uci != expected.uci && move.matches(played)) return move;
+    final isMistake = expected.alternatives.any(
+      (move) => move.verdict == MoveVerdict.mistake && move.matches(played),
+    );
+    if (isMistake) return null;
+    for (final (course, move) in at(expected.mover, expected.keyBefore)) {
+      if (!course.isOwn && move.uci != expected.uci && move.matches(played)) return move;
     }
     return null;
   }

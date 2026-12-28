@@ -15,7 +15,10 @@ import 'named_opening_screen.dart';
 typedef Preparation = ({Coverage now, Coverage later, RatingBand? band});
 
 /// The preparation for one side, among players as strong as the learner. Null before the first line.
-final preparationProvider = Provider.family<Preparation?, Side>((ref, side) {
+///
+/// Reading the statistics and playing through the lines takes too long for one frame, so it is done in
+/// steps, and only after whatever shows the figure is on the screen.
+final preparationProvider = FutureProvider.family<Preparation?, Side>((ref, side) async {
   final content = ref.watch(contentProvider).value;
   final learned = ref.watch(learnedProvider).value ?? const {};
   final chosen = ref.watch(chosenProvider);
@@ -28,17 +31,38 @@ final preparationProvider = Provider.family<Preparation?, Side>((ref, side) {
   final known = lines.where((line) => learned.containsKey(line.$2.id));
   if (content == null || known.isEmpty) return null;
   final band = rating == null || rating.games == 0 ? null : RatingBand.of(rating.value);
+
+  /// Lets the app draw. False when nobody waits for the figure any more.
+  Future<bool> rest() async {
+    await Future<void>.delayed(Duration.zero);
+    return ref.mounted;
+  }
+
+  final stats = <String, List<MoveStats>>{};
+  List<MoveStats> read(String key) => stats[key] ??= content.stats(key);
   Coverage cover(Iterable<(String, Chapter)> lines) => coverageOf(
     side: side,
     known: lines.expand((line) => line.$2.learnerMoves),
-    stats: content.stats,
+    stats: read,
     band: band,
   );
-  return (
-    now: cover(known),
-    later: cover(lines.where((l) => chosen.contains(l.$1) || learned.containsKey(l.$2.id))),
-    band: band,
-  );
+
+  if (!await rest()) return null;
+  final wanted = lines.where((l) => chosen.contains(l.$1) || learned.containsKey(l.$2.id)).toList();
+  // The statistics are needed where the other side is to move, within the first five moves.
+  final keys = {
+    for (final (_, chapter) in wanted)
+      for (final move in chapter.learnerMoves)
+        if (move.ply < 10) move.keyAfter,
+  };
+  for (final (i, key) in keys.indexed) {
+    read(key);
+    if (i % 8 == 7 && !await rest()) return null;
+  }
+  if (!await rest()) return null;
+  final now = cover(known);
+  if (!await rest()) return null;
+  return (now: now, later: cover(wanted), band: band);
 });
 
 int _percent(double share) => (100 * share).floor();
@@ -51,7 +75,7 @@ class CoverageRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final preparation = ref.watch(preparationProvider(side));
+    final preparation = ref.watch(preparationProvider(side)).value;
     if (preparation == null) return const SizedBox.shrink();
     return Semantics(
       button: true,
@@ -94,7 +118,7 @@ class CoverageScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.strings;
-    final preparation = ref.watch(preparationProvider(side));
+    final preparation = ref.watch(preparationProvider(side)).value;
     final gaps = [...?preparation?.now.gaps.where((gap) => gap.share >= _smallest).take(_shown)];
     return Scaffold(
       appBar: AppBar(title: Text(strings.coverageTitle(side.name))),

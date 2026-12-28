@@ -50,6 +50,7 @@ class _LearnMovesState extends ConsumerState<_LearnMoves> {
 
   /// Everything there is, or only the moves up to the one on the board.
   late bool _all = widget.at.isStart;
+  bool _isAdding = false;
 
   @override
   void dispose() {
@@ -62,15 +63,24 @@ class _LearnMovesState extends ConsumerState<_LearnMoves> {
       : [lineTo(widget.at, _side)].where((line) => line.isNotEmpty).toList();
 
   Future<void> _add(List<List<MoveNode>> lines) async {
+    // A second tap would close the page under this one.
+    if (_isAdding) return;
+    _isAdding = true;
     final (navigator, messenger) = (Navigator.of(context), ScaffoldMessenger.of(context));
     final strings = context.strings;
     final typed = _name.text.trim();
     final titles = lines.length == 1
         ? [typed.isEmpty ? strings.yourLine : typed]
         : _titles(strings, lines);
-    final added = await ref.read(databaseProvider).addOwnLines(_side, [
-      for (final (i, line) in lines.indexed) (title: titles[i], moves: line),
-    ], ref.read(clockProvider)());
+    final int added;
+    try {
+      added = await ref.read(databaseProvider).addOwnLines(_side, [
+        for (final (i, line) in lines.indexed) (title: titles[i], moves: line),
+      ], ref.read(clockProvider)());
+    } catch (_) {
+      _isAdding = false;
+      rethrow;
+    }
     navigator.pop();
     messenger.showSnackBar(SnackBar(content: Text(strings.linesAdded(added))));
   }

@@ -21,6 +21,7 @@ class AnalysisController extends ChangeNotifier {
   AnalysisController({
     required this.tree,
     required this.save,
+    required this.delete,
     required this.openingName,
     MoveNode? at,
     this._id,
@@ -31,6 +32,9 @@ class AnalysisController extends ChangeNotifier {
 
   final MoveTree tree;
   final SaveAnalysis save;
+
+  /// Deletes the row with this id.
+  final Future<void> Function(int id) delete;
 
   /// The name of the opening at a position key, if it has one.
   final String? Function(String key) openingName;
@@ -114,18 +118,28 @@ class AnalysisController extends ChangeNotifier {
   /// Nothing is saved any more after this, because the row is gone.
   Future<int?> forget() async {
     _isDeleted = true;
-    await _saving;
+    await _saving.then((_) {}, onError: (_) {});
     return _id;
   }
 
   void _changed() {
     notifyListeners();
+    // Without a move and a comment there is nothing to come back to.
+    final isGone = tree.isEmpty && tree.start.comment.isEmpty;
     final (pgn, title, opening) = (tree.toPgn(), _title, openingOf(tree.start.last));
-    _saving = _saving.then((_) async {
+    Future<void> job() async {
       if (_isDeleted) return;
-      _id = await save(_id, pgn: pgn, title: title, opening: opening);
+      if (!isGone) {
+        _id = await save(_id, pgn: pgn, title: title, opening: opening);
+      } else if (_id case final id?) {
+        await delete(id);
+        _id = null;
+      }
       if (!_disposed) notifyListeners();
-    });
+    }
+
+    // One that fails does not stop the next, which saves everything again.
+    _saving = _saving.then((_) => job(), onError: (_) => job());
   }
 
   /// Ends when everything so far is saved.

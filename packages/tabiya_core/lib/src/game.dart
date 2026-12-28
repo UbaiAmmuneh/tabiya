@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dartchess/dartchess.dart';
 
 import 'position_key.dart';
@@ -125,18 +127,72 @@ String? afterPassing(Position position) {
   return readFen(words.join(' '));
 }
 
-/// Reads a position someone typed or pasted. Returns null when it is not a position chess allows,
-/// or when the game would already be over in it.
-String? readFen(String text) {
+/// What keeps an engine from looking at a position.
+enum SetupFault {
+  /// A side has no king, or more than one.
+  kings,
+
+  /// A pawn stands on the first or the last row.
+  pawnRows,
+
+  /// A side has more than eight pawns.
+  pawns,
+
+  /// A side has more extra pieces than pawns that could have become them.
+  pieces,
+
+  /// The side that has just moved is in check.
+  check,
+
+  /// Anything else that no game leads to, such as a check by three pieces.
+  impossible,
+}
+
+/// Why an engine may not see a position, and which side is at fault. Null when it may.
+///
+/// Stockfish 19 does not refuse a position, it ends the process, and on a phone that is the app. So
+/// everything from outside has to pass here first. The rules are those of `Position::set` in its
+/// `position.cpp`. Its limit of 32 pieces needs no rule of its own, because no side can have more than
+/// sixteen with the others.
+({SetupFault what, Side side})? faultIn(Setup setup) {
+  final board = setup.board;
+  for (final side in Side.values) {
+    if (board.piecesOf(side, Role.king).size != 1) return (what: SetupFault.kings, side: side);
+  }
+  for (final side in Side.values) {
+    final pawns = board.piecesOf(side, Role.pawn);
+    if (pawns.isIntersected(SquareSet.backranks)) return (what: SetupFault.pawnRows, side: side);
+    if (pawns.size > 8) return (what: SetupFault.pawns, side: side);
+    int extra(Role role, int atFirst) => max(board.piecesOf(side, role).size - atFirst, 0);
+    final became =
+        extra(Role.knight, 2) + extra(Role.bishop, 2) + extra(Role.rook, 2) + extra(Role.queen, 1);
+    if (became > 8 - pawns.size) return (what: SetupFault.pieces, side: side);
+  }
   try {
-    final setup = Setup.parseFen(text.trim());
     final position = Chess.fromSetup(setup);
     // Shuffled starting positions castle differently, and moves are saved as in the usual game.
     for (final rook in position.castles.castlingRights.squares) {
       final side = rook.rank == Rank.first ? Side.white : Side.black;
       final isAtHome = rook.file == File.a || rook.file == File.h;
-      if (!isAtHome || position.board.kingOf(side)?.file != File.e) return null;
+      if (!isAtHome || board.kingOf(side)?.file != File.e) {
+        return (what: SetupFault.impossible, side: side);
+      }
     }
+    return null;
+  } on PositionSetupException catch (error) {
+    return error.cause == IllegalSetupCause.oppositeCheck
+        ? (what: SetupFault.check, side: setup.turn.opposite)
+        : (what: SetupFault.impossible, side: setup.turn);
+  }
+}
+
+/// Reads a position someone typed or pasted. Returns null when an engine may not see it, or when the
+/// game would already be over in it.
+String? readFen(String text) {
+  try {
+    final setup = Setup.parseFen(text.trim());
+    if (faultIn(setup) != null) return null;
+    final position = Chess.fromSetup(setup);
     return ChessGame(startFen: position.fen).result == null ? position.fen : null;
   } catch (_) {
     return null;

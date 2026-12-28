@@ -125,7 +125,12 @@ class ContentDatabase {
   /// The openings that have puzzles of their own, most first.
   ///
   /// Puzzles name them without apostrophes and colons, so the list of openings gives the spelling.
-  List<PuzzleOpening> puzzleOpenings({int atLeast = 40}) {
+  List<PuzzleOpening> puzzleOpenings() => _puzzleOpenings;
+
+  /// Kept, because finding them takes a while and they never change.
+  late final List<PuzzleOpening> _puzzleOpenings = _findPuzzleOpenings();
+
+  List<PuzzleOpening> _findPuzzleOpenings({int atLeast = 40}) {
     final spelling = {
       for (final row in _db.select('SELECT DISTINCT name FROM openings'))
         (row['name'] as String).replaceAll(RegExp("['’:,.]"), ''): row['name'] as String,

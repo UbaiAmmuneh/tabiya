@@ -2,7 +2,7 @@ import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:tabiya_core/tabiya_core.dart' show MoveTree;
+import 'package:tabiya_core/tabiya_core.dart' show MoveTree, SetupFault, faultIn;
 
 import '../l10n/app_localizations.dart';
 import '../ui/choices.dart';
@@ -85,24 +85,16 @@ class _PositionEditorState extends ConsumerState<PositionEditor> {
 
   /// What is wrong with the position, or null when it can be analysed.
   String? _problem(Strings strings) {
-    for (final side in Side.values) {
-      if (_pieces.values.where((p) => p == Piece(color: side, role: Role.king)).length != 1) {
-        return strings.setupNeedsKings;
-      }
-    }
-    final edges = SquareSet.fromRank(Rank.first) | SquareSet.fromRank(Rank.eighth);
-    if (_pieces.entries.any((e) => e.value.role == Role.pawn && edges.has(e.key))) {
-      return strings.setupPawns;
-    }
-    final Position position;
-    try {
-      position = Chess.fromSetup(Setup.parseFen(_fen));
-    } on PositionSetupException catch (error) {
-      return error.cause == IllegalSetupCause.oppositeCheck
-          ? strings.setupCheck(_turn.opposite.name)
-          : strings.setupImpossible;
-    }
-    return position.isGameOver ? strings.setupOver : null;
+    final setup = Setup.parseFen(_fen);
+    return switch (faultIn(setup)) {
+      null => Chess.fromSetup(setup).isGameOver ? strings.setupOver : null,
+      (what: SetupFault.kings, side: _) => strings.setupNeedsKings,
+      (what: SetupFault.pawnRows, side: _) => strings.setupPawns,
+      (what: SetupFault.pawns, :final side) => strings.setupTooManyPawns(side.name),
+      (what: SetupFault.pieces, :final side) => strings.setupTooManyPieces(side.name),
+      (what: SetupFault.check, :final side) => strings.setupCheck(side.name),
+      (what: SetupFault.impossible, side: _) => strings.setupImpossible,
+    };
   }
 
   @override

@@ -44,6 +44,45 @@ void main() {
     expect(trainer.tryMove(Move.parse('f1b5')!).answer!.wrongTries, 0);
   });
 
+  group('a line of one\'s own', () {
+    Course own(String pgn) =>
+        ownCourse(side: Side.white, title: '', summary: '', lines: [(id: 1, title: '', pgn: pgn)])!;
+    final course = parseCourse(
+      courseText(
+        '1. e4 { Why. $wrongs } e5 2. Nf3 { Why. } Nc6 3. Bc4 { Why. } '
+        r'( 3. Bb5 $2 { Bad. } )',
+      ),
+    ).course!;
+    final asked = course.chapters.single.moves.last;
+
+    test('does not make a move good that the course calls a mistake', () {
+      // Another course may teach it, too: what this one says about its own position counts first.
+      for (final others in [
+        [own('1. e4 e5 2. Nf3 Nc6 3. Bb5 *')],
+        [spanish],
+      ]) {
+        final taught = TaughtMoves([...others, course]);
+        expect(taught.instead(asked, Move.parse('f1b5')!), isNull);
+      }
+    });
+
+    test('is no proof that a move is good', () {
+      final taught = TaughtMoves([own('1. e4 e5 2. Nf3 Nc6 3. h4 *'), course, spanish]);
+      expect(taught.instead(asked, Move.parse('h2h4')!), isNull);
+      final trainer = LineTrainer(course.chapters.single, passes: [Help.none], taught: taught);
+      for (final uci in ['e2e4', 'g1f3']) {
+        trainer
+          ..tryMove(Move.parse(uci)!)
+          ..takeAutomaticMoves();
+      }
+      expect(trainer.tryMove(Move.parse('h2h4')!).result, TryResult.wrong);
+      // What a course teaches stays good, even when it is in a line of one's own as well.
+      final both = TaughtMoves([own('1. e4 e5 2. Nf3 Nc6 3. Bb5 *'), italian, spanish]);
+      final third = italian.chapters.single.moves.last;
+      expect(both.instead(third, Move.parse('f1b5')!)?.why, 'Why Bb5.');
+    });
+  });
+
   test('courses may not contradict each other', () {
     expect(checkTogether([italian, spanish]), isEmpty);
     expect(checkTogether([italian, italian]).join(), contains('used twice'));
