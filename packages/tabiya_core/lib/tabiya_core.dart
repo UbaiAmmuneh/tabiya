@@ -5,6 +5,7 @@ export 'src/bots.dart';
 export 'src/claims.dart';
 export 'src/course.dart';
 export 'src/course_parser.dart';
+export 'src/effort.dart';
 export 'src/explain.dart';
 export 'src/game.dart';
 export 'src/game_clock.dart';

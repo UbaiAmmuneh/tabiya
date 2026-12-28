@@ -6,6 +6,8 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
+import '../engine/effort_keeper.dart';
+import '../l10n/app_localizations.dart';
 import '../openings/lesson_screen.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
@@ -33,6 +35,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   late final AppLifecycleListener _lifecycle;
   late final ChessboardController _board;
   final _panel = ScrollController();
+  late final EffortKeeper _keeper;
   bool _wasDone = false;
 
   /// The number of moves behind the position on the board.
@@ -53,8 +56,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     _at = _game.length;
     _board = ChessboardController(game: _boardData());
     _lifecycle = AppLifecycleListener(onPause: _reviewer.pause, onResume: _reviewer.run);
+    _keeper = ref.read(effortKeeperProvider)..addListener(_changed);
     _reviewer.run();
   }
+
+  /// Why the review is slow, or null when it is not.
+  String? _whySlow(Strings strings) => switch (_keeper.effort) {
+    Effort.waiting => strings.reviewWaitsForPhone,
+    Effort.low => strings.reviewSlow(_keeper.device.heat == Heat.hot ? 'hot' : 'battery'),
+    _ => null,
+  };
 
   void _changed() {
     // Once it is done, the first thing to see is the moment that mattered most.
@@ -85,6 +96,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   @override
   void dispose() {
+    _keeper.removeListener(_changed);
     _lifecycle.dispose();
     _reviewer
       ..removeListener(_changed)
@@ -177,7 +189,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         ? Passage(title: strings.reviewStopped, body: strings.reviewStoppedExplained)
         : Passage(
             title: strings.reviewing,
-            body: strings.reviewProgress(_reviewer.done, _reviewer.total),
+            body: [
+              strings.reviewProgress(_reviewer.done, _reviewer.total),
+              ?_whySlow(strings),
+            ].join('\n\n'),
           );
   }
 

@@ -1514,6 +1514,18 @@ abstract class Strings {
   /// **'Looking at the game'**
   String get reviewing;
 
+  /// No description provided for @reviewWaitsForPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone is too hot. The review goes on by itself when it has cooled down.'**
+  String get reviewWaitsForPhone;
+
+  /// No description provided for @reviewSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, hot{The phone is hot, so the review takes its time.} other{The battery is low, so the review takes its time.}}'**
+  String reviewSlow(String why);
+
   /// No description provided for @reviewProgress.
   ///
   /// In en, this message translates to:

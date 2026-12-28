@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:math';
 
 import 'package:chessground/chessground.dart';
@@ -8,6 +10,7 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
+import '../engine/device.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
@@ -87,6 +90,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       course: courses.where((c) => c.id == widget.saved.courseId).firstOrNull,
     );
     _game.addListener(_changed);
+    if (_game.clock != null) unawaited(keepScreenOn(isOn: true));
     _lifecycle = AppLifecycleListener(onPause: _game.pause, onResume: _game.resume);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _game.begin();
@@ -94,12 +98,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   }
 
   void _changed() {
+    if (_game.clock != null && _game.result != null) unawaited(keepScreenOn(isOn: false));
     if (_panel.hasClients) _panel.jumpTo(0);
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    if (_game.clock != null) unawaited(keepScreenOn(isOn: false));
     _game
       ..removeListener(_changed)
       ..leave()

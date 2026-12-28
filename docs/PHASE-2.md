@@ -11,7 +11,7 @@ Goal: play against the computer at every level, learn from it, and review the ga
 | Do the engines last? | Yes. In 75 seconds of playing without a pause, 58 games on Android and 35 on the iPhone, with the coach looking on and the engines closed now and then: no failure and no illegal move. Measured each time the engines had just closed, memory stayed level: 368 to 401 MB on Android, 632 to 633 MB on the iPhone, there after all other device tests in the same run. |
 | How fast is it? | A bot answers in 0.5 to 1.4 seconds, on purpose. The longest think took 0.2 seconds on Android and 0.9 seconds on the iPhone, while the Mac was busy with other work. Reviewing a game of 16 moves takes about 1 second on the simulators. |
 | Release app | Android 44.1 MB, iPhone 28.7 MB zipped; the limit is 150 MB. Android asks for no internet permission. It starts in 1.7 seconds on the emulator, middle value of five; the limit is 2. The first start after installing took 2.3 seconds. The Android package itself was also played by tapping on the screen, in airplane mode: both kinds of bot answered and the coach stopped a lost bishop. |
-| Automated tests | 101 core tests and 94 app tests pass. The app tests cover light, dark, large text, a phone on its side and a tablet. |
+| Automated tests | 108 core tests and 100 app tests pass. The app tests cover light, dark, large text, a phone on its side and a tablet. |
 
 ## The levels
 
@@ -44,6 +44,21 @@ The app says why a move is bad only when the board proves it, and stays silent o
 33,195 bundled puzzles, it named every mate correctly and stayed silent about half of all the puzzles.
 Every disagreement with the puzzles' own labels that was read by hand was still true on the board.
 
+## On a real phone
+Measured on an iPhone 14 on 2026-12-28, after the rest of this report, with `tools/phone-probe.sh`.
+
+| Situation | What the engine does | Measured |
+|---|---|---|
+| All is well | Two threads, no pauses | 10 review positions a second, so a whole game takes about 8 seconds |
+| Other work fills the cores | One thread, and a pause after each step | Noticed within about a second. Full speed again after 30 seconds of calm |
+| The phone is warm | The same | At work less than half the time, on one thread |
+| Hot, or battery at 10% or less | One thread, and longer pauses. The review says why it is slow | Tested with a pretend phone only |
+| Too hot | Reviews wait and go on by themselves. The coach and the bots still answer | Tested with a pretend phone only |
+
+It took a full minute of work on all six cores, far more than the app ever does, before the phone called
+itself warm. Slower never means weaker: every search looks at as many positions as before, and the bots
+keep their level.
+
 ## Problems found and fixed at the end
 - An independent review of the code found 15 defects that all tests had passed. The worst: a change of
   the rating could be lost, a game with one move could be deleted, the learner was blamed for moves the
@@ -63,9 +78,7 @@ Every disagreement with the puzzles' own labels that was read by hand was still 
 ## Known limits
 - The coach and the review judge with the small engine in the app. It sees tactics well and may miss a
   deep plan. The lessons are checked with the full engine.
-- Simulators do not show heat, battery use or the speed of a real phone. The engine closes in the
-  background, but does not slow down yet on a hot phone or a low battery, as the plan promises. That
-  needs a real phone to test.
+- Android's own heat signal is read but was only tried on the emulator, which never gets warm.
 - When the app is closed within about a second after "Play it anyway", the coach gives the same warning
   once more.
 - Positions of one's own are pasted as text. The board editor comes with the analysis board in Phase 4.

@@ -41,13 +41,14 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends ConsumerState<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
   int _tab = 0;
   late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _lifecycle = AppLifecycleListener(
       onResume: () => ref.read(nowProvider.notifier).refresh(),
       // Engines hold tens of megabytes and must not run in the background.
@@ -56,7 +57,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   }
 
   @override
+  void didHaveMemoryPressure() => ref.read(engineHubProvider).closeIdle();
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _lifecycle.dispose();
     super.dispose();
   }

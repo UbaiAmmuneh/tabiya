@@ -14,6 +14,7 @@ import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
+import 'package:tabiya/engine/effort_keeper.dart';
 import 'package:tabiya/engine/engine_hub.dart';
 import 'package:tabiya/engine/move_judge.dart';
 import 'package:tabiya/main.dart';
@@ -265,6 +266,9 @@ class FakeHub implements EngineHub {
 
   @override
   Future<void> close() async {}
+
+  @override
+  Future<void> closeIdle() async {}
 }
 
 /// Forgets everything, as if the app had just been installed.
@@ -288,6 +292,10 @@ class TestApp {
   final List<Course> courses;
   final MoveJudge? judge;
   final FakeHub hub;
+
+  /// The phone, which a test can heat up.
+  final device = StreamController<DeviceState>(sync: true);
+  late final keeper = EffortKeeper(device: device.stream, now: () => now);
   DateTime now;
 
   Future<void> pump(
@@ -309,6 +317,7 @@ class TestApp {
           contentProvider.overrideWith((ref) => content),
           moveJudgeProvider.overrideWithValue(judge),
           engineHubProvider.overrideWithValue(hub),
+          effortKeeperProvider.overrideWithValue(keeper),
           quizMakerProvider.overrideWith(
             (ref) => QuizMaker(courses, openingName: content.openingName, random: Random(3)),
           ),

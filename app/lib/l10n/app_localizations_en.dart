@@ -1166,6 +1166,19 @@ class StringsEn extends Strings {
   String get reviewing => 'Looking at the game';
 
   @override
+  String get reviewWaitsForPhone =>
+      'The phone is too hot. The review goes on by itself when it has cooled down.';
+
+  @override
+  String reviewSlow(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'hot': 'The phone is hot, so the review takes its time.',
+      'other': 'The battery is low, so the review takes its time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String reviewProgress(int done, int total) {
     return '$done of $total positions';
   }

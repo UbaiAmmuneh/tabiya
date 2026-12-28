@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../engine/device.dart';
+import '../engine/effort_keeper.dart';
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
 import '../play/game_setup.dart';
@@ -91,8 +93,15 @@ final schedulerProvider = Provider((ref) {
   return MemoryScheduler(targetRecall: target ?? 0.9);
 });
 
+/// Listens to how the phone is doing.
+final effortKeeperProvider = Provider((ref) {
+  final keeper = EffortKeeper(device: watchDevice());
+  ref.onDispose(keeper.dispose);
+  return keeper;
+});
+
 final engineHubProvider = Provider((ref) {
-  final hub = EngineHub();
+  final hub = EngineHub(keeper: ref.watch(effortKeeperProvider));
   ref.onDispose(hub.close);
   return hub;
 });

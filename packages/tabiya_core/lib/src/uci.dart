@@ -92,13 +92,22 @@ class EngineLine {
 }
 
 class SearchResult {
-  const SearchResult({required this.bestMove, required this.lines});
+  const SearchResult({
+    required this.bestMove,
+    required this.lines,
+    this.nodes = 0,
+    this.took = Duration.zero,
+  });
 
   /// Null when the engine found no legal move.
   final String? bestMove;
 
   /// The deepest line for each rank, best first.
   final List<EngineLine> lines;
+
+  /// How many positions the engine looked at, and for how long. Waiting for its turn is not counted.
+  final int nodes;
+  final Duration took;
 }
 
 /// Thrown when an engine stops answering or has been closed.
@@ -184,6 +193,8 @@ class UciEngine {
   Completer<void>? _ready;
   Completer<SearchResult>? _search;
   final Map<int, EngineLine> _lines = {};
+  int _nodes = 0;
+  final _watch = Stopwatch();
   void Function(List<EngineLine>)? _onUpdate;
   final Map<String, String> _applied = {};
   String? _memory;
@@ -287,12 +298,16 @@ class UciEngine {
     await _sync();
     if (request.cancellation?.isCancelled ?? false) throw const SearchCancelled();
     _lines.clear();
+    _nodes = 0;
     _onUpdate = request.onUpdate;
     final search = _search = Completer<SearchResult>();
     final from = request.startFen == null ? 'startpos' : 'fen ${request.startFen}';
     final moves = request.moves;
     _transport.send('position $from${moves.isEmpty ? '' : ' moves ${moves.join(' ')}'}');
     _transport.send(request.limit.command);
+    _watch
+      ..reset()
+      ..start();
     try {
       return await search.future.timeout(
         answerTimeout + (request.limit.time ?? Duration.zero),
@@ -324,14 +339,19 @@ class UciEngine {
     if (line.startsWith('bestmove')) {
       final words = line.split(RegExp(r'\s+'));
       final best = words.length > 1 && words[1] != '(none)' ? words[1] : null;
-      search.complete(SearchResult(bestMove: best, lines: _sorted()));
+      search.complete(
+        SearchResult(bestMove: best, lines: _sorted(), nodes: _nodes, took: _watch.elapsed),
+      );
       return;
     }
+    if (_nodesIn.firstMatch(line)?[1] case final nodes?) _nodes = int.parse(nodes);
     final parsed = EngineLine.parse(line);
     if (parsed == null) return;
     _lines[parsed.rank] = parsed;
     _onUpdate?.call(_sorted());
   }
+
+  static final _nodesIn = RegExp(r'^info .*\bnodes (\d+)');
 
   List<EngineLine> _sorted() => _lines.values.toList()..sort((a, b) => a.rank.compareTo(b.rank));
 

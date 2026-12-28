@@ -63,11 +63,18 @@ Narrower than the plan, told to the owner on 2026-12-28:
   start at a load of up to 48, before 14, while 40% of the memory is free. And while macOS has made no
   swap, as after a restart, any job may start at 45% free memory, before 55%. The limits that stop a
   running job are the original ones.
+- On a warm, busy or tired phone the engine gets slower and never weaker. Limits count positions and
+  not seconds, so threads and pauses can change without changing a verdict or a bot's level.
+- Whether the phone is busy is read from the engine's own speed, only with 20 or more pieces on the
+  board, because endings run up to four times faster.
+- The screen stays on during games with a clock.
+- The owner's iPhone may be used for tests of this app (2026-12-28). `integration_test` empties the
+  database, so it never runs there. Measurements use a separate app, "Tabiya test".
 - Database version 3 is the one in the Phase 2 test build. Any later change needs version 4, with a
   step in the upgrade and a test for it.
 
 Open, for the owner before any build is handed out:
-- An Apple developer account, for test builds on iPhones.
 - A release signing key for Android. The release build still uses the debug key. The key is the owner's
   secret and never goes into this repository.
-- The application id, now `com.ubai.tabiya`. It cannot change once people have data in the app.
+- Decided on 2026-12-28: the application id stays `com.ubai.tabiya`, and Android keeps the test key for
+  now.

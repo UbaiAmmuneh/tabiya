@@ -192,7 +192,8 @@ This is the largest piece of work. The free opening data has names and moves but
 - **Calibration**: automated matches on this Mac. Each level should score 60 to 75% against the one below. Ratings are tied to the public Maia bots on Lichess, which have played hundreds of thousands of games against people, and are shown as approximate.
 - **One engine manager**: the plugin allows one running copy of each engine type, so requests queue in order: bot move, hint, evaluation, review.
 - Positions are validated before they reach the engine, because Stockfish 19 exits on invalid input.
-- The engine stops in the background and slows down when the phone is hot or low on battery.
+- The engine stops in the background. It slows down when the phone is warm, low on battery, saving power
+  or busy, and never plays or judges worse for it.
 
 ## 8. Architecture and technology
 
