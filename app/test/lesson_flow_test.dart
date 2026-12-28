@@ -218,6 +218,8 @@ void main() {
     await app.pump(tester);
     await tester.tap(find.text('Openings'));
     await settle(tester);
+    await tester.tap(find.text('1. e4 e5: 1 opening'));
+    await settle(tester);
     await tester.tap(find.text('Ruy Lopez'));
     await settle(tester);
     await tester.tap(find.text('Learn the first line'));

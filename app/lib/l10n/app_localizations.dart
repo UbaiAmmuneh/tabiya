@@ -3163,6 +3163,84 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Learn this line'**
   String get learnThisLine;
+
+  /// No description provided for @coverageNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an answer to {percent}% of what people play in the first five moves.'**
+  String coverageNow(int percent);
+
+  /// No description provided for @coverageLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you know every line of your openings, it will be {percent}%.'**
+  String coverageLater(int percent);
+
+  /// No description provided for @coverageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{Your answers as White} other{Your answers as Black}}'**
+  String coverageTitle(String side);
+
+  /// No description provided for @coverageWhose.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in the games of {players}.'**
+  String coverageWhose(String players);
+
+  /// No description provided for @playersOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{band, select, under1200{players under 1200} from1200{players from 1200 to 1599} from1600{players from 1600 to 1999} from2000{players from 2000} other{players of every strength}}'**
+  String playersOf(String band);
+
+  /// No description provided for @gapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you have no answer yet'**
+  String get gapsTitle;
+
+  /// No description provided for @gapsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an answer to nearly everything people play here.'**
+  String get gapsNone;
+
+  /// No description provided for @gapShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent, plural, =0{Fewer than 1 game in 100} =1{1 game in 100} other{{percent} games in 100}}'**
+  String gapShare(int percent);
+
+  /// No description provided for @familyE4e5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1. e4 e5: 1 opening} other{1. e4 e5: {count} openings}}'**
+  String familyE4e5(int count);
+
+  /// No description provided for @familyE4Others.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1. e4 and other replies: 1 opening} other{1. e4 and other replies: {count} openings}}'**
+  String familyE4Others(int count);
+
+  /// No description provided for @familyOtherFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Other first moves: 1 opening} other{Other first moves: {count} openings}}'**
+  String familyOtherFirst(int count);
+
+  /// No description provided for @familyAgainstE4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Against 1. e4: 1 opening} other{Against 1. e4: {count} openings}}'**
+  String familyAgainstE4(int count);
+
+  /// No description provided for @familyAgainstOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Against other first moves: 1 opening} other{Against other first moves: {count} openings}}'**
+  String familyAgainstOthers(int count);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

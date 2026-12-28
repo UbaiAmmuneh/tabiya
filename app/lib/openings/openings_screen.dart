@@ -8,6 +8,7 @@ import '../data/providers.dart';
 import '../ui/line_badge.dart';
 import '../ui/theme.dart';
 import 'course_screen.dart';
+import 'coverage_screen.dart';
 import 'named_opening_screen.dart';
 
 /// The library: openings the app teaches, and a search over every named opening.
@@ -72,7 +73,7 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
                   ),
                 ),
               ),
-              if (_search.text.trim().isEmpty) ..._library(all) else ..._results(),
+              if (_search.text.trim().isEmpty) ..._library(all) else ..._results(all),
             ],
           ),
         ),
@@ -107,20 +108,90 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
               ],
             ),
           ),
-          for (final course in courses)
-            _CourseRow(
-              course: course,
-              learned: course.chapters.where((c) => learned.containsKey(c.id)).length,
-              isChosen: chosen.contains(course.id),
+          CoverageRow(side: side),
+          // What the learner is busy with stays in sight. The rest waits under its first moves.
+          for (final course in courses.where((c) => chosen.contains(c.id)))
+            _row(course, learned, chosen),
+          for (final family in OpeningFamily.values.where((family) => family.side == side))
+            ..._family(
+              family,
+              [
+                for (final course in courses)
+                  if (!chosen.contains(course.id) && OpeningFamily.of(course) == family) course,
+              ],
+              learned,
+              chosen,
             ),
         ],
     ];
   }
 
-  List<Widget> _results() {
+  Widget _row(Course course, Map<String, DateTime> learned, Set<String> chosen) => _CourseRow(
+    course: course,
+    learned: course.chapters.where((c) => learned.containsKey(c.id)).length,
+    isChosen: chosen.contains(course.id),
+  );
+
+  final _open = <OpeningFamily>{};
+
+  /// A part of the library, opened by a tap on its name.
+  List<Widget> _family(
+    OpeningFamily family,
+    List<Course> courses,
+    Map<String, DateTime> learned,
+    Set<String> chosen,
+  ) {
+    if (courses.isEmpty) return const [];
+    final strings = context.strings;
+    final count = courses.length;
+    final isOpen = _open.contains(family);
+    return [
+      Semantics(
+        button: true,
+        expanded: isOpen,
+        child: InkWell(
+          onTap: () => setState(() => isOpen ? _open.remove(family) : _open.add(family)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 16, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(switch (family) {
+                      OpeningFamily.e4e5 => strings.familyE4e5(count),
+                      OpeningFamily.e4Others => strings.familyE4Others(count),
+                      OpeningFamily.otherFirst => strings.familyOtherFirst(count),
+                      OpeningFamily.againstE4 => strings.familyAgainstE4(count),
+                      OpeningFamily.againstOthers => strings.familyAgainstOthers(count),
+                    }, style: context.text.bodyLarge),
+                  ),
+                  Icon(
+                    isOpen ? Icons.expand_less : Icons.expand_more,
+                    color: context.colors.inkSoft,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      if (isOpen)
+        for (final course in courses) _row(course, learned, chosen),
+    ];
+  }
+
+  List<Widget> _results(List<Course> all) {
+    final query = searchText(_search.text);
+    final taught = [
+      for (final course in all)
+        if (searchText(course.title).contains(query)) course,
+    ];
+    final learned = ref.watch(learnedProvider).value ?? const {};
+    final chosen = ref.watch(chosenProvider);
     final found =
         ref.watch(contentProvider).value?.searchOpenings(_search.text) ?? const <NamedOpening>[];
-    if (found.isEmpty) {
+    if (found.isEmpty && taught.isEmpty) {
       return [
         Padding(
           padding: const EdgeInsets.all(20),
@@ -130,6 +201,7 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
     }
     return [
       const SizedBox(height: 12),
+      for (final course in taught) _row(course, learned, chosen),
       for (final opening in found)
         InkWell(
           onTap: () => Navigator.of(context)

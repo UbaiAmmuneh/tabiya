@@ -35,6 +35,7 @@ Future<void> openAnalysis(
   int? at,
   String? title,
   Side side = Side.white,
+  AnalysisPanel panel = AnalysisPanel.moves,
 }) {
   final tree = MoveTree(startFen: startFen);
   final path = [tree.start, ...tree.playAll(tree.start, moves).path];
@@ -45,6 +46,7 @@ Future<void> openAnalysis(
         at: path[(at ?? moves.length).clamp(0, path.length - 1)],
         title: title,
         side: side,
+        panel: panel,
       ),
     ),
   );

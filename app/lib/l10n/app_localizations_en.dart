@@ -2445,4 +2445,113 @@ class StringsEn extends Strings {
 
   @override
   String get learnThisLine => 'Learn this line';
+
+  @override
+  String coverageNow(int percent) {
+    return 'You have an answer to $percent% of what people play in the first five moves.';
+  }
+
+  @override
+  String coverageLater(int percent) {
+    return 'Once you know every line of your openings, it will be $percent%.';
+  }
+
+  @override
+  String coverageTitle(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'Your answers as White',
+      'other': 'Your answers as Black',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String coverageWhose(String players) {
+    return 'Counted in the games of $players.';
+  }
+
+  @override
+  String playersOf(String band) {
+    String _temp0 = intl.Intl.selectLogic(band, {
+      'under1200': 'players under 1200',
+      'from1200': 'players from 1200 to 1599',
+      'from1600': 'players from 1600 to 1999',
+      'from2000': 'players from 2000',
+      'other': 'players of every strength',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get gapsTitle => 'Where you have no answer yet';
+
+  @override
+  String get gapsNone => 'You have an answer to nearly everything people play here.';
+
+  @override
+  String gapShare(int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      percent,
+      locale: localeName,
+      other: '$percent games in 100',
+      one: '1 game in 100',
+      zero: 'Fewer than 1 game in 100',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyE4e5(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1. e4 e5: $count openings',
+      one: '1. e4 e5: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyE4Others(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1. e4 and other replies: $count openings',
+      one: '1. e4 and other replies: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyOtherFirst(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Other first moves: $count openings',
+      one: 'Other first moves: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyAgainstE4(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Against 1. e4: $count openings',
+      one: 'Against 1. e4: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyAgainstOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Against other first moves: $count openings',
+      one: 'Against other first moves: 1 opening',
+    );
+    return '$_temp0';
+  }
 }

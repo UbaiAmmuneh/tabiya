@@ -186,6 +186,8 @@ void main() {
       await check();
       await tester.tap(find.text('Openings'));
       await check();
+      await tester.ensureVisible(find.text('Italian Game').last);
+      await settle(tester);
       await tester.tap(find.text('Italian Game').last);
       await check();
       await tester.tap(find.text('Learn the next line'));
