@@ -29,15 +29,16 @@ class _Phone {
         return null;
       })
       ..setMockMethodCallHandler(const MethodChannel('tabiya/documents'), (call) async {
-        final path = call.arguments as String;
         if (call.method == 'keep') {
+          final path = call.arguments as String;
           if (!keeps) return null;
           kept = File(path).readAsBytesSync();
           return true;
         }
         if (chosen == null) return null;
         if (chosen!.isEmpty) throw PlatformException(code: 'other');
-        return (File('$path/chosen.db')..writeAsBytesSync(chosen!)).path;
+        folder = (call.arguments as Map)['folder'] as String;
+        return (File('$folder/chosen.db')..writeAsBytesSync(chosen!)).path;
       });
     addTearDown(() {
       for (final name in ['tabiya/reminders', 'tabiya/documents']) {
@@ -53,6 +54,9 @@ class _Phone {
 
   bool keeps = true;
   Uint8List? kept;
+
+  /// Where the chosen file was put.
+  String? folder;
 
   /// Empty for a file that is no database.
   Uint8List? chosen;
@@ -242,6 +246,46 @@ void main() {
     await tester.tap(find.text('Bring it back'));
     await waitFor(tester, find.text('Your copy is back.'));
     expect(await live(tester, () => app.database.watchLearned().first), hasLength(1));
+    await app.close(tester);
+  });
+
+  testWidgets('a copy on a new device asks for the reminders it wants', (tester) async {
+    final phone = _Phone(tester);
+    final app = TestApp();
+    await live(tester, () => learn(app, italian.chapters.first));
+    await live(tester, () => app.database.saveSetting('reminds', 'true'));
+    await app.pump(tester);
+    await openTopic(tester, 'Your data');
+    await tapText(tester, 'Save a copy');
+    await waitFor(tester, find.text('Your copy is saved.'));
+    expect(phone.asked, 0);
+    Future<void> bringBack() async {
+      await tester.pump(const Duration(seconds: 5));
+      await settle(tester);
+      phone
+        ..chosen = phone.kept
+        ..planned = null;
+      await tapText(tester, 'Bring back a copy');
+      await waitFor(tester, find.text('Bring back this copy?'));
+      await tester.tap(find.text('Bring it back'));
+      await waitFor(tester, find.text('Your copy is back.'));
+    }
+
+    await bringBack();
+    expect(phone.asked, 1);
+    expect(phone.planned, isNotEmpty);
+    expect(phone.planned!.last['text'], contains('last reminder'));
+    expect(phone.planned!.where((r) => '${r['text']}'.contains('last')), hasLength(1));
+    // Nothing is left that takes up room.
+    expect(Directory(phone.folder!).existsSync(), isFalse);
+
+    phone.allows = false;
+    await bringBack();
+    expect(phone.asked, 2);
+    expect(phone.planned, isEmpty);
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.text('Off'), findsOneWidget);
     await app.close(tester);
   });
 

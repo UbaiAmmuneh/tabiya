@@ -38,6 +38,15 @@ class SetupForm extends ConsumerStatefulWidget {
 class _SetupFormState extends ConsumerState<SetupForm> {
   late GameSetup _setup = widget.initial;
 
+  /// Follows a change from outside, as when a copy was brought back. Starting a game saves what is
+  /// chosen here, which changes nothing.
+  @override
+  void didUpdateWidget(SetupForm old) {
+    super.didUpdateWidget(old);
+    final saved = widget.initial.toJson();
+    if (saved != old.initial.toJson() && saved != _setup.toJson()) _setup = widget.initial;
+  }
+
   void _change(GameSetup setup) => setState(() => _setup = setup);
 
   Future<void> _start() async {

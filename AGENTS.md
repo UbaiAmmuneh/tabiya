@@ -1,8 +1,8 @@
 # Working on Tabiya
 
 Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/PLAN.md`,
-`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md` to `docs/PHASE-2.md`. How courses are written:
-`docs/COURSE-FORMAT.md`.
+`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md` onwards. How courses and lessons are written:
+`docs/COURSE-FORMAT.md`, `docs/LESSON-FORMAT.md`. How a release is made: `docs/RELEASE.md`.
 
 ## Rules
 - The app must work with no network, always. No networking or analytics packages, no INTERNET
@@ -24,7 +24,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - App tests: `flutter test` in `app`. Add `--update-goldens` only after looking at the new pictures.
 - Course check: `dart run tabiya_core:check_course --engine ../../content/courses/*.pgn`
 - Choosing lines: `dart run bin/scout.dart white "e4 e5 ..."` and `dart run bin/coverage.dart <courses>`
-  in `packages/tabiya_core`. Run one engine check at a time: they share a cache file.
+  in `packages/tabiya_core`. Engine checks take turns by themselves and share what they found.
+- Lesson check: `dart run tabiya_core:check_lessons --engine ../../content/lessons/*.txt`
 - Bot strength: `tools/build-light-engine.sh` once, then `dart run tabiya_core:calibrate --levels=6,7,8`
   in `packages/tabiya_core`. Never measure bots with Homebrew's Stockfish: its network is a hundred
   times larger than the app's. With 30 games a pair the result is only good to about 9 points.
@@ -41,6 +42,9 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
   runs a debug build.
 - The owner's iPhone: `tools/guard.sh heavy tools/install-iphone.sh` updates the app on it and keeps its
   data. Never run `integration_test` there. To measure on it: `tools/phone-probe.sh`.
+- That a reminder really appears on Android: `tools/guard.sh heavy tools/reminder-check.sh`
+- Icon and store pictures: `swift tools/make-icons.swift`, `swift tools/make-store-pictures.swift` (from the
+  pictures in `app/test/screens`)
 - Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
 - After editing a course or lessons: `tools/sync-content.sh`. Files named in `content/DRAFTS` stay out of
   the app. A name comes off that list once the file passed its check and somebody else has read it.

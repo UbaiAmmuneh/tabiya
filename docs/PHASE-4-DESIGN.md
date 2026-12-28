@@ -7,7 +7,7 @@ own, coverage, and an analysis board.
 ## Courses
 - `docs/COURSE-PLAN.md` lists them with their scope and number of lines. Rules are those of
   `docs/COURSE-FORMAT.md`. Survival becomes two courses, one for each colour, because a course has one
-  side. That makes 51.
+  side, and the Taimanov and the Kan are two. That makes 52.
 - Every file passes `check_course --engine`, is compared with `coverage`, and is then read by someone
   who did not write it.
 - The library has a part for each colour. The openings being learned stand first in it. The others are
@@ -57,7 +57,7 @@ Version 6 of the database: `Analyses` (title, PGN, when) and
 1. A lock around the engine's cache for courses, then the writers start: they need the most time.
 2. Move tree, analysis board, editor.
 3. Explorer, own lines, coverage.
-4. Library for 51 courses, start-up time, device tests, review.
+4. Library for 52 courses, start-up time, device tests, review.
 
 ## Not in Phase 4
 Model games. Nothing here depends on them, and a source that may be passed on is not settled.

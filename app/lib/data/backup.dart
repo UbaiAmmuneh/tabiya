@@ -62,6 +62,12 @@ class BackupStore {
 
   Future<String> folderToRead() async => (await _freshFolder()).path;
 
+  /// Leaves nothing behind that takes up room.
+  Future<void> tidy() async {
+    final place = Directory(p.join((await folder()).path, 'backup'));
+    if (place.existsSync()) await place.delete(recursive: true);
+  }
+
   /// Looks into the file at [path], which is ours to change, and brings it up to date.
   ///
   /// Throws a [BackupException] when it cannot be used. What the learner has now is not touched.

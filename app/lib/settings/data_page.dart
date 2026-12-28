@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
@@ -46,28 +47,34 @@ class _DataPageState extends ConsumerState<DataPage> {
 
   Future<String?> _save() async {
     final strings = context.strings;
-    final file = await ref.read(backupProvider).write(ref.read(clockProvider)());
+    final store = ref.read(backupProvider);
     try {
+      final file = await store.write(ref.read(clockProvider)());
       return await Documents.keep(file.path) ? strings.copySaved : null;
     } finally {
-      if (file.existsSync()) file.deleteSync();
+      await store.tidy();
     }
   }
 
   Future<String?> _restore() async {
     final strings = context.strings;
     final (store, reminders) = (ref.read(backupProvider), ref.read(remindersProvider));
-    final path = await Documents.choose(folder: await store.folderToRead());
-    if (path == null) return null;
-    final backup = await store.check(path);
-    if (!mounted) return null;
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => _Sure(backup, language: context.dateLanguage),
-    );
-    if (!(sure ?? false)) return null;
-    await store.restore(backup);
-    await reminders.plan();
+    try {
+      final path = await Documents.choose(folder: await store.folderToRead());
+      if (path == null) return null;
+      final backup = await store.check(path);
+      if (!mounted) return null;
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => _Sure(backup, language: context.dateLanguage),
+      );
+      if (!(sure ?? false)) return null;
+      await store.restore(backup);
+    } finally {
+      await store.tidy();
+    }
+    // Everything is back by now. A device that has trouble with reminders does not change that.
+    await reminders.afterRestore().onError<Object>((_, _) {});
     return strings.copyRestored;
   }
 
@@ -88,7 +95,13 @@ class _DataPageState extends ConsumerState<DataPage> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: Text(strings.yourDataAbout, style: context.text.bodyLarge),
+          child: Text(
+            // Android leaves the app out of its cloud backups, because the manifest says so.
+            defaultTargetPlatform == TargetPlatform.iOS
+                ? '${strings.yourDataAbout} ${strings.yourDataInBackup}'
+                : strings.yourDataAbout,
+            style: context.text.bodyLarge,
+          ),
         ),
         action(Icons.save_alt, strings.saveCopy, strings.saveCopyAbout, _save),
         action(

@@ -43,6 +43,16 @@ class Reminders {
     );
   }
 
+  /// A copy may say that reminders are wanted on a device that was never asked. Without its yes they are
+  /// switched off, so that nobody waits for them.
+  Future<void> afterRestore() async {
+    final settings = AppSettings.from(await _ref.read(databaseProvider).readSettings());
+    if (settings.reminds && !await ask()) {
+      await _ref.read(settingsWriterProvider).reminds(on: false);
+    }
+    await plan();
+  }
+
   /// Plans them again when the app is left, for those who want them.
   Future<void> leave() async {
     if (!(_ref.read(settingsProvider).value?.reminds ?? false)) return;
@@ -63,7 +73,9 @@ class Reminders {
             // The time on the clock, wherever the phone is by then.
             'at': [at.year, at.month, at.day, at.hour, at.minute],
             'title': strings.reminderTitle(due),
-            'text': n == 13 ? strings.reminderLast : strings.reminderText((due * 9 / 60).ceil()),
+            'text': n == reminders.length - 1
+                ? strings.reminderLast
+                : strings.reminderText((due * 9 / 60).ceil()),
           },
       ],
     });

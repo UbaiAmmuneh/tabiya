@@ -55,6 +55,8 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
     this.annotations = const {},
     this.promotionLabel,
     this.squareLabel,
+    this.moveHint,
+    this.cancelLabel,
   }) : _size = size;
 
   final double _size;
@@ -82,6 +84,12 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
 
   /// Names the squares for screen readers. Without it the board has nothing to say.
   final SquareLabel? squareLabel;
+
+  /// What a screen reader adds to the squares the chosen piece can go to.
+  final String? moveHint;
+
+  /// The spoken name of the way out of choosing a new piece.
+  final String? cancelLabel;
 
   /// Callback called after a square has been touched.
   ///
@@ -395,6 +403,7 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
                 controller: _controller,
                 label: label,
                 onTap: _onSpokenTap,
+                moveHint: widget.moveHint,
               ),
             ValueListenableBuilder<NormalMove?>(
               valueListenable: _controller.pendingPromotionNotifier,
@@ -403,6 +412,7 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
                 final pawnColor = pieces[pendingMove.from]?.color ?? _controller.game.sideToMove;
                 return PromotionSelector(
                   labelOf: widget.promotionLabel,
+                  cancelLabel: widget.cancelLabel,
                   pieceAssets: settings.pieceAssets,
                   move: pendingMove,
                   size: widget.size,

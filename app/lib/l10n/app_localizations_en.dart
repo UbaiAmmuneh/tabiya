@@ -2590,6 +2590,9 @@ class StringsEn extends Strings {
   String get puzzlesHere => 'Puzzles from this opening';
 
   @override
+  String get moveHere => 'The piece you chose can go here';
+
+  @override
   String squareEmpty(String square) {
     return '$square, empty';
   }
@@ -2777,7 +2780,7 @@ class StringsEn extends Strings {
 
   @override
   String get aboutText =>
-      'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this device.';
+      'Tabiya teaches chess without a connection, an account or advertising. It sends nothing you do to anyone.';
 
   @override
   String get aboutFree =>
@@ -2977,6 +2980,10 @@ class StringsEn extends Strings {
   @override
   String get yourDataAbout =>
       'What you learn is kept on this device, and Tabiya sends it nowhere. Save a copy now and then, and before you change devices.';
+
+  @override
+  String get yourDataInBackup =>
+      'If your device backs itself up to iCloud or a computer, that backup holds it too.';
 
   @override
   String get yourDataNow => 'Save a copy or bring one back';

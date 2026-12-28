@@ -38,6 +38,27 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('a screen reader hears every reply in a lesson', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final app = TestApp();
+    await app.pump(tester);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    for (final (move, reply) in [
+      ('e2e4', 'Black pawn from e7 to e5'),
+      ('g1f3', 'Black knight from b8 to c6'),
+    ]) {
+      expect(find.semantics.byLabel(reply).evaluate(), isEmpty);
+      await tapMove(tester, move);
+      await settle(tester);
+      expect(find.semantics.byLabel(reply).evaluate(), hasLength(1));
+    }
+    semantics.dispose();
+    await app.close(tester);
+  });
+
   testWidgets('learned moves come back for review and are rescheduled', (tester) async {
     final app = TestApp();
     await app.pump(tester);

@@ -80,7 +80,7 @@ class EvaluationBar extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 AnimatedFractionallySizedBox(
-                  duration: MediaQuery.disableAnimationsOf(context)
+                  duration: context.wantsNoMotion
                       ? Duration.zero
                       : const Duration(milliseconds: 250),
                   alignment: Alignment.centerLeft,

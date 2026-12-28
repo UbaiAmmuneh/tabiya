@@ -118,7 +118,8 @@ class LineStyle {
     'sicilian-dragon': LineStyle('Dr', _red),
     'accelerated-dragon': LineStyle('Ad', _pink),
     'sicilian-sveshnikov': LineStyle('Sv', _green),
-    'sicilian-taimanov-kan': LineStyle('Tk', _violet),
+    'sicilian-taimanov': LineStyle('Tv', _violet),
+    'sicilian-kan': LineStyle('Kn', _teal),
     'scandinavian-defence': LineStyle('Sd', _brown),
     'petrov-defence': LineStyle('Pe', _olive),
     'philidor-defence': LineStyle('Ph', _yellow, onColor: _ink),
@@ -233,6 +234,9 @@ extension ThemeShortcuts on BuildContext {
   MapColors get colors => Theme.of(this).extension<MapColors>()!;
   TextTheme get text => Theme.of(this).textTheme;
   Strings get strings => Strings.of(this);
+
+  /// Whether the device was told to move less. Android and iOS each have a switch of their own.
+  bool get wantsNoMotion => MediaQuery.disableAnimationsOf(this) || MediaQuery.reduceMotionOf(this);
 
   /// How days and numbers are written: as the phone does it in the app's language. English without a
   /// country is British here, like the texts.

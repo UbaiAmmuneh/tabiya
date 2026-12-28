@@ -8,6 +8,7 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.BatteryManager
 import android.os.Build
+import android.os.Bundle
 import android.os.PowerManager
 import android.view.WindowManager
 import io.flutter.FlutterInjector
@@ -20,6 +21,16 @@ class MainActivity : FlutterActivity() {
     private var sounds: Sounds? = null
     private val reminders = Reminders(this)
     private val documents = Documents(this)
+
+    override fun onCreate(state: Bundle?) {
+        documents.recall(state)
+        super.onCreate(state)
+    }
+
+    override fun onSaveInstanceState(state: Bundle) {
+        super.onSaveInstanceState(state)
+        documents.remember(state)
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

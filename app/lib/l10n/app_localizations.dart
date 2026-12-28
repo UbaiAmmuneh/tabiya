@@ -3290,6 +3290,12 @@ abstract class Strings {
   /// **'Puzzles from this opening'**
   String get puzzlesHere;
 
+  /// No description provided for @moveHere.
+  ///
+  /// In en, this message translates to:
+  /// **'The piece you chose can go here'**
+  String get moveHere;
+
   /// No description provided for @squareEmpty.
   ///
   /// In en, this message translates to:
@@ -3587,7 +3593,7 @@ abstract class Strings {
   /// No description provided for @aboutText.
   ///
   /// In en, this message translates to:
-  /// **'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this device.'**
+  /// **'Tabiya teaches chess without a connection, an account or advertising. It sends nothing you do to anyone.'**
   String get aboutText;
 
   /// No description provided for @aboutFree.
@@ -3853,6 +3859,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'What you learn is kept on this device, and Tabiya sends it nowhere. Save a copy now and then, and before you change devices.'**
   String get yourDataAbout;
+
+  /// No description provided for @yourDataInBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'If your device backs itself up to iCloud or a computer, that backup holds it too.'**
+  String get yourDataInBackup;
 
   /// No description provided for @yourDataNow.
   ///

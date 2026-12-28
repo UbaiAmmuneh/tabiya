@@ -42,7 +42,7 @@ class _LevelLineState extends State<LevelLine> {
     final target =
         20 + (widget.level - 0.5) * LevelLine._gap - _scroll.position.viewportDimension / 2;
     final offset = target.clamp(0.0, _scroll.position.maxScrollExtent);
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (context.wantsNoMotion) {
       _scroll.jumpTo(offset);
     } else {
       _scroll.animateTo(offset, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);

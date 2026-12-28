@@ -59,7 +59,8 @@ come first.
 | 640 | sicilian-dragon | Sicilian Dragon | 13 | Yugoslav Attack with 9. Bc4 and 9. O-O-O, the Classical, 6. Be2, 6. f4, and the anti-Sicilians in short |
 | 650 | accelerated-dragon | Accelerated Dragon | 10 | 5. c4 (Maroczy), 5. Nc3 with 7. Bc4, and the anti-Sicilians in short |
 | 660 | sicilian-sveshnikov | Sicilian Sveshnikov | 11 | 6. Ndb5 with 9. Bxf6 and 9. Nd5, 7. Nd5, other sixth moves, and the Rossolimo |
-| 670 | sicilian-taimanov-kan | Sicilian Taimanov and Kan | 12 | Taimanov against 5. Nc3 and 5. Nb5, Kan against 5. Bd3, 5. Nc3 and 5. c4, anti-Sicilians in short |
+| 670 | sicilian-taimanov | Sicilian Taimanov | 8 | 5. Nc3 in its main setups, 5. Nb5, 5. c4, anti-Sicilians after 2...e6 in short |
+| 675 | sicilian-kan | Sicilian Kan | 8 | 5. Bd3, 5. Nc3, 5. c4, and the same anti-Sicilians. A course of its own, because it answers 4. Nxd4 with another move |
 | 680 | scandinavian-defence | Scandinavian Defence | 11 | 2. exd5 Qxd5 3. Nc3 Qa5, other third moves, 2. e5, 2. Nc3 |
 | 690 | petrov-defence | Petrov Defence | 10 | 3. Nxe5 main line with 5. d4, 5. Nc3 and 5. Qe2, 3. d4, 3. Nc3, and the Bishop's Opening |
 | 691 | philidor-defence | Philidor Defence | 8 | 1. e4 d6 or 2...d6 with ...Nd7 and ...Be7, and the exchange on d4 |

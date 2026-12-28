@@ -76,7 +76,8 @@ Narrower than the plan, told to the owner on 2026-12-28:
 2026-12-28, made while building Phase 4:
 - No model games. The plan had them in section 4.3, but nothing depends on them and no collection was
   found that may certainly be passed on.
-- Survival against rare openings is two courses, because a course has one side. That makes 51 courses.
+- Survival against rare openings is two courses, because a course has one side. The Taimanov and the Kan are two
+  as well, because they answer the same position with different moves. That makes 52 courses.
 - Lines of the learner's own are ordinary courses made while the app runs, one for each colour. They
   share the memory of a move with every bundled course that teaches it.
 - The coach may call a move of such a line a mistake. Nobody has checked it.
@@ -89,6 +90,11 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - A board with hidden pieces tells a screen reader the names of the squares only.
 - Dropped from section 4.12 of the plan: a text size inside the app, because the phone has one and the
   app follows it, and "time spent", because time is no sign of learning.
+- The backup an iPhone or iPad makes of itself holds the learner's data, like that of any app. Leaving it out
+  would cost people their progress with a lost phone. The app says so, and says of itself only that it sends
+  nothing. On Android the data stays out of cloud backups.
+- Every move on a board that was not made there by hand is read out by a screen reader, also those a lesson plays
+  for the learner.
 - On a tablet the app gets a rail, wider pages and the board beside the words. Two panes for lists are
   left out: they would double the ways through the app and teach nothing.
 

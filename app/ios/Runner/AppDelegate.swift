@@ -184,18 +184,21 @@ class DocumentChannel: NSObject, UIDocumentPickerDelegate,
   }
 
   private func handle(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) {
-    guard let path = call.arguments as? String else { return result(FlutterMethodNotImplemented) }
     switch call.method {
     case "keep":
+      guard let path = call.arguments as? String else { return result(FlutterMethodNotImplemented) }
       let picker = UIDocumentPickerViewController(
         forExporting: [URL(fileURLWithPath: path)], asCopy: true)
       show(picker, result) { url in result(url != nil) }
     case "choose":
+      guard let asked = call.arguments as? [String: Any], let path = asked["folder"] as? String,
+        let mark = asked["mark"] as? NSNumber
+      else { return result(FlutterMethodNotImplemented) }
       let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.data], asCopy: true)
       show(picker, result) { url in
         guard let url = url else { return result(nil) }
         DispatchQueue.global(qos: .userInitiated).async {
-          let answer = Self.take(url, into: path)
+          let answer = Self.take(url, into: path, mark: mark.uint32Value)
           DispatchQueue.main.async { result(answer) }
         }
       }
@@ -236,16 +239,19 @@ class DocumentChannel: NSObject, UIDocumentPickerDelegate,
 
   func presentationControllerDidDismiss(_: UIPresentationController) { done(nil) }
 
-  /// Moves the phone's copy of the chosen file into `folder`, if it is a database.
-  private static func take(_ url: URL, into folder: String) -> Any {
+  /// Moves the phone's copy of the chosen file into `folder`, if it is a database that carries `mark`.
+  private static func take(_ url: URL, into folder: String, mark: UInt32) -> Any {
+    // Whatever happens, the phone's copy does not stay behind.
+    defer { try? FileManager.default.removeItem(at: url) }
     let place = URL(fileURLWithPath: folder).appendingPathComponent("chosen.db")
     do {
       let file = try FileHandle(forReadingFrom: url)
-      let start = try file.read(upToCount: 16)
+      let start = try file.read(upToCount: 100) ?? Data()
       try file.close()
-      // How every SQLite file begins.
-      guard start == Data("SQLite format 3\0".utf8) else {
-        try? FileManager.default.removeItem(at: url)
+      // How every SQLite file begins. Whose it is stands in four bytes from the 69th on.
+      guard start.count == 100, start.starts(with: Data("SQLite format 3\0".utf8)),
+        start[68..<72].reduce(0, { $0 << 8 | UInt32($1) }) == mark
+      else {
         return FlutterError(code: "other", message: nil, details: nil)
       }
       try FileManager.default.moveItem(at: url, to: place)

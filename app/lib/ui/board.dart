@@ -43,8 +43,11 @@ class BoardView extends ConsumerStatefulWidget {
 class _BoardViewState extends ConsumerState<BoardView> {
   late GameData _shown;
 
-  /// The last move, for people who cannot see it. Empty after a move of their own.
+  /// The last move, for people who cannot see it. Empty after a move they made on this board.
   String _spoken = '';
+
+  /// The move just made here by hand, until the position shows it.
+  Move? _own;
 
   @override
   void initState() {
@@ -61,6 +64,7 @@ class _BoardViewState extends ConsumerState<BoardView> {
     widget.controller.addListener(_changed);
     _shown = widget.controller.game;
     _spoken = '';
+    _own = null;
   }
 
   @override
@@ -75,6 +79,8 @@ class _BoardViewState extends ConsumerState<BoardView> {
     final (before, now) = (_shown, widget.controller.game);
     if (before.fen == now.fen) return;
     _shown = now;
+    final own = _own;
+    _own = null;
     final move = now.lastMove;
     if (move is! NormalMove || _halfMoves(now.fen) != _halfMoves(before.fen) + 1) return;
     feel.play(
@@ -85,10 +91,11 @@ class _BoardViewState extends ConsumerState<BoardView> {
           : Sound.move,
     );
     final piece = widget.controller.pieces[move.to];
-    final isTheirs = now.playerSide.name == now.sideToMove.name;
+    // Whoever made it: the opponent, the lesson that plays some moves itself, or a tap on an arrow.
+    final isOwn = own is NormalMove && own.from == move.from;
     final strings = context.strings;
     setState(
-      () => _spoken = !isTheirs || piece == null || widget.hidePieces
+      () => _spoken = isOwn || piece == null || widget.hidePieces
           ? ''
           : strings.spokenMove(
               strings.pieceNamed(piece.color.name, piece.role.name),
@@ -131,10 +138,15 @@ class _BoardViewState extends ConsumerState<BoardView> {
           size: size,
           controller: widget.controller,
           orientation: widget.orientation,
-          onMove: (move, {viaDragAndDrop}) => widget.onMove?.call(move),
+          onMove: (move, {viaDragAndDrop}) {
+            _own = move;
+            widget.onMove?.call(move);
+          },
           shapes: widget.shapes,
           promotionLabel: (role) => context.strings.becomes(role.name),
           squareLabel: choose == null ? _labelOf : null,
+          moveHint: widget.hidePieces ? null : context.strings.moveHere,
+          cancelLabel: context.strings.cancel,
           settings: ChessboardSettings(
             colorScheme: look.board.scheme,
             pieceAssets: look.pieces.assets,
@@ -142,9 +154,7 @@ class _BoardViewState extends ConsumerState<BoardView> {
             enablePremoves: false,
             blindfoldMode: widget.hidePieces,
             showValidMoves: !widget.hidePieces,
-            animationDuration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : look.speed.time,
+            animationDuration: context.wantsNoMotion ? Duration.zero : look.speed.time,
           ),
         );
         return Semantics(

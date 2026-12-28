@@ -23,6 +23,7 @@ class SpokenSquares extends StatefulWidget with ChessboardGeometry {
     required this.controller,
     required this.label,
     required this.onTap,
+    this.moveHint,
     this.isAlwaysActive = false,
   });
 
@@ -33,6 +34,9 @@ class SpokenSquares extends StatefulWidget with ChessboardGeometry {
   final ChessboardController controller;
   final SquareLabel label;
   final void Function(Square square) onTap;
+
+  /// Said about the squares the chosen piece can go to.
+  final String? moveHint;
 
   /// Whether squares can be chosen even while nobody may move.
   final bool isAlwaysActive;
@@ -82,6 +86,10 @@ class _SpokenSquaresState extends State<SpokenSquares> {
     }
   }
 
+  /// Where the chosen piece can go.
+  Iterable<Square>? get _targets =>
+      widget.controller.game.validMoves[widget.controller.highlightNotifier.selected];
+
   @override
   Widget build(BuildContext context) => CustomPaint(
     size: Size.square(widget.size),
@@ -91,6 +99,8 @@ class _SpokenSquaresState extends State<SpokenSquares> {
       isCovered: widget.controller.pendingPromotionNotifier.value != null,
       isActive: widget.isAlwaysActive || widget.controller.interactive,
       selected: widget.controller.highlightNotifier.selected,
+      targets: widget.moveHint == null ? null : _targets,
+      moveHint: widget.moveHint,
       geometry: widget,
       label: widget.label,
       onTap: widget.onTap,
@@ -147,6 +157,8 @@ class _SquaresPainter extends CustomPainter {
     required this.label,
     required this.onTap,
     required this.direction,
+    this.targets,
+    this.moveHint,
   });
 
   final Pieces pieces;
@@ -157,6 +169,8 @@ class _SquaresPainter extends CustomPainter {
   final SquareLabel label;
   final void Function(Square square) onTap;
   final TextDirection direction;
+  final Iterable<Square>? targets;
+  final String? moveHint;
 
   @override
   void paint(Canvas canvas, Size size) {}
@@ -183,6 +197,7 @@ class _SquaresPainter extends CustomPainter {
               identifier: 'square-${square.name}',
               sortKey: OrdinalSortKey(place.toDouble()),
               label: label(square, pieces[square]),
+              hint: (targets?.contains(square) ?? false) ? moveHint : null,
               textDirection: direction,
               button: isActive ? true : null,
               selected: selected == square ? true : null,

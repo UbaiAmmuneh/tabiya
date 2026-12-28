@@ -13,7 +13,7 @@
 
 ## Google Play
 - **Data safety**: collects no data, shares no data. Nothing to encrypt in transit, nothing to delete on
-  request, because nothing leaves the device.
+  request, because the app sends nothing.
 - **Advertising**: none.
 - **Access**: all parts are open to everyone.
 - **Audience**: 13 and older. An audience of children asks for further steps and brings nothing here.

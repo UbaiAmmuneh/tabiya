@@ -19,7 +19,9 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    Then write `~/.tabiya/android-key.properties` with four lines: `storeFile=` (the whole path of the `.jks`),
    `storePassword=`, `keyAlias=tabiya` and `keyPassword=`. Without that file the build uses the test key and
    says so.
-5. **Owner: the accounts.** An app with the id `com.ubai.tabiya` in App Store Connect, and one in the Play
+5. **Owner: how learners reach you.** The App Store asks for the address of a page with help. The issues page of the
+   public repository will do. Play asks for an email address, and shows it to everybody.
+6. **Owner: the accounts.** An app with the id `com.ubai.tabiya` in App Store Connect, and one in the Play
    Console. A new personal Play account has to run a closed test before it may publish: the Console says with
    how many testers and for how long.
 

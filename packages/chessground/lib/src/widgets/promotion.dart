@@ -1,5 +1,6 @@
 import 'package:chessground/src/widgets/geometry.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../models.dart';
@@ -24,6 +25,7 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
     required this.pieceAssets,
     required this.canPromoteToKing,
     this.labelOf,
+    this.cancelLabel,
   });
 
   /// The move that is being promoted.
@@ -40,6 +42,9 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
 
   /// The spoken name of a choice, for screen readers.
   final String Function(Role role)? labelOf;
+
+  /// The spoken name of the rest of the board, which takes the move back.
+  final String? cancelLabel;
 
   @override
   final double size;
@@ -78,31 +83,42 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
         .map((role) => Piece(color: color, role: role, promoted: true))
         .toList(growable: false);
 
-    final anchorSquare = isPromotionSquareAtTop
-        ? square
-        : Square.fromCoords(
-            square.file,
-            orientation == Side.white
-                ? (pieces.length == 4 ? Rank.fourth : Rank.fifth)
-                : (pieces.length == 4 ? Rank.fifth : Rank.fourth),
-          );
+    final anchorSquare =
+        isPromotionSquareAtTop
+            ? square
+            : Square.fromCoords(
+              square.file,
+              orientation == Side.white
+                  ? (pieces.length == 4 ? Rank.fourth : Rank.fifth)
+                  : (pieces.length == 4 ? Rank.fifth : Rank.fourth),
+            );
 
     final offset = squareOffset(anchorSquare);
 
-    return GestureDetector(
-      onTap: () => onCancel(),
-      child: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: const Color(0xB3161512),
-        child: Stack(
-          alignment: Alignment.topLeft,
-          children: [
-            Positioned(
-              width: squareSize,
-              height: squareSize * pieces.length,
-              left: offset.dx,
-              top: offset.dy,
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      color: const Color(0xB3161512),
+      child: Stack(
+        alignment: Alignment.topLeft,
+        children: [
+          Positioned.fill(
+            child: Semantics(
+              button: true,
+              label: cancelLabel,
+              // Read after the choices.
+              sortKey: const OrdinalSortKey(1),
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => onCancel()),
+            ),
+          ),
+          Positioned(
+            width: squareSize,
+            height: squareSize * pieces.length,
+            left: offset.dx,
+            top: offset.dy,
+            child: Semantics(
+              sortKey: const OrdinalSortKey(0),
+              explicitChildNodes: true,
               child: Column(
                 children: pieces
                     .map((Piece piece) {
@@ -147,8 +163,8 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
                     .toList(growable: false),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

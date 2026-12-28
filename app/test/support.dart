@@ -330,10 +330,11 @@ class TestApp {
   }
 
   final database = AppDatabase(executor: NativeDatabase.memory(), courses: () async => const []);
+  late final _folder = Directory.systemTemp.createTempSync('tabiya-test');
   late final backups = BackupStore(
     database,
     courses: () async => courses,
-    folder: () => Directory.systemTemp.createTemp('tabiya-test'),
+    folder: () async => _folder,
   );
   final content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
   final List<Course> courses;

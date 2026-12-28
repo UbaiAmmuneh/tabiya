@@ -114,19 +114,85 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('a move by the other side is read out, one of your own is not', (tester) async {
+  testWidgets('every move is read out but the one made on the board by hand', (tester) async {
     final semantics = tester.ensureSemantics();
     await pump(tester);
-    var position = Chess.initial.play(Move.parse('e2e4')!);
-    show(position, lastMove: Move.parse('e2e4')! as NormalMove);
+    await doubleTap(tester, 'e2');
+    await doubleTap(tester, 'e4');
     await tester.pump(const Duration(seconds: 1));
+    expect(played, ['e2e4']);
     expect(find.semantics.byLabel(RegExp('from')).evaluate(), isEmpty);
-    position = position.play(Move.parse('d7d5')!);
+    // The reply is shown while nobody may move, and the turn is handed over later.
+    var position = Chess.initial.play(Move.parse('e2e4')!).play(Move.parse('d7d5')!);
+    board.updatePosition(boardData(position, lastMove: Move.parse('d7d5')! as NormalMove));
+    await tester.pump(const Duration(seconds: 1));
     show(position, lastMove: Move.parse('d7d5')! as NormalMove);
     await tester.pump(const Duration(seconds: 1));
     final spoken = find.semantics.byLabel('Black pawn from d7 to d5').evaluate().single;
     expect(spoken.flagsCollection.isLiveRegion, isTrue);
+    // A lesson may make the learner's move itself. Nobody saw that by hand.
+    position = position.play(Move.parse('e4d5')!);
+    board.updatePosition(boardData(position, lastMove: Move.parse('e4d5')! as NormalMove));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.semantics.byLabel('White pawn from e4 to d5').evaluate(), hasLength(1));
+    // A move that is taken back is not read as one.
+    show(Chess.initial);
+    await tester.pump(const Duration(seconds: 1));
     semantics.dispose();
+  });
+
+  testWidgets('the squares a chosen piece can go to say so', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester);
+    expect(square('e4').hint, isEmpty);
+    await doubleTap(tester, 'e2');
+    expect(square('e4').hint, 'The piece you chose can go here');
+    expect(square('e3').hint, isNotEmpty);
+    expect(square('e5').hint, isEmpty);
+    await doubleTap(tester, 'e2');
+    expect(square('e4').hint, isEmpty);
+    semantics.dispose();
+  });
+
+  testWidgets('a pawn that becomes a new piece names the choices and the way back', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final position = Chess.fromSetup(Setup.parseFen('7k/4P3/8/8/8/8/8/K7 w - - 0 1'));
+    await pump(tester);
+    show(position);
+    await tester.pump();
+    await doubleTap(tester, 'e7');
+    await doubleTap(tester, 'e8');
+    expect(find.semantics.byLabel('Queen').evaluate(), hasLength(1));
+    tester.semantics.performAction(find.semantics.byLabel('Cancel'), SemanticsAction.tap);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.semantics.byLabel('Queen').evaluate(), isEmpty);
+    expect(played, isEmpty);
+    expect(label('e7'), 'e7, White pawn');
+    semantics.dispose();
+  });
+
+  testWidgets('moves do not slide on a device that was told to move less', (tester) async {
+    Future<Duration> speed(MediaQueryData media) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[lookProvider.overrideWithValue(const Look())],
+          child: MaterialApp(
+            theme: buildTheme(Brightness.light),
+            localizationsDelegates: Strings.localizationsDelegates,
+            home: MediaQuery(
+              data: media,
+              child: BoardView(controller: board, orientation: Side.white),
+            ),
+          ),
+        ),
+      );
+      return tester.widget<Chessboard>(find.byType(Chessboard)).settings.animationDuration;
+    }
+
+    expect(await speed(const MediaQueryData()), isNot(Duration.zero));
+    // Android has one switch for this, iOS another.
+    expect(await speed(const MediaQueryData(disableAnimations: true)), Duration.zero);
+    expect(await speed(const MediaQueryData(reduceMotion: true)), Duration.zero);
   });
 
   testWidgets('moves, captures and checks have their own sounds', (tester) async {

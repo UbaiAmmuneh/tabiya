@@ -93,7 +93,7 @@ class _TrackState extends State<Track> {
     if (!mounted || !_scroll.hasClients || _target == null) return;
     final target = _target! * Track.gap - _scroll.position.viewportDimension / 2;
     final offset = target.clamp(0.0, _scroll.position.maxScrollExtent);
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (context.wantsNoMotion) {
       _scroll.jumpTo(offset);
     } else {
       _scroll.animateTo(offset, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
