@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/answer_button.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
+import '../ui/feel.dart';
 import '../ui/line_button.dart';
 import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
@@ -140,6 +141,7 @@ class _StepScreenState extends ConsumerState<StepScreen> {
             .read(databaseProvider)
             .saveLesson(widget.lesson.id, mistakes: _mistakes, now: ref.read(clockProvider)()),
       );
+      feel.play(Sound.done);
       setState(() => _isFinished = true);
       if (_panel.hasClients) _panel.jumpTo(0);
       return;

@@ -250,6 +250,7 @@ class QuizController extends ChangeNotifier {
     if (isDone) return;
     _clock?.cancel();
     isDone = true;
+    feel.play(Sound.done);
     onDone(answers);
     notifyListeners();
   }

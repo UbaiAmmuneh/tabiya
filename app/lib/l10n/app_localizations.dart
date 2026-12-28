@@ -3331,6 +3331,234 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{square}, with a star'**
   String squareStar(String square);
+
+  /// No description provided for @settingsLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get settingsLearning;
+
+  /// No description provided for @settingsLearningNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}, {minutes} a day'**
+  String settingsLearningNow(String goal, String minutes);
+
+  /// No description provided for @settingsOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Openings you learn'**
+  String get settingsOpenings;
+
+  /// No description provided for @settingsOpeningsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None chosen} =1{1 opening} other{{count} openings}}'**
+  String settingsOpeningsNow(int count);
+
+  /// No description provided for @settingsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Board and look'**
+  String get settingsLook;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and input'**
+  String get settingsSound;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Tabiya'**
+  String get settingsAbout;
+
+  /// No description provided for @boardColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get boardColour;
+
+  /// No description provided for @boardSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get boardSlate;
+
+  /// No description provided for @boardGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get boardGreen;
+
+  /// No description provided for @boardWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Wood'**
+  String get boardWood;
+
+  /// No description provided for @boardGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey'**
+  String get boardGrey;
+
+  /// No description provided for @pieceSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces'**
+  String get pieceSet;
+
+  /// No description provided for @piecesCburnett.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get piecesCburnett;
+
+  /// No description provided for @piecesMerida.
+  ///
+  /// In en, this message translates to:
+  /// **'Merida'**
+  String get piecesMerida;
+
+  /// No description provided for @piecesChessnut.
+  ///
+  /// In en, this message translates to:
+  /// **'Chessnut'**
+  String get piecesChessnut;
+
+  /// No description provided for @piecesRhosgfx.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get piecesRhosgfx;
+
+  /// No description provided for @piecesFantasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fantasy'**
+  String get piecesFantasy;
+
+  /// No description provided for @moveSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'How fast pieces move'**
+  String get moveSpeed;
+
+  /// No description provided for @speedStill.
+  ///
+  /// In en, this message translates to:
+  /// **'At once'**
+  String get speedStill;
+
+  /// No description provided for @speedFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get speedFast;
+
+  /// No description provided for @speedNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get speedNormal;
+
+  /// No description provided for @speedSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slowly'**
+  String get speedSlow;
+
+  /// No description provided for @showCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters and numbers on the board'**
+  String get showCoordinates;
+
+  /// No description provided for @appTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get appTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Like the phone'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @playSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get playSounds;
+
+  /// No description provided for @playSoundsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves, captures and checks. Silent when the phone is.'**
+  String get playSoundsAbout;
+
+  /// No description provided for @vibrateSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get vibrateSetting;
+
+  /// No description provided for @vibrateAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'A light tap for a move, a stronger one for a mistake.'**
+  String get vibrateAbout;
+
+  /// No description provided for @typeMovesSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Type moves'**
+  String get typeMovesSetting;
+
+  /// No description provided for @typeMovesAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a keyboard button at every board. With a screen reader it is always there.'**
+  String get typeMovesAbout;
+
+  /// No description provided for @soundsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{sounds, select, true{Sounds on} other{Sounds off}}, {vibrates, select, true{vibration on} other{vibration off}}'**
+  String soundsNow(String sounds, String vibrates);
+
+  /// No description provided for @aboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this phone.'**
+  String get aboutText;
+
+  /// No description provided for @aboutFree.
+  ///
+  /// In en, this message translates to:
+  /// **'It is free software under the GNU General Public License, version 3. You may use it, study it, change it and pass it on.'**
+  String get aboutFree;
+
+  /// No description provided for @versionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionNumber(String version);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

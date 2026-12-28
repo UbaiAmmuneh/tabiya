@@ -9,12 +9,14 @@ import 'learn/learn_screen.dart';
 import 'openings/openings_screen.dart';
 import 'play/play_screen.dart';
 import 'today/today_screen.dart';
+import 'ui/feel.dart';
+import 'ui/look.dart';
 import 'ui/theme.dart';
 import 'ui/trouble.dart';
 
 void main() => runApp(const ProviderScope(child: TabiyaApp()));
 
-class TabiyaApp extends StatelessWidget {
+class TabiyaApp extends ConsumerWidget {
   const TabiyaApp({super.key, @visibleForTesting this.direction, @visibleForTesting this.home});
 
   /// Forces a reading direction, to test right-to-left layout before there is a translation.
@@ -24,18 +26,25 @@ class TabiyaApp extends StatelessWidget {
   final Widget? home;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Tabiya',
-    localizationsDelegates: Strings.localizationsDelegates,
-    supportedLocales: Strings.supportedLocales,
-    builder: direction == null
-        ? null
-        : (_, child) => Directionality(textDirection: direction!, child: child!),
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(Brightness.light),
-    darkTheme: buildTheme(Brightness.dark),
-    home: home ?? const _Start(),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(
+      lookProvider,
+      (_, look) => feel.follow(hasSounds: look.hasSounds, vibrates: look.vibrates),
+    );
+    return MaterialApp(
+      title: 'Tabiya',
+      localizationsDelegates: Strings.localizationsDelegates,
+      supportedLocales: Strings.supportedLocales,
+      builder: direction == null
+          ? null
+          : (_, child) => Directionality(textDirection: direction!, child: child!),
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: ref.watch(lookProvider.select((look) => look.theme)),
+      home: home ?? const _Start(),
+    );
+  }
 }
 
 /// The questions of the first run, or the app itself.

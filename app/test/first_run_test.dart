@@ -191,13 +191,15 @@ void main() {
     await app.pump(tester);
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
+    await tapText(tester, 'Learning');
+    await settle(tester);
     final before = await settings(tester, app);
     await choose(tester, 'Find your level');
     await tapText(tester, "I don't know");
     await settle(tester);
     await tester.tap(find.byTooltip('Close'));
     await settle(tester);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Learning'), findsOneWidget);
     expect((await live(tester, app.database.puzzleRating)).solved, 0);
     expect((await settings(tester, app)).play.level, before.play.level);
     await app.close(tester);
@@ -210,6 +212,8 @@ void main() {
     await app.pump(tester);
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
+    await tapText(tester, 'Learning');
+    await settle(tester);
     await choose(tester, 'I am new to chess');
     await choose(tester, 'Find your level');
     for (var i = 0; i < Placement.length; i++) {
@@ -219,7 +223,7 @@ void main() {
     expect(find.textContaining('Your puzzle rating is about'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Learning'), findsOneWidget);
     expect((await live(tester, app.database.puzzleRating)).solved, Placement.length);
 
     // Someone who is not new to chess after all can say so.

@@ -130,6 +130,13 @@ void main() {
       await tester.tap(find.byTooltip('Settings'));
       await settle(tester);
       await picture(tester, 'settings_${brightness.name}');
+      await tapText(tester, 'Board and look');
+      await settle(tester);
+      await loadPieces(tester);
+      await settle(tester);
+      await picture(tester, 'settings_look_${brightness.name}');
+      await tester.pageBack();
+      await settle(tester);
       await tester.pageBack();
       await settle(tester);
       await tester.tap(find.text('Openings'));

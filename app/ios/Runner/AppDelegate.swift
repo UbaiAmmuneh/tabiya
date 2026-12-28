@@ -1,9 +1,11 @@
+import AVFoundation
 import Flutter
 import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var device: DeviceChannel?
+  private var sounds: SoundChannel?
 
   override func application(
     _ application: UIApplication,
@@ -14,7 +16,9 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    device = DeviceChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    let messenger = engineBridge.applicationRegistrar.messenger()
+    device = DeviceChannel(messenger: messenger)
+    sounds = SoundChannel(messenger: messenger)
   }
 }
 
@@ -68,5 +72,35 @@ class DeviceChannel: NSObject, FlutterStreamHandler {
       "battery": battery < 0 ? nil : Int((battery * 100).rounded()),
       "isCharging": [.charging, .full].contains(UIDevice.current.batteryState),
     ] as [String: Any?])
+  }
+}
+
+/// Plays the short sounds of the board. The other side is `lib/ui/feel.dart`.
+class SoundChannel {
+  private var players: [String: AVAudioPlayer] = [:]
+
+  init(messenger: FlutterBinaryMessenger) {
+    FlutterMethodChannel(name: "tabiya/sound", binaryMessenger: messenger)
+      .setMethodCallHandler { [weak self] call, result in
+        guard call.method == "play", let asset = call.arguments as? String else {
+          return result(FlutterMethodNotImplemented)
+        }
+        self?.play(asset)
+        result(nil)
+      }
+  }
+
+  private func play(_ asset: String) {
+    if players.isEmpty {
+      // Mixes with music, and is silent when the phone is.
+      try? AVAudioSession.sharedInstance().setCategory(.ambient)
+    }
+    if players[asset] == nil {
+      let key = FlutterDartProject.lookupKey(forAsset: asset)
+      guard let path = Bundle.main.path(forResource: key, ofType: nil) else { return }
+      players[asset] = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+    }
+    players[asset]?.currentTime = 0
+    players[asset]?.play()
   }
 }

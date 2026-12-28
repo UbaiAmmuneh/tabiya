@@ -12,7 +12,7 @@ import '../openings/course_screen.dart';
 import '../openings/lesson_screen.dart';
 import '../play/mistakes_screen.dart';
 import '../quiz/quiz_screen.dart';
-import '../settings_screen.dart';
+import '../settings/settings_screen.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';

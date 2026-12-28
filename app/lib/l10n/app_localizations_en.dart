@@ -2619,4 +2619,141 @@ class StringsEn extends Strings {
   String squareStar(String square) {
     return '$square, with a star';
   }
+
+  @override
+  String get settingsLearning => 'Learning';
+
+  @override
+  String settingsLearningNow(String goal, String minutes) {
+    return '$goal, $minutes a day';
+  }
+
+  @override
+  String get settingsOpenings => 'Openings you learn';
+
+  @override
+  String settingsOpeningsNow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count openings',
+      one: '1 opening',
+      zero: 'None chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsLook => 'Board and look';
+
+  @override
+  String get settingsSound => 'Sound and input';
+
+  @override
+  String get settingsAbout => 'About Tabiya';
+
+  @override
+  String get boardColour => 'Board';
+
+  @override
+  String get boardSlate => 'Slate';
+
+  @override
+  String get boardGreen => 'Green';
+
+  @override
+  String get boardWood => 'Wood';
+
+  @override
+  String get boardGrey => 'Grey';
+
+  @override
+  String get pieceSet => 'Pieces';
+
+  @override
+  String get piecesCburnett => 'Classic';
+
+  @override
+  String get piecesMerida => 'Merida';
+
+  @override
+  String get piecesChessnut => 'Chessnut';
+
+  @override
+  String get piecesRhosgfx => 'Round';
+
+  @override
+  String get piecesFantasy => 'Fantasy';
+
+  @override
+  String get moveSpeed => 'How fast pieces move';
+
+  @override
+  String get speedStill => 'At once';
+
+  @override
+  String get speedFast => 'Fast';
+
+  @override
+  String get speedNormal => 'Normal';
+
+  @override
+  String get speedSlow => 'Slowly';
+
+  @override
+  String get showCoordinates => 'Letters and numbers on the board';
+
+  @override
+  String get appTheme => 'Light or dark';
+
+  @override
+  String get themeSystem => 'Like the phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get playSounds => 'Sounds';
+
+  @override
+  String get playSoundsAbout => 'Moves, captures and checks. Silent when the phone is.';
+
+  @override
+  String get vibrateSetting => 'Vibration';
+
+  @override
+  String get vibrateAbout => 'A light tap for a move, a stronger one for a mistake.';
+
+  @override
+  String get typeMovesSetting => 'Type moves';
+
+  @override
+  String get typeMovesAbout =>
+      'Shows a keyboard button at every board. With a screen reader it is always there.';
+
+  @override
+  String soundsNow(String sounds, String vibrates) {
+    String _temp0 = intl.Intl.selectLogic(sounds, {'true': 'Sounds on', 'other': 'Sounds off'});
+    String _temp1 = intl.Intl.selectLogic(vibrates, {
+      'true': 'vibration on',
+      'other': 'vibration off',
+    });
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get aboutText =>
+      'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this phone.';
+
+  @override
+  String get aboutFree =>
+      'It is free software under the GNU General Public License, version 3. You may use it, study it, change it and pass it on.';
+
+  @override
+  String versionNumber(String version) {
+    return 'Version $version';
+  }
 }

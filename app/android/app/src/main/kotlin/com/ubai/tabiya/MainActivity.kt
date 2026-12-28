@@ -4,16 +4,21 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
 import android.view.WindowManager
+import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var sounds: Sounds? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
@@ -24,7 +29,48 @@ class MainActivity : FlutterActivity() {
             if (call.arguments == true) window.addFlags(flag) else window.clearFlags(flag)
             result.success(null)
         }
+        sounds = Sounds(applicationContext)
+        MethodChannel(messenger, "tabiya/sound").setMethodCallHandler { call, result ->
+            if (call.method != "play") return@setMethodCallHandler result.notImplemented()
+            sounds?.play(call.arguments as String)
+            result.success(null)
+        }
     }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        sounds?.release()
+        sounds = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+}
+
+/** Plays the short sounds of the board. The other side is `lib/ui/feel.dart`. */
+private class Sounds(private val context: Context) {
+    // Like the sounds of the phone's own buttons: they mix with music, and are silent when the phone is.
+    private val pool = SoundPool.Builder()
+        .setMaxStreams(2)
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+        )
+        .build()
+        .apply { setOnLoadCompleteListener { _, id, status -> if (status == 0) start(id) } }
+    private val loaded = mutableMapOf<String, Int>()
+
+    /** A sound that is not loaded yet plays as soon as it is. */
+    fun play(asset: String) {
+        loaded[asset]?.let { return start(it) }
+        val key = FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset)
+        loaded[asset] = context.assets.openFd(key).use { pool.load(it, 1) }
+    }
+
+    private fun start(id: Int) {
+        pool.play(id, 1f, 1f, 1, 0, 1f)
+    }
+
+    fun release() = pool.release()
 }
 
 /** Tells the app how the phone is doing. The other side is `lib/engine/device.dart`. */

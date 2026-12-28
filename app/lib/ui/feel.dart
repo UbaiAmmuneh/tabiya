@@ -7,14 +7,19 @@ enum Sound { move, capture, check, done }
 
 const _channel = MethodChannel('tabiya/sound');
 
-/// What the learner hears and feels. [hasSounds] and [vibrates] follow their settings.
+/// What the learner hears and feels, as far as their settings allow.
 class Feel {
-  bool hasSounds = true;
-  bool vibrates = true;
+  bool _hasSounds = true;
+  bool _vibrates = true;
+
+  void follow({bool? hasSounds, bool? vibrates}) {
+    _hasSounds = hasSounds ?? _hasSounds;
+    _vibrates = vibrates ?? _vibrates;
+  }
 
   /// Plays [sound] along with whatever else the phone plays, unless it is on silent.
   void play(Sound sound) {
-    if (hasSounds) unawaited(_play(sound));
+    if (_hasSounds) unawaited(_play(sound));
   }
 
   static Future<void> _play(Sound sound) async {
@@ -29,17 +34,17 @@ class Feel {
 
   /// A move was made, or an answer was right.
   void light() {
-    if (vibrates) unawaited(HapticFeedback.lightImpact());
+    if (_vibrates) unawaited(HapticFeedback.lightImpact());
   }
 
   /// Something was wrong.
   void heavy() {
-    if (vibrates) unawaited(HapticFeedback.heavyImpact());
+    if (_vibrates) unawaited(HapticFeedback.heavyImpact());
   }
 
   /// A square was marked.
   void tick() {
-    if (vibrates) unawaited(HapticFeedback.selectionClick());
+    if (_vibrates) unawaited(HapticFeedback.selectionClick());
   }
 }
 

@@ -524,6 +524,7 @@ class GameController extends ChangeNotifier {
     _letGo();
     note = null;
     result = over;
+    feel.play(Sound.done);
     _save();
     final opening = _nameOpening();
     // Help, or a position of one's own choosing, would make the rating mean nothing.

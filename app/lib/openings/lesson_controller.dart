@@ -200,6 +200,7 @@ class LessonController extends ChangeNotifier {
     while (!_disposed) {
       if (_isOver) {
         stage = LessonStage.done;
+        feel.play(Sound.done);
         _busy = false;
         notifyListeners();
         return;

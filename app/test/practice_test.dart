@@ -115,8 +115,12 @@ void main() {
     expect(find.text(italian.chapters.first.title), findsOneWidget);
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
+    await tapText(tester, 'Openings you learn');
+    await settle(tester);
     await tester.tap(find.text('Italian Game'));
     await tester.tap(find.text('Ruy Lopez'));
+    await settle(tester);
+    await tester.pageBack();
     await settle(tester);
     await tester.pageBack();
     await settle(tester);
@@ -129,6 +133,8 @@ void main() {
     final app = TestApp();
     await app.pump(tester);
     await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    await tapText(tester, 'Learning');
     await settle(tester);
     await tapText(tester, '95%');
     await settle(tester);

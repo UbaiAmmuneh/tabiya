@@ -5,6 +5,7 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/content_database.dart';
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
 import '../ui/line_badge.dart';
 import '../ui/theme.dart';
 import 'course_screen.dart';
@@ -158,13 +159,7 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(switch (family) {
-                      OpeningFamily.e4e5 => strings.familyE4e5(count),
-                      OpeningFamily.e4Others => strings.familyE4Others(count),
-                      OpeningFamily.otherFirst => strings.familyOtherFirst(count),
-                      OpeningFamily.againstE4 => strings.familyAgainstE4(count),
-                      OpeningFamily.againstOthers => strings.familyAgainstOthers(count),
-                    }, style: context.text.bodyLarge),
+                    child: Text(familyName(strings, family, count), style: context.text.bodyLarge),
                   ),
                   Icon(
                     isOpen ? Icons.expand_less : Icons.expand_more,
@@ -273,3 +268,12 @@ class _CourseRow extends StatelessWidget {
     ),
   );
 }
+
+/// What a part of the library is called, with the number of openings in it.
+String familyName(Strings strings, OpeningFamily family, int count) => switch (family) {
+  OpeningFamily.e4e5 => strings.familyE4e5(count),
+  OpeningFamily.e4Others => strings.familyE4Others(count),
+  OpeningFamily.otherFirst => strings.familyOtherFirst(count),
+  OpeningFamily.againstE4 => strings.familyAgainstE4(count),
+  OpeningFamily.againstOthers => strings.familyAgainstOthers(count),
+};
