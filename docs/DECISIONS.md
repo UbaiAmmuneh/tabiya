@@ -55,6 +55,10 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - An explanation names the opponent's move with its colour ("Black's Nxe5"), because both sides often
   play moves with the same name.
 - Another move than the engine's favourite also solves a mistake, if the engine calls it good.
+- Only games against a bot from the first move are rated. A named opening or a pasted position may be
+  won already.
+- When the learner's own move would end a better game in a draw, the coach asks first, as it does for
+  any other mistake.
 - Small jobs may start under `tools/guard.sh light` at a load of up to 48 while 40% of the memory is
   free. The memory and disk limits that stop a job are unchanged, and so is the limit for heavy jobs.
 

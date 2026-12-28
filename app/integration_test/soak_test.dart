@@ -26,7 +26,6 @@ void main() {
       final played = <String>[];
       while (played.length < 40 && watch.elapsed < howLong) {
         final game = ChessGame(moves: played);
-        if (game.result != null) break;
         final bot = played.length.isEven ? white : black;
         final started = watch.elapsed;
         final move = await hub.botMove(bot, moves: played);
@@ -40,6 +39,8 @@ void main() {
         );
         played.add(move);
         moves++;
+        // The app never asks about a game that is over.
+        if (ChessGame(moves: played).result != null) break;
         if (moves % 5 == 0) {
           final result = await hub.analyse(moves: played, limit: const SearchLimit(depth: 6));
           expect(result.lines, isNotEmpty);

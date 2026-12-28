@@ -248,16 +248,30 @@ Future<(double, int)> _play(
 /// clean sweep gives a large rating gap instead of an infinite one.
 Map<int, double> _fit(List<int> numbers, Map<(int, int), List<double>> results, int anchor) {
   final ratings = {for (final n in numbers) n: 1500.0};
-  for (var step = 0; step < 20000; step++) {
+  final totals = {
+    for (final MapEntry(:key, :value) in results.entries)
+      key: (value.reduce((x, y) => x + y) + 0.5, value.length + 1),
+  };
+  var largest = double.infinity;
+  for (var step = 0; step < 200000 && largest > 0.001; step++) {
     final push = {for (final n in numbers) n: 0.0};
-    for (final MapEntry(key: (a, b), value: scores) in results.entries) {
+    final weight = {for (final n in numbers) n: 0.0};
+    for (final MapEntry(key: (a, b), value: (won, games)) in totals.entries) {
       final expected = 1 / (1 + pow(10, (ratings[b]! - ratings[a]!) / 400));
-      final error = scores.reduce((x, y) => x + y) + 0.5 - expected * (scores.length + 1);
+      final error = won - expected * games;
+      final slope = games * expected * (1 - expected) * ln10 / 400;
       push[a] = push[a]! + error;
       push[b] = push[b]! - error;
+      weight[a] = weight[a]! + slope;
+      weight[b] = weight[b]! + slope;
     }
+    largest = 0;
     for (final n in numbers) {
-      ratings[n] = ratings[n]! + 4 * push[n]!;
+      if (weight[n] == 0) continue;
+      // Half of Newton's step for each bot alone. A step of fixed size overshoots with many games.
+      final change = push[n]! / weight[n]! / 2;
+      ratings[n] = ratings[n]! + change;
+      largest = max(largest, change.abs());
     }
   }
   final shift = 1500 - ratings[anchor]!;

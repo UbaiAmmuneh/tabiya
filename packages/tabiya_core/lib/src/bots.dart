@@ -69,25 +69,27 @@ class BotStyle {
 
 /// Every bot, weakest first.
 ///
-/// The steps come from matches between the bots (`bin/calibrate.dart`). The scale is tied to people
-/// through maia1, maia5 and maia9, public bots with rapid ratings of 1468, 1582 and 1750 on Lichess.
-/// Only levels 8 to 10 are close to those bots, so ratings further away are rougher.
+/// The steps come from matches between the bots (`bin/calibrate.dart`): each level scores 64 to 79%
+/// against the one below, give or take 4 to 8 points. The scale is tied to people through level 9,
+/// which plays like maia9, a public bot with a rapid rating of 1750 on Lichess. Below it the
+/// measured distances are used as they are, above it 72% of them, because engines beat each other
+/// more clearly than they would beat people. So ratings far from level 9 are rough.
 final List<BotLevel> botLevels = [
-  BotLevel(1, 450, BotStyle.maia(1100, variety: 8)),
-  BotLevel(2, 550, BotStyle.maia(1100, variety: 4.8)),
-  BotLevel(3, 700, BotStyle.maia(1100, variety: 3.55)),
-  BotLevel(4, 850, BotStyle.maia(1100, variety: 2.95)),
+  BotLevel(1, 400, BotStyle.maia(1100, variety: 8)),
+  BotLevel(2, 500, BotStyle.maia(1100, variety: 4.8)),
+  BotLevel(3, 650, BotStyle.maia(1100, variety: 3.55)),
+  BotLevel(4, 800, BotStyle.maia(1100, variety: 2.95)),
   BotLevel(5, 1000, BotStyle.maia(1100, variety: 2.1)),
-  BotLevel(6, 1150, BotStyle.maia(1100, variety: 1.65)),
-  BotLevel(7, 1300, BotStyle.maia(1100, variety: 1.17)),
-  BotLevel(8, 1500, BotStyle.maia(1500, variety: 0.85)),
-  BotLevel(9, 1700, BotStyle.maia(1900, variety: 0.1)),
-  BotLevel(10, 1800, BotStyle.stockfish(2045, nodes: 17000)),
-  BotLevel(11, 1900, BotStyle.stockfish(2380, nodes: 25000)),
-  BotLevel(12, 2000, BotStyle.stockfish(2500, nodes: 33000)),
-  BotLevel(13, 2100, BotStyle.stockfish(2690, nodes: 52000)),
-  BotLevel(14, 2250, BotStyle.stockfish(2745, nodes: 63000)),
-  BotLevel(15, 2400, BotStyle.stockfish(2850, nodes: 80000)),
+  BotLevel(6, 1200, BotStyle.maia(1100, variety: 1.65)),
+  BotLevel(7, 1400, BotStyle.maia(1100, variety: 1.17)),
+  BotLevel(8, 1600, BotStyle.maia(1500, variety: 0.85)),
+  BotLevel(9, 1750, BotStyle.maia(1900, variety: 0.1)),
+  BotLevel(10, 1900, BotStyle.stockfish(2045, nodes: 17000)),
+  BotLevel(11, 2000, BotStyle.stockfish(2380, nodes: 25000)),
+  BotLevel(12, 2100, BotStyle.stockfish(2500, nodes: 33000)),
+  BotLevel(13, 2250, BotStyle.stockfish(2690, nodes: 52000)),
+  BotLevel(14, 2350, BotStyle.stockfish(2745, nodes: 63000)),
+  BotLevel(15, 2450, BotStyle.stockfish(2850, nodes: 80000)),
   // Full strength with a short think, which is also easy on a phone's battery.
   BotLevel(16, 2550, BotStyle.stockfish(null, nodes: 9200)),
   BotLevel(17, 2700, BotStyle.stockfish(null, nodes: 17500)),
