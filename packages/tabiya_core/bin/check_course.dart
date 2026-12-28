@@ -199,15 +199,13 @@ bool _speaksOf(String plan, String san) {
   final reply = RegExp(
     '(?<![A-Za-z0-9])${RegExp.escape(san.replaceAll(RegExp('[+#]'), ''))}(?![a-z0-9])',
   );
-  return plan
-      .split(RegExp(r'(?<=[A-Za-z0-9+#])[.!?](?=\s|$)'))
-      .any(
-        (sentence) =>
-            sentence.contains(
-              RegExp(r'\b(if|when|after|against|once|answer)\b', caseSensitive: false),
-            ) &&
-            reply.hasMatch(sentence),
-      );
+  return Chapter.sentencesOf(plan).any(
+    (sentence) =>
+        sentence.contains(
+          RegExp(r'\b(if|when|after|against|once|answer)\b', caseSensitive: false),
+        ) &&
+        reply.hasMatch(sentence),
+  );
 }
 
 /// The position the learner has to answer, the same with the opponent to move, and after the

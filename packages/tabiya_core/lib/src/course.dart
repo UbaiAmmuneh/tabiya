@@ -155,7 +155,11 @@ class Chapter {
   /// The first sentence of the plan, short enough to stand among other answers.
   String get shortPlan => shorten(plan);
 
-  static String shorten(String text) => text.split(RegExp(r'(?<=[a-z0-9]\.) (?=[A-Z])')).first;
+  static String shorten(String text) => sentencesOf(text).first;
+
+  /// The dot of a move number, as in "12. Bf4", does not end a sentence.
+  static List<String> sentencesOf(String text) =>
+      text.split(RegExp(r'(?<=[A-Za-z0-9+#)][.!?])(?<!(?:^|\s)\d+\.) (?=[A-Z]|\.\.\.[A-Za-z])'));
 
   /// The first moves of the plan, as if the opponent only waited.
   final List<String> planMoves;

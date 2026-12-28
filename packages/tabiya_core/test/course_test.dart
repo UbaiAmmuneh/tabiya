@@ -79,6 +79,23 @@ void main() {
     });
   });
 
+  test('sentences end at a dot, but not at the dot of a move number', () {
+    expect(Chapter.sentencesOf('If 12. Bf4 comes, play 12...Qe7. Then castle.'), [
+      'If 12. Bf4 comes, play 12...Qe7.',
+      'Then castle.',
+    ]);
+    expect(Chapter.sentencesOf('Put the queen on e2. Check with Qh5+. ...a5 stops b4! Wait.'), [
+      'Put the queen on e2.',
+      'Check with Qh5+.',
+      '...a5 stops b4!',
+      'Wait.',
+    ]);
+    expect(
+      Chapter.shorten('Answer 9. Qb3 with ...Ne4. It attacks c3.'),
+      'Answer 9. Qb3 with ...Ne4.',
+    );
+  });
+
   group('course files', () {
     test('a good chapter parses with no issues', () {
       final result = parseCourse(
