@@ -45,10 +45,9 @@ Largest gaps: 1...c6 against the London (3.9%) and 5...c6 in the Queen's Gambit 
 - One taught move gives up more than the usual limit: 8. h4 against the Damiano Defence, about 0.6 of a
   pawn. It is marked as risky in the course. No line leaves the learner worse than about half a pawn.
 - No strong player has read the courses yet. That is planned before the public release.
-- **Open defect, to fix at the start of Phase 2.** Our own rule says a right answer may not stand out by
-  its length. In "why" and "plan" questions it is the longest one 53% and 55% of the time, where chance
-  is 33%. It is longer by ten letters or more in 11% and 20% of them. Fixing it means rewriting wrong
-  answers in the courses. Until then a test keeps it from getting worse.
+- **Fixed at the start of Phase 2: right answers stood out by their length.** In "why" and "plan"
+  questions the right one was the longest 53% and 55% of the time, where chance is 33%. After 148
+  answers were reworded it is 31% and 32%, and never longer by ten letters or more. A test keeps it so.
 - Start-up is inside the limit by a small margin, on an emulator that runs at the speed of a Mac. A real
   phone may miss it. The courses are read again at every start, so it has to be measured again when
   more are added.

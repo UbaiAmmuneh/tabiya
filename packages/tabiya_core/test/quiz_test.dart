@@ -70,17 +70,23 @@ void main() {
   });
 
   test('right reasons and plans do not get easier to spot by their length', () {
-    // Known defect, see docs/PHASE-1.md: these limits are where the courses stand today. Lower them as
-    // the wrong answers are rewritten, never raise them.
-    for (final (kind, limit) in [(QuizKind.why, 0.12), (QuizKind.plan, 0.21)]) {
+    for (final kind in [QuizKind.why, QuizKind.plan]) {
       final asked = all.where((q) => q.kind == kind).cast<ChoiceQuestion>().toList();
-      final obvious = asked.where((question) {
+      var longest = 0, obvious = 0, shortest = 0;
+      for (final question in asked) {
         final right = question.choices[question.answer].text.length;
-        return question.choices.indexed.every(
-          (c) => c.$1 == question.answer || c.$2.text.length + 10 <= right,
-        );
-      });
-      expect(obvious.length / asked.length, lessThan(limit), reason: kind.name);
+        final wrong = [
+          for (final (i, choice) in question.choices.indexed)
+            if (i != question.answer) choice.text.length,
+        ];
+        if (wrong.every((length) => length < right)) longest++;
+        if (wrong.every((length) => length + 10 <= right)) obvious++;
+        if (wrong.every((length) => length > right)) shortest++;
+      }
+      // Three answers: by chance each happens a third of the time.
+      expect(longest / asked.length, lessThan(0.39), reason: '${kind.name}, longest');
+      expect(obvious / asked.length, lessThan(0.02), reason: '${kind.name}, longest by 10');
+      expect(shortest / asked.length, lessThan(0.39), reason: '${kind.name}, shortest');
     }
   });
 
