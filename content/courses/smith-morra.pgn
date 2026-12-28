@@ -11,7 +11,7 @@
 [Plan "Put the queen on e2 and a rook on d1. Then the rook looks at d6 and at Black's queen behind it."]
 [PlanMoves "Qe2 Rd1"]
 [NotPlan1 "Nd5 | Jump into the centre with the knight. | Black's pawn on e6 takes it. A pawn is too little for a knight."]
-[NotPlan2 "Ng5 | Attack f7 with knight and bishop. | The pawn on e6 blocks your bishop. Black plays ...Be7, and the knight has to go back."]
+[NotPlan2 "Ng5 | Attack f7 with knight and bishop. | The pawn on e6 blocks your bishop. Black plays ...h6, and the knight has to go back."]
 [Structure "You are a pawn down, but you have more pieces out and open lines"]
 
 1. e4 { A pawn in the centre, and your bishop and queen can now come out. [%claim controls:d5 opens:f1,d1] || This one move takes space, guards d5 and opens two lines. [%cal Ge4d5,Gf1a6] } c5
@@ -35,7 +35,7 @@
 
 1. e4 { Take the centre. } c5 2. d4 { Open the centre. } cxd4 3. c3 { Offer a pawn. } d3
 4. Bxd3 { Take the pawn back and develop. [%claim captures:d3 develops defends:e4] [%right captures:d3 | It wins the pawn back.] [%wrong attacks:h7 | It attacks the pawn on h7. | Your own pawn on e4 stands in between.] [%wrong can-castle:king | You can castle on the next move. | The knight on g1 still has to move.] } Nc6
-5. c4 { Guard d5 a second time, so Black can't free the game with ...d5. [%claim controls:d5] || Black did not open the c-file, so you can use this pawn in the centre. It also makes room for the knight on c3. [%cal Gc4d5,Ge4d5] [%right controls:d5 | It takes control of d5.] [%wrong attacks:c6 | It attacks the knight on c6. | The pawn guards b5 and d5.] [%wrong defends:e4 | It protects the pawn on e4. | The bishop on d3 does that.] } d6
+5. c4 { Guard d5 a second time, so Black can't free the game with ...d5. [%claim controls:d5] || Black did not take your c-pawn, so you can use it in the centre. It also makes room for the knight on c3. [%cal Gc4d5,Ge4d5] [%right controls:d5 | It takes control of d5.] [%wrong attacks:c6 | It attacks the knight on c6. | The pawn guards b5 and d5.] [%wrong defends:e4 | It protects the pawn on e4. | The bishop on d3 does that.] } d6
 6. Nc3 { Develop and guard d5 again. [%claim develops controls:d5] } g6
 7. Nge2 { Develop and get ready to castle. [%claim develops can-castle:king] || On e2 the knight can't be pinned by a bishop on g4 for long, because f3 is free for the pawn. [%cal Gf2f3] [%right can-castle:king | You can castle on the next move.] [%wrong attacks:d4 | It attacks a pawn on d4. | That square is empty. The knight guards it.] [%wrong controls:e5 | It takes control of the e5 square. | A knight on f3 would do that.] } *
 
@@ -98,7 +98,7 @@
 [Tier "club"]
 [Risky "yes"]
 [Idea "Black chases your bishop with pawns. Step back to b3, castle and put the queen on e2. Your pieces are out, and Black's king is not safe yet."]
-[Plan "Put the rook on d1 and the bishop on f4. Then the rook looks at d7 and the bishop at d6, where Black is weak. If ...b4 attacks your knight first, jump to d5 with it. If ...Qc7 or ...Qb8 guards f4, play Bg5 instead."]
+[Plan "Put the rook on d1 and the bishop on f4. Then the rook looks at d7 and the bishop at d6, where Black is weak. If ...b4 attacks your knight first, jump to d5 with it. If ...Qc7 or ...Qb8 guards f4, or a knight on g6 does, play Bg5 instead."]
 [PlanMoves "Rd1 Bf4"]
 [NotPlan1 "Nxb5 | Take on b5 with the knight and open the a-file. | The a-pawn takes back. You have lost a knight for a pawn."]
 [NotPlan2 "Ng5 | Go to g5 and attack f7 and e6. | Black's knight jumps to d4 and attacks your queen and your bishop."]
@@ -171,7 +171,7 @@
 [Tier "advanced"]
 [Risky "yes"]
 [Idea "Black builds a solid wall with d6 and e6 and later e5. Your rooks take the c-file and the d-file, and your b-pawn chases the knight."]
-[Plan "Trade bishops on e6, then push b5. The knight has to leave c6, and e5 loses a guard. If ...Nxb4 comes first, trade and then take on e5."]
+[Plan "Trade bishops on e6, then push b5. The knight has to leave c6, and e5 loses a guard. If ...Nxb4 comes first, trade and then take on e5. If ...Bg4 or ...Bd7 avoids the trade, push b5 at once."]
 [PlanMoves "Bxe6 b5"]
 [NotPlan1 "Bxa7 | Take the pawn on a7. | The rook on a8 takes the bishop. A pawn is too little for it."]
 [NotPlan2 "Bb5 | Attack the knight with the bishop instead. | It blocks your own b-pawn, and Black takes on b4."]
