@@ -64,8 +64,12 @@ void main() {
                 .analyse(moves: moves, limit: const SearchLimit(depth: 8)))
             .lines
             .first;
-    Future<List<String>> moves() async =>
-        (await database.watchOpenGames().first).first.moves.split(' ');
+    Future<List<String>> moves() async {
+      final open = await database.watchOpenGames().first;
+      if (open.isNotEmpty) return open.first.moves.split(' ');
+      final last = (await database.select(database.games).get()).last;
+      fail('the game ended by ${last.ending} after ${last.moves}');
+    }
 
     /// Plays a move and waits until it is the learner's turn again.
     Future<void> play(String uci) async {
@@ -81,7 +85,32 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
 
-    Future<void> playBest() async => play((await look(await moves())).moves.first);
+    /// The move the opponent likes best, or least, with its worth to them. Moves that end the game
+    /// are left out: a weak bot can walk into mate on move three, and the test has to go on.
+    Future<(String, int)> pick({required bool forOpponent}) async {
+      final played = await moves();
+      final position = ChessGame(moves: played).position;
+      (String, int)? picked;
+      for (final MapEntry(key: from, value: targets) in position.legalMoves.entries) {
+        for (final to in targets.squares) {
+          final uci = '${from.name}${to.name}';
+          final move = Move.parse(uci)!;
+          if (!position.isLegal(move) || position.play(move).isGameOver) continue;
+          final value = (await look([...played, uci])).score.value;
+          final isBetter = picked == null || (value > picked.$2) == forOpponent;
+          if (isBetter) picked = (uci, value);
+        }
+      }
+      return picked!;
+    }
+
+    Future<void> playBest() async {
+      final played = await moves();
+      final position = ChessGame(moves: played).position;
+      final best = (await look(played)).moves.first;
+      final ends = position.play(position.normalizeMove(Move.parse(best)!)).isGameOver;
+      await play(ends ? (await pick(forOpponent: false)).$1 : best);
+    }
 
     await tap('Play');
     await waitFor(find.text('Level 3'));
@@ -93,28 +122,11 @@ void main() {
     await waitFor(find.textContaining('Black played'));
     await waitFor(find.text('Your move'));
 
-    /// The legal move that is best for the opponent, and what it is worth to them.
-    Future<(String, int)> worstMove() async {
-      final played = await moves();
-      final position = ChessGame(moves: played).position;
-      var worst = ('', -100000);
-      for (final MapEntry(key: from, value: targets) in position.legalMoves.entries) {
-        for (final to in targets.squares) {
-          final uci = '${from.name}${to.name}';
-          final move = Move.parse(uci)!;
-          if (!position.isLegal(move) || position.play(move).isGameOver) continue;
-          final value = (await look([...played, uci])).score.value;
-          if (value > worst.$2) worst = (uci, value);
-        }
-      }
-      return worst;
-    }
-
     // What Black plays is up to the bot, so the test waits for a chance to lose a queen.
-    var worst = await worstMove();
+    var worst = await pick(forOpponent: true);
     for (var i = 0; i < 8 && worst.$2 < 600; i++) {
       await playBest();
-      worst = await worstMove();
+      worst = await pick(forOpponent: true);
     }
     debugPrint('PLAY blunder ${worst.$1}, worth ${worst.$2} to Black');
     final count = (await moves()).length;
