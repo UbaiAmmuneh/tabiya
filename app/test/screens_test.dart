@@ -173,8 +173,8 @@ void main() {
       Future<void> check() async {
         await settle(tester);
         expect(tester.takeException(), isNull);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(androidTapTargets));
+        await expectLater(tester, meetsGuideline(iOSTapTargets));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
       }
@@ -213,7 +213,7 @@ void main() {
       Future<void> check(String what) async {
         await settle(tester);
         expect(tester.takeException(), isNull, reason: what);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: what);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: what);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: what);
       }

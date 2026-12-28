@@ -260,7 +260,7 @@ void main() {
         ),
       );
       await settle(tester);
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: panel.name);
+      await expectLater(tester, meetsGuideline(androidTapTargets), reason: panel.name);
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: panel.name);
       await expectLater(tester, meetsGuideline(textContrastGuideline), reason: panel.name);
     }
@@ -282,7 +282,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: what);
         // Rows cut by the edge of a scrolled panel look too small to these checks.
         if (isCut) return;
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: what);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: what);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: what);
       }

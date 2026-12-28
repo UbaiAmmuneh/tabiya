@@ -16,6 +16,7 @@ import '../play/setup_form.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
 import '../ui/theme.dart';
+import '../ui/type_move.dart';
 import 'analysis_controller.dart';
 import 'analysis_store.dart';
 import 'engine_panel.dart';
@@ -235,7 +236,10 @@ class _AnalysisScreenState extends ConsumerState<AnalysisScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(_analysis.title ?? strings.anAnalysis),
-        actions: [_menu(context)],
+        actions: [
+          TypeMoveButton(controller: _analysis.board, onMove: _analysis.play),
+          _menu(context),
+        ],
       ),
       body: SafeArea(
         child: BoardLayout(

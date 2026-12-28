@@ -18,6 +18,7 @@ import '../openings/own_lines_store.dart';
 import '../play/game_setup.dart';
 import '../play/game_store.dart';
 import '../today/session.dart';
+import '../ui/look.dart';
 import 'content_database.dart';
 import 'database.dart';
 
@@ -40,6 +41,7 @@ class AppSettings {
     this.minutes = 10,
     this.startGroup,
     this.isWelcomed = false,
+    this.look = const Look(),
   });
 
   factory AppSettings.from(Map<String, String> saved) => AppSettings(
@@ -55,6 +57,7 @@ class AppSettings {
     minutes: int.tryParse(saved[_minutes] ?? '') ?? 10,
     startGroup: saved[_startGroup],
     isWelcomed: saved[_welcomed] == 'true',
+    look: Look.from(saved),
   );
 
   /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
@@ -98,6 +101,7 @@ class AppSettings {
 
   /// Whether the questions of the first run are behind them.
   final bool isWelcomed;
+  final Look look;
 }
 
 final settingsProvider = StreamProvider(
@@ -117,6 +121,10 @@ class SettingsWriter {
 
   Future<void> turnsBoard({required bool on}) =>
       _database.saveSetting(AppSettings._turnsBoard, '$on');
+
+  /// Changes one of the choices in [Look], by its name there.
+  Future<void> look(String name, Object value) =>
+      _database.saveSetting('${Look.prefix}$name', value is Enum ? value.name : '$value');
 
   Future<void> goal(Goal value) => _database.saveSetting(AppSettings._goal, value.name);
 

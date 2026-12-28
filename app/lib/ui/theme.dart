@@ -1,5 +1,3 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -226,28 +224,3 @@ extension ThemeShortcuts on BuildContext {
   TextTheme get text => Theme.of(this).textTheme;
   Strings get strings => Strings.of(this);
 }
-
-const _lightSquare = Color(0xFFDCE5ED);
-const _darkSquare = Color(0xFF7D99B3);
-
-/// The board: blue-grey, so that line-coloured arrows stand out on it.
-const boardColors = ChessboardColorScheme(
-  lightSquare: _lightSquare,
-  darkSquare: _darkSquare,
-  background: SolidColorChessboardBackground(lightSquare: _lightSquare, darkSquare: _darkSquare),
-  whiteCoordBackground: SolidColorChessboardBackground(
-    lightSquare: _lightSquare,
-    darkSquare: _darkSquare,
-    coordinates: true,
-  ),
-  blackCoordBackground: SolidColorChessboardBackground(
-    lightSquare: _lightSquare,
-    darkSquare: _darkSquare,
-    coordinates: true,
-    orientation: Side.black,
-  ),
-  lastMove: HighlightDetails(solidColor: Color(0x80F2C94C)),
-  selected: HighlightDetails(solidColor: Color(0x9916794A)),
-  validMoves: Color(0x5916293D),
-  validPremoves: Color(0x59203085),
-);

@@ -6,6 +6,7 @@ import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -400,4 +401,18 @@ class TestApp {
     await database.close();
     content.close();
   }
+}
+
+/// The usual sizes for things to tap, but not for the squares of a board: eight of them have to fit
+/// next to each other, which makes them 40 points wide on the smallest phone. Moves can be typed
+/// instead (docs/DECISIONS.md).
+const androidTapTargets = _TapTargets(size: Size(48, 48), link: 'https://support.google.com');
+const iOSTapTargets = _TapTargets(size: Size(44, 44), link: 'https://developer.apple.com');
+
+class _TapTargets extends MinimumTapTargetGuideline {
+  const _TapTargets({required super.size, required super.link});
+
+  @override
+  bool shouldSkipNode(SemanticsNode node) =>
+      super.shouldSkipNode(node) || node.getSemanticsData().identifier.startsWith('square-');
 }

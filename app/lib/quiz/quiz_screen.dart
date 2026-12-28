@@ -10,6 +10,7 @@ import '../ui/board.dart';
 import '../ui/line_button.dart';
 import '../ui/passage.dart';
 import '../ui/theme.dart';
+import '../ui/type_move.dart';
 import 'quiz_controller.dart';
 import 'quiz_result.dart';
 
@@ -129,6 +130,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                 : strings.questionOf(_quiz.index + 1, _quiz.questions.length),
           ),
           actions: [
+            TypeMoveButton(
+              controller: _quiz.board,
+              onMove: _quiz.play,
+              onSquare: _quiz.correct == null && _quiz.question is SquareQuestion
+                  ? _quiz.tapSquare
+                  : null,
+            ),
             if (_quiz.isSpeedRun)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 20),

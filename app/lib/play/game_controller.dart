@@ -4,12 +4,12 @@ import 'dart:math';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../engine/engine_hub.dart';
 import '../ui/board.dart';
+import '../ui/feel.dart';
 import 'game_store.dart';
 
 /// Something the coach says about the move just played. The game waits until it is answered.
@@ -227,7 +227,7 @@ class GameController extends ChangeNotifier {
     hintMove = null;
     isDrawDeclined = false;
     _shown = game.length;
-    HapticFeedback.lightImpact();
+    feel.light();
     _save();
     _update();
   }

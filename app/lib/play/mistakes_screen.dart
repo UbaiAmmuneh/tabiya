@@ -13,6 +13,7 @@ import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
 import '../ui/passage.dart';
 import '../ui/theme.dart';
+import '../ui/type_move.dart';
 import 'game_store.dart';
 import 'reason_text.dart';
 
@@ -164,6 +165,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(strings.yourMistakes),
+        actions: [TypeMoveButton(controller: _board, onMove: _try)],
       ),
       body: SafeArea(
         child: BoardLayout(

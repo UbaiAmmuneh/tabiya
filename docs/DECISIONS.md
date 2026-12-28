@@ -82,6 +82,16 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - The coach may call a move of such a line a mistake. Nobody has checked it.
 - What the learner has an answer to is counted up to their fifth move. Later, too few games are known.
 
+2026-12-28, made while building Phase 5:
+- The squares of a board may be smaller than the 44 and 48 points that everything else to tap has.
+  Eight of them have to fit side by side, which leaves 40 on the smallest phone. Moves can be typed
+  instead. The tests skip the squares, and nothing else.
+- A board with hidden pieces tells a screen reader the names of the squares only.
+- Dropped from section 4.12 of the plan: a text size inside the app, because the phone has one and the
+  app follows it, and "time spent", because time is no sign of learning.
+- On a tablet the app gets a rail, wider pages and the board beside the words. Two panes for lists are
+  left out: they would double the ways through the app and teach nothing.
+
 Open, for the owner before any build is handed out:
 - A release signing key for Android. The release build still uses the debug key. The key is the owner's
   secret and never goes into this repository.

@@ -17,6 +17,7 @@ import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import '../ui/type_move.dart';
 import 'learning_store.dart';
 import 'puzzle_run.dart';
 import 'step_runner.dart';
@@ -180,6 +181,13 @@ class _StepScreenState extends ConsumerState<StepScreen> {
           onPressed: () => Navigator.of(context).pop(_isFinished),
         ),
         title: Text(widget.lesson.title, maxLines: 2),
+        actions: [
+          TypeMoveButton(
+            controller: _runner.board,
+            onMove: _runner.play,
+            onSquare: _runner.wantsTaps ? _runner.tap : null,
+          ),
+        ],
       ),
       body: SafeArea(
         child: BoardLayout(

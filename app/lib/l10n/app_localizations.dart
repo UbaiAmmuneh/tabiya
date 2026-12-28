@@ -3247,6 +3247,90 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Puzzles from this opening'**
   String get puzzlesHere;
+
+  /// No description provided for @squareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, empty'**
+  String squareEmpty(String square);
+
+  /// No description provided for @squareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, {piece}'**
+  String squareWith(String square, String piece);
+
+  /// No description provided for @spokenMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} from {from} to {to}'**
+  String spokenMove(String piece, String from, String to);
+
+  /// No description provided for @typeMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a move'**
+  String get typeMove;
+
+  /// No description provided for @typeSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a square'**
+  String get typeSquare;
+
+  /// No description provided for @typeMoveHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it the way you like: Nf3, e2e4, knight f3, O-O.'**
+  String get typeMoveHow;
+
+  /// No description provided for @typeSquareHow.
+  ///
+  /// In en, this message translates to:
+  /// **'A letter from a to h and a number from 1 to 8, such as e4.'**
+  String get typeSquareHow;
+
+  /// No description provided for @typedNoMove.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a move here, or more than one piece could make it.'**
+  String get typedNoMove;
+
+  /// No description provided for @typedNoSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a square.'**
+  String get typedNoSquare;
+
+  /// No description provided for @playIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Play it'**
+  String get playIt;
+
+  /// No description provided for @tapIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it'**
+  String get tapIt;
+
+  /// No description provided for @pieceWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}'**
+  String pieceWord(String role);
+
+  /// No description provided for @squareMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, marked'**
+  String squareMarked(String square);
+
+  /// No description provided for @squareStar.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, with a star'**
+  String squareStar(String square);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

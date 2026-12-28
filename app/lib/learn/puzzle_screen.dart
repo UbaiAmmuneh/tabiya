@@ -17,6 +17,7 @@ import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import '../ui/type_move.dart';
 import 'learning_store.dart';
 import 'puzzle_controller.dart';
 import 'puzzle_run.dart';
@@ -154,6 +155,8 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen> {
         ),
         title: Text(title, maxLines: 2),
         actions: [
+          if (run?.current case final puzzle?)
+            TypeMoveButton(controller: puzzle.board, onMove: puzzle.play),
           if (run?.current case final solved? when solved.isSolved && !run!.isRace)
             IconButton(
               icon: const Icon(Icons.manage_search),

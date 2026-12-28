@@ -1,11 +1,15 @@
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'feel.dart';
+import 'look.dart';
 import 'theme.dart';
 
-/// The app's board, with the same look and behaviour everywhere.
-class BoardView extends StatelessWidget {
+/// The app's board, with the same look and behaviour everywhere. To a screen reader it is 64 squares
+/// and the opponent's last move.
+class BoardView extends ConsumerStatefulWidget {
   const BoardView({
     super.key,
     required this.controller,
@@ -22,7 +26,8 @@ class BoardView extends StatelessWidget {
   final void Function(Move move)? onMove;
   final Set<Shape> shapes;
 
-  /// For blindfold questions. Legal moves are hidden too, since they would give pieces away.
+  /// For blindfold questions. Legal moves are hidden too, since they would give pieces away, and a
+  /// screen reader hears only the names of the squares.
   final bool hidePieces;
 
   /// When set, the board only takes taps on squares.
@@ -32,64 +37,168 @@ class BoardView extends StatelessWidget {
   final Set<Square> stars;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final size = box.biggest.shortestSide;
-      final board = Chessboard(
-        size: size,
-        controller: controller,
-        orientation: orientation,
-        onMove: (move, {viaDragAndDrop}) => onMove?.call(move),
-        shapes: shapes,
-        promotionLabel: (role) => context.strings.becomes(role.name),
-        settings: ChessboardSettings(
-          colorScheme: boardColors,
-          pieceAssets: PieceSet.cburnettAssets,
-          enablePremoves: false,
-          blindfoldMode: hidePieces,
-          showValidMoves: !hidePieces,
-          animationDuration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 220),
-        ),
-      );
-      final view = Semantics(
-        label: context.strings.chessBoard,
-        child: onSquare == null
-            ? board
-            : GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (tap) => onSquare!(_squareAt(tap.localPosition, size)),
-                child: IgnorePointer(child: board),
-              ),
-      );
-      if (stars.isEmpty) return view;
-      final square = size / 8;
-      return Stack(
-        children: [
-          view,
-          for (final star in stars)
-            Positioned(
-              left: square * (orientation == Side.white ? star.file : 7 - star.file),
-              top: square * (orientation == Side.white ? 7 - star.rank : star.rank),
-              child: IgnorePointer(
-                child: Icon(
-                  Icons.star_rounded,
-                  size: square,
-                  color: MapColors.light.ink,
-                  semanticLabel: star.name,
-                ),
-              ),
+  ConsumerState<BoardView> createState() => _BoardViewState();
+}
+
+class _BoardViewState extends ConsumerState<BoardView> {
+  late GameData _shown;
+
+  /// The last move, for people who cannot see it. Empty after a move of their own.
+  String _spoken = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _shown = widget.controller.game;
+    widget.controller.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(BoardView old) {
+    super.didUpdateWidget(old);
+    if (old.controller == widget.controller) return;
+    old.controller.removeListener(_changed);
+    widget.controller.addListener(_changed);
+    _shown = widget.controller.game;
+    _spoken = '';
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_changed);
+    super.dispose();
+  }
+
+  /// Plays the sound of a move when one was made. Positions that merely follow another, as when a wrong
+  /// move is taken back, are silent.
+  void _changed() {
+    final (before, now) = (_shown, widget.controller.game);
+    if (before.fen == now.fen) return;
+    _shown = now;
+    final move = now.lastMove;
+    if (move is! NormalMove || _halfMoves(now.fen) != _halfMoves(before.fen) + 1) return;
+    feel.play(
+      now.kingSquareInCheck != null
+          ? Sound.check
+          : _pieces(now.fen) < _pieces(before.fen)
+          ? Sound.capture
+          : Sound.move,
+    );
+    final piece = widget.controller.pieces[move.to];
+    final isTheirs = now.playerSide.name == now.sideToMove.name;
+    final strings = context.strings;
+    setState(
+      () => _spoken = !isTheirs || piece == null || widget.hidePieces
+          ? ''
+          : strings.spokenMove(
+              strings.pieceNamed(piece.color.name, piece.role.name),
+              move.from.name,
+              move.to.name,
             ),
-        ],
-      );
-    },
-  );
+    );
+  }
+
+  static int _halfMoves(String fen) {
+    final parts = fen.split(' ');
+    return (int.tryParse(parts.elementAtOrNull(5) ?? '') ?? 1) * 2 +
+        (parts.elementAtOrNull(1) == 'b' ? 1 : 0);
+  }
+
+  static int _pieces(String fen) => fen.split(' ').first.replaceAll(RegExp(r'[\d/]'), '').length;
+
+  String _labelOf(Square square, Piece? piece) {
+    final strings = context.strings;
+    if (widget.hidePieces) return square.name;
+    final name = piece == null
+        ? (widget.stars.contains(square)
+              ? strings.squareStar(square.name)
+              : strings.squareEmpty(square.name))
+        : strings.squareWith(square.name, strings.pieceNamed(piece.color.name, piece.role.name));
+    // The circle around a piece that a question is about.
+    final isMarked = widget.shapes.any((shape) => shape is Circle && shape.orig == square);
+    return isMarked ? strings.squareMarked(name) : name;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final look = ref.watch(lookProvider);
+    final choose = widget.onSquare;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = box.biggest.shortestSide;
+        final square = size / 8;
+        final board = Chessboard(
+          size: size,
+          controller: widget.controller,
+          orientation: widget.orientation,
+          onMove: (move, {viaDragAndDrop}) => widget.onMove?.call(move),
+          shapes: widget.shapes,
+          promotionLabel: (role) => context.strings.becomes(role.name),
+          squareLabel: choose == null ? _labelOf : null,
+          settings: ChessboardSettings(
+            colorScheme: look.board.scheme,
+            pieceAssets: look.pieces.assets,
+            enableCoordinates: look.showsCoordinates,
+            enablePremoves: false,
+            blindfoldMode: widget.hidePieces,
+            showValidMoves: !widget.hidePieces,
+            animationDuration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : look.speed.time,
+          ),
+        );
+        return Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: context.strings.chessBoard,
+          child: Stack(
+            children: [
+              if (choose == null)
+                board
+              else ...[
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  excludeFromSemantics: true,
+                  onTapUp: (tap) => choose(_squareAt(tap.localPosition, size)),
+                  child: IgnorePointer(child: board),
+                ),
+                SpokenSquares(
+                  size: size,
+                  orientation: widget.orientation,
+                  controller: widget.controller,
+                  label: _labelOf,
+                  onTap: choose,
+                  isAlwaysActive: true,
+                ),
+              ],
+              for (final star in widget.stars)
+                Positioned(
+                  left: square * (widget.orientation == Side.white ? star.file : 7 - star.file),
+                  top: square * (widget.orientation == Side.white ? 7 - star.rank : star.rank),
+                  child: IgnorePointer(
+                    // The square says that it has a star.
+                    child: Icon(Icons.star_rounded, size: square, color: MapColors.light.ink),
+                  ),
+                ),
+              if (_spoken.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  width: 1,
+                  height: 1,
+                  child: Semantics(container: true, liveRegion: true, label: _spoken),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   Square _squareAt(Offset at, double size) {
     final column = (at.dx / size * 8).floor().clamp(0, 7);
     final row = (at.dy / size * 8).floor().clamp(0, 7);
-    return orientation == Side.white
+    return widget.orientation == Side.white
         ? Square.fromCoords(File(column), Rank(7 - row))
         : Square.fromCoords(File(7 - column), Rank(row));
   }

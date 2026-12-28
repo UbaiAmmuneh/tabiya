@@ -32,5 +32,6 @@ export 'src/review_plan.dart';
 export 'src/search_text.dart';
 export 'src/streak.dart';
 export 'src/taught_moves.dart';
+export 'src/typed_move.dart';
 export 'src/uci.dart';
 export 'src/win_chances.dart';

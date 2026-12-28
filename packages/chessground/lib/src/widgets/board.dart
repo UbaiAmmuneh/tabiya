@@ -12,6 +12,7 @@ import 'color_filter.dart';
 import 'positioned_square.dart';
 import 'explosion.dart';
 import 'promotion.dart';
+import 'spoken_squares.dart';
 import 'shape.dart';
 import 'board_annotation.dart';
 import 'static_board.dart';
@@ -53,6 +54,7 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
     this.shapes = const {},
     this.annotations = const {},
     this.promotionLabel,
+    this.squareLabel,
   }) : _size = size;
 
   final double _size;
@@ -77,6 +79,9 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
 
   /// The spoken name of a piece a pawn can become, for screen readers.
   final String Function(Role role)? promotionLabel;
+
+  /// Names the squares for screen readers. Without it the board has nothing to say.
+  final SquareLabel? squareLabel;
 
   /// Callback called after a square has been touched.
   ///
@@ -383,6 +388,14 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
                   ),
                 );
               }),
+            if (widget.squareLabel case final label?)
+              SpokenSquares(
+                size: widget.size,
+                orientation: widget.orientation,
+                controller: _controller,
+                label: label,
+                onTap: _onSpokenTap,
+              ),
             ValueListenableBuilder<NormalMove?>(
               valueListenable: _controller.pendingPromotionNotifier,
               builder: (context, pendingMove, _) {
@@ -1021,6 +1034,10 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
       _setSelection(null);
     }
   }
+
+  /// Selects or moves for someone who uses a screen reader, as two taps do for everyone else.
+  void _onSpokenTap(Square square) =>
+      square == selected ? _setSelection(null) : _moveSelectedOrSelect(square);
 
   /// Starts following the pointer with a square target so the user can choose a
   /// move destination, committed on pointer up (see [ChessboardSettings.moveOnRelease]).

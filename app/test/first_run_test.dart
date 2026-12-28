@@ -337,7 +337,7 @@ void main() {
       await loadPieces(tester);
       await settle(tester);
       for (final page in ['experience', 'goal', 'minutes', 'openings', 'level']) {
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: page);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: page);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: page);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: page);
         if (name == 'phone') await picture(tester, 'welcome_$page');

@@ -6,7 +6,6 @@ see `LICENSE`), copied and changed on 2026-12-27.
 - Removed 38 piece sets and every board image. Several are licensed for non-commercial use only,
   and Flutter bundles all of a package's assets into the app.
 - Removed the matching `PieceSet` values and `ChessboardColorScheme` constants.
-- No behaviour was changed.
 
 Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 
@@ -18,3 +17,4 @@ Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 
 - Board coordinates use the app font (Barlow) instead of Roboto, which iOS does not have.
 - The pieces a pawn can become have a spoken name (`Chessboard.promotionLabel`).
+- A screen reader gets the 64 squares of a board (`spoken_squares.dart`, `Chessboard.squareLabel`).

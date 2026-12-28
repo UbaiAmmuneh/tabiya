@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:tabiya_core/tabiya_core.dart';
 
@@ -12,6 +11,7 @@ import '../data/content_database.dart';
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
 import '../ui/board.dart';
+import '../ui/feel.dart';
 import 'puzzle_controller.dart';
 
 enum NoteKind {
@@ -137,14 +137,14 @@ abstract class StepRunner extends ChangeNotifier {
 
   void _finish() {
     isDone = true;
-    HapticFeedback.lightImpact();
+    feel.light();
     notifyListeners();
   }
 
   void _miss(StepNote note) {
     this.note = note;
     mistakes++;
-    HapticFeedback.heavyImpact();
+    feel.heavy();
     notifyListeners();
   }
 
@@ -195,7 +195,7 @@ class TapRunner extends StepRunner {
     if (!_wanted.has(square)) return _miss(const StepNote(NoteKind.wrong));
     note = null;
     found.add(square);
-    HapticFeedback.selectionClick();
+    feel.tick();
     found.length == wanted ? _finish() : notifyListeners();
   }
 
@@ -322,7 +322,7 @@ class FindRunner extends _MoveRunner {
   }
 
   Future<void> _continue(Move played) async {
-    HapticFeedback.lightImpact();
+    feel.light();
     _busy = true;
     _step(played);
     notifyListeners();

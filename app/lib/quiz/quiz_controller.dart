@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../ui/board.dart';
+import '../ui/feel.dart';
 
 /// Runs a list of questions, one answer each.
 class QuizController extends ChangeNotifier {
@@ -178,7 +178,7 @@ class QuizController extends ChangeNotifier {
       _answer(true);
       return;
     }
-    HapticFeedback.lightImpact();
+    feel.light();
     unawaited(_continueLine());
   }
 
@@ -219,7 +219,7 @@ class QuizController extends ChangeNotifier {
 
   void _answer(bool right) {
     correct = right;
-    right ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact();
+    right ? feel.light() : feel.heavy();
     answers.add((question: question, correct: right));
     if (isSpeedRun) {
       unawaited(_nextInSpeedRun(right));

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/content_database.dart';
 import '../ui/board.dart';
+import '../ui/feel.dart';
 
 /// Drives one puzzle on the board: plays the opponent and checks the learner.
 class PuzzleController extends ChangeNotifier {
@@ -87,12 +87,12 @@ class PuzzleController extends ChangeNotifier {
     final played = position.normalizeMove(move);
     final result = _solver.tryMove(move);
     if (result == PuzzleTry.wrong) {
-      HapticFeedback.heavyImpact();
+      feel.heavy();
       wrongMove = position.makeSan(played).$2;
       _show();
       return;
     }
-    HapticFeedback.lightImpact();
+    feel.light();
     wrongMove = null;
     hintLevel = 0;
     _hasMoved = true;

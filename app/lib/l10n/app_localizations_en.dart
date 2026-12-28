@@ -2557,4 +2557,66 @@ class StringsEn extends Strings {
 
   @override
   String get puzzlesHere => 'Puzzles from this opening';
+
+  @override
+  String squareEmpty(String square) {
+    return '$square, empty';
+  }
+
+  @override
+  String squareWith(String square, String piece) {
+    return '$square, $piece';
+  }
+
+  @override
+  String spokenMove(String piece, String from, String to) {
+    return '$piece from $from to $to';
+  }
+
+  @override
+  String get typeMove => 'Type a move';
+
+  @override
+  String get typeSquare => 'Type a square';
+
+  @override
+  String get typeMoveHow => 'Write it the way you like: Nf3, e2e4, knight f3, O-O.';
+
+  @override
+  String get typeSquareHow => 'A letter from a to h and a number from 1 to 8, such as e4.';
+
+  @override
+  String get typedNoMove => 'That is not a move here, or more than one piece could make it.';
+
+  @override
+  String get typedNoSquare => 'That is not a square.';
+
+  @override
+  String get playIt => 'Play it';
+
+  @override
+  String get tapIt => 'Choose it';
+
+  @override
+  String pieceWord(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String squareMarked(String square) {
+    return '$square, marked';
+  }
+
+  @override
+  String squareStar(String square) {
+    return '$square, with a star';
+  }
 }

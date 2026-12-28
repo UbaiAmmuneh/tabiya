@@ -97,7 +97,7 @@ void testLessonsFit(String name, Size size, double scale) {
       Future<void> check(String what) async {
         await settle(tester);
         expect(tester.takeException(), isNull, reason: what);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: what);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: what);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: what);
       }

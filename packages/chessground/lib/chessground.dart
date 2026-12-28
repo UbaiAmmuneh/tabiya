@@ -16,4 +16,5 @@ export 'src/widgets/board_editor.dart';
 export 'src/widgets/highlight.dart';
 export 'src/widgets/piece.dart';
 export 'src/widgets/shape.dart';
+export 'src/widgets/spoken_squares.dart';
 export 'src/widgets/background.dart';

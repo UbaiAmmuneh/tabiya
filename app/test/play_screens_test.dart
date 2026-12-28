@@ -220,8 +220,8 @@ void main() {
       final semantics = tester.ensureSemantics();
       await journey(tester, size: size, (screen) async {
         expect(tester.takeException(), isNull, reason: screen);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: screen);
-        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline), reason: screen);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: screen);
+        await expectLater(tester, meetsGuideline(iOSTapTargets), reason: screen);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: screen);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: screen);
       });

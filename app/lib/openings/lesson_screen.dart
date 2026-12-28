@@ -14,6 +14,7 @@ import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import '../ui/type_move.dart';
 import 'lesson_controller.dart';
 
 /// Teaches one chapter, or replays it as a review.
@@ -116,6 +117,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(widget.chapter.title, maxLines: 2),
+          actions: [TypeMoveButton(controller: _lesson.board, onMove: _lesson.play)],
         ),
         body: SafeArea(
           child: OrientationBuilder(

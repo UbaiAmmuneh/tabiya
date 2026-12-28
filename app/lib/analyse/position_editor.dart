@@ -1,5 +1,6 @@
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart' show MoveTree;
 
@@ -7,22 +8,23 @@ import '../l10n/app_localizations.dart';
 import '../ui/choices.dart';
 import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
+import '../ui/look.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import 'analysis_screen.dart';
 
 /// A board on which pieces are put by hand.
-class PositionEditor extends StatefulWidget {
+class PositionEditor extends ConsumerStatefulWidget {
   const PositionEditor({super.key});
 
   @override
-  State<PositionEditor> createState() => _PositionEditorState();
+  ConsumerState<PositionEditor> createState() => _PositionEditorState();
 }
 
 /// A corner the king may still castle to.
 typedef _Corner = ({Side side, CastlingSide wing});
 
-class _PositionEditorState extends State<PositionEditor> {
+class _PositionEditorState extends ConsumerState<PositionEditor> {
   Pieces _pieces = {...readFen(kInitialBoardFEN)};
 
   /// The piece a tap puts down. Null takes pieces away.
@@ -106,6 +108,7 @@ class _PositionEditorState extends State<PositionEditor> {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
+    final look = ref.watch(lookProvider);
     final problem = _problem(strings);
     final possible = _corners.where(_canCastle).toList();
     return Scaffold(
@@ -115,17 +118,30 @@ class _PositionEditorState extends State<PositionEditor> {
           top: const SizedBox.shrink(),
           board: LayoutBuilder(
             builder: (context, box) => Semantics(
+              container: true,
+              explicitChildNodes: true,
               label: strings.chessBoard,
-              child: ChessboardEditor(
+              child: SpokenEditor(
                 size: box.biggest.shortestSide,
-                orientation: Side.white,
                 pieces: _pieces,
-                pointerMode: EditorPointerMode.edit,
-                settings: const ChessboardSettings(
-                  colorScheme: boardColors,
-                  pieceAssets: PieceSet.cburnettAssets,
+                label: (square, piece) => piece == null
+                    ? strings.squareEmpty(square.name)
+                    : strings.squareWith(
+                        square.name,
+                        strings.pieceNamed(piece.color.name, piece.role.name),
+                      ),
+                onTap: _put,
+                child: ChessboardEditor(
+                  size: box.biggest.shortestSide,
+                  orientation: Side.white,
+                  pieces: _pieces,
+                  pointerMode: EditorPointerMode.edit,
+                  settings: ChessboardSettings(
+                    colorScheme: look.board.scheme,
+                    pieceAssets: look.pieces.assets,
+                  ),
+                  onEditedSquare: _put,
                 ),
-                onEditedSquare: _put,
               ),
             ),
           ),
@@ -148,7 +164,7 @@ class _PositionEditorState extends State<PositionEditor> {
                         isChosen: _brush == Piece(color: side, role: role),
                         onTap: () => setState(() => _brush = Piece(color: side, role: role)),
                         child: Image(
-                          image: PieceSet.cburnettAssets[Piece(color: side, role: role).kind]!,
+                          image: look.pieces.assets[Piece(color: side, role: role).kind]!,
                         ),
                       ),
                     if (side == Side.white)

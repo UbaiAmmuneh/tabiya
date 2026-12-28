@@ -19,6 +19,7 @@ import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import '../ui/type_move.dart';
 import 'game_controller.dart';
 import 'game_setup.dart';
 import 'game_store.dart';
@@ -158,6 +159,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             maxLines: 2,
           ),
           actions: [
+            TypeMoveButton(controller: _game.board, onMove: _game.play),
             PopupMenuButton<VoidCallback>(
               tooltip: strings.gameMenu,
               color: context.colors.paper,

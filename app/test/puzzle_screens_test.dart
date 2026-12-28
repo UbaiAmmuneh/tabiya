@@ -202,7 +202,7 @@ void main() {
       Future<void> check(String what) async {
         await tester.pump(const Duration(milliseconds: 300));
         expect(tester.takeException(), isNull, reason: what);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: what);
+        await expectLater(tester, meetsGuideline(androidTapTargets), reason: what);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: what);
         await expectLater(tester, meetsGuideline(textContrastGuideline), reason: what);
       }

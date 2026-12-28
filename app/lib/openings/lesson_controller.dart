@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../engine/move_judge.dart';
 import '../ui/board.dart';
+import '../ui/feel.dart';
 
 enum LessonStage { idea, playing, done }
 
@@ -134,7 +134,7 @@ class LessonController extends ChangeNotifier {
     final outcome = _trainer.tryMove(move, took: _clock().difference(_askedAt!));
     feedback = MoveFeedback(outcome.result, outcome.explained, played: played);
     if (outcome.result != TryResult.correct) {
-      HapticFeedback.heavyImpact();
+      feel.heavy();
       if (outcome.result == TryResult.wrong && judge != null) {
         unawaited(_showWhatItAllows(move, played));
       } else {
@@ -142,7 +142,7 @@ class LessonController extends ChangeNotifier {
       }
       return;
     }
-    HapticFeedback.lightImpact();
+    feel.light();
     final answer = outcome.answer!;
     if (counts) {
       answered++;
