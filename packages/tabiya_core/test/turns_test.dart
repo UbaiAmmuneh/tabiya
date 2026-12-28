@@ -35,7 +35,7 @@ void main() {
     ]);
   });
 
-  test('a short job gets its turn before a long one is finished', () async {
+  test('a short job does not wait for more than the turn that is running', () async {
     // Locks belong to a process, so two of them are needed.
     final script = File('${folder.path}/job.dart')
       ..writeAsStringSync('''
@@ -45,6 +45,7 @@ import '${File('bin/src/turns.dart').absolute.uri}';
 Future<void> main(List<String> args) async {
   final log = File(args[1]);
   var open = int.parse(args[2]);
+  log.writeAsStringSync('\${args[3]} asks\\n', mode: FileMode.append);
   await takeTurns<int>(
     File(args[0]),
     atOnce: 1,
@@ -66,14 +67,16 @@ Future<void> main(List<String> args) async {
       name,
     ];
     final long = Process.run(Platform.resolvedExecutable, job(60, 'long'));
-    while (log.lengthSync() == 0) {
+    while (!log.readAsLinesSync().contains('long')) {
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
     final short = await Process.run(Platform.resolvedExecutable, job(1, 'short'));
     expect(short.exitCode, 0, reason: '${short.stderr}');
     expect((await long).exitCode, 0);
     final order = log.readAsLinesSync();
-    expect(order, hasLength(61));
+    expect(order.where((line) => line == 'long'), hasLength(60));
+    // One turn may be running, and one may begin before the short job has asked for the lock.
+    expect(order.indexOf('short') - order.indexOf('short asks'), inInclusiveRange(1, 3));
     expect(order.last, 'long');
   }, timeout: const Timeout(Duration(seconds: 90)));
 }
