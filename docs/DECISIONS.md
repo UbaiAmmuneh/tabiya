@@ -77,8 +77,9 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - No model games. The plan had them in section 4.3, but nothing depends on them and no collection was
   found that may certainly be passed on.
 - Survival against rare openings is three courses: a course has one side, and White's first move is either
-  1. e4 or 1. d4. The Taimanov and the Kan are two as well. A course teaches one move in a position, because
-  what the learner remembers is kept by position. That makes 53 courses.
+  1. e4 or 1. d4. The Taimanov and the Kan are two as well, and so are the Budapest and the Albin. A course
+  teaches one move in a position, because what the learner remembers is kept by position. That makes 54
+  courses.
 - Lines of the learner's own are ordinary courses made while the app runs, one for each colour. They
   share the memory of a move with every bundled course that teaches it.
 - The coach may call a move of such a line a mistake. Nobody has checked it.

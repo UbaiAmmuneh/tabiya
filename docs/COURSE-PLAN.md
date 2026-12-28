@@ -81,7 +81,8 @@ come first.
 | 780 | benoni | Modern Benoni | 11 | Classical, 7. f4 with Bb5+, h3 systems, Fianchetto, and 3. Nf3 without d5 |
 | 790 | benko-gambit | Benko Gambit | 9 | Accepted with g3 and with e4, 5. b6, 5. f3, declined. `Risky` |
 | 791 | dutch-defence | Dutch Defence | 12 | Leningrad or Stonewall (choose one) against the main setups, 2. Bg5, 2. Nc3, 2. e4 |
-| 792 | budapest-albin | Budapest and Albin gambits | 9 | Budapest with 4. Bf4, 4. Nf3 and 4. e4, Albin with 4. Nf3 d4, and the traps in both. `Risky` |
+| 792 | budapest-gambit | Budapest Gambit | 9 | 4. Bf4, 4. Nf3 and 4. e4, and the traps. `Risky` |
+| 793 | albin-countergambit | Albin Countergambit | 7 | 4. Nf3 d4 and what White tries instead, and the traps. `Risky` |
 
 ## 800 Black against quiet systems
 | Order | Id | Title | Lines | Scope |
