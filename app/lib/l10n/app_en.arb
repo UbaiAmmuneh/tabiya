@@ -969,8 +969,8 @@
   "playAgain": "Play again",
   "gameReview": "Game review",
   "reviewing": "Looking at the game",
-  "reviewWaitsForPhone": "The phone is too hot. The review goes on by itself when it has cooled down.",
-  "reviewSlow": "{why, select, hot{The phone is hot, so the review takes its time.} warm{The phone is warm, so the review takes its time.} saving{The phone is saving power, so the review takes its time.} busy{The phone is busy, so the review takes its time.} other{The battery is low, so the review takes its time.}}",
+  "reviewWaitsForPhone": "The device is too hot. The review goes on by itself when it has cooled down.",
+  "reviewSlow": "{why, select, hot{The device is hot, so the review takes its time.} warm{The device is warm, so the review takes its time.} saving{The device is saving power, so the review takes its time.} busy{The device is busy, so the review takes its time.} other{The battery is low, so the review takes its time.}}",
   "@reviewSlow": {
     "placeholders": {
       "why": {
@@ -1560,7 +1560,7 @@
     }
   },
   "skip": "Skip",
-  "welcomeExplained": "Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.",
+  "welcomeExplained": "Openings, lessons, puzzles and games against the computer. Everything is on your device and works without a connection.",
   "cannotRead": "Something could not be read",
   "cannotReadExplained": "Your progress or the lessons did not open. Nothing has been deleted. Try again, and if that does not help, close the app and open it once more.",
   "playItAgain": "Your {move} was not checked and does not count. Play it again, or try another move.",
@@ -1863,7 +1863,7 @@
   },
   "underOnePercent": "under 1%",
   "newAnalysisAbout": "An empty board for any opening",
-  "engineSlow": "{why, select, hot{The phone is hot, so the engine takes its time.} warm{The phone is warm, so the engine takes its time.} saving{The phone is saving power, so the engine takes its time.} busy{The phone is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}",
+  "engineSlow": "{why, select, hot{The device is hot, so the engine takes its time.} warm{The device is warm, so the engine takes its time.} saving{The device is saving power, so the engine takes its time.} busy{The device is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}",
   "@engineSlow": {
     "placeholders": {
       "why": {
@@ -2142,11 +2142,11 @@
   "speedSlow": "Slowly",
   "showCoordinates": "Letters and numbers on the board",
   "appTheme": "Light or dark",
-  "themeSystem": "Like the phone",
+  "themeSystem": "Like the device",
   "themeLight": "Light",
   "themeDark": "Dark",
   "playSounds": "Sounds",
-  "playSoundsAbout": "Moves, captures and checks. Silent when the phone is.",
+  "playSoundsAbout": "Moves, captures and checks. Silent when the device is.",
   "vibrateSetting": "Vibration",
   "vibrateAbout": "A light tap for a move, a stronger one for a mistake.",
   "typeMovesSetting": "Type moves",
@@ -2162,7 +2162,7 @@
       }
     }
   },
-  "aboutText": "Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this phone.",
+  "aboutText": "Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this device.",
   "aboutFree": "It is free software under the GNU General Public License, version 3. You may use it, study it, change it and pass it on.",
   "versionNumber": "Version {version}",
   "@versionNumber": {
@@ -2335,5 +2335,80 @@
       }
     }
   },
-  "nextStations": "Next"
+  "nextStations": "Next",
+  "reminders": "Reminders",
+  "remindersNow": "{on, select, true{Around {time}} other{Off}}",
+  "@remindersNow": {
+    "placeholders": {
+      "on": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindMe": "Remind me to review",
+  "remindMeAbout": "On days when moves are waiting for you. Without practice it stops after two weeks.",
+  "remindAt": "Around what time",
+  "remindersRefused": "Your device does not let Tabiya show notifications. You can allow them in its settings.",
+  "openPhoneSettings": "Open the device's settings",
+  "reminderTitle": "{count, plural, one{1 move is waiting for you} other{{count} moves are waiting for you}}",
+  "@reminderTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderText": "{minutes, plural, one{A review takes about a minute.} other{A review takes about {minutes} minutes.}}",
+  "@reminderText": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderLast": "This is the last reminder until you open Tabiya again.",
+  "yourData": "Your data",
+  "yourDataAbout": "What you learn is kept on this device, and Tabiya sends it nowhere. Save a copy now and then, and before you change devices.",
+  "yourDataNow": "Save a copy or bring one back",
+  "saveCopy": "Save a copy",
+  "saveCopyAbout": "One file with all your progress, games and settings. You choose where it goes.",
+  "restoreCopy": "Bring back a copy",
+  "restoreCopyAbout": "Choose a file you saved before.",
+  "copySaved": "Your copy is saved.",
+  "copyRestored": "Your copy is back.",
+  "copyIsOther": "This file is not a copy from Tabiya.",
+  "copyIsDamaged": "This copy is damaged and cannot be used. Nothing was changed.",
+  "copyIsNewer": "This copy comes from a newer Tabiya. Update the app first.",
+  "copyFailed": "That did not work. Check that there is enough free space, and try again. Nothing was changed.",
+  "restoreQuestion": "Bring back this copy?",
+  "copyHolds": "It holds {lines, plural, one{1 line} other{{lines} lines}}, {lessons, plural, one{1 lesson} other{{lessons} lessons}}, {puzzles, plural, one{1 solved puzzle} other{{puzzles} solved puzzles}} and {games, plural, one{1 finished game} other{{games} finished games}}.",
+  "@copyHolds": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "lessons": {
+        "type": "int"
+      },
+      "puzzles": {
+        "type": "int"
+      },
+      "games": {
+        "type": "int"
+      }
+    }
+  },
+  "copyLastUsed": "Last practice: {date}.",
+  "@copyLastUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreWarning": "It takes the place of everything on this device, including your settings.",
+  "replace": "Bring it back"
 }

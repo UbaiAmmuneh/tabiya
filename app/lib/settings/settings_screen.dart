@@ -5,9 +5,11 @@ import '../data/providers.dart';
 import '../today/session.dart';
 import '../ui/theme.dart';
 import 'about_page.dart';
+import 'data_page.dart';
 import 'learning_page.dart';
 import 'look_page.dart';
 import 'openings_page.dart';
+import 'reminders_page.dart';
 import 'sound_page.dart';
 
 /// The topics that can be set, each with its present choice.
@@ -59,6 +61,13 @@ class SettingsScreen extends ConsumerWidget {
           strings.soundsNow('${look.hasSounds}', '${look.vibrates}'),
           const SoundPage(),
         ),
+        topic(
+          Icons.notifications_none,
+          strings.reminders,
+          strings.remindersNow('${settings.reminds}', timeOfDay(context, settings.remindsAt)),
+          const RemindersPage(),
+        ),
+        topic(Icons.save_alt, strings.yourData, strings.yourDataNow, const DataPage()),
         topic(Icons.info_outline, strings.settingsAbout, null, const AboutPage()),
       ],
     );

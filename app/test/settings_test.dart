@@ -15,6 +15,8 @@ const _topics = [
   'Openings you learn',
   'Board and look',
   'Sound and input',
+  'Reminders',
+  'Your data',
   'About Tabiya',
 ];
 

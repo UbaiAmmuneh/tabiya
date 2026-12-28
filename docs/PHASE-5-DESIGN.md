@@ -39,10 +39,11 @@ list of permissions in `tools/release-check.sh` is widened by exactly these, on 
 ## Backup
 One file, a copy of the database made with `VACUUM INTO`, saved where the learner says through the phone's
 own file dialog. Restoring checks the file first: a SQLite file, ours (`application_id`), sound
-(`integrity_check`), not from a newer version of the app. The old data is kept until the new opens. An older
-file is upgraded like an older app. Setting `application_id` is version 7 of the database, with a test of the
-upgrade. To put a file in place: close the database, remove its `-wal` and `-shm`, swap the file, start the
-provider again. Android's own cloud backup is switched off (`allowBackup="false"`), because the app promises
+(`integrity_check`), not from a newer version of the app. An older file is upgraded like an older app. Setting
+`application_id` is version 7 of the database, with a test of the upgrade. All of that happens to the chosen
+copy, on its own. Only then its contents take the place of the learner's, table by table in one transaction, so
+that there is never half of it and no file has to be swapped under a running app.
+Android's own cloud backup is switched off (`allowBackup="false"`), because the app promises
 that nothing leaves the phone.
 
 ## Accessibility

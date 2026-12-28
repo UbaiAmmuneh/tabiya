@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the release app and checks the promises we make about it.
-#   release-check.sh android   no internet permission, 16 KB pages, download size
+#   release-check.sh android   no permission but the ones for reminders, 16 KB pages, download size
 #   release-check.sh ios       no networking frameworks of ours, download size
 # Run it through guard.sh heavy.
 cd "$(dirname "$0")/../app" || exit 1
@@ -14,7 +14,10 @@ android)
   APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk; [ -f "$APK" ] || { fail "no build"; exit 1; }
   AAPT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
   echo "PERMISSIONS:"; "$AAPT/aapt2" dump permissions "$APK"
-  "$AAPT/aapt2" dump permissions "$APK" | grep -q 'android.permission.INTERNET' && fail "asks for internet access"
+  # Reminders need the first two. The third is the app's own, and keeps others out.
+  EXTRA=$("$AAPT/aapt2" dump permissions "$APK" | sed -n "s/^uses-permission: name='\\(.*\\)'.*/\\1/p" | grep -vxE \
+    'android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)|com.ubai.tabiya.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION')
+  [ -z "$EXTRA" ] || fail "asks for more than it should: $EXTRA"
   "$AAPT/zipalign" -c -P 16 4 "$APK" >/dev/null && echo "PAGES: libraries are 16 KB aligned in the package" || fail "libraries not 16 KB aligned in the package"
   LIBS=$(mktemp -d); unzip -qo "$APK" 'lib/*' -d "$LIBS"
   READELF=$(ls -d "$SDK"/ndk/28*/toolchains/llvm/prebuilt/*/bin/llvm-readelf | tail -1)

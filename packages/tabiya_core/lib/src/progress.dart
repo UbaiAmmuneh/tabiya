@@ -38,6 +38,24 @@ List<int> reviewsToCome(List<DateTime> times, DateTime now, {int days = 7}) {
   return counts;
 }
 
+/// When to remind somebody of their reviews, and of how many: at [minuteOfDay] on each of the next
+/// [days] days, if anything waits by then. After that nobody hears from us.
+List<({DateTime at, int due})> reviewReminders(
+  List<DateTime> times,
+  DateTime now, {
+  required int minuteOfDay,
+  int days = 14,
+}) {
+  // Written as a time of day, because not every day is 24 hours long.
+  DateTime on(int day) => DateTime(now.year, now.month, now.day + day, 0, minuteOfDay);
+  final first = on(0).isAfter(now) ? 0 : 1;
+  return [
+    for (var day = first; day < first + days; day++)
+      if (times.where((time) => !time.isAfter(on(day))).length case final due when due > 0)
+        (at: on(day), due: due),
+  ];
+}
+
 /// What a learner can look back on.
 enum MilestoneKind {
   /// The first line known by heart.

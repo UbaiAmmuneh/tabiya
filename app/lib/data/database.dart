@@ -283,10 +283,19 @@ class AppDatabase extends _$AppDatabase {
   final Future<List<Course>> Function() _courses;
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => currentVersion;
+
+  static const currentVersion = 7;
+
+  /// Marks a file as one of ours, "Taby" in ASCII. Every copy of the database carries it.
+  static const applicationId = 0x54616279;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+      await _mark();
+    },
     onUpgrade: (m, from, to) async {
       if (from < 2) {
         await m.createTable(quizSessions);
@@ -310,8 +319,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(analyses);
         await m.createTable(ownLines);
       }
+      if (from < 7) await _mark();
     },
   );
+
+  Future<void> _mark() => customStatement('PRAGMA application_id = $applicationId');
 
   /// Version 1 named a card by its position only, so two openings could share one by mistake.
   Future<void> _addMovesToCardIds(List<Course> courses) async {
@@ -330,8 +342,12 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
-  Stream<Map<String, CardState>> watchCards() =>
-      select(cards).watch().map((rows) => {for (final row in rows) row.id: _decode(row.state)});
+  Stream<Map<String, CardState>> watchCards() => select(cards).watch().map(_cardsById);
+  Future<Map<String, CardState>> readCards() async => _cardsById(await select(cards).get());
+
+  static Map<String, CardState> _cardsById(List<Card> rows) => {
+    for (final row in rows) row.id: _decode(row.state),
+  };
 
   /// When each finished chapter was first learned.
   Stream<Map<String, DateTime>> watchLearned() =>
@@ -436,8 +452,12 @@ class AppDatabase extends _$AppDatabase {
     readsFrom: {reviews, quizSessions, lessonResults, puzzleAttempts, endgameResults, replays},
   ).watch().map((rows) => [for (final row in rows) row.read<DateTime>('last')]);
 
-  Stream<Map<String, String>> watchSettings() =>
-      select(settings).watch().map((rows) => {for (final row in rows) row.name: row.value});
+  Stream<Map<String, String>> watchSettings() => select(settings).watch().map(_settingsByName);
+  Future<Map<String, String>> readSettings() async => _settingsByName(await select(settings).get());
+
+  static Map<String, String> _settingsByName(List<Setting> rows) => {
+    for (final row in rows) row.name: row.value,
+  };
 
   Future<void> saveSetting(String name, String value) =>
       into(settings).insertOnConflictUpdate(SettingsCompanion.insert(name: name, value: value));

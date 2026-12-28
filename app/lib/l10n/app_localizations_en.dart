@@ -1167,15 +1167,15 @@ class StringsEn extends Strings {
 
   @override
   String get reviewWaitsForPhone =>
-      'The phone is too hot. The review goes on by itself when it has cooled down.';
+      'The device is too hot. The review goes on by itself when it has cooled down.';
 
   @override
   String reviewSlow(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
-      'hot': 'The phone is hot, so the review takes its time.',
-      'warm': 'The phone is warm, so the review takes its time.',
-      'saving': 'The phone is saving power, so the review takes its time.',
-      'busy': 'The phone is busy, so the review takes its time.',
+      'hot': 'The device is hot, so the review takes its time.',
+      'warm': 'The device is warm, so the review takes its time.',
+      'saving': 'The device is saving power, so the review takes its time.',
+      'busy': 'The device is busy, so the review takes its time.',
       'other': 'The battery is low, so the review takes its time.',
     });
     return '$_temp0';
@@ -1873,7 +1873,7 @@ class StringsEn extends Strings {
 
   @override
   String get welcomeExplained =>
-      'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.';
+      'Openings, lessons, puzzles and games against the computer. Everything is on your device and works without a connection.';
 
   @override
   String get cannotRead => 'Something could not be read';
@@ -2339,10 +2339,10 @@ class StringsEn extends Strings {
   @override
   String engineSlow(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
-      'hot': 'The phone is hot, so the engine takes its time.',
-      'warm': 'The phone is warm, so the engine takes its time.',
-      'saving': 'The phone is saving power, so the engine takes its time.',
-      'busy': 'The phone is busy, so the engine takes its time.',
+      'hot': 'The device is hot, so the engine takes its time.',
+      'warm': 'The device is warm, so the engine takes its time.',
+      'saving': 'The device is saving power, so the engine takes its time.',
+      'busy': 'The device is busy, so the engine takes its time.',
       'other': 'The battery is low, so the engine takes its time.',
     });
     return '$_temp0';
@@ -2707,7 +2707,7 @@ class StringsEn extends Strings {
   String get appTheme => 'Light or dark';
 
   @override
-  String get themeSystem => 'Like the phone';
+  String get themeSystem => 'Like the device';
 
   @override
   String get themeLight => 'Light';
@@ -2719,7 +2719,7 @@ class StringsEn extends Strings {
   String get playSounds => 'Sounds';
 
   @override
-  String get playSoundsAbout => 'Moves, captures and checks. Silent when the phone is.';
+  String get playSoundsAbout => 'Moves, captures and checks. Silent when the device is.';
 
   @override
   String get vibrateSetting => 'Vibration';
@@ -2746,7 +2746,7 @@ class StringsEn extends Strings {
 
   @override
   String get aboutText =>
-      'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this phone.';
+      'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this device.';
 
   @override
   String get aboutFree =>
@@ -2888,4 +2888,141 @@ class StringsEn extends Strings {
 
   @override
   String get nextStations => 'Next';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String remindersNow(String on, String time) {
+    String _temp0 = intl.Intl.selectLogic(on, {'true': 'Around $time', 'other': 'Off'});
+    return '$_temp0';
+  }
+
+  @override
+  String get remindMe => 'Remind me to review';
+
+  @override
+  String get remindMeAbout =>
+      'On days when moves are waiting for you. Without practice it stops after two weeks.';
+
+  @override
+  String get remindAt => 'Around what time';
+
+  @override
+  String get remindersRefused =>
+      'Your device does not let Tabiya show notifications. You can allow them in its settings.';
+
+  @override
+  String get openPhoneSettings => 'Open the device\'s settings';
+
+  @override
+  String reminderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves are waiting for you',
+      one: '1 move is waiting for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderText(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'A review takes about $minutes minutes.',
+      one: 'A review takes about a minute.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderLast => 'This is the last reminder until you open Tabiya again.';
+
+  @override
+  String get yourData => 'Your data';
+
+  @override
+  String get yourDataAbout =>
+      'What you learn is kept on this device, and Tabiya sends it nowhere. Save a copy now and then, and before you change devices.';
+
+  @override
+  String get yourDataNow => 'Save a copy or bring one back';
+
+  @override
+  String get saveCopy => 'Save a copy';
+
+  @override
+  String get saveCopyAbout =>
+      'One file with all your progress, games and settings. You choose where it goes.';
+
+  @override
+  String get restoreCopy => 'Bring back a copy';
+
+  @override
+  String get restoreCopyAbout => 'Choose a file you saved before.';
+
+  @override
+  String get copySaved => 'Your copy is saved.';
+
+  @override
+  String get copyRestored => 'Your copy is back.';
+
+  @override
+  String get copyIsOther => 'This file is not a copy from Tabiya.';
+
+  @override
+  String get copyIsDamaged => 'This copy is damaged and cannot be used. Nothing was changed.';
+
+  @override
+  String get copyIsNewer => 'This copy comes from a newer Tabiya. Update the app first.';
+
+  @override
+  String get copyFailed =>
+      'That did not work. Check that there is enough free space, and try again. Nothing was changed.';
+
+  @override
+  String get restoreQuestion => 'Bring back this copy?';
+
+  @override
+  String copyHolds(int lines, int lessons, int puzzles, int games) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines lines',
+      one: '1 line',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      lessons,
+      locale: localeName,
+      other: '$lessons lessons',
+      one: '1 lesson',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      puzzles,
+      locale: localeName,
+      other: '$puzzles solved puzzles',
+      one: '1 solved puzzle',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: '$games finished games',
+      one: '1 finished game',
+    );
+    return 'It holds $_temp0, $_temp1, $_temp2 and $_temp3.';
+  }
+
+  @override
+  String copyLastUsed(String date) {
+    return 'Last practice: $date.';
+  }
+
+  @override
+  String get restoreWarning =>
+      'It takes the place of everything on this device, including your settings.';
+
+  @override
+  String get replace => 'Bring it back';
 }

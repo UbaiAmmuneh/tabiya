@@ -41,6 +41,8 @@ class AppSettings {
     this.minutes = 10,
     this.startGroup,
     this.isWelcomed = false,
+    this.reminds = false,
+    this.remindsAt = 19 * 60,
     this.look = const Look(),
   });
 
@@ -57,6 +59,8 @@ class AppSettings {
     minutes: int.tryParse(saved[_minutes] ?? '') ?? 10,
     startGroup: saved[_startGroup],
     isWelcomed: saved[_welcomed] == 'true',
+    reminds: saved[_reminds] == 'true',
+    remindsAt: int.tryParse(saved[_remindsAt] ?? '') ?? 19 * 60,
     look: Look.from(saved),
   );
 
@@ -71,6 +75,8 @@ class AppSettings {
   static const _minutes = 'minutes';
   static const _startGroup = 'startGroup';
   static const _welcomed = 'welcomed';
+  static const _reminds = 'reminds';
+  static const _remindsAt = 'remindsAt';
 
   /// The share of moves the learner should still know when they come back for review.
   final double recallTarget;
@@ -101,6 +107,10 @@ class AppSettings {
 
   /// Whether the questions of the first run are behind them.
   final bool isWelcomed;
+
+  /// Whether the phone says when moves wait for review, and at which minute of the day.
+  final bool reminds;
+  final int remindsAt;
   final Look look;
 }
 
@@ -163,6 +173,11 @@ class SettingsWriter {
   /// Takes these openings and no others.
   Future<void> openings(Set<String> ids) =>
       _database.saveSetting(AppSettings._chosen, ids.join(' '));
+
+  Future<void> reminds({required bool on}) => _database.saveSetting(AppSettings._reminds, '$on');
+
+  Future<void> remindsAt(int minuteOfDay) =>
+      _database.saveSetting(AppSettings._remindsAt, '$minuteOfDay');
 
   /// Ends the first run.
   Future<void> welcomed() => _database.saveSetting(AppSettings._welcomed, 'true');

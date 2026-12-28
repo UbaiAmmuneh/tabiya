@@ -18,6 +18,8 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var sounds: Sounds? = null
+    private val reminders = Reminders(this)
+    private val documents = Documents(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -35,6 +37,28 @@ class MainActivity : FlutterActivity() {
             sounds?.play(call.arguments as String)
             result.success(null)
         }
+        MethodChannel(messenger, "tabiya/reminders").setMethodCallHandler(reminders)
+        MethodChannel(messenger, "tabiya/documents").setMethodCallHandler(documents)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Reminders.isAppOpen = true
+        Reminders.clear(this)
+    }
+
+    override fun onPause() {
+        Reminders.isAppOpen = false
+        super.onPause()
+    }
+
+    override fun onRequestPermissionsResult(request: Int, permissions: Array<out String>, results: IntArray) {
+        if (!reminders.answered(request)) super.onRequestPermissionsResult(request, permissions, results)
+    }
+
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onActivityResult(request: Int, answer: Int, data: Intent?) {
+        if (!documents.finished(request, answer, data)) super.onActivityResult(request, answer, data)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

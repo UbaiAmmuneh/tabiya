@@ -158,7 +158,7 @@ void main() {
     expect(shown(), isNot(contains('phone')));
     app.device.add(const DeviceState(heat: Heat.hot));
     await tester.pump();
-    expect(shown(), contains('The phone is hot, so the review takes its time.'));
+    expect(shown(), contains('The device is hot, so the review takes its time.'));
     app.device.add(const DeviceState(heat: Heat.critical));
     await tester.pump();
     expect(shown(), contains('The review goes on by itself when it has cooled down.'));
@@ -167,7 +167,7 @@ void main() {
     expect(shown(), contains('The battery is low, so the review takes its time.'));
     app.device.add(const DeviceState(battery: 60, savesPower: true));
     await tester.pump();
-    expect(shown(), contains('The phone is saving power, so the review takes its time.'));
+    expect(shown(), contains('The device is saving power, so the review takes its time.'));
     hub.gate!.complete();
     hub.gate = null;
     await app.close(tester);

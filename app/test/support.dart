@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
+import 'package:tabiya/data/backup.dart';
 import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
@@ -329,6 +330,11 @@ class TestApp {
   }
 
   final database = AppDatabase(executor: NativeDatabase.memory(), courses: () async => const []);
+  late final backups = BackupStore(
+    database,
+    courses: () async => courses,
+    folder: () => Directory.systemTemp.createTemp('tabiya-test'),
+  );
   final content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
   final List<Course> courses;
   final MoveJudge? judge;
@@ -362,6 +368,7 @@ class TestApp {
       ProviderScope(
         overrides: [
           databaseProvider.overrideWithValue(database),
+          backupProvider.overrideWithValue(backups),
           clockProvider.overrideWithValue(() => now),
           randomProvider.overrideWith((ref) => Random(3)),
           bundledCoursesProvider.overrideWith((ref) => courses),

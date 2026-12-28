@@ -1517,13 +1517,13 @@ abstract class Strings {
   /// No description provided for @reviewWaitsForPhone.
   ///
   /// In en, this message translates to:
-  /// **'The phone is too hot. The review goes on by itself when it has cooled down.'**
+  /// **'The device is too hot. The review goes on by itself when it has cooled down.'**
   String get reviewWaitsForPhone;
 
   /// No description provided for @reviewSlow.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, hot{The phone is hot, so the review takes its time.} warm{The phone is warm, so the review takes its time.} saving{The phone is saving power, so the review takes its time.} busy{The phone is busy, so the review takes its time.} other{The battery is low, so the review takes its time.}}'**
+  /// **'{why, select, hot{The device is hot, so the review takes its time.} warm{The device is warm, so the review takes its time.} saving{The device is saving power, so the review takes its time.} busy{The device is busy, so the review takes its time.} other{The battery is low, so the review takes its time.}}'**
   String reviewSlow(String why);
 
   /// No description provided for @reviewProgress.
@@ -2303,7 +2303,7 @@ abstract class Strings {
   /// No description provided for @welcomeExplained.
   ///
   /// In en, this message translates to:
-  /// **'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.'**
+  /// **'Openings, lessons, puzzles and games against the computer. Everything is on your device and works without a connection.'**
   String get welcomeExplained;
 
   /// No description provided for @cannotRead.
@@ -3035,7 +3035,7 @@ abstract class Strings {
   /// No description provided for @engineSlow.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, hot{The phone is hot, so the engine takes its time.} warm{The phone is warm, so the engine takes its time.} saving{The phone is saving power, so the engine takes its time.} busy{The phone is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}'**
+  /// **'{why, select, hot{The device is hot, so the engine takes its time.} warm{The device is warm, so the engine takes its time.} saving{The device is saving power, so the engine takes its time.} busy{The device is busy, so the engine takes its time.} other{The battery is low, so the engine takes its time.}}'**
   String engineSlow(String why);
 
   /// No description provided for @yourLines.
@@ -3485,7 +3485,7 @@ abstract class Strings {
   /// No description provided for @themeSystem.
   ///
   /// In en, this message translates to:
-  /// **'Like the phone'**
+  /// **'Like the device'**
   String get themeSystem;
 
   /// No description provided for @themeLight.
@@ -3509,7 +3509,7 @@ abstract class Strings {
   /// No description provided for @playSoundsAbout.
   ///
   /// In en, this message translates to:
-  /// **'Moves, captures and checks. Silent when the phone is.'**
+  /// **'Moves, captures and checks. Silent when the device is.'**
   String get playSoundsAbout;
 
   /// No description provided for @vibrateSetting.
@@ -3545,7 +3545,7 @@ abstract class Strings {
   /// No description provided for @aboutText.
   ///
   /// In en, this message translates to:
-  /// **'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this phone.'**
+  /// **'Tabiya teaches chess without a connection, an account or advertising. Nothing you do in it leaves this device.'**
   String get aboutText;
 
   /// No description provided for @aboutFree.
@@ -3739,6 +3739,174 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Next'**
   String get nextStations;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @remindersNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, true{Around {time}} other{Off}}'**
+  String remindersNow(String on, String time);
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to review'**
+  String get remindMe;
+
+  /// No description provided for @remindMeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'On days when moves are waiting for you. Without practice it stops after two weeks.'**
+  String get remindMeAbout;
+
+  /// No description provided for @remindAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Around what time'**
+  String get remindAt;
+
+  /// No description provided for @remindersRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device does not let Tabiya show notifications. You can allow them in its settings.'**
+  String get remindersRefused;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the device\'s settings'**
+  String get openPhoneSettings;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 move is waiting for you} other{{count} moves are waiting for you}}'**
+  String reminderTitle(int count);
+
+  /// No description provided for @reminderText.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{A review takes about a minute.} other{A review takes about {minutes} minutes.}}'**
+  String reminderText(int minutes);
+
+  /// No description provided for @reminderLast.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the last reminder until you open Tabiya again.'**
+  String get reminderLast;
+
+  /// No description provided for @yourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get yourData;
+
+  /// No description provided for @yourDataAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'What you learn is kept on this device, and Tabiya sends it nowhere. Save a copy now and then, and before you change devices.'**
+  String get yourDataAbout;
+
+  /// No description provided for @yourDataNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy or bring one back'**
+  String get yourDataNow;
+
+  /// No description provided for @saveCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy'**
+  String get saveCopy;
+
+  /// No description provided for @saveCopyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with all your progress, games and settings. You choose where it goes.'**
+  String get saveCopyAbout;
+
+  /// No description provided for @restoreCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back a copy'**
+  String get restoreCopy;
+
+  /// No description provided for @restoreCopyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file you saved before.'**
+  String get restoreCopyAbout;
+
+  /// No description provided for @copySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your copy is saved.'**
+  String get copySaved;
+
+  /// No description provided for @copyRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your copy is back.'**
+  String get copyRestored;
+
+  /// No description provided for @copyIsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a copy from Tabiya.'**
+  String get copyIsOther;
+
+  /// No description provided for @copyIsDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy is damaged and cannot be used. Nothing was changed.'**
+  String get copyIsDamaged;
+
+  /// No description provided for @copyIsNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy comes from a newer Tabiya. Update the app first.'**
+  String get copyIsNewer;
+
+  /// No description provided for @copyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Check that there is enough free space, and try again. Nothing was changed.'**
+  String get copyFailed;
+
+  /// No description provided for @restoreQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back this copy?'**
+  String get restoreQuestion;
+
+  /// No description provided for @copyHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'It holds {lines, plural, one{1 line} other{{lines} lines}}, {lessons, plural, one{1 lesson} other{{lessons} lessons}}, {puzzles, plural, one{1 solved puzzle} other{{puzzles} solved puzzles}} and {games, plural, one{1 finished game} other{{games} finished games}}.'**
+  String copyHolds(int lines, int lessons, int puzzles, int games);
+
+  /// No description provided for @copyLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last practice: {date}.'**
+  String copyLastUsed(String date);
+
+  /// No description provided for @restoreWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes the place of everything on this device, including your settings.'**
+  String get restoreWarning;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring it back'**
+  String get replace;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,7 @@ import 'first_run/welcome_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'learn/learn_screen.dart';
 import 'openings/openings_screen.dart';
+import 'phone/reminders.dart';
 import 'play/play_screen.dart';
 import 'today/today_screen.dart';
 import 'ui/feel.dart';
@@ -88,7 +91,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
     _lifecycle = AppLifecycleListener(
       onResume: () => ref.read(nowProvider.notifier).refresh(),
       // Engines hold tens of megabytes and must not run in the background.
-      onPause: () => ref.read(engineHubProvider).close(),
+      onPause: () {
+        unawaited(ref.read(engineHubProvider).close());
+        unawaited(ref.read(remindersProvider).leave());
+      },
     );
   }
 

@@ -147,4 +147,36 @@ void main() {
     ];
     expect(dayByDay(values).map((v) => v.value), [800, 840]);
   });
+
+  group('reminders', () {
+    final now = DateTime(2027, 1, 4, 18);
+    final times = [
+      DateTime(2027, 1, 4, 18, 30).toUtc(),
+      DateTime(2027, 1, 4, 19).toUtc(),
+      DateTime(2027, 1, 6, 19, 1).toUtc(),
+      DateTime(2027, 1, 30).toUtc(),
+    ];
+
+    test('name what waits at that time, for two weeks', () {
+      final reminders = reviewReminders(times, now, minuteOfDay: 19 * 60);
+      expect(reminders, hasLength(14));
+      expect(reminders.first, (at: DateTime(2027, 1, 4, 19), due: 2));
+      expect(reminders[2], (at: DateTime(2027, 1, 6, 19), due: 2));
+      expect(reminders[3], (at: DateTime(2027, 1, 7, 19), due: 3));
+      expect(reminders.last, (at: DateTime(2027, 1, 17, 19), due: 3));
+    });
+
+    test('begin tomorrow once the time has passed', () {
+      final reminders = reviewReminders(times, now, minuteOfDay: 18 * 60);
+      expect(reminders.first.at, DateTime(2027, 1, 5, 18));
+      expect(reminders.last.at, DateTime(2027, 1, 18, 18));
+    });
+
+    test('leave out days on which nothing waits', () {
+      final reminders = reviewReminders(times.sublist(2), now, minuteOfDay: 19 * 60);
+      expect(reminders.first.at, DateTime(2027, 1, 7, 19));
+      expect(reminders, hasLength(11));
+      expect(reviewReminders(const [], now, minuteOfDay: 60), isEmpty);
+    });
+  });
 }
