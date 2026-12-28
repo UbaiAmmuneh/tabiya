@@ -36,6 +36,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - To try the app by hand: `KEEP_SIM=1 tools/guard.sh heavy tools/install-simulator.sh`. A plain
   `flutter build ios --simulator` fails, because the engines have no code for Intel.
 - Release build promises: `tools/guard.sh heavy tools/release-check.sh android` (or `ios`)
+- Play the release app itself: `tools/guard.sh heavy tools/release-play.sh`. Every other device test
+  runs a debug build.
 - Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
 - After editing a course: `tools/sync-content.sh`
 - After editing database tables: `dart run build_runner build` in `app`

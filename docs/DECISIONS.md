@@ -59,8 +59,10 @@ Narrower than the plan, told to the owner on 2026-12-28:
   won already.
 - When the learner's own move would end a better game in a draw, the coach asks first, as it does for
   any other mistake.
-- Small jobs may start under `tools/guard.sh light` at a load of up to 48 while 40% of the memory is
-  free. The memory and disk limits that stop a job are unchanged, and so is the limit for heavy jobs.
+- `tools/guard.sh` changed in two ways, both only about when a job may start. Small jobs (`light`) may
+  start at a load of up to 48, before 14, while 40% of the memory is free. And while macOS has made no
+  swap, as after a restart, any job may start at 45% free memory, before 55%. The limits that stop a
+  running job are the original ones.
 
 Open, for the owner before any build is handed out:
 - An Apple developer account, for test builds on iPhones.

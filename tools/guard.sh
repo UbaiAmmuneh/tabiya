@@ -11,19 +11,21 @@ read_state() {
   LOAD=$(sysctl -n vm.loadavg | awk '{print int($2)}')
   FREE=$(memory_pressure -Q 2>/dev/null | awk -F': ' '/free percentage/{gsub("%","",$2);print $2}')
   SWAPFREE=$(sysctl -n vm.swapusage | sed -E 's/.*free = ([0-9]+).*/\1/')
-  # macOS makes swap when it first needs it. None at all means there was never a shortage.
-  case "$(sysctl -n vm.swapusage)" in *"total = 0.00M"*) SWAPFREE=9999 ;; esac
+  case "$(sysctl -n vm.swapusage)" in *"total = 0.00M"*) SWAPMADE=no ;; *) SWAPMADE=yes ;; esac
   DISK=$(df -g /System/Volumes/Data | awk 'NR==2{print $4}')
   : "${LOAD:=99}" "${FREE:=0}" "${SWAPFREE:=0}" "${DISK:=0}"
 }
 show() { echo "$(date +%H:%M:%S) load1=$LOAD memfree=${FREE}% swapfree=${SWAPFREE}MB disk=${DISK}GB"; }
 # Start gate: swap may be short only while plenty of real memory is free.
+# macOS makes swap when it first needs it, so after a restart there is none and the job would wait for
+# ever. Then 45% of free memory is enough to start. The stop gate still counts it as no swap.
 # Load alone does not endanger the machine, and indexing can hold it high for an hour. So small jobs,
 # which run at low priority, may start at a higher load (LOADMAX) while 40% of the memory is free.
 LOADMAX=14
 ok_to_start() {
   { [ "$LOAD" -lt 14 ] || { [ "$LOAD" -lt "$LOADMAX" ] && [ "$FREE" -ge 40 ]; }; } && [ "$DISK" -ge 20 ] &&
-    { { [ "$FREE" -ge 35 ] && [ "$SWAPFREE" -ge 1500 ]; } || [ "$FREE" -ge 55 ]; }
+    { { [ "$FREE" -ge 35 ] && [ "$SWAPFREE" -ge 1500 ]; } || [ "$FREE" -ge 55 ] ||
+      { [ "$FREE" -ge 45 ] && [ "$SWAPMADE" = no ]; }; }
 }
 # Stop gate: well before the machine is in trouble.
 in_danger() { [ "$FREE" -lt 18 ] || [ "$DISK" -lt 10 ] || { [ "$FREE" -lt 28 ] && [ "$SWAPFREE" -lt 500 ]; }; }

@@ -329,6 +329,56 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('a pawn becomes the piece the learner chooses, and the bot promotes too', (
+    tester,
+  ) async {
+    final app = TestApp(hub: FakeHub(bot: (moves) => moves.length == 1 ? 'a2a1q' : null));
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Play');
+    await tapAndSettle(tester, 'White');
+    await tapAndSettle(tester, 'Any opening');
+    await tapAndSettle(tester, 'Paste a position');
+    await tester.enterText(find.byType(EditableText), '8/4P3/8/7k/8/8/p7/4K3 w - - 0 1');
+    await tapAndSettle(tester, 'Use this position');
+    await tapAndSettle(tester, 'Start the game');
+    await tapMove(tester, 'e7e8');
+    await settle(tester);
+    expect(find.text('Your move'), findsOneWidget, reason: 'the piece is not chosen yet');
+    // The choices hang from the last rank: queen, knight, rook, bishop.
+    await tapSquare(tester, 'e7');
+    await settle(tester);
+    expect(find.text('Black played a1=Q+. You are in check.'), findsOneWidget);
+    final game = (await live(tester, () => app.database.watchOpenGames().first)).single;
+    expect(game.moves, 'e7e8n a2a1q');
+    await app.close(tester);
+  });
+
+  testWidgets('a mistake can be solved with a promotion', (tester) async {
+    final app = TestApp();
+    const start = '8/4P1k1/8/8/8/8/8/4K3 w - - 0 1';
+    await live(tester, () async {
+      final saved = await app.database.startGame(
+        const GameSetup(side: Side.white, startFen: start),
+        learner: Side.white,
+        now: app.now,
+      );
+      final evals = [_eval(900, 'e7e8q g7f6'), _eval(0, 'g7f7'), _eval(0, 'd1d2')];
+      final game = ChessGame(startFen: start, moves: ['e1d1', 'g7f7']);
+      await app.database.addMistakes(saved.id, game, evals, [
+        reviewGame(game, evals).moves.first,
+      ], now: app.now.subtract(const Duration(days: 9)));
+    });
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Your mistakes');
+    expect(find.text('You played Kd1 here. Find something better.'), findsOneWidget);
+    await tapMove(tester, 'e7e8');
+    await settle(tester);
+    await tapSquare(tester, 'e8');
+    await settle(tester);
+    expect(find.text('Right: e8=Q'), findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('two people share a board that turns', (tester) async {
     final app = TestApp();
     await app.pump(tester);

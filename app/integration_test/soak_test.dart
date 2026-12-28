@@ -20,7 +20,8 @@ void main() {
     int megabytes() => ProcessInfo.currentRss ~/ (1024 * 1024);
     var games = 0, moves = 0, looks = 0, cancelled = 0;
     var slowest = Duration.zero;
-    int? settled;
+    // Memory just after the engines were closed. In between it depends on which ones are open.
+    final atRest = <int>[];
     while (watch.elapsed < howLong) {
       final white = botLevels[(games * 7) % 20], black = botLevels[(games * 11 + 3) % 20];
       final played = <String>[];
@@ -62,9 +63,10 @@ void main() {
         }
       }
       games++;
-      if (games % 6 == 0) await hub.close();
-      // Networks and tables are read during the first games.
-      if (watch.elapsed > howLong * 0.4) settled ??= megabytes();
+      if (games % 6 == 0) {
+        await hub.close();
+        atRest.add(megabytes());
+      }
       debugPrint(
         'SOAK ${watch.elapsed.inSeconds} s: $games games, $moves moves, $looks looks, '
         '$cancelled cancelled, slowest ${slowest.inMilliseconds} ms, ${megabytes()} MB',
@@ -73,6 +75,7 @@ void main() {
     await hub.close();
     expect(games, greaterThan(5));
     expect(cancelled, greaterThan(3));
-    expect(megabytes() - (settled ?? 0), lessThan(120), reason: 'memory keeps growing');
+    debugPrint('SOAK at rest: $atRest MB');
+    expect(atRest.last - atRest.first, lessThan(60), reason: 'memory keeps growing');
   }, timeout: const Timeout(Duration(minutes: 4)));
 }
