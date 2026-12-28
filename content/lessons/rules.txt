@@ -1,0 +1,483 @@
+group: rules | The rules | How the pieces move, and how a game ends.
+
+# rules-rook | The rook
+goal: Move a rook, and capture with it.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: This is a rook. It moves in straight lines, forwards, backwards and sideways, as far as it likes.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Tap every square this rook can move to.
+squares: moves c3
+done: A rook cannot jump. The two white pawns block it, because no piece may land on its own colour.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: An enemy piece can be captured. The rook moves onto its square, and the captured piece leaves the
+  board for good.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/8/2p5/8/8/P1R1p3/8/2P5 w - - 0 1
+ask: Tap every square this rook can move to. Captures count too.
+squares: moves c3
+done: Two black pawns can be captured. The rook stops there, so it cannot go on behind them.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Bring the rook to both stars in as few moves as you can.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Up, then across. On an empty board a rook reaches any square in two moves.
+
+## choose
+ask: How much is a rook worth?
+right: Five pawns | value:rook=5
+wrong: Three pawns | value:rook=3 | Three pawns is the worth of a knight or a bishop.
+wrong: Nine pawns | value:rook=9 | Only the queen is worth that much.
+done: Pieces are counted in pawns. A rook is worth about five, which helps you judge a trade.
+
+# rules-bishop | The bishop
+goal: Move a bishop, and know why you have two of them.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: A bishop moves diagonally, as far as it likes. Like the rook, it cannot jump over other pieces.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Tap every square this bishop can move to.
+squares: moves d4
+done: The black pawn on b6 can be captured. The white pawns are in the way.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Each side starts with two bishops. One lives on the dark squares and one on the light squares. They
+  never change colour, so they never meet.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: This bishop stands on a light square. Which square can it never reach?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 is a light square, one step away.
+wrong: a8 | dark:a8 | a8 is a light square too, and the bishop can get there.
+done: e5 is dark. A bishop on light squares can never touch it.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Bring the bishop to both stars in as few moves as you can.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Both squares are on one diagonal, but the bishop has to stop on each star.
+
+## choose
+ask: You can trade your bishop for a rook. Is that a good trade?
+right: Yes, a rook is worth more | value:rook=5
+wrong: No, a bishop is worth more | value:bishop=9 | A bishop is worth about three pawns, a rook about five.
+done: You give three and get five. Bishops and knights are both worth about three pawns.
+
+# rules-queen-king | The queen and the king
+goal: Move your strongest piece and your most important one.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: The queen moves like a rook and a bishop together: straight or diagonally, as far as it likes. It is
+  worth about nine pawns.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1p5 w - - 0 1
+ask: Tap every square this queen can move to.
+squares: moves a1
+done: Even the queen cannot jump. This one can only step to b1 or capture on c1.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: The king moves one step in any direction. It is slow, but it matters most: whoever loses the king
+  loses the game.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: A king may never step onto an attacked square. Tap every square the white king can move to.
+squares: moves e2
+done: The black rook attacks the whole d-file, so the king has to stay away from it.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Bring the queen to all three stars in as few moves as you can.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Straight, then diagonally, then sideways. No other piece can do that.
+
+# rules-knight | The knight
+goal: Find every square a knight can jump to.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: The knight moves in the shape of an L: two squares straight, then one to the side. It always lands on a
+  square of the other colour.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Tap every square this knight can jump to.
+squares: moves b1
+done: Only three. At the edge a knight has fewer squares, so it is usually better near the centre.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2PPP3 w - - 0 1
+text: The knight is the only piece that can jump over others. This one is surrounded, and it can still
+  leave.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Tap every square this knight can move to. Captures count too.
+squares: moves d4
+done: Black pieces can be captured. White pieces are in the way only when the knight would land on them.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Bring the knight to both stars in as few moves as you can.
+piece: g1
+stars: f3 e5
+moves: 2
+done: From g1 to f3 to e5: a knight on its way to the middle of the board.
+
+## choose
+ask: How much is a knight worth?
+right: Three pawns | value:knight=3
+wrong: One pawn | value:knight=1 | A knight does far more than a pawn, which only walks forward.
+wrong: Five pawns | value:knight=5 | Five is the worth of a rook.
+done: A knight and a bishop are worth about the same, three pawns each.
+
+# rules-pawn | The pawn
+goal: Move pawns, capture with them, and turn one into a queen.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: A pawn walks straight forward, one square at a time. From the square it starts on, it may also take two
+  steps at once. It never goes back.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: This pawn has not moved yet. Tap every square it can move to.
+squares: moves d2
+done: One step or two. After its first move, a pawn takes only one step at a time.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Pawns capture in another way than they move: one square diagonally forward. This is the only piece that
+  does so.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Tap every square this pawn can move to.
+squares: moves e4
+done: It can capture on either side. Straight ahead it is blocked, and it cannot capture forwards.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: A pawn that reaches the last rank becomes another piece. Turn this one into a queen.
+claim: promotes:queen
+done: This is called promotion. You may choose a rook, a bishop or a knight, but a queen is nearly always
+  best.
+
+## choose
+ask: How much is a pawn worth?
+right: One | value:pawn=1
+wrong: Three | value:pawn=3 | Three is the worth of a knight or a bishop.
+done: It is the measure for all the others. A pawn close to promotion is worth much more.
+
+# rules-check | Check
+goal: See a check, and know the three ways out of it.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: The rook attacks the black king. That is called check. Black has to do something about it at once,
+  whatever else is going on.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1
+ask: You are in check from the rook. The first way out: move your king to safety.
+claim: moves:king
+wrong: Be3 | That blocks the check, which is allowed as well. This time move the king.
+done: The king stepped off the e-file, which the rook attacks.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1
+ask: The second way out: put a piece in between.
+claim: blocks:e8-e1
+done: The bishop stands in the way and shields the king.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: The third way out: capture the piece that gives check.
+claim: captures:e8
+wrong: Be2 | That blocks the check. But look again: something better is possible.
+done: No rook, no check. If you can capture safely, it is often the best way.
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Now it is your turn to give check. Attack the black king with your rook.
+claim: check
+done: Black must answer it. A check only helps if it leads to something, so do not give one just because you
+  can.
+
+# rules-mate | Checkmate
+goal: Win the game by trapping the king.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: The king is in check and has no way out. It cannot move, nothing can block, and the rook cannot be
+  captured. This is checkmate, and White has won.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: Is this checkmate?
+right: No, the king is not even in check | not check
+wrong: Yes, the king is trapped | mate | The king can still go to f8, and nothing attacks it now.
+done: Checkmate is always a check first. Here Black can simply go on.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: The rook gives check. Is it checkmate?
+right: No, the king can go to h7 | legal:Kh7
+wrong: Yes, there is no way out | mate | Look at h7. No pawn stands there, so the king can step out.
+done: A small hole like this saves many games. Always look for one last square.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: White to move. Give checkmate in one move.
+line: Rd8#
+claim: mate
+done: The king is shut in by its own pawns. This is the back-rank mate, and you will see it often.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: White to move. Give checkmate in one move.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | The king steps to g7 or h7, because no rook guards that row any more.
+done: One rook guards the seventh rank, the other gives check on the eighth. The king has nowhere to go.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: White to move. Give checkmate in one move.
+line: Qb8#
+claim: mate
+done: Your king helps. It guards the squares in front of the black king, and the queen does the rest.
+
+# rules-stalemate | Stalemate
+goal: Know the draw that saves lost games, and do not give it away.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: It is Black's turn. The king is not in check, but every square it could go to is attacked, and there is
+  no other piece to move. This is stalemate, and the game is a draw.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Black to move. What is this?
+right: Stalemate, so a draw | stalemate
+wrong: Checkmate, so White wins | mate | The black king is not attacked, so it cannot be checkmate.
+wrong: Neither, Black can move | not stalemate | a7, b7 and b8 are all attacked by the queen.
+done: No check, but no legal move either. A whole queen ahead, and still only a draw.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: White can win at once. Give checkmate, and watch out for stalemate.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Now the black king is not in check and cannot move. That is stalemate, a draw.
+done: The queen gives check and your king protects it. When you are winning, a check is often the safe way.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: The same position. Make the mistake on purpose: play the move that is stalemate.
+claim: stalemate
+done: Now you know what it looks like. Before every quiet move, ask what the other side can still play.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: You are far ahead. What should you check before each move?
+right: That Black still has a move | not stalemate
+wrong: That Black has no moves left | stalemate | With no check, that would be stalemate, and the win is gone.
+done: Either give check, or leave the other side a move to make.
+
+# rules-castling | Castling
+goal: Bring your king to safety and your rook into play in one move.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Once in a game you may move two pieces at once. The king goes two squares towards a rook, and the rook
+  jumps to its other side.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Castle. Move your king two squares to the right.
+claim: castles
+done: The king hides behind its pawns, and the rook comes to the middle. Try to castle early in every game.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: It works on the other side too. Castle there.
+claim: castles
+done: This is castling long. The king again goes two squares, and the rook lands beside it.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: Castling is allowed only if the king and that rook have never moved, and nothing stands between them.
+  Here the bishop has to move out of the way first.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: Can White castle now?
+right: No, the king would cross f1 | not legal:O-O
+wrong: Yes, nothing is in between | legal:O-O | The black rook attacks f1, and the king may not cross an attacked square.
+done: The king may not castle out of check, through an attacked square, or into check.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: The black rook looks at the b-file. Can White castle long?
+right: Yes, that is allowed | legal:O-O-O
+wrong: No, the rook prevents it | not legal:O-O-O | Only the squares of the king count. It goes from e1 over d1 to c1.
+done: The king never touches the b-file. Whether the rook passes an attacked square does not matter.
+
+# rules-en-passant | En passant
+goal: Use the rarest capture in chess, and know when it is allowed.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Black has just moved the pawn two squares, from d7 to d5, right past your pawn. You may capture it as if
+  it had moved only one. This is called en passant, French for "in passing".
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Capture the pawn en passant.
+claim: captures:d5
+done: Your pawn lands on d6, and the pawn on d5 disappears. It is the only capture that works like this.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: You may only do it at once, as your very next move. If you play something else first, the chance is gone.
+  Here Black's pawn moved some time ago.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Now you have Black. White has just played the pawn from e2 to e4. Capture it.
+claim: captures:e4
+done: It works in the same way for both sides.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Black has just played the pawn from c7 to c5. Can you capture it?
+right: Yes, by moving to c6 | legal:dxc6
+wrong: Yes, by moving to c5 | legal:dxc5 | A pawn captures one step diagonally forward. c5 is right beside it.
+wrong: No, it is too late | not legal:dxc6 | It moved just now, so this is exactly the moment.
+done: Your pawn goes to the square that was skipped.
+
+# rules-draws | When nobody wins
+goal: Know every way in which a game can end in a draw.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: White has only a king and a knight. They can never give checkmate, so the game ends in a draw at once. The
+  same goes for a king and a single bishop.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: White has one pawn left. Is this a draw already?
+right: No, the pawn may become a queen | not dead
+wrong: Yes, a pawn cannot give mate | dead | It cannot do so alone. But it can walk to the last rank and be promoted.
+done: As long as there is a pawn, there is hope for a queen.
+
+## say
+fen: 6k1/5ppp/8/8/8/8/1r3PPP/2R3K1 w - - 0 1
+text: If the same position comes up three times, the game is a draw. If fifty moves go by on each side without a
+  capture or a pawn move, it is a draw too. In this app both happen by themselves.
+
+## say
+fen: 6k1/5ppp/8/8/8/8/1r3PPP/2R3K1 w - - 0 1
+text: Two players may also simply agree on a draw. And there is stalemate, which you already know.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Black has two knights against a bare king. Has the game ended?
+right: No, it goes on | not dead
+wrong: Yes, it is a draw | dead | A mate with two knights is possible if White blunders, so the game goes on.
+done: The game only stops by itself when no mate is possible at all.
+
+# rules-notation | Reading moves
+goal: Read and understand moves such as Nf3 and exd5.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Every square has a name. The letters a to h run from left to right, the numbers 1 to 8 from White's side to
+  Black's. This pawn stands on e4.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tap the square f6.
+squares: square f6
+done: First the letter, then the number.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Each piece has a letter: K, Q, R, B, and N for the knight. Play Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | A move without a letter is made by a pawn. N stands for the knight.
+done: The letter is the piece, and the rest is the square it goes to.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: An x means a capture. Play exd5.
+claim: captures:d5
+done: The pawn came from the e-file and captured on d5. Pawns are named by the file they come from.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: A plus sign means check. Which of these moves is written correctly?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | On a7 the rook does not attack the king, so there is no plus sign.
+done: A hash sign, as in Ra8#, means checkmate. Castling is written O-O, and O-O-O on the long side.

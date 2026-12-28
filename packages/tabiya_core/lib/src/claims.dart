@@ -167,6 +167,21 @@ String? checkClaim(String claim, Position before, Move move) {
       return after.isCheck ? null : 'not check';
     case 'mate':
       return after.isCheckmate ? null : 'not checkmate';
+    case 'stalemate':
+      return after.isStalemate ? null : 'not stalemate';
+    case 'moves':
+      final role = Role.values.asNameMap()[argument];
+      if (role == null) return 'unknown claim "$claim"';
+      final from = move is NormalMove ? before.board.roleAt(move.from) : null;
+      return from == role ? null : 'it moves another piece';
+    case 'lands':
+      final target = Square.parse(argument);
+      if (target == null) return 'bad square in "$claim"';
+      return to == target ? null : 'it lands on ${to.name}';
+    case 'promotes':
+      final role = Role.values.asNameMap()[argument];
+      if (role == null) return 'unknown claim "$claim"';
+      return move is NormalMove && move.promotion == role ? null : 'no promotion to a $argument';
     default:
       return 'unknown claim "$name"';
   }

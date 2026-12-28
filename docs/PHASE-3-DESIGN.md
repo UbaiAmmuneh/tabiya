@@ -11,21 +11,27 @@ strategy, endgames, calculation, vision. A lesson has a goal and four to eight s
 | Step | The learner | Checked by a program |
 |---|---|---|
 | `say` | reads one idea, with arrows and circles | the position is legal, moves in the text are legal |
-| `move` | finds a move, or a line of them | the first move is the engine's, no other move is as good unless named in `also`, every `wrong` really is worse, `claim`s hold |
+| `do` | makes a move that follows a rule, such as castling or taking en passant | the `claim` holds for every accepted move and for no other legal move |
+| `find` | finds the best move, or a line of them | it is the engine's move and beats every move not named in `also` by a stated margin, every `wrong` really is worse, `claim`s hold |
 | `tap` | taps squares | the squares are worked out from the rule named in the file, such as `moves e5` or `attacked white` |
-| `choose` | picks one of two to four answers | exactly one is right, answers are about as long as each other |
+| `choose` | picks one of two to four answers | the right answer carries a claim that is true, each wrong one a claim that is false, and answers are about as long as each other |
 | `collect` | walks one piece to the marked squares, with no opponent | the given number of moves is the shortest |
 | `play` | plays a position out | tables or the engine agree that it is won, or drawn, for the learner |
 | `puzzles` | solves a few bundled puzzles of one theme and rating | enough of them exist |
 
 A wrong move is never just "wrong". The file can name it and say why; otherwise the engine shows the
-answer to it, as in the opening lessons. A move the engine finds as good is accepted and said to be
-"also good".
+answer to it, as in the opening lessons. In a `find` step a move the engine finds as good is accepted and
+said to be "also good". Not in mate lessons: there only the file decides, or a slower win would pass.
+
+Where no claim can prove an answer, the step becomes a `tap` or `do` step, whose answer is worked out.
+Strategy needs new claims: isolated, backward, outpost, open file. Positions for tactics and mates come
+from the bundled puzzles, not from my head. A lesson id never changes once released.
 
 ## Endgames
 A `play` step runs a game against the engine. With four pieces or fewer the tables are exact: after
 each move the app knows whether the win is still there, and says so at the move that loses it. With more
-pieces the engine judges. The Learn tab also lists all these endings on their own, to be practised at any
+pieces, as in Lucena and Philidor, the small engine is not proof: the app speaks only about a large swing,
+as the coach does. The Learn tab also lists all these endings on their own, to be practised at any
 time.
 
 ## Puzzles
@@ -54,10 +60,15 @@ Above the lines: "Go on" with the next lesson. Below: puzzles and endgames.
 ## Data (database version 4)
 `LessonResults` (lesson, when, mistakes), `PuzzleAttempts` (puzzle, when, right, mode, time, rating after),
 `PuzzleCards` (failed puzzles and their schedule), `EndgameResults`. The first three answers of the first
-run are settings.
+run are settings. Puzzles are saved by their Lichess code, because row numbers in `content.db` change when
+it is rebuilt. The upgrade test starts from the exact version 3 tables. Anyone who already has progress
+does not see the first run. Puzzles by opening need the opening tag in `content.db`, so its layout
+version goes up.
 
 ## Order of work
 1. Core: lesson format, its checks, puzzle rating and session, endgame judge, placement.
-2. Two example lessons of every kind of step, and the player for them in the app.
-3. The other lessons, group by group, while the app grows puzzles, endgames, first run and Today.
+2. The 12 rules lessons, complete: checked, played in the app, and read by an independent reviewer.
+3. Only then the other 108, group by group, while the app grows puzzles, endgames, first run and Today.
+   Progress is kept in `content/lessons/PROGRESS.md`. One engine check runs at a time, because all of
+   them share one cache file.
 4. Tests, both platforms, an independent review of the code and one of the lesson texts.
