@@ -217,7 +217,7 @@ final coursesProvider = FutureProvider<List<Course>>((ref) async {
 });
 
 List<Course> _parseCourses(List<String> texts) =>
-    [for (final text in texts) parseCourse(text).course].nonNulls.toList()
+    [for (final text in texts) parseCourse(text, isProven: true).course].nonNulls.toList()
       ..sort((a, b) => a.order.compareTo(b.order));
 
 /// Every bundled group of lessons, in the order they are meant to be learned.

@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tabiya/l10n/app_localizations_en.dart';
 import 'package:tabiya/learn/learning_store.dart';
 import 'package:tabiya/learn/puzzle_controller.dart';
 import 'package:tabiya/learn/puzzle_screen.dart';
 import 'package:tabiya/learn/puzzles_screen.dart';
-import 'package:tabiya/l10n/app_localizations_en.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import 'learn_support.dart';

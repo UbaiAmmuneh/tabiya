@@ -5,7 +5,10 @@ import 'package:dartchess/dartchess.dart' hide File;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/data/content_database.dart';
+import 'package:tabiya/ui/theme.dart';
 import 'package:tabiya_core/tabiya_core.dart';
+
+import 'support.dart';
 
 Position after(String moves) {
   Position position = Chess.initial;
@@ -16,6 +19,13 @@ Position after(String moves) {
 }
 
 void main() {
+  test('every opening and every group of lessons has a line of its own', () {
+    final styles = Map.fromEntries(LineStyle.all);
+    expect({for (final style in styles.values) style.code}, hasLength(styles.length));
+    expect(styles.keys, containsAll([for (final course in allCourses) course.id]));
+    expect(styles.keys, containsAll(LessonGroup.order));
+  });
+
   late final ContentDatabase content;
   setUpAll(
     () => content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly)),

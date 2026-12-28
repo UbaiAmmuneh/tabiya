@@ -71,28 +71,87 @@ class LineStyle {
   /// Text drawn on [color].
   final Color onColor;
 
-  static const puzzles = LineStyle('Pu', Color(0xFFA62C6E));
+  static const puzzles = LineStyle('Pu', _pink);
 
   static const _ink = Color(0xFF16293D);
+  static const _red = Color(0xFFC62A35);
+  static const _blue = Color(0xFF1C5FB8);
+  static const _green = Color(0xFF17794A);
+  static const _violet = Color(0xFF6B3FA8);
+  static const _yellow = Color(0xFFF2B11C);
+  static const _orange = Color(0xFFE8792B);
+  static const _teal = Color(0xFF0F7F86);
+  static const _brown = Color(0xFF7C4A2D);
+  static const _pink = Color(0xFFA62C6E);
+  static const _olive = Color(0xFF5E6B1E);
+
+  /// Colours come back, because there are more lines than colours that can be told apart. The letters
+  /// never do.
   static const _known = {
-    'italian-game': LineStyle('It', Color(0xFFC62A35)),
-    'ruy-lopez': LineStyle('Rl', Color(0xFF1C5FB8)),
-    'queens-gambit': LineStyle('Qg', Color(0xFF17794A)),
-    'london-system': LineStyle('Lo', Color(0xFF6B3FA8)),
-    'open-games-black': LineStyle('E5', Color(0xFFF2B11C), onColor: _ink),
-    'sicilian-najdorf': LineStyle('Na', Color(0xFFE8792B), onColor: _ink),
-    'caro-kann': LineStyle('Ck', Color(0xFF0F7F86)),
-    'queens-gambit-declined': LineStyle('Qd', Color(0xFF7C4A2D)),
+    'italian-game': LineStyle('It', _red),
+    'ruy-lopez': LineStyle('Rl', _blue),
+    'scotch-game': LineStyle('Sc', _green),
+    'vienna-game': LineStyle('Vn', _violet),
+    'four-knights': LineStyle('4k', _teal),
+    'evans-gambit': LineStyle('Ev', _orange, onColor: _ink),
+    'kings-gambit': LineStyle('Kg', _pink),
+    'queens-gambit': LineStyle('Qg', _green),
+    'london-system': LineStyle('Lo', _violet),
+    'catalan': LineStyle('Ct', _blue),
+    'jobava-london': LineStyle('Jo', _orange, onColor: _ink),
+    'colle-zukertort': LineStyle('Cz', _brown),
+    'trompowsky': LineStyle('Tr', _red),
+    'english-opening': LineStyle('Eo', _teal),
+    'reti-opening': LineStyle('Re', _pink),
+    'kings-indian-attack': LineStyle('Ka', _blue),
+    'open-sicilian': LineStyle('Os', _red),
+    'alapin': LineStyle('Al', _green),
+    'rossolimo-moscow': LineStyle('Rm', _violet),
+    'closed-sicilian': LineStyle('Cs', _yellow, onColor: _ink),
+    'smith-morra': LineStyle('Sm', _pink),
+    'e4-other-defences': LineStyle('Od', _olive),
+    'open-games-black': LineStyle('E5', _yellow, onColor: _ink),
+    'caro-kann': LineStyle('Ck', _teal),
+    'french-defence': LineStyle('Fr', _blue),
+    'sicilian-najdorf': LineStyle('Na', _orange, onColor: _ink),
+    'sicilian-dragon': LineStyle('Dr', _red),
+    'accelerated-dragon': LineStyle('Ad', _pink),
+    'sicilian-sveshnikov': LineStyle('Sv', _green),
+    'sicilian-taimanov-kan': LineStyle('Tk', _violet),
+    'scandinavian-defence': LineStyle('Sd', _brown),
+    'petrov-defence': LineStyle('Pe', _olive),
+    'philidor-defence': LineStyle('Ph', _yellow, onColor: _ink),
+    'pirc-modern': LineStyle('Pm', _blue),
+    'alekhine-defence': LineStyle('Ak', _red),
+    'queens-gambit-declined': LineStyle('Qd', _brown),
+    'slav-defence': LineStyle('Sl', _blue),
+    'semi-slav': LineStyle('Ss', _green),
+    'queens-gambit-accepted': LineStyle('Qa', _orange, onColor: _ink),
+    'nimzo-indian': LineStyle('Ni', _violet),
+    'queens-indian': LineStyle('Qi', _pink),
+    'kings-indian': LineStyle('Ki', _red),
+    'grunfeld-defence': LineStyle('Gr', _teal),
+    'benoni': LineStyle('Bn', _yellow, onColor: _ink),
+    'benko-gambit': LineStyle('Bk', _olive),
+    'dutch-defence': LineStyle('Du', _orange, onColor: _ink),
+    'budapest-albin': LineStyle('Ba', _blue),
+    'against-london': LineStyle('Vl', _violet),
+    'against-english-reti': LineStyle('Ve', _green),
+    'survival-black': LineStyle('Tb', _red),
+    'survival-white': LineStyle('Tw', _blue),
     // The groups of lessons.
-    'rules': LineStyle('Ru', Color(0xFF1C5FB8)),
-    'first-skills': LineStyle('Fs', Color(0xFF17794A)),
-    'tactics': LineStyle('Ta', Color(0xFFC62A35)),
-    'mates': LineStyle('Ma', Color(0xFFF2B11C), onColor: _ink),
-    'strategy': LineStyle('St', Color(0xFF6B3FA8)),
-    'endgames': LineStyle('En', Color(0xFF0F7F86)),
-    'calculation': LineStyle('Ca', Color(0xFFE8792B), onColor: _ink),
-    'vision': LineStyle('Vi', Color(0xFF7C4A2D)),
+    'rules': LineStyle('Ru', _blue),
+    'first-skills': LineStyle('Fs', _green),
+    'tactics': LineStyle('Ta', _red),
+    'mates': LineStyle('Ma', _yellow, onColor: _ink),
+    'strategy': LineStyle('St', _violet),
+    'endgames': LineStyle('En', _teal),
+    'calculation': LineStyle('Ca', _orange, onColor: _ink),
+    'vision': LineStyle('Vi', _brown),
   };
+
+  /// Every line there is, by the id of its course or group.
+  static Iterable<MapEntry<String, LineStyle>> get all => _known.entries;
 
   /// The line of a course or of a group of lessons.
   static LineStyle of(String id) => _known[id] ?? const LineStyle('?', Color(0xFF52667A));

@@ -24,7 +24,7 @@ Future<void> main(List<String> args) async {
   if (args.contains('--engine')) {
     final content = File(files.first).parent.parent.path;
     // One check at a time: they share the saved results, and all of them want the whole processor.
-    final turn = File('$content/.engine-cache.lock').openSync(mode: FileMode.write);
+    final turn = File('$content/.engine.lock').openSync(mode: FileMode.write);
     await turn.lock(FileLock.blockingExclusive);
     evaluations = _Evaluations(File('$content/.engine-cache.json'), number('nodes', 400000));
     await evaluations.search({

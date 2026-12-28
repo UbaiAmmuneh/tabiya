@@ -44,6 +44,14 @@ List<CourseIssue> checkTogether(List<Course> courses) {
     orders[course.order] = course.id;
     for (final chapter in course.chapters) {
       if (!ids.add(chapter.id)) issues.add(CourseIssue(chapter.id, 'chapter id used twice'));
+      final replies = chapter.moves.where((m) => m.mover != chapter.side);
+      if (chapter.kind == ChapterKind.punish &&
+          replies.every((m) => taught.at(m.mover, m.keyBefore).any((t) => t.$2.uci == m.uci))) {
+        final owner = taught.at(replies.last.mover, replies.last.keyBefore).first.$1.id;
+        issues.add(
+          CourseIssue(chapter.id, 'punishes ${replies.last.numbered}, but $owner teaches it'),
+        );
+      }
       for (final move in chapter.learnerMoves) {
         for (final other in move.alternatives) {
           if (other.verdict != MoveVerdict.mistake) continue;

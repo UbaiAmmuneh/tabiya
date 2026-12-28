@@ -16,6 +16,7 @@ export 'src/lesson.dart';
 export 'src/lesson_parser.dart';
 export 'src/line_trainer.dart';
 export 'src/memory.dart';
+export 'src/move_tree.dart';
 export 'src/opening_stats.dart';
 export 'src/placement.dart';
 export 'src/player_rating.dart';

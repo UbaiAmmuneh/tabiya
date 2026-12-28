@@ -48,7 +48,7 @@ Future<void> main(List<String> args) async {
     if (end != null) jobs[positionKey(end)] = 60;
   }
   // Several people may write courses at the same time. The engine takes one of them after the other.
-  final turn = io.File('../../content/.engine-cache.lock').openSync(mode: io.FileMode.write);
+  final turn = io.File('../../content/.engine.lock').openSync(mode: io.FileMode.write);
   await turn.lock(io.FileLock.blockingExclusive);
   final cacheFile = io.File('../../content/.scout-cache.json');
   final cache = cacheFile.existsSync()

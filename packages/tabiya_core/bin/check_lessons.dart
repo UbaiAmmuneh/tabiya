@@ -51,7 +51,7 @@ Future<void> main(List<String> args) async {
   });
 
   if (args.contains('--engine')) {
-    final turn = File('$content/.lesson-cache.lock').openSync(mode: FileMode.write);
+    final turn = File('$content/.engine.lock').openSync(mode: FileMode.write);
     await turn.lock(FileLock.blockingExclusive);
     final evaluations = _Evaluations(
       File('$content/.lesson-cache.json'),

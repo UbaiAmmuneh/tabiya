@@ -59,6 +59,37 @@ void main() {
     expect(checkTogether([spanish, rude]).join(), contains('called a mistake here, but spanish'));
   });
 
+  test('no course punishes a move that another one teaches', () {
+    Course black(String moves) =>
+        parseCourse(courseText(moves, id: 'b', chapter: 'b-a', side: 'black', order: 5)).course!;
+    final punish = parseCourse(
+      courseText(
+        '1. e4 { Why. $wrongs } e5 2. Nf3 { Why. } f6 3. Nxe5 { Why. }',
+        id: 'p',
+        chapter: 'p-a',
+        order: 4,
+        headers: '[Kind "punish"]',
+      ),
+    ).course!;
+    final other = black('1. e4 e5 { Why. $wrongs } 2. Nf3 Nc6 { Why. }');
+    final same = black('1. e4 e5 { Why. $wrongs } 2. Nf3 f6 { Why. }');
+    expect(checkTogether([punish, other]), isEmpty);
+    expect(checkTogether([punish, same]).join(), contains('punishes 2... f6, but b teaches it'));
+  });
+
+  test('a course is read the same with and without its checks', () {
+    final text = courseText('1. e4 { Why. || More. [%claim safe] } e5 2. Nf3 { Why. $wrongs }');
+    final (slow, fast) = (parseCourse(text).course!, parseCourse(text, isProven: true).course!);
+    for (final (i, move) in slow.chapters.single.moves.indexed) {
+      final other = fast.chapters.single.moves[i];
+      expect(
+        (other.uci, other.why, other.more, other.card),
+        (move.uci, move.why, move.more, move.card),
+      );
+      expect(other.wrongReasons.length, move.wrongReasons.length);
+    }
+  });
+
   test('a review can be limited to one line', () {
     final due = {last(italian).card, last(spanish).card};
     final runs = planReviews([italian, spanish], due, only: (c) => c.id == 'spanish-a');

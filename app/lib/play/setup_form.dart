@@ -8,8 +8,8 @@ import '../ui/choices.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
-import 'game_screen.dart';
 import 'clock_choices.dart';
+import 'game_screen.dart';
 import 'game_setup.dart';
 import 'level_line.dart';
 

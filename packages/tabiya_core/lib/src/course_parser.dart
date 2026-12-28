@@ -34,8 +34,9 @@ const maxMoreLength = 420;
 
 /// Reads a course from annotated PGN and checks everything a program can check about it.
 ///
-/// The format is described in `docs/COURSE-FORMAT.md`.
-CourseParseResult parseCourse(String pgn) {
+/// The format is described in `docs/COURSE-FORMAT.md`. With [isProven] the facts and sentences are taken
+/// as they are, which is several times faster: the app does so with the courses it was built with.
+CourseParseResult parseCourse(String pgn, {bool isProven = false}) {
   final issues = <CourseIssue>[];
   final games = PgnGame.parseMultiGamePgn(pgn, initHeaders: PgnGame.emptyHeaders);
   if (games.isEmpty) return CourseParseResult(null, [const CourseIssue('file', 'no chapters')]);
@@ -53,7 +54,7 @@ CourseParseResult parseCourse(String pgn) {
   final chapters = <Chapter>[];
   final ids = <String>{};
   for (final game in games) {
-    final chapter = _chapter(game, side, issues);
+    final chapter = _chapter(game, side, issues, isProven);
     if (chapter == null) continue;
     if (!ids.add(chapter.id)) issues.add(CourseIssue(chapter.id, 'chapter id used twice'));
     chapters.add(chapter);
@@ -73,7 +74,7 @@ CourseParseResult parseCourse(String pgn) {
   return CourseParseResult(course, issues);
 }
 
-Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues) {
+Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues, bool isProven) {
   final h = game.headers;
   final id = h['ChapterId'];
   if (id == null) {
@@ -107,6 +108,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
         wrong ? MoveVerdict.mistake : MoveVerdict.alternative,
         id,
         issues,
+        isProven,
       );
       if (parsed == null) continue;
       if (parsed.why == null) {
@@ -115,7 +117,16 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
       alternatives.add(parsed);
     }
     final main = node.children.first;
-    final move = _move(main.data, path, ply, MoveVerdict.taught, id, issues, alternatives);
+    final move = _move(
+      main.data,
+      path,
+      ply,
+      MoveVerdict.taught,
+      id,
+      issues,
+      isProven,
+      alternatives,
+    );
     if (move == null) break;
     if (move.mover == side && move.why == null) {
       issues.add(CourseIssue('$id ${move.numbered}', 'taught move has no explanation'));
@@ -134,6 +145,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     issues.add(CourseIssue(id, 'ends on the opponent\'s move, so nothing is learned from it'));
   }
   void prose(String name, String text, List<Position> loose) {
+    if (isProven) return;
     for (final problem in checkProse(text, path, loose: loose)) {
       issues.add(CourseIssue('$id $name', problem));
     }
@@ -218,7 +230,8 @@ CourseMove? _move(
   int ply,
   MoveVerdict verdict,
   String chapterId,
-  List<CourseIssue> issues, [
+  List<CourseIssue> issues,
+  bool isProven, [
   List<CourseMove> alternatives = const [],
 ]) {
   final position = path.last;
@@ -238,6 +251,7 @@ CourseMove? _move(
   Threat? threat;
   final prose = <String>[];
   void checkText(String text) {
+    if (isProven) return;
     for (final problem in checkProse(text, [...path, after], loose: [position, after])) {
       issues.add(CourseIssue(where, problem));
     }
@@ -262,7 +276,7 @@ CourseMove? _move(
           checkText(parts[1]);
         case 'wrong' when parts.length == 3:
           // The claim behind a wrong reason has to be false, or the reason would be right.
-          final problem = checkClaim(parts[0], position, move);
+          final problem = isProven ? 'proven' : checkClaim(parts[0], position, move);
           if (problem == null || problem.contains('"') || problem.startsWith('write ')) {
             issues.add(CourseIssue(where, 'wrong reason needs a false claim: ${parts[0]}'));
           }
@@ -290,7 +304,7 @@ CourseMove? _move(
       }
     }
   }
-  for (final claim in claims) {
+  for (final claim in isProven ? const <String>[] : claims) {
     final problem = checkClaim(claim, position, move);
     if (problem != null) issues.add(CourseIssue(where, 'false claim "$claim": $problem'));
   }
