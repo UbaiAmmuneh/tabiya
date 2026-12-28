@@ -302,6 +302,14 @@ Future<void> emptyDatabase(AppDatabase database) async {
   }
 }
 
+/// What the first run saves for someone who wants openings only.
+Future<void> answerFirstRun(AppDatabase database) async {
+  final write = SettingsWriter(database);
+  await write.goal(Goal.openings);
+  await write.minutes(5);
+  await write.welcomed();
+}
+
 class TestApp {
   /// The learner has opened the app before and wants openings only, unless [isNew].
   TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub, this.isNew = false})
@@ -337,12 +345,7 @@ class TestApp {
     addTearDown(tester.view.reset);
     if (!isNew && !_isReady) {
       _isReady = true;
-      final write = SettingsWriter(database);
-      await live(tester, () async {
-        await write.goal(Goal.openings);
-        await write.minutes(5);
-        await write.welcomed();
-      });
+      await live(tester, () => answerFirstRun(database));
     }
     await tester.pumpWidget(
       ProviderScope(

@@ -12,7 +12,7 @@ import 'package:tabiya/main.dart';
 import 'package:tabiya/play/game_store.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
-import '../test/support.dart' show emptyDatabase, tapMove, tapText;
+import '../test/support.dart' show answerFirstRun, emptyDatabase, tapMove, tapText;
 
 /// Plays with the real engines and the real database: a game with the coach, its review, the
 /// mistakes in it, and a serious game that is left and carried on.
@@ -24,6 +24,7 @@ void main() {
   testWidgets('play with the coach, review it, solve the mistake, carry on a game', (tester) async {
     final database = AppDatabase(courses: () async => const []);
     await emptyDatabase(database);
+    await answerFirstRun(database);
 
     Future<ProviderContainer> open() async {
       await tester.pumpWidget(

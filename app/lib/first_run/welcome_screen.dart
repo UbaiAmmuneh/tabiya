@@ -135,10 +135,28 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 560),
-                    child: ListView(
-                      key: ValueKey(page),
-                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                      children: _questions(page),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: ListView(
+                            key: ValueKey(page),
+                            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                            children: _questions(page),
+                          ),
+                        ),
+                        // Three lists of openings are longer than a phone, so this stays in sight.
+                        if (page == _Page.openings)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                            child: LineButton(
+                              label: strings.learnThese,
+                              onPressed: () {
+                                _openings ??= openingsFor(_experience);
+                                _next();
+                              },
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -208,14 +226,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         _OpeningChoices(
           chosen: _openings ?? openingsFor(_experience),
           onChanged: (ids) => setState(() => _openings = ids),
-        ),
-        const SizedBox(height: 20),
-        LineButton(
-          label: strings.learnThese,
-          onPressed: () {
-            _openings ??= openingsFor(_experience);
-            _next();
-          },
         ),
       ],
       _Page.level => [

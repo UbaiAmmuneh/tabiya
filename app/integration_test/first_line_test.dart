@@ -11,7 +11,7 @@ import 'package:tabiya/main.dart';
 import 'package:tabiya/quiz/quiz_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
-import '../test/support.dart' show answer, emptyDatabase, tapMove;
+import '../test/support.dart' show answer, answerFirstRun, emptyDatabase, tapMove;
 
 /// Uses the real app the way a new learner does: learns a line, answers questions about it, reviews
 /// it days later, and looks up an opening. The engine and the database are the real ones.
@@ -23,6 +23,7 @@ void main() {
   testWidgets('learn the first line, then review it', (tester) async {
     final database = AppDatabase(courses: () async => const []);
     await emptyDatabase(database);
+    await answerFirstRun(database);
     var now = DateTime.now();
     final sinceStart = Stopwatch()..start();
 

@@ -11,14 +11,18 @@ start_emulator || exit 1
 "$ADB" -s "$DEV" install -r "$APK" >/dev/null || { echo "install failed"; stop_emulator; exit 1; }
 "$ADB" -s "$DEV" shell pm clear $APP >/dev/null
 mkdir -p build/shots
-python3 -I - "$ADB" "$DEV" "$APP" "$LIMIT" <<'PY'
-import hashlib, re, statistics, subprocess, sys, time
+python3 -I -B - "$ADB" "$DEV" "$APP" "$LIMIT" <<'PY'
+import hashlib, re, statistics, sys, time
+sys.path.insert(0, '../tools')
+from android_screen import Phone
 adb, dev, app, limit = sys.argv[1:4] + [int(sys.argv[4])]
-def run(*a): return subprocess.run([adb, '-s', dev, *a], capture_output=True, timeout=60).stdout
+phone = Phone(adb, dev); run = phone.run
 def screen():
     raw = run('exec-out', 'screencap')
     # Skip the header and the status bar, whose clock changes.
     return hashlib.md5(raw[len(raw) // 12:]).hexdigest()
+# From then on the app opens on Today, which needs every course.
+run('shell', 'am', 'start', '-W', '-n', f'{app}/.MainActivity'); phone.skip_first_run()
 ready, first = [], []
 for i in range(6):
     run('shell', 'am', 'force-stop', app); time.sleep(3)
