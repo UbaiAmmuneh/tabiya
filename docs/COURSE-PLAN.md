@@ -93,7 +93,8 @@ come first.
 | Order | Id | Title | Side | Lines | Scope |
 |---|---|---|---|---|---|
 | 900 | survival-black | Traps White will try | black | 9 | Scholar's Mate and the early queen, Fried Liver, Légal's Mate, Danish and Halloween gambits, Blackmar-Diemer |
-| 910 | survival-white | Traps Black will try | white | 9 | Stafford, Englund, Blackburne Shilling, Fishing Pole, Damiano, Latvian and Elephant gambits, Budapest and Albin traps |
+| 910 | survival-white | Traps Black will try after 1. e4 | white | 6 | Stafford, Blackburne Shilling, Fishing Pole, Damiano, Latvian and Elephant gambits |
+| 911 | survival-white-d4 | Traps Black will try after 1. d4 | white | 5 | Englund, Budapest, Albin and Elephant traps, Fajarowicz |
 
 # What reading the first eight courses taught
 1. Nothing checks the sentences around the moves. Play every sentence out on the board: who attacks what, what is

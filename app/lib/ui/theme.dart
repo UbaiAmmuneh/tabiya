@@ -141,6 +141,7 @@ class LineStyle {
     'against-english-reti': LineStyle('Ve', _green),
     'survival-black': LineStyle('Tb', _red),
     'survival-white': LineStyle('Tw', _blue),
+    'survival-white-d4': LineStyle('Td', _green),
     // The learner's own lines.
     'own-white': LineStyle('Yw', _slate),
     'own-black': LineStyle('Yb', _slate),
