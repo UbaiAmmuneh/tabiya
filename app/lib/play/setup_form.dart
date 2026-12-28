@@ -9,6 +9,7 @@ import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import 'game_screen.dart';
+import 'clock_choices.dart';
 import 'game_setup.dart';
 import 'level_line.dart';
 
@@ -20,10 +21,6 @@ String _kindOf(int level) => switch (level) {
   <= 15 => 'held',
   _ => 'full',
 };
-
-String clockName(BuildContext context, TimeControl clock) => clock.increment == Duration.zero
-    ? context.strings.clockMinutes(clock.initial.inMinutes)
-    : context.strings.clockWithIncrement(clock.initial.inMinutes, clock.increment.inSeconds);
 
 /// Everything to choose before a game against the computer. Remembers the last choices.
 class SetupForm extends ConsumerStatefulWidget {
@@ -111,12 +108,7 @@ class _SetupFormState extends ConsumerState<SetupForm> {
                     _change(_setup.copyWith(withCoach: coach, clock: coach ? () => null : null)),
               ),
               if (!_setup.withCoach)
-                Choices<TimeControl?>(
-                  title: strings.clockTitle,
-                  options: {
-                    null: strings.noClock,
-                    for (final clock in GameSetup.clocks) clock: clockName(context, clock),
-                  },
+                ClockChoices(
                   value: _setup.clock,
                   onChanged: (clock) => _change(_setup.copyWith(clock: () => clock)),
                 ),

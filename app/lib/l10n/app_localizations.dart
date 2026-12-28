@@ -1034,6 +1034,30 @@ abstract class Strings {
   /// **'No clock'**
   String get noClock;
 
+  /// No description provided for @otherClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get otherClock;
+
+  /// No description provided for @minutesEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute each} other{{count} minutes each}}'**
+  String minutesEach(int count);
+
+  /// No description provided for @secondsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing added after a move} =1{1 second added after every move} other{{count} seconds added after every move}}'**
+  String secondsAdded(int count);
+
+  /// No description provided for @useThisClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this clock'**
+  String get useThisClock;
+
   /// No description provided for @clockMinutes.
   ///
   /// In en, this message translates to:

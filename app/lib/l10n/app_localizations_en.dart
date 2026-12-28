@@ -693,6 +693,35 @@ class StringsEn extends Strings {
   String get noClock => 'No clock';
 
   @override
+  String get otherClock => 'Custom';
+
+  @override
+  String minutesEach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes each',
+      one: '1 minute each',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String secondsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seconds added after every move',
+      one: '1 second added after every move',
+      zero: 'Nothing added after a move',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get useThisClock => 'Use this clock';
+
+  @override
   String clockMinutes(int minutes) {
     return '$minutes min';
   }

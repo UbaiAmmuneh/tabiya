@@ -1,6 +1,6 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show EditableText, Icons, Scrollable;
+import 'package:material_ui/material_ui.dart' show EditableText, Icons, Scrollable, Slider;
 import 'package:tabiya/engine/move_judge.dart';
 import 'package:tabiya/play/game_setup.dart';
 import 'package:tabiya/play/game_store.dart';
@@ -253,7 +253,18 @@ void main() {
     await app.pump(tester);
     await tapAndSettle(tester, 'Play');
     await tapAndSettle(tester, 'Two players');
+    await tapAndSettle(tester, 'Custom');
+    expect(find.text('3 minutes each'), findsOneWidget);
+    final sliders = find.byType(Slider);
+    await tester.drag(sliders.first, const Offset(-600, 0));
+    await tester.drag(sliders.last, const Offset(600, 0));
+    await settle(tester);
+    expect(find.text('1 minute each'), findsOneWidget);
+    expect(find.text('60 seconds added after every move'), findsOneWidget);
+    await tapAndSettle(tester, 'Use this clock');
+    expect(find.text('1 min + 60 s'), findsOneWidget);
     await tapAndSettle(tester, 'Start the game');
+    expect(find.text('1:00'), findsNWidgets(2));
     for (final move in ['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6', 'h5f7']) {
       // `tapMove` finds the squares on a turned board too.
       await tapMove(tester, move);

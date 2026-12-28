@@ -1,0 +1,14 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'engines_test.dart' as engines;
+import 'first_line_test.dart' as first_line;
+import 'play_test.dart' as play;
+import 'soak_test.dart' as soak;
+
+/// Everything for a device in one app, because building one app per file takes minutes.
+void main() {
+  group('engines', engines.main);
+  group('first line', first_line.main);
+  group('play', play.main);
+  group('soak', soak.main);
+}

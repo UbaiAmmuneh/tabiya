@@ -143,6 +143,9 @@ void main() {
     await see('play_italian');
     await tap('Two players');
     await see('play_two');
+    await tap('Custom');
+    await see('play_clock');
+    await tap('Use this clock');
     await tester.pageBack();
     await settle(tester);
 

@@ -4,9 +4,9 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
-import '../ui/choices.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
+import 'clock_choices.dart';
 import 'game_screen.dart';
 import 'game_setup.dart';
 import 'games_screen.dart';
@@ -127,12 +127,7 @@ class _TwoPlayersScreenState extends ConsumerState<_TwoPlayersScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-              child: Choices<TimeControl?>(
-                title: strings.clockTitle,
-                options: {
-                  null: strings.noClock,
-                  for (final clock in GameSetup.clocks) clock: clockName(context, clock),
-                },
+              child: ClockChoices(
                 value: _clock,
                 onChanged: (clock) => setState(() => _clock = clock),
               ),

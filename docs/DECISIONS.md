@@ -48,6 +48,16 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - The private test build is an Android package to install directly, and a simulator build. iPhones need an
   Apple developer account.
 
+2026-12-28, made while building Phase 2:
+- Games with the coach have no clock. Nobody can learn from a warning while the time runs.
+- The coach stays quiet about a move that a course teaches, even if the engine dislikes it.
+- When the coach knows the learner missed something better, it says so but not what it was.
+- An explanation names the opponent's move with its colour ("Black's Nxe5"), because both sides often
+  play moves with the same name.
+- Another move than the engine's favourite also solves a mistake, if the engine calls it good.
+- Small jobs may start under `tools/guard.sh light` at a load of up to 48 while 40% of the memory is
+  free. The memory and disk limits that stop a job are unchanged, and so is the limit for heavy jobs.
+
 Open, for the owner before any build is handed out:
 - An Apple developer account, for test builds on iPhones.
 - A release signing key for Android. The release build still uses the debug key. The key is the owner's

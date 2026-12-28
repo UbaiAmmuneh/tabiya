@@ -29,11 +29,12 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
   times larger than the app's. With 30 games a pair the result is only good to about 9 points.
 - Bundled data: `dart run tabiya_content:build_database ../../content ../../app/assets/content.db`
   in `packages/tabiya_content`
-- The learner's journey on a simulator, with pictures in `app/build/shots`:
-  `tools/guard.sh heavy tools/ios-test.sh integration_test/first_line_test.dart` (or `android-test.sh`)
+- Everything on a simulator, with pictures in `app/build/shots`:
+  `tools/guard.sh heavy tools/ios-test.sh integration_test/all_test.dart` (or `android-test.sh`). It
+  holds the engines, the learner's journey, a game with its review, and many games in a row. One app
+  is built for all of them; name a single file to run only that.
 - Release build promises: `tools/guard.sh heavy tools/release-check.sh android` (or `ios`)
 - Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
-- Engines on a simulator: `tools/guard.sh heavy tools/ios-test.sh integration_test/engines_test.dart`
 - After editing a course: `tools/sync-content.sh`
 - After editing database tables: `dart run build_runner build` in `app`
 

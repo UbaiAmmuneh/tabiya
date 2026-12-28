@@ -258,6 +258,13 @@ class FakeHub implements EngineHub {
   Future<void> close() async {}
 }
 
+/// Forgets everything, as if the app had just been installed.
+Future<void> emptyDatabase(AppDatabase database) async {
+  for (final table in database.allTables) {
+    await database.delete(table).go();
+  }
+}
+
 class TestApp {
   TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub})
     : now = start ?? DateTime(2027, 1, 4, 9),
