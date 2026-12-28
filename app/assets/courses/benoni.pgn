@@ -1,0 +1,184 @@
+[CourseId "benoni"]
+[Course "Modern Benoni"]
+[Side "black"]
+[Order "780"]
+[Summary "If White pushes d5, open the e-file and put your bishop on g7. If not, take on d4 and put the bishop on b4."]
+[ChapterId "benoni-classical-starter"]
+[Chapter "3. d5: open the e-file"]
+[Tier "starter"]
+[Idea "White's d-pawn takes space on d5. Trade a pawn there, stop it with ...d6 and put the bishop on g7."]
+[Plan "Castle and put the rook on e8. From there it attacks e4."]
+[PlanMoves "O-O Re8"]
+[NotPlan1 "c4 | Push the c-pawn on and make room for a knight on c5. | White's bishop takes the pawn."]
+[NotPlan2 "Qb6 | Bring out the queen and attack b2. | White plays Nd2 and Nc4, and the queen has to move again."]
+[Structure "White's pawns on d5 and e4 against yours on c5 and d6. The e-file is half open for you"]
+
+1. d4 Nf6 { Develop and guard e4. [%claim develops controls:e4] [%cal Gf6e4] [%right controls:e4 | It guards the square e4.] [%wrong attacks:d4 | It attacks White's pawn on d4. | From f6 the knight looks at d5 and e4.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f8 is still at home.] }
+2. c4 c5 { Attack d4 from the side. [%claim attacks:d4] || If 3. dxc5 comes, play 3...e6. Your bishop takes back on c5. [%cal Gc5d4] [%right attacks:d4 | It attacks the pawn on d4.] [%wrong controls:d5 | It keeps White's pawn out of d5. | From c5 the pawn looks at b4 and d4. White can push.] [%wrong opens:f8 | It lets the bishop on f8 out. | The e-pawn still blocks that bishop.] }
+3. d5 e6 { Attack d5 at once. You want the e-file for your rook. [%claim attacks:d5 opens:f8] [%cal Ge6d5] [%right attacks:d5 | It attacks the pawn on d5.] [%wrong attacks:c4 | It attacks the pawn on c4. | From e6 the pawn looks at d5 and f5.] [%wrong opens:c8 | It lets the bishop on c8 out. | The pawn on d7 still blocks that bishop.] }
+4. Nc3 exd5 { Take. The e-file is half open now. [%claim captures:d5] || If 5. Nxd5 comes, play 5...Nxd5 6. cxd5 d6 and build the same setup. [%csl Ge8] [%right captures:d5 | It takes the pawn on d5.] [%wrong attacks:c3 | It attacks the knight on c3. | From d5 the pawn looks at c4 and e4.] [%wrong passed:d5 | It gives you a passed pawn. | White takes it back at once.] }
+5. cxd5 d6 { Guard e5 and protect c5. White wants to push the e-pawn. [%claim controls:e5 defends:c5 opens:c8] || If 6. Bg5 comes, ask the bishop at once with 6...h6. [%cal Gd6e5,Gd6c5] [%right controls:e5 | It guards the square e5.] [%wrong attacks:d5 | It attacks the pawn on d5. | The two pawns block each other. Yours looks at c5 and e5.] [%wrong opens:f8 | It opens the way for the bishop on f8. | That way was open. This pawn stands in it now.] }
+6. e4 g6 { Make room for the bishop on g7. [%claim opens:f8] [%cal Gf8g7] [%right opens:f8 | It makes room for the bishop on f8.] [%wrong controls:e4 | It guards e4 a second time. | From g6 the pawn looks at f5 and h5.] [%wrong defends:f6 | It protects the knight on f6. | The queen does that. From g7 the pawn did it too.] }
+7. Nf3 Bg7 { Develop and get ready to castle. [%claim develops can-castle:king] [%right can-castle:king | You can castle on the next move.] [%wrong attacks:c3 | It attacks the knight on c3. | Your own knight on f6 stands in between.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that. From f8 the bishop did it too.] } *
+
+[ChapterId "benoni-nf3-starter"]
+[Chapter "3. Nf3: take on d4"]
+[Tier "starter"]
+[Idea "White doesn't push to d5. Take on d4, pin the knight on c3 and castle."]
+[Plan "Push ...d5 and attack c4. If White plays a3 or e4, trade on c3 first. Then your knight goes to e4."]
+[PlanMoves "d5"]
+[NotPlan1 "Nd5 | Put the knight on d5 and attack c3 again. | White's c-pawn takes the knight."]
+[NotPlan2 "Qa5 | Attack the knight on c3 with the queen too. | White plays a3. After the trade on c3, White's bishop attacks your queen."]
+[Structure "Your pawns on d7 and e6 against White's on c4 and e2. Nobody has a pawn on d4"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. }
+3. Nf3 cxd4 { Take the pawn. White's knight takes back on d4. [%claim captures:d4] [%right captures:d4 | It takes the pawn on d4.] [%wrong attacks:f3 | It attacks the knight on f3. | From d4 the pawn looks at c3 and e3.] [%wrong safe | White can't take the pawn on d4. | The knight and the queen can.] }
+4. Nxd4 e6 { Let the bishop out and guard d5. [%claim opens:f8 controls:d5] [%cal Gf8b4] [%right controls:d5 | It guards the square d5.] [%wrong attacks:d4 | It attacks the knight on d4. | From e6 the pawn looks at d5 and f5.] [%wrong opens:c8 | It lets the bishop on c8 out. | The pawn on d7 still blocks that bishop.] }
+5. Nc3 Bb4 { Pin the knight. It can't help a pawn to e4 now. [%claim develops pins:c3-e1] [%cal Rb4e1] [%right pins:c3-e1 | It pins the knight on c3 to the king.] [%wrong check | It gives check to White's king. | The knight on c3 stands in between.] [%wrong attacks:c4 | It attacks the pawn on c4. | From b4 the bishop looks at c3, a3 and c5.] }
+6. Bd2 O-O { King to safety. The centre can open now. [%claim castles] } *
+
+[ChapterId "benoni-e3-starter"]
+[Chapter "3. e3: a pawn on d5"]
+[Tier "starter"]
+[Idea "White protects d4 with a pawn. Trade there and put your own pawn on d5."]
+[Plan "Castle, then take on c4. If White takes on d5 first, take back with the knight. If White plays a3, trade on c3 before you castle."]
+[PlanMoves "O-O"]
+[NotPlan1 "b5 | Attack c4 with the b-pawn. | White pushes past it to c5, and your b-pawn attacks nothing."]
+[NotPlan2 "e5 | Attack d4 with the e-pawn. | White takes it and attacks your knight on f6."]
+[Structure "White's pawns on c4 and d4 against yours on d5 and e6"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. }
+3. e3 cxd4 { Trade before White's pawn goes to d5. [%claim captures:d4] }
+4. exd4 d5 { Stop White's d-pawn and attack c4. [%claim attacks:c4 controls:e4 opens:c8] [%cal Gd5c4,Gd5e4] [%right attacks:c4 | It attacks the pawn on c4.] [%wrong attacks:d4 | It attacks the pawn on d4. | The two pawns block each other. Yours looks at c4 and e4.] [%wrong opens:f8 | It lets the bishop on f8 out. | The pawn on e7 still blocks that bishop.] }
+5. Nc3 e6 { Protect d5 and let the bishop out. [%claim defends:d5 opens:f8] [%right defends:d5 | It protects the pawn on d5.] [%wrong opens:c8 | It lets the bishop on c8 out. | It shuts that bishop in. The way was open before.] [%wrong attacks:d4 | It attacks the pawn on d4. | From e6 the pawn looks at d5 and f5.] }
+6. Nf3 Bb4 { Pin the knight and get ready to castle. [%claim develops pins:c3-e1 can-castle:king] || If 7. Qa4+ comes, 7...Nc6 stops the check and protects the bishop. [%cal Rb4e1] [%right can-castle:king | You can castle on the next move.] [%wrong attacks:d4 | It attacks the pawn on d4. | From b4 the bishop looks at c3 and c5.] [%wrong defends:d5 | It protects the pawn on d5. | The queen, the knight and the e-pawn do that.] } *
+
+[ChapterId "benoni-nc3-starter"]
+[Chapter "3. Nc3: the queen comes out"]
+[Tier "starter"]
+[Idea "White lets you take on d4 and has to take back with the queen. Attack it with your knight and develop."]
+[Plan "Push ...d5 and open the centre. If White plays a3, trade on c3 first: 8. a3 Bxc3 9. Bxc3 Ne4. If White plays e4, 8. e4 Bxc3 9. Bxc3 Nxe4 wins a pawn."]
+[PlanMoves "d5"]
+[NotPlan1 "Nd4 | Put the knight on d4. | White's knight on f3 takes it."]
+[NotPlan2 "Ne4 | Put the knight on e4 at once. | White's knight takes it, and you have lost a piece."]
+[Structure "Your pawns on d7 and e6 against White's on c4 and e2. Nobody has a pawn on d4"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. }
+3. Nc3 cxd4 { Take the pawn. Only the queen can take back. [%claim captures:d4 attacks:c3] [%cal Gd4c3] [%right attacks:c3 | It takes d4 and attacks c3.] [%wrong safe | White can't take the pawn on d4. | The queen can. Then your knight attacks it.] [%wrong controls:e4 | It guards the square e4. | From d4 the pawn looks at c3 and e3.] }
+4. Qxd4 Nc6 { Develop and attack the queen. It has to move again. [%claim develops attacks:d4] [%cal Gc6d4] [%right attacks:d4 | It attacks the queen on d4.] [%wrong attacks:c4 | It attacks the pawn on c4. | From c6 the knight looks at d4, b4, a5 and e5.] [%wrong defends:b7 | It protects the pawn on b7. | The bishop on c8 does that.] }
+5. Qd1 e6 { Let the bishop out and guard d5. [%claim opens:f8 controls:d5] }
+6. Nf3 Bb4 { Pin the knight. [%claim develops pins:c3-e1 can-castle:king] [%cal Rb4e1] [%right pins:c3-e1 | It pins the knight on c3.] [%wrong attacks:c4 | It attacks the pawn on c4. | From b4 the bishop looks at c3 and c5.] [%wrong defends:c6 | It protects the knight on c6. | The pawns on b7 and d7 do that.] }
+7. Bd2 O-O { King to safety. [%claim castles] } *
+
+[ChapterId "benoni-dxe6-starter"]
+[Chapter "4. dxe6: a pawn centre for you"]
+[Tier "starter"]
+[Idea "White trades on e6 and gives up the space. Take back with the f-pawn and build a centre with pawns on c5 and d5."]
+[Plan "Push ...d4 and chase the knight."]
+[PlanMoves "d4"]
+[NotPlan1 "Ne4 | Put the knight on e4. | White's queen takes the pawn on d5."]
+[NotPlan2 "h6 | Keep White's bishop out of g5. | White plays e3 and guards d4 before you push there."]
+[Structure "Your pawns on c5 and d5 stand side by side and guard c4, d4 and e4"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. }
+4. dxe6 fxe6 { Take back towards the centre. The f-file is half open for your rook. [%claim captures:e6 controls:d5] [%right controls:d5 | It takes back and guards d5.] [%wrong opens:c8 | It lets the bishop on c8 out. | The pawn on d7 still blocks that bishop.] [%wrong can-castle:king | You can castle on the next move. | The bishop on f8 is still at home.] }
+5. Nc3 d5 { Put a second pawn in the centre. [%claim attacks:c4 controls:e4 opens:c8] [%cal Gd5c4,Gd5e4] [%right attacks:c4 | It attacks the pawn on c4.] [%wrong attacks:c3 | It attacks the knight on c3. | From d5 the pawn looks at c4 and e4.] [%wrong defends:c5 | It protects the pawn on c5. | The bishop on f8 does that. From d6 the pawn would.] }
+6. cxd5 exd5 { Take back and keep two pawns side by side. [%claim captures:d5 controls:e4] } *
+
+[ChapterId "benoni-bb5-main"]
+[Chapter "7. f4 and 8. Bb5+"]
+[Tier "club"]
+[Idea "White wants to push e5 and gives a check first. Block with the knight from f6, so e5 hits no piece."]
+[Plan "Put the knight on b4. Then ...a6 chases the bishop."]
+[PlanMoves "Nb4 a6"]
+[NotPlan1 "Nf6 | Bring the knight back to f6. | White pushes e5 and attacks it."]
+[NotPlan2 "Bxc3+ | Take the knight and break up White's pawns. | Your king loses the bishop that guards it."]
+[Structure "White's pawns on d5, e4 and f4 against yours on c5 and d6"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. } 6. e4 g6 { Make room on g7. }
+7. f4 { [%threat e5 | White chases your knight.] } Bg7 { Develop. Your king has to leave the e-file soon. [%claim develops can-castle:king] }
+8. Bb5+ Nfd7 { Block with this knight. If White pushes e5 now, no piece of yours is attacked. [%claim blocks:b5-e8] || After 8...Bd7 or 8...Nbd7 White plays 9. e5 and attacks the knight on f6. [%right blocks:b5-e8 | It blocks the check.] [%wrong develops | It develops a new piece. | This knight left g8 on move one. It only steps back.] [%wrong attacks:b5 | It attacks the bishop on b5. | From d7 the knight looks at b6, c5, e5 and f6.] }
+9. a4 { White keeps your b-pawn at home, so the bishop can go back to c4. } O-O { King to safety. [%claim castles] [%right castles | It brings your king to safety.] [%wrong attacks:f4 | It attacks the pawn on f4. | Your own pawn on f7 stands in front of the rook.] [%wrong defends:d6 | It protects the pawn on d6. | Nothing does. Your knight on d7 stands in the queen's way.] }
+10. Nf3 Na6 { Develop at the side. The knight wants to go to b4. [%claim develops controls:b4] || If 11. Bxa6 comes, take back with 11...bxa6. Then you have both bishops, and the b-file is half open. [%cal Ga6b4] [%right controls:b4 | It gets ready to go to b4.] [%wrong attacks:b5 | It attacks the bishop on b5. | From a6 the knight looks at b4, b8, c5 and c7.] [%wrong defends:d7 | It protects the knight on d7. | The queen and the bishop on c8 do that.] } *
+
+[ChapterId "benoni-h3-main"]
+[Chapter "7. h3 and 9. Bd3: strike with ...b5"]
+[Tier "club"]
+[Idea "White's h3 keeps your bishop out of g4 but costs a move. Offer the b-pawn and take the one on e4."]
+[Plan "Take on e4 with the knight. If White plays Nd2, Qc2 or Qe2, take on d5 instead: the e-pawn is pinned. If White pins your knight, 11. Bg5 c4 12. Bxc4 Rxe4+ takes on e4 with a check."]
+[PlanMoves "Nxe4"]
+[NotPlan1 "a6 | Chase the knight on b5. | It goes back to c3 and protects e4."]
+[NotPlan2 "Nbd7 | Bring out the last knight. | White's knight takes the pawn on d6."]
+[Structure "White's pawns on d5 and e4 against yours on c5 and d6. The b-file is half open for you"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. } 6. e4 g6 { Make room on g7. }
+7. h3 { White keeps your bishop out of g4. } Bg7 { Develop. } 8. Nf3 O-O { King to safety. [%claim castles] }
+9. Bd3 { The bishop protects e4 and looks at b5. } b5 { Push all the same. You will win the pawn on e4 for it. [%claim controls:c4 threatens:b4] || If 10. Bxb5 comes, play 10...Nxe4 11. Nxe4 Qa5+. The queen gives check and attacks the bishop on b5. [%cal Gb5b4] [%right threatens:b4 | It wants to go on to b4 and hit c3.] [%wrong safe | White can't take the pawn on b5. | The knight and the bishop can. Then e4 falls.] [%wrong attacks:c3 | It attacks the knight on c3. | Not yet. From b5 the pawn looks at a4 and c4.] }
+10. Nxb5 { Now the knight no longer protects e4. } Re8 { Attack e4 with the rook and the knight. [%claim attacks:e4] || If 11. Nc3 comes, take all the same: 11...Nxe4 12. Nxe4 f5 wins the piece back. [%cal Ge8e4,Gf6e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong attacks:b5 | It attacks the knight on b5. | From e8 the rook looks down the e-file.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that.] } *
+
+[ChapterId "benoni-bd3-main"]
+[Chapter "7. Bd3 and 8. Nge2: get ready for ...b5"]
+[Tier "club"]
+[Idea "White's knight goes to e2 and leaves the f-pawn free. Castle and get ready to push the b-pawn."]
+[Plan "Put the queen on c7 and the rook on b8. Then push ...b5."]
+[PlanMoves "Qc7 Rb8 b5"]
+[NotPlan1 "b5 | Push the b-pawn at once. | White takes it. Your a-pawn can't take back, because the rook on a8 would hang."]
+[NotPlan2 "c4 | Push the c-pawn and attack the bishop. | The bishop takes the pawn."]
+[Structure "Your pawns on a6, b7 and c5 against White's on a4 and b2. You want ...b5"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. } 6. e4 g6 { Make room on g7. }
+7. Bd3 Bg7 { Develop. } 8. Nge2 O-O { King to safety. [%claim castles] }
+9. O-O a6 { Get ready to push the b-pawn two squares. [%claim controls:b5] [%cal Gb7b5] [%right controls:b5 | It gets ready for ...b5.] [%wrong controls:b6 | It guards the square b6. | From a7 it did. From a6 the pawn looks at b5 only.] [%wrong defends:b7 | It protects the pawn on b7. | The bishop on c8 does that.] }
+10. a4 { White stops ...b5 for now. } Nbd7 { Bring out the last knight. It can go to e5. [%claim develops controls:e5] [%cal Gd7e5] [%right controls:e5 | It is on the way to e5.] [%wrong attacks:d5 | It attacks the pawn on d5. | The knight on f6 does that. This one looks at e5 and b6.] [%wrong opens:c8 | It lets the bishop on c8 out. | It stands in that bishop's way for now.] } *
+
+[ChapterId "benoni-g3-main"]
+[Chapter "7. g3: White's bishop on g2"]
+[Tier "club"]
+[Idea "White's bishop on g2 protects d5 and e4. Put the rook on e8 and get ready for ...b5."]
+[Plan "Put the rook on b8 and push ...b5. If White plays Nc4, answer with ...Ne5 first."]
+[PlanMoves "Rb8 b5"]
+[NotPlan1 "c4 | Push the c-pawn and make room on c5. | White's knight takes it and attacks d6."]
+[NotPlan2 "Nb6 | Attack d5 with a second knight. | White plays a5 and chases it back."]
+[Structure "Your pawns on a6, b7 and c5 against White's on a4 and b2. The e-file is half open for you"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. }
+6. Nf3 g6 { Make room for the bishop on g7. [%claim opens:f8] }
+7. g3 Bg7 { Develop. [%claim develops can-castle:king] } 8. Bg2 O-O { King to safety. [%claim castles] }
+9. O-O Re8 { Take the half-open file. White can't push e4 so easily now. [%claim controls:e4] [%cal Ge8e2] [%right controls:e4 | It guards the square e4.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that.] [%wrong attacks:d5 | It attacks the pawn on d5. | The knight on f6 does that. The rook looks down the e-file.] }
+10. Nd2 { The knight wants to go to c4 and attack d6. } a6 { Get ready for ...b5. [%claim controls:b5] [%cal Gb7b5] }
+11. a4 Nbd7 { Develop. From d7 the knight can go to e5. [%claim develops controls:e5] [%cal Gd7e5] [%right controls:e5 | It is on the way to e5.] [%wrong defends:d6 | It protects the pawn on d6. | The queen did that. Now the knight stands in its way.] [%wrong attacks:d5 | It attacks the pawn on d5. | The knight on f6 does that.] } *
+
+[ChapterId "benoni-f4-main"]
+[Chapter "7. f4 and 8. Nf3: White pushes e5"]
+[Tier "advanced"]
+[Idea "White develops first and pushes e5 later. Your rook on e8 is ready for that, and the pawn falls."]
+[Plan "Trade the knights on f3. If White takes first with 14. Nxe5, take back with 14...Bxe5. If 14. Nd2 comes, bring out the bishop with 14...Bf5."]
+[PlanMoves "Nxf3+"]
+[NotPlan1 "a6 | Keep White's pieces out of b5. | White pushes d6 and brings a knight to d5."]
+[NotPlan2 "h6 | Ask the bishop on g5. | White takes on e5 first and saves the bishop after that."]
+[Structure "White's passed pawn on d5 against your extra pawn on the queenside"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. } 6. e4 g6 { Make room on g7. } 7. f4 Bg7 { Develop. }
+8. Nf3 O-O { King to safety. [%claim castles] || If 9. e5 comes at once, take it: 9...dxe5 10. fxe5 Ng4. }
+9. Be2 Re8 { Attack e4 down the half-open file. [%claim attacks:e4] [%cal Ge8e4] [%right attacks:e4 | It attacks the pawn on e4.] [%wrong attacks:e2 | It attacks the bishop on e2. | White's pawn on e4 stands in between.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that. The rook looks down the e-file.] }
+10. e5 { [%threat exf6 | White takes your knight.] } dxe5 { Take the pawn. [%claim captures:e5] }
+11. fxe5 { [%threat exf6 | White takes your knight.] } Ng4 { Step out. The knight, the bishop and the rook all look at e5. [%claim escapes attacks:e5] || If 12. e6 comes, take it with 12...fxe6 13. O-O exd5. [%cal Gg4e5,Gg7e5,Ge8e5] [%right attacks:e5 | It attacks the pawn on e5.] [%wrong attacks:f3 | It attacks the knight on f3. | From g4 the knight looks at e3, e5, f2 and h2.] [%wrong attacks:d5 | It attacks the pawn on d5. | From f6 it did. From g4 it looks at e5.] }
+12. Bg5 { [%threat Bxd8 | White takes your queen.] } Qb6 { Step away and attack b2. [%claim escapes attacks:b2] [%cal Gb6b2] [%right attacks:b2 | It attacks the pawn on b2.] [%wrong attacks:d5 | It attacks the pawn on d5. | From b6 the queen looks at b2 and along the sixth rank.] [%wrong defends:e8 | It protects the rook on e8. | From d8 it did. Nothing attacks that rook.] }
+13. O-O Nxe5 { Win the pawn. [%claim captures:e5 attacks:f3] [%right attacks:f3 | It takes e5 and attacks f3.] [%wrong check | It gives check to White's king. | From e5 the knight looks at f3, d3, c4 and g4.] [%wrong safe | White can't take the knight on e5. | The knight on f3 can. Then your bishop takes back.] } *
+
+[ChapterId "benoni-classical-main"]
+[Chapter "Classical: 10. Nd2 and the knight to c7"]
+[Tier "advanced"]
+[Idea "White brings the knight to c4, where it attacks d6. Get ready for ...b5 and trade that knight."]
+[Plan "Take the knight on c4. Then play ...a6 and push ...b5. If 14. Ne3 comes, take the bishop on e2."]
+[PlanMoves "Bxc4 a6 b5"]
+[NotPlan1 "b5 | Push the b-pawn at once. | White's knight goes to a5 and then to c6."]
+[NotPlan2 "Nd7 | Bring the knight to e5. | It shuts off your queen, and White's knight takes the pawn on d6."]
+[Structure "Your pawns on a7, b6 and c5 against White's on a4 and b2. White presses on d6"]
+
+1. d4 Nf6 { Guard e4. } 2. c4 c5 { Attack d4. } 3. d5 e6 { Attack d5. } 4. Nc3 exd5 { Clear the e-file. } 5. cxd5 d6 { Guard e5. } 6. e4 g6 { Make room on g7. } 7. Nf3 Bg7 { Develop. }
+8. Be2 O-O { King to safety. } 9. O-O Re8 { Attack e4. [%claim attacks:e4] }
+10. Nd2 { The knight protects e4 and wants to go to c4. } Na6 { Develop. The knight goes on to c7 and supports ...b5. [%claim develops controls:c7] [%cal Ga6c7,Gc7b5] [%right controls:c7 | It is on the way to c7.] [%wrong attacks:e4 | It attacks the pawn on e4. | The knight on f6 and the rook do that.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that.] }
+11. f3 { White protects e4 once more. } Nc7 { Support ...b5 and attack d5 again. [%claim controls:b5 attacks:d5] [%cal Gc7b5] [%right controls:b5 | It gets ready for ...b5.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that. The knight looks at b5 and d5.] [%wrong attacks:e4 | It attacks the pawn on e4. | From c7 the knight looks at a6, b5, d5 and e6.] }
+12. a4 { White holds up ...b5. } b6 { Make room for the bishop on a6. [%claim opens:c8] [%cal Gc8a6] [%right opens:c8 | It gives the bishop on c8 the square a6.] [%wrong attacks:a4 | It attacks the pawn on a4. | From b6 the pawn looks at a5 and c5.] [%wrong opens:a8 | It opens the file for the rook. | The a-pawn still stands in front of the rook.] }
+13. Nc4 { [%threat Bf4 | White attacks d6 with a second piece.] } Ba6 { Get ready to trade the knight that attacks d6. [%claim develops attacks:c4] || If 14. b3 comes, 14...Nfxd5 opens the way for your other bishop to c3 and a1. [%cal Ga6c4] [%right attacks:c4 | It attacks the knight on c4.] [%wrong defends:d6 | It protects the pawn on d6. | The queen does that. The bishop moves on light squares.] [%wrong attacks:e2 | It attacks the bishop on e2. | The knight on c4 stands in between.] } *
