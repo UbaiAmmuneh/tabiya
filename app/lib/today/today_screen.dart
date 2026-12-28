@@ -17,6 +17,7 @@ import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
+import '../ui/trouble.dart';
 import 'session.dart';
 import 'week_track.dart';
 
@@ -27,7 +28,7 @@ class TodayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
-    if (session == null) return const Scaffold();
+    if (session == null) return ref.watch(hasTroubleProvider) ? const Trouble() : const Scaffold();
     final strings = context.strings;
     final learned = ref.watch(learnedProvider).value ?? const {};
     final days = ref.watch(practiceDaysProvider).value ?? const [];
@@ -147,7 +148,7 @@ class TodayScreen extends ConsumerWidget {
         return openLesson(context, group, lesson, isPartOfDay: true);
       case SessionPart(kind: SessionKind.quiz):
         final learned = ref.read(learnedProvider).value!.keys.toSet();
-        return openQuiz(context, ref, QuizMode.daily, learned);
+        return openQuiz(context, ref, QuizMode.daily, learned, length: part.count);
       default:
         return openPuzzles(context, PuzzleMode.mixed, length: part.count, startsWithDue: true);
     }

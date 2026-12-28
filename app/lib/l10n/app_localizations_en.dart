@@ -1876,6 +1876,18 @@ class StringsEn extends Strings {
       'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.';
 
   @override
+  String get cannotRead => 'Something could not be read';
+
+  @override
+  String get cannotReadExplained =>
+      'Your progress or the lessons did not open. Nothing has been deleted. Try again, and if that does not help, close the app and open it once more.';
+
+  @override
+  String playItAgain(String move) {
+    return 'Your $move was not checked and does not count. Play it again, or try another move.';
+  }
+
+  @override
   String get howMuchChess => 'How much chess do you know?';
 
   @override

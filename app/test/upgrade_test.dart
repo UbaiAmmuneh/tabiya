@@ -164,6 +164,8 @@ void main() {
     expect((await database.watchLessons().first).keys, ['rules-rook']);
     expect(await database.watchEndgames().first, {'first-skills-queen/5': 12});
     expect((await database.watchPuzzleCards().first).keys, ['TIWs0']);
+    await database.saveLesson('rules-rook', mistakes: 0, now: now.add(const Duration(days: 3)));
+    expect(await database.select(database.replays).get(), hasLength(1));
     await database.close();
   });
 }

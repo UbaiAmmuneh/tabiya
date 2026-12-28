@@ -58,6 +58,17 @@ class SettingsScreen extends ConsumerWidget {
                     value: settings.minutes,
                     onChanged: write.minutes,
                   ),
+                  Choices<Experience?>(
+                    title: strings.howMuchChess,
+                    options: {
+                      Experience.none: strings.experienceNone,
+                      Experience.rules: strings.experienceRules,
+                      Experience.club: strings.experienceClub,
+                      Experience.advanced: strings.experienceAdvanced,
+                    },
+                    value: settings.experience,
+                    onChanged: (experience) => write.experience(experience!),
+                  ),
                 ],
               ),
             ),

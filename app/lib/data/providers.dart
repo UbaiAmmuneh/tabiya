@@ -118,21 +118,35 @@ class SettingsWriter {
 
   Future<void> minutes(int value) => _database.saveSetting(AppSettings._minutes, '$value');
 
-  /// Starts the lessons and the computer at a level that suits the learner.
-  Future<void> level(Experience experience, double puzzleRating) async {
-    await _database.saveSetting(experienceSetting, experience.name);
-    await _database.saveSetting(AppSettings._startGroup, firstGroupFor(experience, puzzleRating));
-    await _database.changeSetting(
-      AppSettings._play,
-      (saved) => GameSetup.fromJson(saved).copyWith(level: botLevelFor(puzzleRating)).toJson(),
-    );
+  /// Starts the lessons where it suits someone who says this about their chess. Puzzles they have
+  /// solved say more than that.
+  Future<void> experience(Experience experience) async {
+    final puzzles = await _database.puzzleRating();
+    final isProven = puzzles.solved >= Placement.length;
+    await _level(experience, isProven ? puzzles.value : experience.guess);
   }
 
   /// The same after a test of the learner's level.
   Future<void> placed(Placement test, DateTime now) async {
     await _database.placePuzzleRating(test.result, now);
-    await level(test.experience, test.rating);
+    // Puzzles like these cannot be solved without knowing the rules.
+    final knowsRules = test.rating >= Experience.rules.guess;
+    await _level(
+      test.experience == Experience.none && knowsRules ? Experience.rules : test.experience,
+      test.rating,
+    );
   }
+
+  Future<void> _level(Experience experience, double puzzleRating) async {
+    await _database.saveSetting(experienceSetting, experience.name);
+    await _database.saveSetting(AppSettings._startGroup, firstGroupFor(experience, puzzleRating));
+  }
+
+  /// Chooses the computer's level for the first game. Later the learner does that.
+  Future<void> firstOpponent(double puzzleRating) => _database.changeSetting(
+    AppSettings._play,
+    (saved) => GameSetup.fromJson(saved).copyWith(level: botLevelFor(puzzleRating)).toJson(),
+  );
 
   /// Takes these openings and no others.
   Future<void> openings(Set<String> ids) =>
@@ -252,7 +266,7 @@ final _puzzleCardsProvider = StreamProvider(
 final duePuzzlesProvider = Provider<int>((ref) {
   final now = ref.watch(nowProvider);
   final cards = ref.watch(_puzzleCardsProvider).value ?? const {};
-  return cards.values.where((due) => !due.isAfter(now)).length;
+  return cards.values.where((due) => isDueOn(now, due)).length;
 });
 
 /// Puzzles solved or missed today, outside lessons and tests.
@@ -384,6 +398,24 @@ final needsWelcomeProvider = Provider<bool?>((ref) {
   if (days == null || open == null || finished == null) return null;
   return days.isEmpty && open.isEmpty && finished.isEmpty;
 });
+
+/// Whether something every screen waits for cannot be read: saved progress, the courses or the
+/// lessons.
+final hasTroubleProvider = Provider<bool>(
+  (ref) => <AsyncValue<Object?>>[
+    ref.watch(settingsProvider),
+    ref.watch(coursesProvider),
+    ref.watch(lessonsProvider),
+    ref.watch(learnedProvider),
+    ref.watch(cardsProvider),
+    ref.watch(quizzesProvider),
+    ref.watch(practiceDaysProvider),
+    ref.watch(lessonResultsProvider),
+    ref.watch(_puzzlesTodayProvider),
+    ref.watch(openGamesProvider),
+    ref.watch(finishedGamesProvider),
+  ].any((source) => source.hasError && !source.hasValue),
+);
 
 /// The ways a quiz can be started.
 enum QuizMode {

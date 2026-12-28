@@ -18,20 +18,23 @@ Future<bool> openQuiz(
   BuildContext context,
   WidgetRef ref,
   QuizMode mode,
-  Set<String> chapters,
-) async {
+  Set<String> chapters, {
+  int? length,
+}) async {
   final navigator = Navigator.of(context);
   final maker = await ref.read(quizMakerProvider.future);
   final misses = await ref.read(databaseProvider).quizMisses();
   final questions = maker.make(
     chapters,
-    count: switch (mode) {
-      QuizMode.daily => 5,
-      QuizMode.lesson => 3,
-      QuizMode.practice => 10,
-      QuizMode.speed => 60,
-      QuizMode.exam => 20,
-    },
+    count:
+        length ??
+        switch (mode) {
+          QuizMode.daily => 5,
+          QuizMode.lesson => 3,
+          QuizMode.practice => 10,
+          QuizMode.speed => 60,
+          QuizMode.exam => 20,
+        },
     kinds: mode == QuizMode.speed ? const {QuizKind.findMove, QuizKind.punish} : null,
     // A line missed every time is asked four times as often as one never missed.
     weakness: (chapter) => 1 + 3 * (misses[chapter.id] ?? 0),

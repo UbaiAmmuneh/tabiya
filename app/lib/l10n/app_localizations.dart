@@ -2306,6 +2306,24 @@ abstract class Strings {
   /// **'Openings, lessons, puzzles and games against the computer. Everything is on your phone and works without a connection.'**
   String get welcomeExplained;
 
+  /// No description provided for @cannotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Something could not be read'**
+  String get cannotRead;
+
+  /// No description provided for @cannotReadExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress or the lessons did not open. Nothing has been deleted. Try again, and if that does not help, close the app and open it once more.'**
+  String get cannotReadExplained;
+
+  /// No description provided for @playItAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {move} was not checked and does not count. Play it again, or try another move.'**
+  String playItAgain(String move);
+
   /// No description provided for @howMuchChess.
   ///
   /// In en, this message translates to:

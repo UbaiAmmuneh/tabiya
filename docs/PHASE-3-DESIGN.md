@@ -47,6 +47,11 @@ time.
   minutes a day, three openings suggested to match, and the optional test. Settings offers it all again.
 - The test: 12 puzzles, beginning at a guess from the first page, with steps that shrink. It sets the
   puzzle rating, the first bot level, and which lessons are offered first. Lessons are never locked.
+- Taken again from Settings, the test leaves the bot's level alone, because by then the learner has chosen
+  one. It is offered to everybody. Someone who said they are new to chess and scores like a player who
+  knows the rules counts as one from then on.
+- A finished test counts however its page is closed. One left early changes nothing. Its puzzles never come
+  back as missed ones, since they were chosen to be missed about half the time.
 - Someone new to chess gets no puzzles before the rules. They are asked only for their experience and minutes.
 
 ## Today
@@ -57,9 +62,10 @@ a few puzzles. A learner new to chess gets lessons only, until the rules are don
 The transit map again: each group of lessons is a line with its own colour, each lesson a station.
 Above the lines: "Go on" with the next lesson. Below: puzzles and endgames.
 
-## Data (database version 4)
+## Data (database versions 4 and 5)
 `LessonResults` (lesson, when, mistakes), `PuzzleAttempts` (puzzle, when, right, mode, time, rating after),
-`PuzzleCards` (failed puzzles and their schedule), `EndgameResults`. The first three answers of the first
+`PuzzleCards` (failed puzzles and their schedule), `EndgameResults`, and `Replays`, the days on which a
+lesson or an ending was done again. A puzzle that is due counts from the morning of its day. The first three answers of the first
 run are settings. Puzzles are saved by their Lichess code, because row numbers in `content.db` change when
 it is rebuilt. The upgrade test starts from the exact version 3 tables. Anyone who already has progress
 does not see the first run. Puzzles by opening need the opening tag in `content.db`, so its layout

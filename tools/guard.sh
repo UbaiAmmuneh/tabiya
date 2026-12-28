@@ -21,11 +21,13 @@ show() { echo "$(date +%H:%M:%S) load1=$LOAD memfree=${FREE}% swapfree=${SWAPFRE
 # ever. Then 45% of free memory is enough to start. The stop gate still counts it as no swap.
 # Load alone does not endanger the machine, and indexing can hold it high for an hour. So small jobs,
 # which run at low priority, may start at a higher load (LOADMAX) while 40% of the memory is free.
-LOADMAX=14
+# macOS also makes swap bit by bit, so little free swap says nothing while 45% of the memory is free.
+# Small jobs may start then. Big ones still wait.
+LOADMAX=14; SWAPMATTERS=yes
 ok_to_start() {
   { [ "$LOAD" -lt 14 ] || { [ "$LOAD" -lt "$LOADMAX" ] && [ "$FREE" -ge 40 ]; }; } && [ "$DISK" -ge 20 ] &&
     { { [ "$FREE" -ge 35 ] && [ "$SWAPFREE" -ge 1500 ]; } || [ "$FREE" -ge 55 ] ||
-      { [ "$FREE" -ge 45 ] && [ "$SWAPMADE" = no ]; }; }
+      { [ "$FREE" -ge 45 ] && { [ "$SWAPMADE" = no ] || [ "$SWAPMATTERS" = no ]; }; }; }
 }
 # Stop gate: well before the machine is in trouble.
 in_danger() { [ "$FREE" -lt 18 ] || [ "$DISK" -lt 10 ] || { [ "$FREE" -lt 28 ] && [ "$SWAPFREE" -lt 500 ]; }; }
@@ -58,7 +60,7 @@ wait_for_room() {
 case "$1" in
   check) read_state; show; ok_to_start ;;
   # Small jobs (about 4 threads, under 1 GB): engine checks, Dart tests.
-  light) shift; LOADMAX=48; wait_for_room || exit 74; watch_job "$@"; exit $? ;;
+  light) shift; LOADMAX=48; SWAPMATTERS=no; wait_for_room || exit 74; watch_job "$@"; exit $? ;;
   # Native builds, simulators, full app test runs: one at a time on this Mac.
   heavy) shift; wait_for_room lock || exit 74
     trap 'rmdir "$LOCK" 2>/dev/null' EXIT; watch_job "$@"; exit $? ;;

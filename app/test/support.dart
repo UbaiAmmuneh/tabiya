@@ -312,10 +312,16 @@ Future<void> answerFirstRun(AppDatabase database) async {
 
 class TestApp {
   /// The learner has opened the app before and wants openings only, unless [isNew].
-  TestApp({DateTime? start, List<Course>? courses, this.judge, FakeHub? hub, this.isNew = false})
-    : now = start ?? DateTime(2027, 1, 4, 9),
-      courses = courses ?? [italian],
-      hub = hub ?? FakeHub() {
+  TestApp({
+    DateTime? start,
+    List<Course>? courses,
+    this.judge,
+    FakeHub? hub,
+    this.isNew = false,
+    this.readLessons,
+  }) : now = start ?? DateTime(2027, 1, 4, 9),
+       courses = courses ?? [italian],
+       hub = hub ?? FakeHub() {
     // Every test has its own database in memory, so they cannot disturb each other.
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   }
@@ -326,6 +332,9 @@ class TestApp {
   final MoveJudge? judge;
   final FakeHub hub;
   final bool isNew;
+
+  /// Replaces the bundled lessons, or fails to read them.
+  final List<LessonGroup> Function()? readLessons;
   bool _isReady = false;
 
   /// The phone, which a test can heat up.
@@ -354,7 +363,7 @@ class TestApp {
           clockProvider.overrideWithValue(() => now),
           randomProvider.overrideWith((ref) => Random(3)),
           coursesProvider.overrideWith((ref) => courses),
-          lessonsProvider.overrideWith((ref) => allLessons),
+          lessonsProvider.overrideWith((ref) => readLessons?.call() ?? allLessons),
           contentProvider.overrideWith((ref) => content),
           moveJudgeProvider.overrideWithValue(judge),
           engineHubProvider.overrideWithValue(hub),

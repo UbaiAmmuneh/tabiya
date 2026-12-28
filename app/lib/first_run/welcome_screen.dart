@@ -63,8 +63,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     if (test != null) {
       await write.placed(test, ref.read(clockProvider)());
     } else if (experience != null) {
-      await write.level(experience, experience.guess);
+      await write.experience(experience);
     }
+    if (test?.rating ?? experience?.guess case final rating?) await write.firstOpponent(rating);
     await write.welcomed();
     if (mounted) widget.onDone();
   }

@@ -151,6 +151,14 @@ void main() {
       expect(runner.mistakes, 0);
     });
 
+    test('a move the engine did not answer in time does not count', () async {
+      final runner = run<FindRunner>(fork, judge: const FakeJudge({}))..play(move('b5d6'));
+      await wait();
+      expect((runner.note!.kind, runner.note!.played), (NoteKind.unchecked, 'Nd6+'));
+      expect((runner.mistakes, runner.isAsking), (0, true));
+      expect(runner.position.fen, fork.fen);
+    });
+
     test('a bad move is answered on the board and taken back', () async {
       final runner = run<FindRunner>(
         fork,
@@ -250,6 +258,25 @@ void main() {
       expect(runner.note, isNull);
       expect(runner.position.board.kingOf(Side.black), Square.h7);
       expect((runner.moves, runner.isAsking), (1, true));
+    });
+
+    test('a quick first move that gives a win away is noticed too', () async {
+      // With five pieces there is no table, so only the drop from the first position shows it.
+      const step = PlayStep(
+        fen: '7k/8/5K2/8/8/p7/P7/6Q1 w - - 0 1',
+        ask: 'Win.',
+        done: 'Done.',
+        goal: PlayGoal.win,
+      );
+      final after = step.position!.play(move('g1g2'));
+      final slow = hub({
+        step.fen!: const PositionEval(Score.centipawns(900), ['g1g7']),
+        after.fen: const PositionEval(Score.centipawns(0), ['h8h7']),
+      });
+      final runner = run<PlayRunner>(step, hub: slow)..play(move('g1g2'));
+      await wait();
+      expect(runner.note!.slip!.reply, 'Kh7');
+      expect(runner.position.fen, step.fen);
     });
 
     test('a silent engine does not hold up the lesson', () async {

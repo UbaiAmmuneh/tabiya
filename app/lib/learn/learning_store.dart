@@ -36,6 +36,11 @@ enum PuzzleMode {
   bool get isRated => this == mixed || this == theme;
 }
 
+/// Whether a puzzle that comes back at [due] may be solved on the day of [now]. The hour does not
+/// count, or a puzzle missed in the evening would not be there the next morning.
+bool isDueOn(DateTime now, DateTime due) =>
+    due.isBefore(DateTime(now.year, now.month, now.day + 1));
+
 /// What is saved about lessons, puzzles and endings.
 extension LearningStore on AppDatabase {
   /// Finished lessons by id.
@@ -55,6 +60,7 @@ extension LearningStore on AppDatabase {
             mistakes: before == null || mistakes < before.mistakes ? mistakes : before.mistakes,
           ),
         );
+        if (before != null) await into(replays).insert(ReplaysCompanion.insert(at: now));
       });
 
   /// The fewest moves for every ending done so far.
@@ -75,6 +81,7 @@ extension LearningStore on AppDatabase {
             moves: before == null || moves < before.moves ? moves : before.moves,
           ),
         );
+        if (before != null) await into(replays).insert(ReplaysCompanion.insert(at: now));
       });
 
   /// Saves an attempt. A puzzle that went wrong comes back tomorrow, and one that is due again moves
@@ -108,12 +115,13 @@ extension LearningStore on AppDatabase {
     CardState? state;
     if (card != null && mode == PuzzleMode.again && answer != null && scheduler != null) {
       final saved = CardState.fromJson(jsonDecode(card.state) as Map<String, dynamic>);
-      // Thinking for a while is what a puzzle is for, so the time says nothing.
+      // Thinking for a while is what a puzzle is for, so the time says nothing. A hint gives away what
+      // had to be found, so it counts as a miss.
       const usual = MemoryScheduler.fast;
-      final judged = Answer(wrongTries: answer.wrongTries, usedHint: answer.usedHint, took: usual);
+      final judged = Answer(wrongTries: isCorrect ? 0 : 1, usedHint: false, took: usual);
       state = scheduler.review(saved, judged, now);
     } else if (!isCorrect && mode != PuzzleMode.placement) {
-      state = CardState.fresh(0, now.add(const Duration(days: 1)));
+      state = CardState.fresh(0, DateTime(now.year, now.month, now.day + 1));
     }
     if (state != null) {
       await into(puzzleCards).insertOnConflictUpdate(
@@ -195,7 +203,7 @@ extension LearningStore on AppDatabase {
     final rows = await (select(puzzleCards)..orderBy([(c) => OrderingTerm.asc(c.due)])).get();
     return [
       for (final row in rows)
-        if (!row.due.isAfter(now)) row.puzzle,
+        if (isDueOn(now, row.due)) row.puzzle,
     ];
   }
 

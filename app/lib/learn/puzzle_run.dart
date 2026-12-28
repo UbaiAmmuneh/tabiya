@@ -47,7 +47,7 @@ class PuzzleRun extends ChangeNotifier {
   final Duration _pause;
 
   /// A puzzle is not shown again for this long, except on purpose.
-  static const _rest = Duration(days: 60);
+  static const rest = Duration(days: 60);
 
   /// How often the clock of a storm moves.
   static const _tick = Duration(milliseconds: 200);
@@ -97,7 +97,7 @@ class PuzzleRun extends ChangeNotifier {
 
   Future<void> start() async {
     rating = before = await _database.puzzleRating();
-    _seen = await _database.puzzlesSince(clock().subtract(_rest));
+    _seen = await _database.puzzlesSince(clock().subtract(rest));
     if (mode == PuzzleMode.again || startsWithDue) {
       final due = await _database.puzzlesDue(clock());
       final byCode = {for (final p in _content.puzzlesByCode(due)) p.code: p};

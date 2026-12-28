@@ -3704,6 +3704,161 @@ class LessonResultsCompanion extends UpdateCompanion<LessonResult> {
   }
 }
 
+class $ReplaysTable extends Replays with TableInfo<$ReplaysTable, Replay> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReplaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, at];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'replays';
+  @override
+  VerificationContext validateIntegrity(Insertable<Replay> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Replay map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Replay(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+    );
+  }
+
+  @override
+  $ReplaysTable createAlias(String alias) {
+    return $ReplaysTable(attachedDatabase, alias);
+  }
+}
+
+class Replay extends DataClass implements Insertable<Replay> {
+  final int id;
+  final DateTime at;
+  const Replay({required this.id, required this.at});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at'] = Variable<DateTime>(at);
+    return map;
+  }
+
+  ReplaysCompanion toCompanion(bool nullToAbsent) {
+    return ReplaysCompanion(id: Value(id), at: Value(at));
+  }
+
+  factory Replay.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Replay(
+      id: serializer.fromJson<int>(json['id']),
+      at: serializer.fromJson<DateTime>(json['at']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'at': serializer.toJson<DateTime>(at),
+    };
+  }
+
+  Replay copyWith({int? id, DateTime? at}) => Replay(id: id ?? this.id, at: at ?? this.at);
+  Replay copyWithCompanion(ReplaysCompanion data) {
+    return Replay(
+      id: data.id.present ? data.id.value : this.id,
+      at: data.at.present ? data.at.value : this.at,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Replay(')
+          ..write('id: $id, ')
+          ..write('at: $at')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, at);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Replay && other.id == this.id && other.at == this.at);
+}
+
+class ReplaysCompanion extends UpdateCompanion<Replay> {
+  final Value<int> id;
+  final Value<DateTime> at;
+  const ReplaysCompanion({this.id = const Value.absent(), this.at = const Value.absent()});
+  ReplaysCompanion.insert({this.id = const Value.absent(), required DateTime at}) : at = Value(at);
+  static Insertable<Replay> custom({Expression<int>? id, Expression<DateTime>? at}) {
+    return RawValuesInsertable({if (id != null) 'id': id, if (at != null) 'at': at});
+  }
+
+  ReplaysCompanion copyWith({Value<int>? id, Value<DateTime>? at}) {
+    return ReplaysCompanion(id: id ?? this.id, at: at ?? this.at);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReplaysCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $PuzzleAttemptsTable extends PuzzleAttempts
     with TableInfo<$PuzzleAttemptsTable, PuzzleAttempt> {
   @override
@@ -4590,6 +4745,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GameReviewsTable gameReviews = $GameReviewsTable(this);
   late final $MistakesTable mistakes = $MistakesTable(this);
   late final $LessonResultsTable lessonResults = $LessonResultsTable(this);
+  late final $ReplaysTable replays = $ReplaysTable(this);
   late final $PuzzleAttemptsTable puzzleAttempts = $PuzzleAttemptsTable(this);
   late final $PuzzleCardsTable puzzleCards = $PuzzleCardsTable(this);
   late final $EndgameResultsTable endgameResults = $EndgameResultsTable(this);
@@ -4608,6 +4764,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     gameReviews,
     mistakes,
     lessonResults,
+    replays,
     puzzleAttempts,
     puzzleCards,
     endgameResults,
@@ -6619,6 +6776,116 @@ typedef $$LessonResultsTableProcessedTableManager =
       LessonResult,
       PrefetchHooks Function()
     >;
+typedef $$ReplaysTableCreateCompanionBuilder = ReplaysCompanion Function({
+  Value<int> id,
+  required DateTime at,
+});
+typedef $$ReplaysTableUpdateCompanionBuilder = ReplaysCompanion Function({
+  Value<int> id,
+  Value<DateTime> at,
+});
+
+class $$ReplaysTableFilterComposer extends Composer<_$AppDatabase, $ReplaysTable> {
+  $$ReplaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
+}
+
+class $$ReplaysTableOrderingComposer extends Composer<_$AppDatabase, $ReplaysTable> {
+  $$ReplaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
+}
+
+class $$ReplaysTableAnnotationComposer extends Composer<_$AppDatabase, $ReplaysTable> {
+  $$ReplaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+}
+
+class $$ReplaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReplaysTable,
+          Replay,
+          $$ReplaysTableFilterComposer,
+          $$ReplaysTableOrderingComposer,
+          $$ReplaysTableAnnotationComposer,
+          $$ReplaysTableCreateCompanionBuilder,
+          $$ReplaysTableUpdateCompanionBuilder,
+          (Replay, BaseReferences<_$AppDatabase, $ReplaysTable, Replay>),
+          Replay,
+          PrefetchHooks Function()
+        > {
+  $$ReplaysTableTableManager(_$AppDatabase db, $ReplaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$ReplaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$ReplaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReplaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+          }) => ReplaysCompanion(id: id, at: at),
+          createCompanionCallback: ({Value<int> id = const Value.absent(), required DateTime at}) =>
+              ReplaysCompanion.insert(id: id, at: at),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReplaysTable, Replay>(table),
+                  BaseReferences<_$AppDatabase, $ReplaysTable, Replay>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReplaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReplaysTable,
+      Replay,
+      $$ReplaysTableFilterComposer,
+      $$ReplaysTableOrderingComposer,
+      $$ReplaysTableAnnotationComposer,
+      $$ReplaysTableCreateCompanionBuilder,
+      $$ReplaysTableUpdateCompanionBuilder,
+      (Replay, BaseReferences<_$AppDatabase, $ReplaysTable, Replay>),
+      Replay,
+      PrefetchHooks Function()
+    >;
 typedef $$PuzzleAttemptsTableCreateCompanionBuilder = PuzzleAttemptsCompanion Function({
   Value<int> id,
   required String puzzle,
@@ -7105,6 +7372,7 @@ class $AppDatabaseManager {
   $$MistakesTableTableManager get mistakes => $$MistakesTableTableManager(_db, _db.mistakes);
   $$LessonResultsTableTableManager get lessonResults =>
       $$LessonResultsTableTableManager(_db, _db.lessonResults);
+  $$ReplaysTableTableManager get replays => $$ReplaysTableTableManager(_db, _db.replays);
   $$PuzzleAttemptsTableTableManager get puzzleAttempts =>
       $$PuzzleAttemptsTableTableManager(_db, _db.puzzleAttempts);
   $$PuzzleCardsTableTableManager get puzzleCards =>

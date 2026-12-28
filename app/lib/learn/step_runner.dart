@@ -14,7 +14,13 @@ import '../engine/move_judge.dart';
 import '../ui/board.dart';
 import 'puzzle_controller.dart';
 
-enum NoteKind { wrong, alsoGood }
+enum NoteKind {
+  wrong,
+  alsoGood,
+
+  /// The engine did not say what it thinks of the move, so it does not count.
+  unchecked,
+}
 
 /// What is said about the learner's last try.
 class StepNote {
@@ -339,14 +345,20 @@ class FindRunner extends _MoveRunner {
     notifyListeners();
     final judgement = await tools.judge!.judge(before, played);
     if (_disposed) return;
+    if (judgement == null) {
+      _busy = false;
+      note = StepNote(NoteKind.unchecked, played: san);
+      _show();
+      return notifyListeners();
+    }
     // A mate lesson is about the mate, so a move that wins more slowly is not good enough there.
-    if (judgement != null && judgement.isGood && !_find.isMate) {
+    if (judgement.isGood && !_find.isMate) {
       note = StepNote(NoteKind.alsoGood, played: san);
       isDone = true;
       _step(played);
       return _finish();
     }
-    if (judgement != null && judgement.isPunished) {
+    if (judgement.isPunished) {
       note = StepNote(NoteKind.wrong, played: san, judgement: judgement);
       _board.updatePosition(boardData(after.play(judgement.reply!), lastMove: judgement.reply));
       notifyListeners();
@@ -354,11 +366,7 @@ class FindRunner extends _MoveRunner {
       if (_disposed) return;
     }
     _tryAgain(
-      StepNote(
-        NoteKind.wrong,
-        played: san,
-        judgement: judgement != null && judgement.isPunished ? judgement : null,
-      ),
+      StepNote(NoteKind.wrong, played: san, judgement: judgement.isPunished ? judgement : null),
     );
   }
 }
@@ -540,11 +548,13 @@ class PlayRunner extends _MoveRunner {
     if (position.isGameOver) {
       return () => takeBack(Slip(goal: goal, isStalemate: position.isStalemate));
     }
+    // A quick first move comes before the engine has looked at the position.
+    final before = _before ??= (await _look(start)).$1;
     final (score, reply) = await _look(position);
     if (_disposed) return null;
     final verdict = judgeEndgameMove(
       goal: goal,
-      before: _before ?? score.flipped,
+      before: before,
       after: score.flipped,
       pieces: position.board.occupied.size,
     );

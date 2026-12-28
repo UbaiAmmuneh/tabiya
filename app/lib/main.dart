@@ -9,6 +9,7 @@ import 'openings/openings_screen.dart';
 import 'play/play_screen.dart';
 import 'today/today_screen.dart';
 import 'ui/theme.dart';
+import 'ui/trouble.dart';
 
 void main() => runApp(const ProviderScope(child: TabiyaApp()));
 
@@ -52,7 +53,7 @@ class _StartState extends ConsumerState<_Start> {
   Widget build(BuildContext context) {
     final isNew = _isNew ??= ref.watch(needsWelcomeProvider);
     return switch (isNew) {
-      null => const Scaffold(),
+      null => ref.watch(hasTroubleProvider) ? const Trouble() : const Scaffold(),
       true => WelcomeScreen(onDone: () => setState(() => _isNew = false)),
       false => const HomeShell(),
     };

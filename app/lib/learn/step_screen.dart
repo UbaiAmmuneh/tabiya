@@ -18,6 +18,7 @@ import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'learning_store.dart';
+import 'puzzle_run.dart';
 import 'step_runner.dart';
 
 /// Works through the steps of one lesson. Pops with true once it is finished.
@@ -66,7 +67,7 @@ class _StepScreenState extends ConsumerState<StepScreen> {
       judge: ref.read(moveJudgeProvider),
       clock: ref.read(clockProvider),
       random: ref.read(randomProvider),
-      puzzles: (step) async => _pick(await ref.read(contentProvider.future), step),
+      puzzles: _pick,
       onEnding: (play) => unawaited(
         ref
             .read(databaseProvider)
@@ -98,12 +99,22 @@ class _StepScreenState extends ConsumerState<StepScreen> {
   }
 
   /// The easiest first, so that a series gets harder.
-  static List<Puzzle> _pick(ContentDatabase content, PuzzlesStep step) => content.puzzles(
-    rating: (step.lowest + step.highest) ~/ 2,
-    spread: (step.highest - step.lowest) ~/ 2,
-    theme: step.theme,
-    count: step.count,
-  )..sort((a, b) => a.rating.compareTo(b.rating));
+  Future<List<Puzzle>> _pick(PuzzlesStep step) async {
+    final now = ref.read(clockProvider)();
+    final seen = await ref.read(databaseProvider).puzzlesSince(now.subtract(PuzzleRun.rest));
+    final content = await ref.read(contentProvider.future);
+    List<Puzzle> find(Set<String> seen) => content.puzzles(
+      rating: (step.lowest + step.highest) ~/ 2,
+      spread: (step.highest - step.lowest) ~/ 2,
+      theme: step.theme,
+      count: step.count,
+      seen: seen,
+    );
+    final fresh = find(seen);
+    // A rare theme may have none left that are new.
+    return (fresh.length < step.count ? find(const {}) : fresh)
+      ..sort((a, b) => a.rating.compareTo(b.rating));
+  }
 
   void _open(int index) {
     _index = index;
@@ -356,8 +367,8 @@ class _StepWords extends StatelessWidget {
         else
           // The question stays readable below, for whoever has to think again.
           Passage(
-            icon: Icons.close,
-            color: colors.wrong,
+            icon: note!.kind == NoteKind.unchecked ? Icons.replay : Icons.close,
+            color: note.kind == NoteKind.unchecked ? colors.note : colors.wrong,
             title: heading,
             body: reason!,
             more: step.ask,
@@ -381,6 +392,9 @@ class _StepWords extends StatelessWidget {
 
   (String, String) _explain(Strings strings, StepNote note) {
     final played = note.played;
+    if (note.kind == NoteKind.unchecked) {
+      return (strings.engineSilent, strings.playItAgain(played!));
+    }
     if (note.slip case final slip?) {
       return (
         slip.goal == PlayGoal.win ? strings.winSlips(played!) : strings.drawSlips(played!),

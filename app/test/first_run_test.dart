@@ -5,7 +5,9 @@ import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/first_run/welcome_screen.dart';
 import 'package:tabiya/learn/learning_store.dart';
 import 'package:tabiya/learn/puzzle_screen.dart';
+import 'package:tabiya/learn/step_runner.dart';
 import 'package:tabiya/learn/step_screen.dart';
+import 'package:tabiya/quiz/quiz_screen.dart';
 import 'package:tabiya/today/session.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
@@ -198,6 +200,101 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect((await live(tester, app.database.puzzleRating)).solved, 0);
     expect((await settings(tester, app)).play.level, before.play.level);
+    await app.close(tester);
+  });
+
+  testWidgets('a finished test counts even when its result is closed with the back button', (
+    tester,
+  ) async {
+    final app = TestApp(courses: allCourses);
+    await app.pump(tester);
+    await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    await choose(tester, 'I am new to chess');
+    await choose(tester, 'Find your level');
+    for (var i = 0; i < Placement.length; i++) {
+      await tapText(tester, "I don't know");
+      await settle(tester);
+    }
+    expect(find.textContaining('Your puzzle rating is about'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Settings'), findsOneWidget);
+    expect((await live(tester, app.database.puzzleRating)).solved, Placement.length);
+
+    // Someone who is not new to chess after all can say so.
+    expect((await settings(tester, app)).startGroup, 'rules');
+    await tester.drag(find.byType(ListView), const Offset(0, 800));
+    await choose(tester, 'I know the rules');
+    expect((await settings(tester, app)).startGroup, 'first-skills');
+    await app.close(tester);
+  });
+
+  testWidgets('something that cannot be read is said, and can be tried again', (tester) async {
+    var isBroken = true;
+    final app = TestApp(readLessons: () => isBroken ? throw StateError('broken') : allLessons);
+    await app.pump(tester);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Something could not be read'), findsOneWidget);
+    isBroken = false;
+    await tester.tap(find.text('Try again'));
+    await settle(tester);
+    expect(find.text('Something could not be read'), findsNothing);
+    expect(find.text('Start with one line'), findsOneWidget);
+    await app.close(tester);
+  });
+
+  testWidgets('the quiz of a long day is as long as promised', (tester) async {
+    final app = TestApp(courses: allCourses);
+    final chapters = italian.chapters.take(4).toList();
+    await live(tester, () async {
+      for (final (i, chapter) in chapters.indexed) {
+        await app.database.markLearned(chapter.id, app.now.subtract(Duration(days: i < 2 ? 2 : 0)));
+      }
+      await app.database.saveLesson(allLessons.first.lessons.first.id, mistakes: 0, now: app.now);
+    });
+    await app.pump(tester);
+    await live(tester, () => SettingsWriter(app.database).minutes(30));
+    await settle(tester);
+    expect(find.text('Answer 10 questions'), findsOneWidget);
+    await choose(tester, 'Carry on');
+    expect(tester.widget<QuizScreen>(find.byType(QuizScreen)).questions, hasLength(10));
+    await app.close(tester);
+  });
+
+  testWidgets('a lesson done again brings other puzzles', (tester) async {
+    final app = TestApp();
+    final group = allLessons.firstWhere(
+      (g) => g.lessons.any((l) => l.steps.any((s) => s is PuzzlesStep)),
+    );
+    final lesson = group.lessons.firstWhere((l) => l.steps.any((s) => s is PuzzlesStep));
+    Future<Set<String>> open() async {
+      await tester.pumpWidget(const SizedBox());
+      await app.pump(
+        tester,
+        home: StepScreen(
+          group: group,
+          lesson: lesson,
+          firstStep: lesson.steps.indexWhere((s) => s is PuzzlesStep),
+        ),
+      );
+      await settle(tester);
+      return {for (final puzzle in (runner(tester) as PuzzlesRunner).puzzles) puzzle.code};
+    }
+
+    final first = await open();
+    expect(first, isNotEmpty);
+    await live(tester, () async {
+      for (final code in first) {
+        await app.database.savePuzzle(
+          code,
+          isCorrect: true,
+          mode: PuzzleMode.lesson,
+          now: app.now.subtract(const Duration(days: 3)),
+        );
+      }
+    });
+    expect((await open()).intersection(first), isEmpty);
     await app.close(tester);
   });
 

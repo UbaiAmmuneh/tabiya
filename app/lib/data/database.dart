@@ -174,6 +174,12 @@ class LessonResults extends Table {
   Set<Column<Object>> get primaryKey => {lesson};
 }
 
+/// When a lesson or an ending was done again. Their own rows keep the first time.
+class Replays extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get at => dateTime()();
+}
+
 /// Every puzzle ever tried.
 class PuzzleAttempts extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -229,6 +235,7 @@ class EndgameResults extends Table {
     GameReviews,
     Mistakes,
     LessonResults,
+    Replays,
     PuzzleAttempts,
     PuzzleCards,
     EndgameResults,
@@ -242,7 +249,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<List<Course>> Function() _courses;
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -264,6 +271,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(puzzleCards);
         await m.createTable(endgameResults);
       }
+      if (from < 5) await m.createTable(replays);
     },
   );
 
@@ -386,8 +394,8 @@ class AppDatabase extends _$AppDatabase {
     "SELECT MAX(at) AS last FROM (SELECT at FROM reviews UNION ALL SELECT at FROM quiz_sessions "
     "UNION ALL SELECT at FROM lesson_results UNION ALL SELECT at FROM puzzle_attempts "
     "WHERE mode <> 'placement' "
-    "UNION ALL SELECT at FROM endgame_results) GROUP BY date(at, 'unixepoch', 'localtime')",
-    readsFrom: {reviews, quizSessions, lessonResults, puzzleAttempts, endgameResults},
+    "UNION ALL SELECT at FROM endgame_results UNION ALL SELECT at FROM replays) GROUP BY date(at, 'unixepoch', 'localtime')",
+    readsFrom: {reviews, quizSessions, lessonResults, puzzleAttempts, endgameResults, replays},
   ).watch().map((rows) => [for (final row in rows) row.read<DateTime>('last')]);
 
   Stream<Map<String, String>> watchSettings() =>
