@@ -169,7 +169,7 @@ void main() {
   });
 
   for (final (name, size, scale) in [
-    ('a small phone with large text', const Size(320, 568), 1.6),
+    ('a small phone with large text', const Size(320, 568), 2.0),
     ('a phone on its side', const Size(844, 390), 1.0),
     ('a tablet', const Size(1024, 1366), 1.0),
   ]) {
@@ -193,13 +193,11 @@ void main() {
       await check();
       await tester.tap(find.text('Openings'));
       await check();
-      await tester.ensureVisible(find.text('Italian Game').last);
-      await settle(tester);
-      await tester.tap(find.text('Italian Game').last);
+      await tapText(tester, 'Italian Game');
       await check();
-      await tester.tap(find.text('Learn the next line'));
+      await tapText(tester, 'Learn the next line');
       await check();
-      await tester.tap(find.text('Start'));
+      await tapText(tester, 'Start');
       await check();
       semantics.dispose();
       await app.close(tester);

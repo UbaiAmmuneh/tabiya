@@ -135,7 +135,7 @@ void main() {
   });
 
   testWidgets('nothing overflows on a small phone with large text', (tester) async {
-    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final app = TestApp();
     await app.pump(tester, size: const Size(320, 568));

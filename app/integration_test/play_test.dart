@@ -87,14 +87,16 @@ void main() {
     }
 
     /// The move the opponent likes best, or least, with its worth to them. Moves that end the game
-    /// are left out: a weak bot can walk into mate on move three, and the test has to go on.
-    Future<(String, int)> pick({required bool forOpponent}) async {
+    /// are left out: a weak bot can walk into mate on move three, and the test has to go on. With [from]
+    /// only the piece on that square is asked.
+    Future<(String, int)> pick({required bool forOpponent, String? from}) async {
       final played = await moves();
       final position = ChessGame(moves: played).position;
       (String, int)? picked;
-      for (final MapEntry(key: from, value: targets) in position.legalMoves.entries) {
+      for (final MapEntry(key: start, value: targets) in position.legalMoves.entries) {
+        if (from != null && start.name != from) continue;
         for (final to in targets.squares) {
-          final uci = '${from.name}${to.name}';
+          final uci = '${start.name}${to.name}';
           final move = Move.parse(uci)!;
           if (!position.isLegal(move) || position.play(move).isGameOver) continue;
           final value = (await look([...played, uci])).score.value;
@@ -123,12 +125,15 @@ void main() {
     await waitFor(find.textContaining('Black played'));
     await waitFor(find.text('Your move'));
 
-    // What Black plays is up to the bot, so the test waits for a chance to lose a queen.
+    // What Black plays is up to the bot, so the test brings the queen out and waits for a chance to lose
+    // her. With quiet moves the bot can fall so far behind that no move is a mistake any more.
+    await play((await pick(forOpponent: false, from: 'd1')).$1);
     var worst = await pick(forOpponent: true);
     for (var i = 0; i < 8 && worst.$2 < 600; i++) {
       await playBest();
       worst = await pick(forOpponent: true);
     }
+    if (worst.$2 < 600) fail('no queen to lose after ${(await moves()).join(' ')}');
     debugPrint('PLAY blunder ${worst.$1}, worth ${worst.$2} to Black');
     final count = (await moves()).length;
     await tapMove(tester, worst.$1);

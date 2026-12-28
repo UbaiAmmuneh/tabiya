@@ -336,7 +336,7 @@ void main() {
   for (final MapEntry(key: name, value: size) in sizes.entries) {
     testWidgets('the first run fits and can be used on a $name', (tester) async {
       final handle = tester.ensureSemantics();
-      tester.platformDispatcher.textScaleFactorTestValue = name == 'small' ? 1.6 : 1;
+      tester.platformDispatcher.textScaleFactorTestValue = name == 'small' ? 2 : 1;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final app = TestApp(courses: allCourses, isNew: true);
       await app.pump(tester, size: size);

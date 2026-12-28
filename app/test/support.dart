@@ -124,7 +124,12 @@ Future<void> learnLine(WidgetTester tester, Chapter chapter) async {
 /// Taps an answer, scrolling to it first if the screen is small.
 Future<void> tapText(WidgetTester tester, String text) async {
   if (find.text(text).evaluate().isEmpty) {
-    await tester.scrollUntilVisible(find.text(text), 80, scrollable: find.byType(Scrollable).first);
+    // Not the line of stations at the top, which scrolls sideways.
+    final list = find.byWidgetPredicate(
+      (widget) =>
+          widget is Scrollable && axisDirectionToAxis(widget.axisDirection) == Axis.vertical,
+    );
+    await tester.scrollUntilVisible(find.text(text), 80, scrollable: list.first);
   }
   await tester.ensureVisible(find.text(text).last);
   await tester.pump();
