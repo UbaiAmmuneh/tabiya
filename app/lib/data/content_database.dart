@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -7,9 +8,10 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 class Puzzle {
-  const Puzzle({required this.id, required this.fen, required this.moves, required this.rating});
+  const Puzzle({required this.code, required this.fen, required this.moves, required this.rating});
 
-  final int id;
+  /// Its code on Lichess. Progress is saved under it, because it never changes.
+  final String code;
 
   /// The position before the opponent's last move, which is the first of [moves].
   final String fen;
@@ -93,29 +95,69 @@ class ContentDatabase {
     return row == null ? const [] : unpackMoves(row['moves'] as Uint8List);
   }
 
-  /// Random puzzles near [rating], optionally with one [theme].
-  List<Puzzle> puzzles({required int rating, String? theme, int count = 10, int spread = 100}) {
+  /// The openings that have puzzles of their own, with how many, most first.
+  List<(String name, int puzzles)> puzzleOpenings({int atLeast = 40}) => [
+    for (final row in _db.select(
+      'SELECT name, COUNT(*) AS n FROM puzzle_themes JOIN themes ON themes.id = theme '
+      'WHERE name LIKE ? GROUP BY theme HAVING n >= ? ORDER BY n DESC, name',
+      ['$_opening%', atLeast],
+    ))
+      ((row['name'] as String).substring(_opening.length), row['n'] as int),
+  ];
+
+  static const _opening = 'opening:';
+
+  /// The theme under which puzzles from an opening are found.
+  static String openingTheme(String name) => '$_opening$name';
+
+  /// Puzzles by their codes, in no particular order.
+  List<Puzzle> puzzlesByCode(Iterable<String> codes) => [
+    for (final row in _db.select(
+      'SELECT * FROM puzzles WHERE code IN (SELECT value FROM json_each(?))',
+      [jsonEncode(codes.toList())],
+    ))
+      _puzzle(row),
+  ];
+
+  /// Random puzzles near [rating], optionally with one [theme], but none of those in [seen].
+  ///
+  /// Where a theme has too few near the rating, it looks further away.
+  List<Puzzle> puzzles({
+    required int rating,
+    String? theme,
+    int count = 10,
+    int spread = 100,
+    Set<String> seen = const {},
+  }) {
+    final without = jsonEncode(seen.toList());
     final rows = theme == null
         ? _db.select(
-            'SELECT * FROM puzzles WHERE rating BETWEEN ? AND ? ORDER BY random() LIMIT ?',
-            [rating - spread, rating + spread, count],
+            'SELECT * FROM puzzles WHERE rating BETWEEN ? AND ? '
+            'AND code NOT IN (SELECT value FROM json_each(?)) ORDER BY random() LIMIT ?',
+            [rating - spread, rating + spread, without, count],
           )
         : _db.select(
             'SELECT puzzles.* FROM puzzle_themes JOIN puzzles ON puzzles.id = puzzle '
             'WHERE theme = (SELECT id FROM themes WHERE name = ?) '
-            'AND puzzle_themes.rating BETWEEN ? AND ? ORDER BY random() LIMIT ?',
-            [theme, rating - spread, rating + spread, count],
+            'AND puzzle_themes.rating BETWEEN ? AND ? '
+            'AND code NOT IN (SELECT value FROM json_each(?)) ORDER BY random() LIMIT ?',
+            [theme, rating - spread, rating + spread, without, count],
           );
-    return [
-      for (final row in rows)
-        Puzzle(
-          id: row['id'] as int,
-          fen: row['fen'] as String,
-          moves: (row['moves'] as String).split(' '),
-          rating: row['rating'] as int,
-        ),
-    ];
+    if (rows.length < count && spread < _widest) {
+      return puzzles(rating: rating, theme: theme, count: count, spread: spread * 2, seen: seen);
+    }
+    return [for (final row in rows) _puzzle(row)];
   }
+
+  /// From here the search covers every puzzle there is.
+  static const _widest = 2400;
+
+  static Puzzle _puzzle(Row row) => Puzzle(
+    code: row['code'] as String,
+    fen: row['fen'] as String,
+    moves: (row['moves'] as String).split(' '),
+    rating: row['rating'] as int,
+  );
 
   void close() => _db.close();
 }

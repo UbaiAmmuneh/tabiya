@@ -1,0 +1,160 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
+import 'package:tabiya/data/content_database.dart';
+import 'package:tabiya/data/database.dart';
+import 'package:tabiya/learn/learning_store.dart';
+import 'package:tabiya_core/tabiya_core.dart';
+
+import 'support.dart';
+
+void main() {
+  final now = DateTime(2027, 1, 4, 9);
+  final scheduler = MemoryScheduler(fuzz: false);
+  const quick = Answer(wrongTries: 0, usedHint: false, took: Duration(seconds: 6));
+  const missed = Answer(wrongTries: 1, usedHint: false, took: Duration(seconds: 6));
+  late AppDatabase database;
+  setUp(
+    () => database = AppDatabase(executor: NativeDatabase.memory(), courses: () async => const []),
+  );
+  tearDown(() => database.close());
+
+  test('a lesson keeps its first day and its best result', () async {
+    await database.saveLesson('rules-rook', mistakes: 3, now: now);
+    await database.saveLesson('rules-rook', mistakes: 1, now: now.add(const Duration(days: 2)));
+    await database.saveLesson('rules-rook', mistakes: 4, now: now.add(const Duration(days: 3)));
+    final result = (await database.watchLessons().first)['rules-rook']!;
+    expect(result.at, now);
+    expect(result.mistakes, 1);
+  });
+
+  test('an ending keeps the fewest moves', () async {
+    for (final moves in [14, 9, 11]) {
+      await database.saveEndgame('first-skills-queen/5', moves: moves, now: now);
+    }
+    expect(await database.watchEndgames().first, {'first-skills-queen/5': 9});
+  });
+
+  test('only mixed and theme puzzles change the rating', () async {
+    Future<double> solve(PuzzleMode mode) async => (await database.savePuzzle(
+      mode.name,
+      isCorrect: true,
+      mode: mode,
+      now: now,
+      difficulty: 800,
+    )).value;
+    expect(await solve(PuzzleMode.storm), PuzzleRating.start);
+    expect(await solve(PuzzleMode.lesson), PuzzleRating.start);
+    final first = await solve(PuzzleMode.mixed);
+    expect(first, greaterThan(PuzzleRating.start));
+    expect(await solve(PuzzleMode.streak), first);
+    expect(await solve(PuzzleMode.theme), greaterThan(first));
+    expect((await database.watchPuzzleRating().first).solved, 2);
+  });
+
+  test('a placement test sets the rating and counts as its puzzles', () async {
+    await database.placePuzzleRating(const PuzzleRating(value: 1480, solved: 12), now);
+    final placed = await database.watchPuzzleRating().first;
+    expect((placed.value, placed.solved), (1480, Placement.length));
+    await database.savePuzzle(
+      'x',
+      isCorrect: false,
+      mode: PuzzleMode.mixed,
+      now: now,
+      difficulty: 1480,
+    );
+    final after = await database.watchPuzzleRating().first;
+    expect((after.value, after.solved), (1448, 13));
+    expect((await database.watchPuzzleAttempts().first).map((a) => a.puzzle), ['x']);
+  });
+
+  test('a puzzle that went wrong comes back tomorrow, then on its schedule', () async {
+    Future<DateTime?> due() async => (await database.watchPuzzleCards().first)['x']?.toLocal();
+    await database.savePuzzle('x', isCorrect: true, mode: PuzzleMode.mixed, now: now);
+    expect(await due(), isNull);
+    await database.savePuzzle('x', isCorrect: false, mode: PuzzleMode.storm, now: now);
+    expect(await due(), now.add(const Duration(days: 1)));
+
+    var at = now.add(const Duration(days: 1));
+    var last = at;
+    for (var i = 0; i < 4; i++) {
+      await database.savePuzzle(
+        'x',
+        isCorrect: true,
+        mode: PuzzleMode.again,
+        now: at,
+        answer: quick,
+        scheduler: scheduler,
+      );
+      expect((await due())!.isAfter(last), isTrue);
+      last = at = (await due())!;
+    }
+    expect(at.difference(now).inDays, greaterThan(7));
+    await database.savePuzzle(
+      'x',
+      isCorrect: false,
+      mode: PuzzleMode.again,
+      now: at,
+      answer: missed,
+      scheduler: scheduler,
+    );
+    expect((await due())!.difference(at).inDays, lessThan(2));
+  });
+
+  test('puzzles tried lately are known, and practice days count them', () async {
+    final before = now.subtract(const Duration(days: 70));
+    await database.savePuzzle('old', isCorrect: true, mode: PuzzleMode.mixed, now: before);
+    await database.savePuzzle('new', isCorrect: true, mode: PuzzleMode.mixed, now: now);
+    expect(await database.puzzlesSince(now.subtract(const Duration(days: 60))), {'new'});
+    await database.saveLesson('rules-rook', mistakes: 0, now: now.add(const Duration(days: 1)));
+    expect(await database.watchPracticeDays().first, hasLength(3));
+  });
+
+  group('bundled puzzles', () {
+    late final ContentDatabase content;
+    setUpAll(
+      () => content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly)),
+    );
+    tearDownAll(() => content.close());
+
+    test('are found by opening', () {
+      final openings = content.puzzleOpenings();
+      expect(openings.first.$1, 'Sicilian Defense');
+      expect(openings.map((o) => o.$1), contains('Italian Game'));
+      final theme = ContentDatabase.openingTheme('Italian Game');
+      expect(content.puzzles(rating: 1200, theme: theme), hasLength(10));
+    });
+
+    test('never repeat one that was seen, and look further when few are left', () {
+      final seen = <String>{};
+      for (var i = 0; i < 30; i++) {
+        final found = content.puzzles(rating: 1000, theme: 'castling', seen: seen);
+        expect(found, hasLength(10));
+        expect(seen.intersection({for (final p in found) p.code}), isEmpty);
+        seen.addAll(found.map((p) => p.code));
+      }
+    });
+
+    test('are found by code, and unknown codes are left out', () {
+      final found = content.puzzlesByCode(['TIWs0', 'j9jOc', 'nothing']);
+      expect({for (final p in found) p.code}, {'TIWs0', 'j9jOc'});
+    });
+
+    test('every theme a lesson asks for has enough', () {
+      final lessons = [
+        for (final file in ['rules', 'first-skills'])
+          ...parseLessons(readLessons(file)).group!.lessons,
+      ];
+      for (final step in lessons.expand((l) => l.steps).whereType<PuzzlesStep>()) {
+        final found = content.puzzles(
+          rating: (step.lowest + step.highest) ~/ 2,
+          spread: (step.highest - step.lowest) ~/ 2,
+          theme: step.theme,
+          count: step.count,
+        );
+        expect(found, hasLength(step.count));
+        expect(found.every((p) => p.rating >= step.lowest && p.rating <= step.highest), isTrue);
+      }
+    });
+  });
+}

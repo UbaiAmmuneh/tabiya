@@ -40,7 +40,7 @@ void main(List<String> args) {
 }
 
 /// Raise this when the tables change, so that installed copies are replaced.
-const _layout = 2;
+const _layout = 3;
 
 /// A number that changes whenever any source file does. The app compares it to know when to replace
 /// its copy: the file's size is no help, because SQLite rounds that up to whole pages.
@@ -120,7 +120,13 @@ int _puzzles(Database db, io.File file) {
     final cells = line.split(',');
     final [code, fen, moves, rating] = cells.sublist(0, 4);
     addPuzzle.execute([++id, code, fen, moves, int.parse(rating)]);
-    for (final theme in cells[7].split(' ').toSet()) {
+    // A puzzle from an opening is found by its name too. The first tag is the family, such as
+    // `Sicilian_Defense`, and the others are its variations.
+    final family = cells.length > 9 ? cells[9].split(' ').first : '';
+    for (final theme in {
+      ...cells[7].split(' '),
+      if (family.isNotEmpty) 'opening:${family.replaceAll('_', ' ')}',
+    }) {
       if (theme.isEmpty) continue;
       final number = themes.putIfAbsent(theme, () {
         addTheme.execute([themes.length + 1, theme]);

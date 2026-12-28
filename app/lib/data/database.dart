@@ -159,6 +159,64 @@ class Mistakes extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Finished lessons, by the id that never changes.
+@DataClassName('LessonResult')
+class LessonResults extends Table {
+  TextColumn get lesson => text()();
+
+  /// When it was finished for the first time.
+  DateTimeColumn get at => dateTime()();
+
+  /// The fewest wrong answers it was ever finished with.
+  IntColumn get mistakes => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {lesson};
+}
+
+/// Every puzzle ever tried.
+class PuzzleAttempts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Its Lichess code. Row numbers change whenever the bundled database is built again.
+  TextColumn get puzzle => text()();
+  DateTimeColumn get at => dateTime()();
+
+  /// Solved without a wrong move or a hint.
+  BoolColumn get correct => boolean()();
+
+  /// A `PuzzleMode` name.
+  TextColumn get mode => text()();
+  IntColumn get tookMs => integer()();
+
+  /// The learner's puzzle rating afterwards. Null when the puzzle did not count for it.
+  RealColumn get ratingAfter => real().nullable()();
+}
+
+/// Puzzles that went wrong and come back until they stick.
+class PuzzleCards extends Table {
+  TextColumn get puzzle => text()();
+  TextColumn get state => text()();
+  DateTimeColumn get due => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {puzzle};
+}
+
+/// Endings played out with the right result.
+@DataClassName('EndgameResult')
+class EndgameResults extends Table {
+  /// The lesson it belongs to and the number of the step, such as `first-skills-queen/5`.
+  TextColumn get endgame => text()();
+  DateTimeColumn get at => dateTime()();
+
+  /// The fewest moves it was ever done in.
+  IntColumn get moves => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {endgame};
+}
+
 @DriftDatabase(
   tables: [
     Cards,
@@ -170,6 +228,10 @@ class Mistakes extends Table {
     Games,
     GameReviews,
     Mistakes,
+    LessonResults,
+    PuzzleAttempts,
+    PuzzleCards,
+    EndgameResults,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -180,7 +242,7 @@ class AppDatabase extends _$AppDatabase {
   final Future<List<Course>> Function() _courses;
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -195,6 +257,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(games);
         await m.createTable(gameReviews);
         await m.createTable(mistakes);
+      }
+      if (from < 4) {
+        await m.createTable(lessonResults);
+        await m.createTable(puzzleAttempts);
+        await m.createTable(puzzleCards);
+        await m.createTable(endgameResults);
       }
     },
   );
@@ -315,9 +383,10 @@ class AppDatabase extends _$AppDatabase {
 
   /// One time from every day on which something was practised.
   Stream<List<DateTime>> watchPracticeDays() => customSelect(
-    "SELECT MAX(at) AS last FROM (SELECT at FROM reviews UNION ALL SELECT at FROM quiz_sessions) "
-    "GROUP BY date(at, 'unixepoch', 'localtime')",
-    readsFrom: {reviews, quizSessions},
+    "SELECT MAX(at) AS last FROM (SELECT at FROM reviews UNION ALL SELECT at FROM quiz_sessions "
+    "UNION ALL SELECT at FROM lesson_results UNION ALL SELECT at FROM puzzle_attempts "
+    "UNION ALL SELECT at FROM endgame_results) GROUP BY date(at, 'unixepoch', 'localtime')",
+    readsFrom: {reviews, quizSessions, lessonResults, puzzleAttempts, endgameResults},
   ).watch().map((rows) => [for (final row in rows) row.read<DateTime>('last')]);
 
   Stream<Map<String, String>> watchSettings() =>

@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/data/database.dart';
+import 'package:tabiya/learn/learning_store.dart';
 import 'package:tabiya/play/game_setup.dart';
 import 'package:tabiya/play/game_store.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -33,6 +34,25 @@ const _version2 = [
       '"correct" INTEGER NOT NULL CHECK ("correct" IN (0, 1)))',
   'CREATE TABLE "settings" ("name" TEXT NOT NULL, "value" TEXT NOT NULL, PRIMARY KEY ("name"))',
   'PRAGMA user_version = 2',
+];
+
+/// The tables the third version added, as the first test build and the owner's phone have them.
+const _version3 = [
+  'CREATE TABLE "games" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "started_at" '
+      'INTEGER NOT NULL, "played_at" INTEGER NOT NULL, "start_fen" TEXT NULL, "moves" TEXT '
+      'NOT NULL DEFAULT \'\', "given_moves" INTEGER NOT NULL DEFAULT 0, "level" INTEGER NULL, '
+      '"learner" TEXT NULL, "with_coach" INTEGER NOT NULL CHECK ("with_coach" IN (0, 1)), '
+      '"clock" TEXT NULL, "white_left_ms" INTEGER NULL, "black_left_ms" INTEGER NULL, '
+      '"course_id" TEXT NULL, "chapter_id" TEXT NULL, "ending" TEXT NULL, "winner" TEXT '
+      'NULL, "opening" TEXT NULL, "rating_before" REAL NULL, "rating_after" REAL NULL, '
+      '"rated_as" INTEGER NULL)',
+  'CREATE TABLE "game_reviews" ("game" INTEGER NOT NULL, "evals" TEXT NOT NULL, PRIMARY '
+      'KEY ("game"))',
+  'CREATE TABLE "mistakes" ("id" TEXT NOT NULL, "game" INTEGER NOT NULL, "ply" INTEGER '
+      'NOT NULL, "fen" TEXT NOT NULL, "last_move" TEXT NULL, "last_taken" TEXT NULL, '
+      '"played" TEXT NOT NULL, "before" TEXT NOT NULL, "after" TEXT NOT NULL, "state" TEXT '
+      'NOT NULL, "due" INTEGER NOT NULL, PRIMARY KEY ("id"))',
+  'PRAGMA user_version = 3',
 ];
 
 void main() {
@@ -111,6 +131,39 @@ void main() {
     final game = await database.startGame(const GameSetup(), learner: Side.white, now: now);
     await database.saveMoves(game.id, ['e2e4'], now: now);
     expect((await database.watchOpenGames().first).single.moves, 'e2e4');
+    await database.close();
+  });
+
+  test('everything from the third version survives, and lessons and puzzles can be saved', () async {
+    final raw = sqlite3.openInMemory();
+    [..._version1, ..._version2, ..._version3].forEach(raw.execute);
+    final now = DateTime.utc(2026, 12, 28);
+    raw
+      ..execute("INSERT INTO learned_chapters VALUES ('italian-main', 1)")
+      ..execute(
+        'INSERT INTO games (started_at, played_at, moves, level, learner, with_coach, ending, '
+        "winner, rating_before, rating_after, rated_as) VALUES (1, 2, 'e2e4 e7e5', 3, 'white', 0, "
+        "'resignation', 'white', 800, 860, 1)",
+      )
+      ..execute("INSERT INTO game_reviews VALUES (1, '[]')")
+      ..execute(
+        "INSERT INTO mistakes VALUES ('white|x', 1, 4, 'x', NULL, NULL, 'e2e4', '[]', '[]', '{}', 5)",
+      );
+    final database = AppDatabase(
+      executor: NativeDatabase.opened(raw),
+      courses: () => throw StateError('the courses are only needed for the first version'),
+    );
+    expect((await database.watchLearned().first).keys, ['italian-main']);
+    expect((await database.select(database.games).get()).single.ratingAfter, 860);
+    expect((await database.select(database.gameReviews).get()).single.game, 1);
+    expect((await database.select(database.mistakes).get()).single.played, 'e2e4');
+
+    await database.saveLesson('rules-rook', mistakes: 2, now: now);
+    await database.saveEndgame('first-skills-queen/5', moves: 12, now: now);
+    await database.savePuzzle('TIWs0', isCorrect: false, mode: PuzzleMode.mixed, now: now);
+    expect((await database.watchLessons().first).keys, ['rules-rook']);
+    expect(await database.watchEndgames().first, {'first-skills-queen/5': 12});
+    expect((await database.watchPuzzleCards().first).keys, ['TIWs0']);
     await database.close();
   });
 }

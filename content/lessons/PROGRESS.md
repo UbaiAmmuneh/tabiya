@@ -4,7 +4,7 @@ A group is done when the engine check passes and someone who did not write it ha
 
 | Group | Planned | Written | Engine check | Independent read |
 |---|---|---|---|---|
-| rules | 12 | 12 | passed | running |
+| rules | 13 | 13 | passed | read, corrected, second read open |
 | first-skills | 10 | 10 | passed | |
 | tactics | 25 | | | |
 | mates | 15 | | | |

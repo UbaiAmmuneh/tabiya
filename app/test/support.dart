@@ -51,6 +51,9 @@ final allCourses = [
     parseCourse(file.readAsStringSync()).course!,
 ]..sort((a, b) => a.order.compareTo(b.order));
 
+/// The text of a bundled group of lessons.
+String readLessons(String group) => File('assets/lessons/$group.txt').readAsStringSync();
+
 /// Taps a move on the real board, the way a learner does.
 Future<void> tapMove(WidgetTester tester, String uci) async {
   await tapSquare(tester, uci.substring(0, 2));
