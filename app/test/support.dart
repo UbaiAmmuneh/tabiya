@@ -54,6 +54,17 @@ final allCourses = [
     parseCourse(file.readAsStringSync()).course!,
 ]..sort((a, b) => a.order.compareTo(b.order));
 
+/// Tests with this in their name show the app as readers of Arabic will see it.
+const mirrored = 'a phone read from right to left';
+
+/// What every screen has to fit, with the scale of the text.
+const trySizes = [
+  ('a small phone with large text', Size(320, 568), 2.0),
+  ('a phone on its side', Size(844, 390), 1.0),
+  ('a tablet', Size(1024, 1366), 1.0),
+  (mirrored, Size(390, 844), 1.0),
+];
+
 /// Every bundled group of lessons, in the order they are meant to be learned.
 final allLessons = [
   for (final id in LessonGroup.order)
@@ -393,7 +404,11 @@ class TestApp {
           schedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false)),
           puzzleSchedulerProvider.overrideWithValue(MemoryScheduler(fuzz: false, inDays: true)),
         ],
-        child: TabiyaApp(direction: direction, home: home),
+        child: TabiyaApp(
+          direction:
+              direction ?? (tester.testDescription.contains(mirrored) ? TextDirection.rtl : null),
+          home: home,
+        ),
       ),
     );
     await tester.pump();

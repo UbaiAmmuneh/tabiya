@@ -59,7 +59,14 @@ class _MovesPanelState extends State<MovesPanel> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (start.comment.isNotEmpty) _comment(context, start),
-        ..._line(context, start.children.first, 0),
+        // Moves run from left to right in every language.
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _line(context, start.children.first, 0),
+          ),
+        ),
         if (widget.onLearn case final learn?)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -143,8 +150,6 @@ class _MovesPanelState extends State<MovesPanel> {
               ),
               child: Text(
                 '$name${node.sign?.text ?? ''}',
-                // Moves read from left to right in every language.
-                textDirection: TextDirection.ltr,
                 style: (node.isMain ? context.text.labelLarge : context.text.bodyLarge)!.copyWith(
                   height: 1.2,
                   color: isHere ? context.colors.paper : context.colors.ink,
@@ -172,6 +177,10 @@ class _MovesPanelState extends State<MovesPanel> {
 
   Widget _comment(BuildContext context, MoveNode node) => Padding(
     padding: const EdgeInsets.fromLTRB(7, 0, 7, 8),
-    child: Text(node.comment, style: context.text.bodyMedium),
+    child: Text(
+      node.comment,
+      textDirection: Directionality.of(context),
+      style: context.text.bodyMedium,
+    ),
   );
 }

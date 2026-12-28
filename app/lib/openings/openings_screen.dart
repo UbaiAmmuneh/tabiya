@@ -214,7 +214,11 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
                     children: [
                       Text(opening.name, style: context.text.bodyLarge!.copyWith(height: 1.25)),
                       const SizedBox(height: 2),
-                      Text(movesText(opening.moves), style: context.text.bodyMedium),
+                      Text(
+                        movesText(opening.moves),
+                        textDirection: TextDirection.ltr,
+                        style: context.text.bodyMedium,
+                      ),
                     ],
                   ),
                 ),

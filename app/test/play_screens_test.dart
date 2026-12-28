@@ -107,7 +107,7 @@ void main() {
     WidgetTester tester,
     Future<void> Function(String name) see, {
     Size size = const Size(390, 844),
-    TextDirection direction = TextDirection.ltr,
+    TextDirection? direction,
   }) async {
     final app = TestApp(courses: allCourses, hub: hub());
     await tester.runAsync(() => remember(app));
@@ -209,11 +209,7 @@ void main() {
     });
   }
 
-  for (final (name, size, scale) in [
-    ('a small phone with large text', const Size(320, 568), 2.0),
-    ('a phone on its side', const Size(844, 390), 1.0),
-    ('a tablet', const Size(1024, 1366), 1.0),
-  ]) {
+  for (final (name, size, scale) in trySizes) {
     testWidgets('every screen for playing fits $name and is easy to tap and read', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

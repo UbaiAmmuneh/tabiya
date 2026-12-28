@@ -187,11 +187,7 @@ void main() {
     });
   }
 
-  for (final (name, size, scale) in [
-    ('a small phone with large text', const Size(320, 568), 2.0),
-    ('a phone on its side', const Size(844, 390), 1.0),
-    ('a tablet', const Size(1024, 1366), 1.0),
-  ]) {
+  for (final (name, size, scale) in trySizes) {
     testWidgets('puzzles fit $name and are easy to tap and read', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

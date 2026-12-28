@@ -185,7 +185,14 @@ class _MoveRow extends StatelessWidget {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(minWidth: 58),
-                child: Text(name, textDirection: TextDirection.ltr, style: context.text.labelLarge),
+                child: Text(
+                  name,
+                  textDirection: TextDirection.ltr,
+                  textAlign: Directionality.of(context) == TextDirection.ltr
+                      ? TextAlign.left
+                      : TextAlign.right,
+                  style: context.text.labelLarge,
+                ),
               ),
               if (course case final mine?)
                 Semantics(

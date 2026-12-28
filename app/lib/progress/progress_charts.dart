@@ -228,9 +228,13 @@ class _RatingChartState extends State<RatingChart> {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              strings.ratingFrom(first.value.round(), date(first)),
-              style: context.text.bodyMedium,
+            // Under the start of the line.
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                strings.ratingFrom(first.value.round(), date(first)),
+                style: context.text.bodyMedium,
+              ),
             ),
           ],
         ],
