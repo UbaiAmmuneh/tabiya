@@ -248,9 +248,17 @@ LessonStep? _step(_Reader read) {
       return SayStep(fen: fen, shapes: shapes, text: text);
 
     case 'tap':
-      read.allow({'fen', 'ask', 'squares', 'done', 'draw'});
-      final squares = squaresFor(read.need('squares'), board, position);
-      if (squares.isEmpty) read.problem('no square fits "${read.need('squares')}"');
+      read.allow({'fen', 'ask', 'squares', 'expect', 'done', 'draw'});
+      final rule = read.need('squares');
+      final squares = squaresFor(rule, board, position);
+      if (squares.isEmpty) read.problem('no square fits "$rule"');
+      // Which pieces hang is easy to misjudge, so the writer has to say what the text relies on.
+      final expected = read.maybe('expect');
+      if (expected == null && rule.startsWith('loose')) read.problem('"expect" is missing');
+      if (expected != null && squaresFor('square $expected', board) != squares) {
+        final names = squares.squares.map((s) => s.name).join(' ');
+        read.problem('expected $expected, but it is $names');
+      }
       return TapStep(fen: fen, shapes: shapes, ask: ask(), done: done(), squares: squares);
 
     case 'do':

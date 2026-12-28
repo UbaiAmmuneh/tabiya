@@ -59,7 +59,7 @@ class MapColors extends ThemeExtension<MapColors> {
   MapColors lerp(MapColors? other, double t) => t < 0.5 || other == null ? this : other;
 }
 
-/// An opening's own colour and code, like a line on a transit map.
+/// The colour and code of an opening or a group of lessons, like a line on a transit map.
 @immutable
 class LineStyle {
   const LineStyle(this.code, this.color, {this.onColor = const Color(0xFFFFFFFF)});
@@ -72,7 +72,7 @@ class LineStyle {
   final Color onColor;
 
   static const _ink = Color(0xFF16293D);
-  static const _byCourse = {
+  static const _known = {
     'italian-game': LineStyle('It', Color(0xFFC62A35)),
     'ruy-lopez': LineStyle('Rl', Color(0xFF1C5FB8)),
     'queens-gambit': LineStyle('Qg', Color(0xFF17794A)),
@@ -81,10 +81,19 @@ class LineStyle {
     'sicilian-najdorf': LineStyle('Na', Color(0xFFE8792B), onColor: _ink),
     'caro-kann': LineStyle('Ck', Color(0xFF0F7F86)),
     'queens-gambit-declined': LineStyle('Qd', Color(0xFF7C4A2D)),
+    // The groups of lessons.
+    'rules': LineStyle('Ru', Color(0xFF1C5FB8)),
+    'first-skills': LineStyle('Fs', Color(0xFF17794A)),
+    'tactics': LineStyle('Ta', Color(0xFFC62A35)),
+    'mates': LineStyle('Ma', Color(0xFFF2B11C), onColor: _ink),
+    'strategy': LineStyle('St', Color(0xFF6B3FA8)),
+    'endgames': LineStyle('En', Color(0xFF0F7F86)),
+    'calculation': LineStyle('Ca', Color(0xFFE8792B), onColor: _ink),
+    'vision': LineStyle('Vi', Color(0xFF7C4A2D)),
   };
 
-  static LineStyle of(String courseId) =>
-      _byCourse[courseId] ?? const LineStyle('?', Color(0xFF52667A));
+  /// The line of a course or of a group of lessons.
+  static LineStyle of(String id) => _known[id] ?? const LineStyle('?', Color(0xFF52667A));
 }
 
 const _family = 'Barlow';

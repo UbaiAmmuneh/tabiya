@@ -17,3 +17,4 @@ Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 - fantasy: Maurizio Monge, MIT
 
 - Board coordinates use the app font (Barlow) instead of Roboto, which iOS does not have.
+- The pieces a pawn can become have a spoken name (`Chessboard.promotionLabel`).

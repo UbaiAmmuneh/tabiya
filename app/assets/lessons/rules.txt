@@ -347,9 +347,9 @@ wrong: Qf7 | Now the black king is not in check, but it cannot move either. That
 done: Your king helps. It guards the squares in front of the black king, and the queen does the rest.
 
 ## say
-fen: 7k/8/6K1/8/8/1Q6/8/8 b - - 0 1
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
 text: Not every game goes on until mate. A player who sees no hope may resign, which means giving up. And in a game with a
-  clock, whoever runs out of time loses.
+  clock, whoever runs out of time usually loses.
 
 # rules-stalemate | Stalemate
 goal: Know the draw that saves lost games, and do not give it away.
@@ -381,7 +381,7 @@ done: The queen gives check and your king protects it. A check is never stalemat
 fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
 ask: The same position. Make the mistake on purpose: play the move that is stalemate.
 claim: stalemate
-done: Now you know what it looks like. Before every quiet move, ask what the other side can still play.
+done: Now you know what it looks like. Before every move without check, ask what the other side can still play.
 
 ## choose
 fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
@@ -493,13 +493,14 @@ text: If the same position comes up three times, the game is a draw. If fifty mo
 
 ## say
 fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
-text: Two players may also simply agree on a draw. And there is stalemate, which you already know.
+text: Two players may also simply agree on a draw. If your time runs out but the other side could never give mate, that is a
+  draw too. And there is stalemate, which you already know.
 
 ## choose
 fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
 ask: Black has two knights against a bare king. Has the game ended?
 right: No, it goes on | not dead
-wrong: Yes, it is a draw | dead | A mate with two knights is possible if White blunders, so the game goes on.
+wrong: Yes, it is a draw | dead | White can walk into a mate by mistake, so the game goes on.
 done: Too few pieces end the game only when no mate is possible at all. Two knights cannot force mate, but the other side
   can walk into one.
 
@@ -539,6 +540,14 @@ claim: castles
 claim: lands:g1
 done: Two squares lie between the king and the rook on the short side, three on the long side. That is an easy way to
   remember it.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: Sometimes two pieces of the same kind can go to one square. Then the file it comes from is added, or the rank if the
+  file is the same. Nbd2 is the knight from the b-file.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
 
 ## do
 fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1

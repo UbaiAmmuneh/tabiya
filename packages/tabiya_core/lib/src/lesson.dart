@@ -9,6 +9,18 @@ class LessonGroup {
     required this.lessons,
   });
 
+  /// The groups in the order they are meant to be learned.
+  static const order = [
+    'rules',
+    'first-skills',
+    'tactics',
+    'mates',
+    'strategy',
+    'endgames',
+    'calculation',
+    'vision',
+  ];
+
   final String id;
   final String title;
   final String summary;

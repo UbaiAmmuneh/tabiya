@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/providers.dart';
 import 'l10n/app_localizations.dart';
+import 'learn/learn_screen.dart';
 import 'openings/openings_screen.dart';
 import 'play/play_screen.dart';
 import 'today/today_screen.dart';
@@ -70,7 +71,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   Widget build(BuildContext context) => Scaffold(
     body: IndexedStack(
       index: _tab,
-      children: const [TodayScreen(), OpeningsScreen(), PlayScreen()],
+      children: const [TodayScreen(), OpeningsScreen(), LearnScreen(), PlayScreen()],
     ),
     bottomNavigationBar: NavigationBar(
       selectedIndex: _tab,
@@ -83,6 +84,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         NavigationDestination(
           icon: const Icon(Icons.alt_route),
           label: context.strings.tabOpenings,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.school_outlined),
+          label: context.strings.tabLearn,
         ),
         NavigationDestination(
           icon: const Icon(Icons.castle_outlined),

@@ -9,6 +9,7 @@ import '../engine/device.dart';
 import '../engine/effort_keeper.dart';
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
+import '../learn/learning_store.dart';
 import '../play/game_setup.dart';
 import '../play/game_store.dart';
 import '../today/session.dart';
@@ -141,6 +142,25 @@ final coursesProvider = FutureProvider<List<Course>>((ref) async {
 List<Course> _parseCourses(List<String> texts) =>
     [for (final text in texts) parseCourse(text).course].nonNulls.toList()
       ..sort((a, b) => a.order.compareTo(b.order));
+
+/// Every bundled group of lessons, in the order they are meant to be learned.
+final lessonsProvider = FutureProvider<List<LessonGroup>>((ref) async {
+  final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  final texts = [
+    for (final file in manifest.listAssets())
+      if (file.startsWith('assets/lessons/')) await rootBundle.loadString(file),
+  ];
+  return compute(_parseLessons, texts);
+});
+
+List<LessonGroup> _parseLessons(List<String> texts) {
+  int place(LessonGroup group) => LessonGroup.order.indexOf(group.id);
+  return [for (final text in texts) parseLessons(text).group].nonNulls.toList()
+    ..sort((a, b) => place(a).compareTo(place(b)));
+}
+
+/// Finished lessons by id.
+final lessonResultsProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLessons());
 
 final taughtProvider = Provider((ref) => TaughtMoves(ref.watch(coursesProvider).value ?? const []));
 

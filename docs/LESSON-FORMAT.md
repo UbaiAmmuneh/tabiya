@@ -30,7 +30,7 @@ start with `//` are notes for the writer.
 | Step | Lines | What a program proves |
 |---|---|---|
 | `say` | `text`, `fact`, `draw` | The facts are true, moves in the text are legal |
-| `tap` | `ask`, `squares`, `done` | The squares follow from the rule, and there is at least one |
+| `tap` | `ask`, `squares`, `expect`, `done` | The squares follow from the rule, and there is at least one |
 | `do` | `ask`, `claim`, `wrong`, `done` | The claim holds for at least one legal move. Every legal move it holds for is accepted |
 | `find` | `ask`, `line`, `also`, `wrong`, `claim`, `done`, `from`, `margin` | The first move and each later move of the learner is the engine's, and beats every move not in `also` by the margin (150 unless given). Each `wrong` loses at least the margin. When the line mates, even one move slower counts as wrong, and every other mate in one is in `also` |
 | `choose` | `ask`, `right`, `wrong`, `done` | The fact of the right answer is true, those of the wrong ones are false. The right one does not stand out by its length |
@@ -52,7 +52,8 @@ every chess term is explained in the lesson that first uses it.
 ## Squares for `tap`
 `moves d3`, `attacks d3`, `attacked white`, `pieces black`, `loose black` (attacked and not defended),
 `attackers e5 white`, `file e`, `rank 4`, `square e4 b7`. A board without both kings is allowed here, in
-`say` and in `collect`.
+`say` and in `collect`. `expect: d5 h4` names the squares the text relies on. It is needed for `loose`,
+where a defender is easily overlooked.
 
 ## Facts
 Facts are about a position. Claims, listed in `claims.dart`, are about a move. Both live in

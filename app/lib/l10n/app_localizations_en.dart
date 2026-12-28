@@ -1334,4 +1334,239 @@ class StringsEn extends Strings {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
     return '$_temp0 has $time left';
   }
+
+  @override
+  String get tabLearn => 'Learn';
+
+  @override
+  String get learnUnreadable => 'The lessons could not be read. Reinstall the app to repair them.';
+
+  @override
+  String get goOnWith => 'Go on with';
+
+  @override
+  String get startHere => 'Start here';
+
+  @override
+  String get allLessonsDone => 'You have finished every lesson.';
+
+  @override
+  String get allLessonsDoneExplained => 'Repeat any of them, or keep going with puzzles.';
+
+  @override
+  String get startLesson => 'Start the lesson';
+
+  @override
+  String lessonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done of $total lessons done';
+  }
+
+  @override
+  String get lessonNotStarted => 'Not done yet';
+
+  @override
+  String get lessonDoneClean => 'Done without a mistake';
+
+  @override
+  String lessonDoneMistakes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done with $count mistakes',
+      one: 'Done with 1 mistake',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonFinished => 'Lesson finished';
+
+  @override
+  String get lessonFinishedClean => 'Not one mistake.';
+
+  @override
+  String lessonFinishedMistakes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes on the way. That is how it sticks.',
+      one: 'One mistake on the way. That is how it sticks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextLessonIs(String title) {
+    return 'Next lesson: $title';
+  }
+
+  @override
+  String get nextLesson => 'Next lesson';
+
+  @override
+  String stepOf(int step, int steps) {
+    return 'Step $step of $steps';
+  }
+
+  @override
+  String squaresFound(int found, int wanted) {
+    return '$found of $wanted found';
+  }
+
+  @override
+  String get notThatSquare => 'Not that square';
+
+  @override
+  String get lookAgainAtBoard => 'Look at the board again.';
+
+  @override
+  String get showOneSquare => 'Show one';
+
+  @override
+  String notWhatIsAsked(String move) {
+    return '$move is allowed, but it is not what the lesson asks for.';
+  }
+
+  @override
+  String notTheBestMove(String move) {
+    return '$move is not it. Look for something stronger.';
+  }
+
+  @override
+  String alsoGoodInLesson(String move, String expected) {
+    return '$move is good too. The lesson had $expected in mind.';
+  }
+
+  @override
+  String get notThatAnswer => 'Not that one';
+
+  @override
+  String starsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars left',
+      one: '1 star left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectedShortest(int moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      moves,
+      locale: localeName,
+      other: '$moves moves, the fewest possible.',
+      one: 'One move, the fewest possible.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectedLonger(int moves, int fewest) {
+    return 'You took $moves moves. It can be done in $fewest.';
+  }
+
+  @override
+  String get tryForFewer => 'Try for fewer';
+
+  @override
+  String get winThis => 'Win it. The computer defends as well as it can.';
+
+  @override
+  String get holdThis => 'Hold the draw. The computer tries to win.';
+
+  @override
+  String movesSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves so far',
+      one: '1 move so far',
+      zero: 'Your move',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get computerThinks => 'The computer is thinking';
+
+  @override
+  String winSlips(String move) {
+    return '$move lets the win slip';
+  }
+
+  @override
+  String drawSlips(String move) {
+    return '$move loses';
+  }
+
+  @override
+  String slipAnswer(String reply) {
+    return '$reply is the answer. Your move is taken back, so try another one.';
+  }
+
+  @override
+  String get slipStalemate =>
+      'That is stalemate, only a draw. Your move is taken back, so try another one.';
+
+  @override
+  String get slipDraw =>
+      'After that nobody can win any more. Your move is taken back, so try another one.';
+
+  @override
+  String get engineSilent => 'The computer does not answer';
+
+  @override
+  String get engineSilentExplained => 'You can go on with the lesson and play this ending later.';
+
+  @override
+  String puzzleOf(int number, int total) {
+    return 'Puzzle $number of $total';
+  }
+
+  @override
+  String puzzleFind(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 to move. Find the best move.';
+  }
+
+  @override
+  String get puzzleKeepGoing => 'Right. What comes next?';
+
+  @override
+  String puzzlesSolved(int clean, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clean,
+      locale: localeName,
+      other: '$clean of $total at the first try',
+      one: '1 of $total at the first try',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get puzzlesMissing => 'The puzzles could not be read';
+
+  @override
+  String becomes(String piece) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'knight': 'Knight',
+      'bishop': 'Bishop',
+      'rook': 'Rook',
+      'other': 'Queen',
+    });
+    return '$_temp0';
+  }
 }

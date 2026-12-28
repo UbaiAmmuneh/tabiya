@@ -14,6 +14,7 @@ class BoardView extends StatelessWidget {
     this.shapes = const {},
     this.hidePieces = false,
     this.onSquare,
+    this.stars = const {},
   });
 
   final ChessboardController controller;
@@ -27,6 +28,9 @@ class BoardView extends StatelessWidget {
   /// When set, the board only takes taps on squares.
   final void Function(Square square)? onSquare;
 
+  /// Squares marked with a star, to be visited by a piece.
+  final Set<Square> stars;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
@@ -37,6 +41,7 @@ class BoardView extends StatelessWidget {
         orientation: orientation,
         onMove: (move, {viaDragAndDrop}) => onMove?.call(move),
         shapes: shapes,
+        promotionLabel: (role) => context.strings.becomes(role.name),
         settings: ChessboardSettings(
           colorScheme: boardColors,
           pieceAssets: PieceSet.cburnettAssets,
@@ -48,7 +53,7 @@ class BoardView extends StatelessWidget {
               : const Duration(milliseconds: 220),
         ),
       );
-      return Semantics(
+      final view = Semantics(
         label: context.strings.chessBoard,
         child: onSquare == null
             ? board
@@ -57,6 +62,26 @@ class BoardView extends StatelessWidget {
                 onTapUp: (tap) => onSquare!(_squareAt(tap.localPosition, size)),
                 child: IgnorePointer(child: board),
               ),
+      );
+      if (stars.isEmpty) return view;
+      final square = size / 8;
+      return Stack(
+        children: [
+          view,
+          for (final star in stars)
+            Positioned(
+              left: square * (orientation == Side.white ? star.file : 7 - star.file),
+              top: square * (orientation == Side.white ? 7 - star.rank : star.rank),
+              child: IgnorePointer(
+                child: Icon(
+                  Icons.star_rounded,
+                  size: square,
+                  color: MapColors.light.ink,
+                  semanticLabel: star.name,
+                ),
+              ),
+            ),
+        ],
       );
     },
   );
@@ -91,6 +116,19 @@ Arrow moveArrow(String uci, Color color, {double scale = 1}) => Arrow(
   dest: Square.parse(uci.substring(2, 4))!,
   scale: scale,
 );
+
+/// The arrows and circles of a lesson. Red ones show an attack, yellow ones something to look at.
+Set<Shape> lessonShapes(List<PgnCommentShape> shapes, MapColors colors) => {
+  for (final shape in shapes)
+    ...courseShapes(
+      [shape],
+      switch (shape.color) {
+        CommentShapeColor.red => colors.wrong,
+        CommentShapeColor.yellow => colors.note,
+        _ => colors.right,
+      },
+    ),
+};
 
 /// The arrows and circles a course draws for a move, thinner than the move itself.
 Set<Shape> courseShapes(List<PgnCommentShape> shapes, Color color) => {

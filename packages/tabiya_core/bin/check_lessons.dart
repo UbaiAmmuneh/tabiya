@@ -3,8 +3,6 @@ import 'dart:io';
 
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/process_engine.dart';
-import 'package:tabiya_core/src/lesson.dart';
-import 'package:tabiya_core/src/lesson_parser.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 /// Checks lesson files: format and facts always, the best moves and results with `--engine`.

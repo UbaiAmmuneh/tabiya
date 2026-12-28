@@ -1,6 +1,7 @@
 import 'package:chessground/src/widgets/geometry.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/widgets.dart';
+
 import '../models.dart';
 import 'piece.dart';
 
@@ -22,6 +23,7 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
     required this.onCancel,
     required this.pieceAssets,
     required this.canPromoteToKing,
+    this.labelOf,
   });
 
   /// The move that is being promoted.
@@ -35,6 +37,9 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
 
   /// Whether the pawn can be promoted to a king (possible for example in Antichess).
   final bool canPromoteToKing;
+
+  /// The spoken name of a choice, for screen readers.
+  final String Function(Role role)? labelOf;
 
   @override
   final double size;
@@ -73,15 +78,14 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
         .map((role) => Piece(color: color, role: role, promoted: true))
         .toList(growable: false);
 
-    final anchorSquare =
-        isPromotionSquareAtTop
-            ? square
-            : Square.fromCoords(
-              square.file,
-              orientation == Side.white
-                  ? (pieces.length == 4 ? Rank.fourth : Rank.fifth)
-                  : (pieces.length == 4 ? Rank.fifth : Rank.fourth),
-            );
+    final anchorSquare = isPromotionSquareAtTop
+        ? square
+        : Square.fromCoords(
+            square.file,
+            orientation == Side.white
+                ? (pieces.length == 4 ? Rank.fourth : Rank.fifth)
+                : (pieces.length == 4 ? Rank.fifth : Rank.fourth),
+          );
 
     final offset = squareOffset(anchorSquare);
 
@@ -102,37 +106,41 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
               child: Column(
                 children: pieces
                     .map((Piece piece) {
-                      return GestureDetector(
-                        onTap: () => onSelect(piece.role),
-                        child: Stack(
-                          alignment: Alignment.topLeft,
-                          children: [
-                            Container(
-                              width: squareSize,
-                              height: squareSize,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(color: Color(0xFFb0b0b0)),
-                                  BoxShadow(
-                                    color: Color(0xFF808080),
-                                    blurRadius: 25.0,
-                                    spreadRadius: -3.0,
-                                  ),
-                                ],
+                      return Semantics(
+                        button: true,
+                        label: labelOf?.call(piece.role),
+                        child: GestureDetector(
+                          onTap: () => onSelect(piece.role),
+                          child: Stack(
+                            alignment: Alignment.topLeft,
+                            children: [
+                              Container(
+                                width: squareSize,
+                                height: squareSize,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(color: Color(0xFFb0b0b0)),
+                                    BoxShadow(
+                                      color: Color(0xFF808080),
+                                      blurRadius: 25.0,
+                                      spreadRadius: -3.0,
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            Positioned(
-                              left: 5.0,
-                              top: 5.0,
-                              child: PieceWidget(
-                                piece: piece,
-                                size: squareSize - 10.0,
-                                pieceAssets: pieceAssets,
-                                upsideDown: piecesUpsideDown,
+                              Positioned(
+                                left: 5.0,
+                                top: 5.0,
+                                child: PieceWidget(
+                                  piece: piece,
+                                  size: squareSize - 10.0,
+                                  pieceAssets: pieceAssets,
+                                  upsideDown: piecesUpsideDown,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       );
                     })

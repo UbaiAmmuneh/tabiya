@@ -1717,6 +1717,288 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{side, select, white{White} other{Black}} has {time} left'**
   String clockLeft(String side, String time);
+
+  /// No description provided for @tabLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get tabLearn;
+
+  /// No description provided for @learnUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The lessons could not be read. Reinstall the app to repair them.'**
+  String get learnUnreadable;
+
+  /// No description provided for @goOnWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on with'**
+  String get goOnWith;
+
+  /// No description provided for @startHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get startHere;
+
+  /// No description provided for @allLessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have finished every lesson.'**
+  String get allLessonsDone;
+
+  /// No description provided for @allLessonsDoneExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat any of them, or keep going with puzzles.'**
+  String get allLessonsDoneExplained;
+
+  /// No description provided for @startLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the lesson'**
+  String get startLesson;
+
+  /// No description provided for @lessonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lesson} other{{count} lessons}}'**
+  String lessonsCount(int count);
+
+  /// No description provided for @lessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons done'**
+  String lessonsDone(int done, int total);
+
+  /// No description provided for @lessonNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get lessonNotStarted;
+
+  /// No description provided for @lessonDoneClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Done without a mistake'**
+  String get lessonDoneClean;
+
+  /// No description provided for @lessonDoneMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Done with 1 mistake} other{Done with {count} mistakes}}'**
+  String lessonDoneMistakes(int count);
+
+  /// No description provided for @lessonFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson finished'**
+  String get lessonFinished;
+
+  /// No description provided for @lessonFinishedClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Not one mistake.'**
+  String get lessonFinishedClean;
+
+  /// No description provided for @lessonFinishedMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One mistake on the way. That is how it sticks.} other{{count} mistakes on the way. That is how it sticks.}}'**
+  String lessonFinishedMistakes(int count);
+
+  /// No description provided for @nextLessonIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson: {title}'**
+  String nextLessonIs(String title);
+
+  /// No description provided for @nextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get nextLesson;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {steps}'**
+  String stepOf(int step, int steps);
+
+  /// No description provided for @squaresFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{found} of {wanted} found'**
+  String squaresFound(int found, int wanted);
+
+  /// No description provided for @notThatSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that square'**
+  String get notThatSquare;
+
+  /// No description provided for @lookAgainAtBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the board again.'**
+  String get lookAgainAtBoard;
+
+  /// No description provided for @showOneSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Show one'**
+  String get showOneSquare;
+
+  /// No description provided for @notWhatIsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} is allowed, but it is not what the lesson asks for.'**
+  String notWhatIsAsked(String move);
+
+  /// No description provided for @notTheBestMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} is not it. Look for something stronger.'**
+  String notTheBestMove(String move);
+
+  /// No description provided for @alsoGoodInLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} is good too. The lesson had {expected} in mind.'**
+  String alsoGoodInLesson(String move, String expected);
+
+  /// No description provided for @notThatAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that one'**
+  String get notThatAnswer;
+
+  /// No description provided for @starsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star left} other{{count} stars left}}'**
+  String starsLeft(int count);
+
+  /// No description provided for @collectedShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'{moves, plural, =1{One move, the fewest possible.} other{{moves} moves, the fewest possible.}}'**
+  String collectedShortest(int moves);
+
+  /// No description provided for @collectedLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'You took {moves} moves. It can be done in {fewest}.'**
+  String collectedLonger(int moves, int fewest);
+
+  /// No description provided for @tryForFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Try for fewer'**
+  String get tryForFewer;
+
+  /// No description provided for @winThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Win it. The computer defends as well as it can.'**
+  String get winThis;
+
+  /// No description provided for @holdThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the draw. The computer tries to win.'**
+  String get holdThis;
+
+  /// No description provided for @movesSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Your move} =1{1 move so far} other{{count} moves so far}}'**
+  String movesSoFar(int count);
+
+  /// No description provided for @computerThinks.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer is thinking'**
+  String get computerThinks;
+
+  /// No description provided for @winSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} lets the win slip'**
+  String winSlips(String move);
+
+  /// No description provided for @drawSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} loses'**
+  String drawSlips(String move);
+
+  /// No description provided for @slipAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'{reply} is the answer. Your move is taken back, so try another one.'**
+  String slipAnswer(String reply);
+
+  /// No description provided for @slipStalemate.
+  ///
+  /// In en, this message translates to:
+  /// **'That is stalemate, only a draw. Your move is taken back, so try another one.'**
+  String get slipStalemate;
+
+  /// No description provided for @slipDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'After that nobody can win any more. Your move is taken back, so try another one.'**
+  String get slipDraw;
+
+  /// No description provided for @engineSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer does not answer'**
+  String get engineSilent;
+
+  /// No description provided for @engineSilentExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'You can go on with the lesson and play this ending later.'**
+  String get engineSilentExplained;
+
+  /// No description provided for @puzzleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle {number} of {total}'**
+  String puzzleOf(int number, int total);
+
+  /// No description provided for @puzzleFind.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} to move. Find the best move.'**
+  String puzzleFind(String side);
+
+  /// No description provided for @puzzleKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Right. What comes next?'**
+  String get puzzleKeepGoing;
+
+  /// No description provided for @puzzlesSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{clean, plural, =1{1 of {total} at the first try} other{{clean} of {total} at the first try}}'**
+  String puzzlesSolved(int clean, int total);
+
+  /// No description provided for @puzzlesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The puzzles could not be read'**
+  String get puzzlesMissing;
+
+  /// No description provided for @becomes.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece, select, knight{Knight} bishop{Bishop} rook{Rook} other{Queen}}'**
+  String becomes(String piece);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

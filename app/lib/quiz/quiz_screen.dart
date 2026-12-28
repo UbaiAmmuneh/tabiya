@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../ui/answer_button.dart';
 import '../ui/board.dart';
 import '../ui/line_button.dart';
 import '../ui/passage.dart';
@@ -293,31 +294,11 @@ class _Panel extends StatelessWidget {
       _ when quiz.picked == index => (context.colors.wrong, Icons.close),
       _ => (context.colors.rule, null),
     };
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Semantics(
-        button: quiz.correct == null,
-        child: InkWell(
-          onTap: quiz.correct == null ? () => quiz.choose(index) : null,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-            alignment: AlignmentDirectional.centerStart,
-            decoration: BoxDecoration(
-              border: Border.all(color: color, width: icon == null ? 1.5 : 2.5),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              children: [
-                Expanded(child: Text(text, style: context.text.bodyLarge!.copyWith(height: 1.3))),
-                if (icon != null) ...[const SizedBox(width: 10), Icon(icon, color: color)],
-              ],
-            ),
-          ),
-        ),
-      ),
+    return AnswerButton(
+      text: text,
+      color: color,
+      icon: icon,
+      onTap: quiz.correct == null ? () => quiz.choose(index) : null,
     );
   }
 

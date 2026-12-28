@@ -18,15 +18,17 @@ fact: defended:d5
 draw: Rd1d5 Gc6d5
 
 ## tap
-fen: 4k3/1p3p2/2n5/3b2r1/8/1B3N2/8/2R1K3 w - - 0 1
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
 ask: White to move. Tap every black piece that is hanging.
 squares: loose black
+expect: d5 h4
 done: The bishop and the rook are attacked and have no defender. The pawn on b7 defends the knight.
 
 ## tap
-fen: 4k3/8/3b4/8/1P3N2/4P3/8/r2QK3 b - - 0 1
-ask: Now look at your own side as White. Tap your hanging pieces.
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Now look at your own side as White. Tap what is hanging.
 squares: loose white
+expect: b4
 done: The bishop attacks b4, and nobody defends that pawn. The knight has the pawn on e3 behind it.
 
 ## choose
@@ -63,9 +65,9 @@ wrong: Qxd4 | The pawn on c3 takes your queen. A knight is not worth that.
 done: The bishop was attacking your queen, but you were first, and nobody defended it.
 
 ## choose
-fen: 4k3/1p3p2/2n5/3b2r1/8/1B3N2/8/2R1K3 w - - 0 1
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
 ask: Two black pieces are hanging. Which one is worth more?
-right: The rook on g5 | value:rook=5
+right: The rook on h4 | value:rook=5
 wrong: The bishop on d5 | value:bishop=5 | A bishop is worth about three pawns, a rook about five.
 done: When you can choose, look at the most valuable piece first.
 
@@ -79,8 +81,8 @@ goal: Know four answers when one of your pieces is attacked.
 
 ## say
 fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
-text: The black rook attacks your knight. You can move the knight away, defend it, put something in between, or
-  capture the rook. Do not decide before you have looked at all four.
+text: The black rook attacks your knight. There are four answers to look for: move the piece away, defend it, put something
+  in between, or capture the attacker. Not all of them are possible every time.
 fact: loose:d4
 draw: Rd8d4
 
@@ -96,7 +98,8 @@ fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
 ask: The same position. This time move the knight to a square that is not attacked.
 claim: moves:knight
 claim: safe
-done: Moving away always works if the new square is safe. Check that before you let go of the piece.
+done: Moving away works if the new square is safe and nothing more valuable stood behind the piece. Check both before you
+  let go.
 
 ## do
 fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
@@ -107,8 +110,8 @@ done: The best defence of all. The rook was hanging, and your knight is safe aga
 ## choose
 fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
 ask: A pawn attacks your knight, and your own pawn defends it. Is that enough?
-right: No, a knight for a pawn is a bad trade | value:pawn=1
-wrong: Yes, because I can take the pawn back | value:pawn=3 | You would get one pawn for a knight worth three. Move the knight.
+right: No, I lose a knight for a pawn | value:pawn=1
+wrong: Yes, I can take the pawn back | value:pawn=3 | You would get one pawn for a knight worth three. Move the knight.
 done: When the attacker is worth less than your piece, defending does not help.
 
 # first-skills-trades | Good trades and bad trades
@@ -130,8 +133,8 @@ fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
 ask: Black to move. Make a good trade.
 line: Bxe1
 claim: captures:e1
-done: The other rook takes back, but you gave three and got five. Winning a rook for a bishop is called winning the
-  exchange.
+done: The other rook takes back, but you gave three and got five. Winning a rook for a bishop or a knight is
+  called winning the exchange.
 
 ## choose
 ask: You can give a rook and get a knight and a pawn. Is it a good trade?
@@ -257,7 +260,8 @@ line: g6
 also: Qe7 Qf6 Nh6
 wrong: Nf6 | It attacks the queen, but White does not mind: 4. Qxf7# is mate.
 wrong: d6 | f7 is still defended only by the king, so 4. Qxf7# is mate.
-done: The pawn move to g6 is simplest: it blocks the queen and attacks it. Defending f7 a second time works too.
+done: The pawn move to g6 is simplest: it blocks the queen and attacks it. Defending f7 a second time works too. Stay
+  alert: from f3 the queen would look at f7 again.
 
 ## find
 fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
@@ -281,7 +285,7 @@ fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
 ask: Push the king back. Give check with the rook that does not guard the fourth row.
 claim: check
 claim: lands:g5
-wrong: Rd1+ | That is a check too, but sideways. The king is not driven up the board.
+wrong: Rd1+ | That is a check too, but it only drives the king sideways, not up the board.
 wrong: Rh5+ | This rook has to stay on the fourth row, or the king comes down again.
 done: The king has to go up. Next time the other rook gives the check.
 
@@ -293,7 +297,8 @@ claim: Rh8# mate
 done: One rook closes the seventh row, the other gives mate on the eighth.
 
 ## say
-fen: 8/5k2/7R/6R1/8/8/8/K7 w - - 0 1
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
 text: If the king comes close to a rook, it can attack it. Then move that rook to the far side of the board, on the
   same row, and go on.
 draw: Gh6a6
@@ -325,12 +330,13 @@ ask: Your king has arrived. Give mate in one move.
 line: Qa8#
 claim: mate
 wrong: Qe6 | Now Black has no move and is not in check. That is stalemate, only a draw.
+wrong: Qc6 | Now Black has no move and is not in check. That is stalemate, only a draw.
 done: Your king guards the squares in front, and the queen takes the whole last row.
 
 ## say
 fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
-text: The danger is stalemate. When the king stands in a corner, do not take away its last square unless you
-  give check.
+text: The danger is stalemate. When the king stands at the edge, do not take away its last square
+  unless you give check.
 fact: stalemate
 
 ## play
@@ -359,7 +365,8 @@ fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
 ask: The black rook attacks yours. What happens if you move it to a2?
 right: Black mates on d1 | loses:Ra2
 wrong: Nothing, all is safe | not loses:Ra2 | The three pawns shut your king in, so a rook on d1 is mate.
-done: Take the rook instead. And at a quiet moment push the h-pawn one step, so that the king has air.
+done: A square can be safe for the rook and still lose the game. At a quiet moment push the h-pawn one step, so that the
+  king has air.
 
 ## find
 fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
@@ -367,7 +374,7 @@ ask: So what do you play?
 line: Rxd8#
 claim: captures:d8
 claim: mate
-done: The first question answered itself: the black rook was hanging, and it was mate as well.
+done: The black rook was hanging, and taking it was mate as well. Always look at captures before you retreat.
 
 ## puzzles
 theme: mateIn1

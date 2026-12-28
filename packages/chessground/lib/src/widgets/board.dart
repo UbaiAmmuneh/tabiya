@@ -52,6 +52,7 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
     this.onTouchedSquare,
     this.shapes = const {},
     this.annotations = const {},
+    this.promotionLabel,
   }) : _size = size;
 
   final double _size;
@@ -73,6 +74,9 @@ class Chessboard extends StatefulWidget with ChessboardGeometry {
   /// Called after the user completes a move, including after a promotion piece
   /// has been selected. The promotion role is already set on the [Move].
   final void Function(Move, {bool? viaDragAndDrop})? onMove;
+
+  /// The spoken name of a piece a pawn can become, for screen readers.
+  final String Function(Role role)? promotionLabel;
 
   /// Callback called after a square has been touched.
   ///
@@ -385,6 +389,7 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
                 if (pendingMove == null) return const SizedBox.shrink();
                 final pawnColor = pieces[pendingMove.from]?.color ?? _controller.game.sideToMove;
                 return PromotionSelector(
+                  labelOf: widget.promotionLabel,
                   pieceAssets: settings.pieceAssets,
                   move: pendingMove,
                   size: widget.size,

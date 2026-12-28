@@ -51,6 +51,12 @@ final allCourses = [
     parseCourse(file.readAsStringSync()).course!,
 ]..sort((a, b) => a.order.compareTo(b.order));
 
+/// Every bundled group of lessons, in the order they are meant to be learned.
+final allLessons = [
+  for (final id in LessonGroup.order)
+    if (File('assets/lessons/$id.txt').existsSync()) parseLessons(readLessons(id)).group!,
+];
+
 /// The text of a bundled group of lessons.
 String readLessons(String group) => File('assets/lessons/$group.txt').readAsStringSync();
 
@@ -58,6 +64,11 @@ String readLessons(String group) => File('assets/lessons/$group.txt').readAsStri
 Future<void> tapMove(WidgetTester tester, String uci) async {
   await tapSquare(tester, uci.substring(0, 2));
   await tapSquare(tester, uci.substring(2, 4));
+  if (uci.length < 5) return;
+  // The choices hang from the last rank: queen, knight, rook, bishop.
+  await settle(tester);
+  final down = 'qnrb'.indexOf(uci[4]);
+  await tapSquare(tester, '${uci[2]}${uci[3] == '8' ? 8 - down : 1 + down}');
 }
 
 Future<void> tapSquare(WidgetTester tester, String name) async {
@@ -73,6 +84,15 @@ Future<void> tapSquare(WidgetTester tester, String name) async {
   );
   await tester.pump(const Duration(milliseconds: 50));
 }
+
+/// Works with the database, which needs real time and not the test's pretend clock.
+Future<T> live<T>(WidgetTester tester, Future<T> Function() job) async =>
+    (await tester.runAsync(() async {
+      final result = await job();
+      // Closing the database waits for a timer of every query, which runs in real time too.
+      await Future<void>.delayed(Duration.zero);
+      return result;
+    })) as T;
 
 /// Lets the opponent's replies and the board animation finish.
 Future<void> settle(WidgetTester tester) async {
@@ -317,6 +337,7 @@ class TestApp {
           databaseProvider.overrideWithValue(database),
           clockProvider.overrideWithValue(() => now),
           coursesProvider.overrideWith((ref) => courses),
+          lessonsProvider.overrideWith((ref) => allLessons),
           contentProvider.overrideWith((ref) => content),
           moveJudgeProvider.overrideWithValue(judge),
           engineHubProvider.overrideWithValue(hub),

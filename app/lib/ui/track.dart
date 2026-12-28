@@ -38,6 +38,7 @@ class Track extends StatefulWidget {
     this.position,
     this.padding = 20,
     this.onStop,
+    this.follow,
   });
 
   final List<Stop> stops;
@@ -50,6 +51,9 @@ class Track extends StatefulWidget {
   /// Called with the index of a stop that is tapped. Screens that use it need buttons as well, for
   /// people who cannot see the track.
   final void Function(int index)? onStop;
+
+  /// The stop to bring into view, on a map. In a lesson it is [position].
+  final int? follow;
 
   static const gap = 46.0;
 
@@ -72,20 +76,22 @@ class _TrackState extends State<Track> {
   @override
   void initState() {
     super.initState();
-    if ((widget.position ?? 0) > 0) WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
+    if ((_target ?? 0) > 0) WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
   }
 
   @override
   void didUpdateWidget(Track old) {
     super.didUpdateWidget(old);
-    if (widget.position != old.position || widget.stops.length != old.stops.length) {
+    if (_target != (old.position ?? old.follow) || widget.stops.length != old.stops.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
     }
   }
 
+  int? get _target => widget.position ?? widget.follow;
+
   void _follow() {
-    if (!mounted || !_scroll.hasClients || widget.position == null) return;
-    final target = widget.position! * Track.gap - _scroll.position.viewportDimension / 2;
+    if (!mounted || !_scroll.hasClients || _target == null) return;
+    final target = _target! * Track.gap - _scroll.position.viewportDimension / 2;
     final offset = target.clamp(0.0, _scroll.position.maxScrollExtent);
     if (MediaQuery.disableAnimationsOf(context)) {
       _scroll.jumpTo(offset);

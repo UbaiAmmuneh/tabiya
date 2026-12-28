@@ -1,0 +1,179 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tabiya_core/tabiya_core.dart';
+
+import '../data/providers.dart';
+import '../ui/line_badge.dart';
+import '../ui/line_button.dart';
+import '../ui/theme.dart';
+import '../ui/track.dart';
+import 'group_screen.dart';
+import 'step_screen.dart';
+
+/// Everything about chess that is not an opening, as lines with one station for each lesson.
+class LearnScreen extends ConsumerWidget {
+  const LearnScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = context.strings;
+    final results = ref.watch(lessonResultsProvider).value ?? const {};
+    Widget inset(Widget child) =>
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
+    return Scaffold(
+      body: SafeArea(
+        child: ref
+            .watch(lessonsProvider)
+            .when(
+              loading: () => const SizedBox.shrink(),
+              error: (_, _) => Center(
+                child: inset(Text(strings.learnUnreadable, style: context.text.bodyLarge)),
+              ),
+              data: (groups) => ListView(
+                padding: const EdgeInsets.only(top: 20, bottom: 24),
+                children: [
+                  inset(Text(strings.tabLearn, style: context.text.headlineMedium)),
+                  const SizedBox(height: 20),
+                  inset(_GoOn(groups: groups, done: results.keys.toSet())),
+                  const SizedBox(height: 12),
+                  for (final group in groups) _GroupRow(group: group, done: results.keys.toSet()),
+                ],
+              ),
+            ),
+      ),
+    );
+  }
+}
+
+/// The first lesson that is not finished yet.
+(LessonGroup, Lesson)? nextLesson(List<LessonGroup> groups, Set<String> done) {
+  for (final group in groups) {
+    for (final lesson in group.lessons) {
+      if (!done.contains(lesson.id)) return (group, lesson);
+    }
+  }
+  return null;
+}
+
+class _GoOn extends StatelessWidget {
+  const _GoOn({required this.groups, required this.done});
+
+  final List<LessonGroup> groups;
+  final Set<String> done;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final next = nextLesson(groups, done);
+    if (next == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(strings.allLessonsDone, style: context.text.titleLarge),
+          const SizedBox(height: 4),
+          Text(strings.allLessonsDoneExplained, style: context.text.bodyLarge),
+        ],
+      );
+    }
+    final (group, lesson) = next;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(done.isEmpty ? strings.startHere : strings.goOnWith, style: context.text.bodyMedium),
+        const SizedBox(height: 2),
+        Text(lesson.title, style: context.text.titleLarge),
+        const SizedBox(height: 4),
+        Text(lesson.goal, style: context.text.bodyLarge),
+        const SizedBox(height: 14),
+        LineButton(
+          line: LineStyle.of(group.id),
+          label: strings.startLesson,
+          onPressed: () => openLesson(context, group, lesson),
+        ),
+      ],
+    );
+  }
+}
+
+Future<void> openLesson(BuildContext context, LessonGroup group, Lesson lesson) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => StepScreen(group: group, lesson: lesson),
+      ),
+    );
+
+class _GroupRow extends StatelessWidget {
+  const _GroupRow({required this.group, required this.done});
+
+  final LessonGroup group;
+  final Set<String> done;
+
+  @override
+  Widget build(BuildContext context) {
+    final finished = group.lessons.where((l) => done.contains(l.id)).length;
+    final all = group.lessons.length;
+    return InkWell(
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => GroupScreen(group: group))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  LineBadge(LineStyle.of(group.id)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(group.title, style: context.text.titleMedium),
+                        Text(
+                          finished == 0
+                              ? context.strings.lessonsCount(all)
+                              : context.strings.lessonsDone(finished, all),
+                          style: context.text.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            IgnorePointer(
+              child: ExcludeSemantics(
+                child: SizedBox(
+                  height: Track.railY * 2,
+                  child: ClipRect(
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      maxHeight: Track.heightOf(context),
+                      child: Track(
+                        line: LineStyle.of(group.id),
+                        padding: 17,
+                        follow: finished == all ? null : finished,
+                        stops: [
+                          for (final lesson in group.lessons)
+                            Stop(
+                              label: null,
+                              isStation: true,
+                              mastery: done.contains(lesson.id) ? Mastery.solid : Mastery.unseen,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

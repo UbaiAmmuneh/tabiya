@@ -115,6 +115,16 @@ void main() {
     );
   });
 
+  test('hanging pieces have to be the ones the text relies on', () {
+    String tap(String expect) => _problems(
+      '## tap\nfen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1\nask: Tap.\n'
+      'squares: loose black\n${expect}done: Two.',
+    );
+    expect(tap('expect: d5 h4\n'), isEmpty);
+    expect(tap('expect: d5\n'), contains('but it is h4 d5'));
+    expect(tap(''), contains('"expect" is missing'));
+  });
+
   test('what a move leads to is left to the engine, and answers may not contradict', () {
     const step =
         '## choose\nfen: 4k3/1p6/2n5/8/8/8/8/2R1K3 w - - 0 1\nask: Take the knight?\n'

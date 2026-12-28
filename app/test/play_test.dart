@@ -14,9 +14,6 @@ PositionEval _eval(int centipawns, String line) =>
 void main() {
   setUpAll(loadFonts);
 
-  Future<T> live<T>(WidgetTester tester, Future<T> Function() job) async =>
-      (await tester.runAsync(job)) as T;
-
   Future<void> tapAndSettle(WidgetTester tester, String text) async {
     await tapText(tester, text);
     await settle(tester);
