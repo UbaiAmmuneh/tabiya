@@ -26,6 +26,16 @@ void main() {
     expect(styles.keys, containsAll(LessonGroup.order));
   });
 
+  test('whatever group the first run recommends is in the app', () {
+    final groups = {for (final group in allLessons) group.id};
+    expect(groups, LessonGroup.order.toSet());
+    for (final experience in Experience.values) {
+      for (var rating = 400.0; rating <= 2600; rating += 50) {
+        expect(groups, contains(firstGroupFor(experience, rating)));
+      }
+    }
+  });
+
   test('the app holds what is written and read, and nothing else', () {
     final drafts = File('../content/DRAFTS').readAsLinesSync().toSet();
     for (final (folder, ending) in [('courses', '.pgn'), ('lessons', '.txt')]) {

@@ -1,9 +1,10 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/process_engine.dart';
 import 'package:tabiya_core/tabiya_core.dart';
+
+import 'src/results_file.dart';
 
 /// Checks lesson files: format and facts always, the best moves and results with `--engine`.
 ///
@@ -178,13 +179,9 @@ typedef _Line = ({String uci, int value});
 /// The best moves of a position with their values, from the side to move's point of view.
 class _Evaluations {
   _Evaluations(this._file, this._tables, this.nodes) {
-    if (!_file.existsSync()) return;
-    final saved = jsonDecode(_file.readAsStringSync()) as Map<String, dynamic>;
-    // Results from a different search effort are not comparable.
-    if (saved['nodes'] != nodes) return;
-    for (final MapEntry(:key, :value) in (saved['positions'] as Map<String, dynamic>).entries) {
+    for (final MapEntry(:key, :value) in savedResults(_file, nodes: nodes).entries) {
       _known[key] = [
-        for (final [uci, score] in (value as List<dynamic>).cast<List<dynamic>>())
+        for (final [uci, score] in value.cast<List<dynamic>>())
           (uci: uci as String, value: score as int),
       ];
     }
@@ -235,17 +232,15 @@ class _Evaluations {
           await engine.dispose();
         }(),
     ]);
-    final fens = _known.keys.toList()..sort();
-    _file.writeAsStringSync(
-      jsonEncode({
-        'nodes': nodes,
-        'positions': {
-          for (final fen in fens)
-            fen: [
-              for (final line in _known[fen]!) [line.uci, line.value],
-            ],
-        },
-      }),
+    saveResults(
+      _file,
+      nodes: nodes,
+      found: {
+        for (final MapEntry(key: fen, value: lines) in _known.entries)
+          fen: [
+            for (final line in lines) [line.uci, line.value],
+          ],
+      },
     );
   }
 }

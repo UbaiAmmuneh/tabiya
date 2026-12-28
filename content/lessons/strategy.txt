@@ -1,0 +1,1319 @@
+group: strategy | Strategy | Find a good plan when there is nothing to capture.
+
+# strategy-activity | Active pieces
+goal: Compare what the pieces do, and improve the one that does the least.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: Both sides have a rook and five pawns, but the rooks are not equally good. Black's rook attacks two pawns.
+  White's rook stands in the corner and guards one. A piece that does a lot is called active, a piece that does
+  little passive.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Tap every square the black rook can move to.
+squares: moves d2
+done: Twelve squares, and two of them are captures. The white rook has only five.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: There is nothing to win here at once. Which white piece does the least?
+right: The knight on b1 | not attacks:b1-d5
+wrong: The rook on d1 | not attacks:d1-d6 | It looks up the d-file and attacks the bishop on d6.
+wrong: The bishop on b3 | not attacks:b3-f7 | It attacks the pawn on f7, right next to the black king.
+done: The knight still stands where it began. When you do not know what to play, look for your least active piece.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Now bring that knight closer to the centre.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | At the edge a knight sees few squares, and on a3 the black bishop can take it.
+done: From here the knight helps to guard e4 and can go further next time. One quiet move, and a whole piece has
+  joined in.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: The last part of a game, with few pieces left, is the ending. Bring your king up towards the middle.
+claim: moves:king
+claim: controls:e5
+done: At the start of a game the king hides. In an ending there is little left that can attack it, so make it an
+  active piece.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: Your knight could jump to g5 and attack h7 together with the bishop. What happens?
+right: Black mates on h2 | loses:Ng5
+wrong: White wins a pawn on h7 | not loses:Ng5 | The knight was guarding h2. Now the queen takes there, and the
+  bishop on c7 protects it.
+done: An active square is worth nothing if the piece had a more important job. Before you move a piece, ask what it
+  guards.
+
+# strategy-centre | The centre
+goal: Use two centre pawns to take space and to win time.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: White has pawns on d4 and e4, side by side in the centre. They take four squares away from Black's pieces,
+  and White's own pieces can move freely behind them.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Here are only the two pawns. Tap every square they attack.
+squares: attacked white
+done: Four squares in a row. A knight or a bishop that lands on one of them can be taken by a pawn.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: Black's knight stands in the centre. Push a pawn so that it attacks the knight.
+claim: moves:pawn
+claim: attacks:d5
+done: The knight has to move again, and you have two pawns in the centre. To improve your position with a threat is
+  called winning time.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: Black has just put the bishop on d6. Let your centre answer.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | A good developing move, but it misses the chance. Black steps back with ...Be7, and the fork is gone.
+done: The pawn attacks two pieces at once, and Black can save only one of them. The pawn on d4 and the knight
+  protect it.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: The black queen and the knight attack your pawn on d4. Tap every white piece that defends it.
+squares: attackers d4 white
+done: The knight and the queen, so two against two. A broad centre is strong only as long as your pieces can
+  support it.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Here White has pushed the e-pawn early. What did that change for the knight on d5?
+right: No white pawn can chase it any more | outpost:d5=black
+wrong: A white pawn can still chase it away | not outpost:d5=black | The c-pawn is gone, and the e-pawn has already
+  gone past.
+done: On e4 the pawn guarded d5. On e5 it does not, and pawns never go back. Keep the two side by side until a push
+  wins something.
+
+# strategy-development | A lead in development
+goal: Notice when you have more pieces out, and open the game in time.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: You have Black. You have brought out a knight and a bishop, and you have castled. White has only moved pawns.
+  Players say that Black is ahead in development.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Tap every white knight and bishop that is still on its first square.
+squares: square b1 c1 f1 g1
+done: All four. If fighting starts now, Black has more pieces ready than White.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Open the centre while you are ahead. Attack the pawn on e4 with a pawn.
+claim: moves:pawn
+claim: attacks:e4
+done: If pawns are traded now, lines open in the middle. That helps the side whose pieces are ready, and White's
+  king still stands there.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: White is a pawn ahead but has brought out only the queen. Is White's king safe?
+right: No, no pawn stands on its file | open:e
+wrong: Yes, a pawn on its file protects it | not open:e | Look up and down the e-file. No pawn stands there, and
+  the black queen looks along it.
+done: Such a file without pawns works like a road. Black's queen is on it already, with only one bishop in between.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: The bishop on e6 stands between your queen and the white king. Use that.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | Safe in most games, but here Ba3 attacks your queen, with the rook behind it on the same diagonal.
+done: The bishop stepped aside with check from the queen and then took White's queen. Being ahead gives you chances
+  like this when lines are open.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: A lead in development does not last. With every quiet move the other side catches up, so use it soon. And if
+  you are the one who is behind, do the opposite: keep the centre closed and bring your pieces out first.
+
+# strategy-king-safety | The pawns in front of the king
+goal: Keep your king's pawn cover, and use the holes in the other one.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: After castling, three pawns stand in front of the king. While they have not moved, they guard the squares
+  just in front of them, so enemy pieces find it hard to settle there.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: The g-pawn has moved one step. Tap the two squares it used to guard.
+squares: square f6 h6
+done: No black pawn guards f6 or h6 now, and the pawn cannot go back. Squares like these are called holes.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: Your bishop already sits in one hole. Bring a second piece.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Close, but from here the queen does not threaten mate yet, and Black gets time to chase the bishop
+  with ...Nd7.
+done: Now Qg7# comes next, and Black can only delay it. With the pawn still on g7, neither piece could have stood
+  there safely.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: The pawn on g2 could go to g4 and attack the bishop. Is that a good idea?
+right: No, it opens your own king | loses:g4
+wrong: Yes, the bishop has to retreat | not loses:g4 | The bishop takes on g4. If the h-pawn takes back, the black
+  queen takes too, with check.
+done: Every pawn move in front of your king gives up the guard of a square, and the pawn cannot go back. Make one
+  only for a good reason.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: One step with the h-pawn often has such a reason. It gives the king air against a back-rank mate. And
+  once the queens are traded, an open king is in far less danger. Then it may even come out and help.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Open files
+goal: Put a rook on a file without pawns, and use it to get into the enemy camp.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: No pawn stands on the c-file, neither white nor black. Such a file is called open. Rooks need open files,
+  because behind their own pawns they can hardly move.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Which file is open here?
+right: The d-file | open:d
+wrong: The e-file | open:e | The pawns on e4 and e5 both stand on it.
+wrong: The c-file | open:c | There is a white pawn on c2 and a black one on c7.
+done: Only the d-file has no pawns at all. Look for such a file whenever pawns have been traded.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Put a rook on the open file.
+claim: moves:rook
+claim: lands:d1
+done: Black wants the same file, so it matters who comes first. The rook on d1 now attacks every square up to d8.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: Both sides want the c-file, and your rook is attacked. Put the other rook behind it.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | That protects the rook too, but from the side. On c1 the second rook also works along the c-file.
+done: Two rooks on one file are called doubled. If Black trades on c2, your second rook takes back and you still
+  hold the file.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: The open file is a way in. Use it before Black's rook arrives on c8.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Useful in an ending, but Black answers with ...Rc8 and shares the file.
+done: The rook attacks the bishop and the pawn on f7. Black can defend, but from now on the black rook has to look
+  after the bishop.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Here the e-file is open. Tap the squares on it, from e5 to e8, that Black guards.
+squares: square e5 e6 e7 e8
+done: All four, so the rook has no way in. An open file helps you only if your rook can reach a good square on it.
+
+# strategy-seventh | The seventh rank
+goal: Bring a rook to the rank where the enemy pawns began.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: You have Black. Your rook stands on the rank where White's pawns began. Seen from your side it is the
+  seventh, so players say the rook is on the seventh rank. White's rook on the rank of your pawns would be the
+  same.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Tap every white pawn that your rook attacks.
+squares: square a2 f2
+done: Two at once, from the side, where pawns cannot protect each other. White's rook and king have to stay and
+  guard them.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: The d-file is open. Take your rook to the seventh rank.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | A check, but the white rook simply takes yours.
+done: The rook attacks a2 and f2. That does not win a pawn yet, but from now on White has to look after both.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: White's rook has left the c-file to you. Use it.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | Not bad in itself, but White gets time for Ne1. From there the knight guards c2, and your rook cannot
+  go in.
+done: The rook attacks b2 and f2, and your knight can jump to e4 to attack f2 again. White cannot guard everything.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Here White's king stands on d1. Should your rook go to c2?
+right: No, the king would take it | loses:Rc2
+wrong: Yes, it attacks b2 and f2 | not loses:Rc2 | From d1 the king guards c2, and nothing protects your rook
+  there.
+done: A king close by takes away much of the rook's power on this rank. It works best when the king is shut in on
+  the other side of the board.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: White has to guard f2 against your rook, and you have a pawn on the a-file. Win the game.
+goal: win
+done: The rook on the seventh kept White busy, and the pawn could walk on. That is why the first player to get
+  there is often better.
+
+# strategy-half-open | Half-open files
+goal: Attack a pawn along a file where you have no pawn of your own.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: You have Black. On the c-file you have no pawn, but White has one. For you this file is half-open. From c8
+  your rook would look straight at the pawn on c3, so that pawn is your target.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: White has a half-open file too. Which one?
+right: The b-file | half-open:b=white
+wrong: The a-file | half-open:a=white | Both sides still have a pawn there.
+wrong: The e-file | half-open:e=white | White's own pawn on e3 stands in the way.
+done: White has no b-pawn, and yours is on b7. Look for the half-open files of both sides.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Now attack the pawn on c3 with one of your pieces.
+claim: attacks:c3
+wrong: b5 | It guards c4 once more, but it does not attack anything. White gets time to defend c3.
+done: No white pawn can protect c3, because the b-pawn is gone. So a white piece has to stay close and guard it.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: White defends once. Attack a second time.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | White gets time to play the knight to d2. From there it guards e4, and your knight cannot join in.
+done: Two attackers against one defender. This is the usual plan on a half-open file: first the rook, then one
+  more piece than the other side can bring.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: Look at your pawn on d5. It guards c4, so the white pawn cannot step forward without being taken. That is
+  what makes c3 weak. If a pawn can move on safely or be traded, pressure along the file brings little.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | Outposts for a knight
+goal: Find a square where no pawn can chase your knight, and get it there.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: Look at d5. Your pawn on e4 guards it. Black's c-pawn is gone and the e-pawn has moved past, so no pawn can
+  attack it any more. A square like this, close to the enemy camp, is called an outpost.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: Tap every square a knight on d5 attacks.
+squares: attacks d5
+done: Eight squares, and four of them lie deep in Black's half. From c3 it would reach only two squares in that
+  half.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Put your knight on the outpost.
+claim: moves:knight
+claim: lands:d5
+done: A pawn protects it, and no pawn can drive it away. Black's bishop cannot even reach d5, because it moves on
+  dark squares.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: The pawn on e4 guards f5 too. Is f5 an outpost as well?
+right: No, a black pawn can attack it | not outpost:f5=white
+wrong: Yes, no black pawn can attack it | outpost:f5=white | Look at g7. That pawn can step to g6 and attack a
+  knight on f5.
+done: Always look at the files on both sides of the square. If an enemy pawn can still come up there, the knight
+  may have to leave.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: The black knight guards d5, and a pawn attacks your bishop. What now?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | The bishop is safe for a moment, but the knight on f6 keeps guarding d5.
+done: Trade the piece that guards the square. When the black bishop takes back, only the queen and the rooks can
+  still guard d5, and your knight goes there next.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: Sometimes a knight gets traded on the outpost. Take back so that the square stays yours.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Now your own pawn blocks the square and the d-file, and the weak pawn on d6 is safe behind it.
+done: Take back with a piece if you can. A piece keeps the square in use, a pawn fills it up.
+
+# strategy-bishop | Good and bad bishops
+goal: Tell a free bishop from one that its own pawns shut in.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Compare the bishops. White's stands on a dark square, and so do White's pawns on c3 and e3, right in its way.
+  Black's pawns are all on light squares, so the black bishop moves freely. Players call the first one bad and the
+  second good.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Tap all white pawns on dark squares, the colour of White's bishop.
+squares: square b2 c3 d4 e3 f4 h2
+done: Six of eight. Each of them takes a square away from the bishop.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: If you could still choose, on which colour would you put your pawns here?
+right: On light squares | dark:d2
+wrong: On dark squares | light:d2 | Your bishop needs the dark squares for itself. Pawns there block it, as now.
+done: Then the bishop can move between them, and together they guard squares of both colours. It is a good rule
+  when you have one bishop left.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: The pawns cannot go back, but the bishop can move. Find the way that leads out to h4.
+claim: moves:bishop
+claim: controls:h4
+done: From e1 it can step out in front of its own pawns. A bad bishop outside the pawns is not so bad any more.
+  Another cure is to trade it.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Now you have Black. Both bishops move on light squares, but only yours is free. Use it.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | It attacks c4, but the pawn on b3 protects that one. Go for b3 itself.
+done: King and bishop attack b3, and only the king defends it. White's bishop cannot help, because its own pawns on
+  c4 and e4 shut it out.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: The colour of the pawns is not everything. This black bishop has pawns on its own colour too, but it stands
+  in front of them and looks far into White's side. Always ask what the bishop can really reach.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | The bishop pair
+goal: Know when two bishops are stronger than two knights, or than a bishop and a knight.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: White has both bishops, Black has two knights. One bishop sees only light squares, the other only dark ones,
+  so together they can reach everything. This is called the bishop pair. On an open board it is a small advantage
+  that lasts.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: White has the bishop pair here too. Does it help much?
+right: No, pawns stand in the way | not attacks:e2-b5
+wrong: Yes, two bishops always help | attacks:e2-b5 | Look at the bishop on e2. Its own pawns on c4 and f3 stop it
+  on both sides.
+done: Bishops need open lines. When the pawns are locked like this, knights are at least as good, because they can
+  jump over them.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: You have the bishop pair, so you want open lines. Trade a pair of pawns.
+claim: captures:d5
+done: Your pawn on e4 is gone, and the bishop on d3 now looks all the way to h7. With two bishops, look for pawn
+  trades in the centre.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: The bishop on f1 can use a long open line now. Win the knight.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | It attacks the knight, but the knight is free to go, for example to f2 or e5.
+done: The knight could not move, because the king stood behind it. A bishop strikes from one side of the board to
+  the other, and with two of them every line counts.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: So do not give up a bishop for a knight without a reason. Good reasons are a pawn, a damaged pawn position or
+  the trade of an important defender. And when the other side has the pair, try to trade one of the two.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: You have the bishop pair, open lines and an extra pawn. Win the game.
+goal: win
+done: Two bishops can attack pawns on both sides of the board, and the knights are too slow to be everywhere.
+
+# strategy-knight-or-bishop | Knight or bishop?
+goal: Look at the pawns, and decide which of the two you want.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: A knight and a bishop are worth about the same, but it depends on the position. The bishop is fast and can
+  watch both sides of an open board at once. The knight is slow, but it can jump over pawns and reach squares of
+  both colours.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: You have the bishop. Tap every square White's knight could jump to.
+squares: moves a4
+done: Only three, and your bishop guards all of them. On an open board a bishop can shut in a knight that stands at
+  the edge.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Here you have the knight, and the pawns in the centre are locked. How good is White's bishop?
+right: Its own pawns block its way | not attacks:d3-h7
+wrong: It looks far across the board | attacks:d3-h7 | The white pawns on c4 and e4 stand right in front of it.
+done: The pawns in the centre block each other, so the bishop stays short of squares. In such closed positions the
+  knight is often the better piece.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: No white pawn can chase a knight from f4. Bring yours there. White does not move meanwhile.
+piece: e8
+stars: f4
+moves: 3
+done: One good way is f6, h5, f4, where no white pawn can take it. White's bishop cannot attack f4 either, because
+  that is a dark square. In a locked position there is often time for such a walk.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: White's weak pawn stands on h4, a dark square. White's bishop sees only light ones. What do you play?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | From there the knight attacks no white pawn. Bring it nearer to h4.
+done: The bishop cannot guard h4. If it takes your knight, take back with the king, which then goes for the pawn. A
+  knight changes the colour it attacks with every move, a bishop never does.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Now you have the bishop, pawns on both sides and one pawn more. Win the game.
+goal: win
+done: With pawns on both sides the bishop helps in two places at once. Before you trade one for the other, look at
+  the pawns: open for the bishop, locked for the knight.
+
+# strategy-isolated | Isolated pawns
+goal: Find pawns without neighbours, and know how to play against them.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: Look at the black pawn on d5. Black has no pawn on the c-file or the e-file, so no pawn can protect it. It is
+  isolated. Pieces have to guard it instead, and that keeps them busy.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Tap every isolated pawn on this board.
+squares: square a3 c4
+done: White has no b-pawn and no d-pawn, so a3 and c4 are alone. The pawn on e4 has a neighbour on f3, and all
+  black pawns have one too.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Stop the pawn first. Put your knight on the square right in front of it.
+claim: moves:knight
+claim: lands:d4
+done: The pawn cannot move now, and no black pawn can chase the knight. First stop an isolated pawn, then attack
+  it.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: An isolated pawn has a good side too. What does Black get here?
+right: A half-open e-file for a rook | half-open:e=black
+wrong: A pawn next to it for support | not isolated:d5 | There is no black pawn on the c-file or on the e-file.
+done: With many pieces on the board, open lines and free squares can make up for the weak pawn. So do not expect to
+  win it at once.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Now you have Black, and few pieces are left. White's pawn on d4 is isolated. How do you win it?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | Nothing happens. White's king gets time to come closer to d4.
+done: The bishops go, and your king takes d4 next. No white pawn can protect it. The fewer pieces there are, the
+  weaker an isolated pawn becomes.
+
+# strategy-backward | Backward pawns
+goal: Spot a pawn that was left behind, and put pressure on it.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: You have Black. White's pawns on c4 and e4 have gone ahead, and the pawn on d3 was left behind. They cannot
+  protect it any more, and your pawns stop it from moving up. Such a pawn is called backward.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Why is the pawn on c4 not backward?
+right: White pawns can protect it | not backward:c4
+wrong: No black pawn can stop it | passed:c4 | Look at c5. Your pawn there stands right in its way.
+done: The pawn on d3 protects it already, and the one on b2 can come to b3. The pawn on d3 itself has no such
+  helper.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: The pawn on d3 would like to go to d4. Tap everything of yours that guards d4.
+squares: attackers d4 black
+done: Two pawns, the knight and the rook on d8. White cannot push the pawn without losing it, so it stays a target.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Move the rook up the d-file to a safe square, so that the other rook can come to d8 behind it.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Next comes the second rook. White's pieces have to stay near d3 to defend it, and yours can choose another
+  target at any time.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: White has defended d3 well. Then use the square in front of it.
+claim: moves:knight
+claim: lands:d4
+done: On d4 no white pawn can chase the knight, and the pawn behind it is stuck. The square in front of a backward
+  pawn is often worth more than the pawn.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: This time the backward pawn is yours, on d6. Get rid of the problem.
+claim: moves:pawn
+claim: lands:d5
+done: The best cure is to push the pawn as soon as it is safe. Count the guards of d5 first: here you have enough,
+  and the weak pawn gets traded.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: Again White's pawn on d3 is backward. Can your rook on d8 attack it?
+right: No, your own pawn is in the way | not half-open:d=black
+wrong: Yes, straight down the d-file | half-open:d=black | Your own pawn on d6 stands on that file.
+done: A backward pawn is only a weakness if you can get at it. Without a half-open file, White can live with it
+  quite well.
+
+# strategy-doubled | Doubled pawns
+goal: See when two pawns on one file are weak, and what you get in return for them.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: White took a knight on c6, and Black took back with the d-pawn. Now two black pawns stand on the c-file. They
+  are called doubled. Doubled pawns cannot protect each other, and the front one blocks the one behind.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Tap every doubled pawn on this board.
+squares: square c3 c4 f6 f7
+done: White's are weaker here. They have no neighbour on the b-file or the d-file, while Black's pawns on the
+  f-file have one on e6.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: White's c-pawns are doubled, because the b-pawn took a bishop on c3. What did White get for it?
+right: A half-open b-file for a rook | half-open:b=white
+wrong: A c-pawn that nothing can stop | passed:c3 | Black still has pawns on b7, c7 and d6 that can stop it.
+done: White also has both bishops, and the pawn on c3 guards d4. With pieces on the board, that can be worth as
+  much as the damage.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: Your c-pawns are doubled. Get rid of one of them.
+claim: captures:d5
+done: One doubled pawn is traded for a healthy black one, and the other can now go to c4 itself. Look for such a
+  trade when you have doubled pawns.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Black's c-pawns are doubled, and no black pawn can protect them. Attack the one behind.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | The bishop guards d4 from there, but it attacks nothing. Black gets time to bring the king to the
+  c-pawns.
+done: The pawn on c7 could not step forward, because the other c-pawn stood in the way. In an ending, doubled pawns
+  are often easy targets.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Both sides have six pawns, but two of Black's are doubled. Win the game.
+goal: win
+done: Your three pawns on the left can hold Black's four, because of the doubled pair. So on the other side you
+  were really a pawn ahead.
+
+# strategy-passed | Passed pawns
+goal: Recognise a pawn that no enemy pawn can stop, and help it forward.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: Look at d5. Black has no pawn in front of it on the d-file, and none on the c-file or the e-file that could
+  take it on the way. It is a passed pawn. Black needs a piece to stop it. This one is also protected by a pawn,
+  which makes it even stronger.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Tap every passed pawn, white and black.
+squares: square c5 e5
+done: White's pawn on e5 and Black's on c5. For each of them, look at its own file and at the files on both sides.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: Your passed pawn has a rook behind it. Use your move well.
+line: c5
+from: GHk3b
+wrong: g3 | It gives your king air, but Black gets time to bring the king or the rook in front of the pawn.
+done: The pawn runs, and with every step the rook behind it gets more room. That is why rooks belong behind passed
+  pawns.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: What does the rook on b1 do for the passed pawn on b4?
+right: It protects the pawn from behind | attacks:b1-b4
+wrong: It guards the last square, b8 | attacks:b1-b8 | The pawn stands in between. From b1 the rook sees only up to
+  b4.
+done: If the pawn moves on, the rook still protects it. A rook in front of its own pawn would have to step aside in
+  the end.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: Black attacks your pawn on f5. You could take on g6. Is there something better?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | Black takes back with the h-pawn, and you have no passed pawn.
+done: Now the pawn is passed, and Black's king is too far away. A pawn that gets past the others can be worth more
+  than a capture.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: A passed pawn can also run too early. If this one goes to d6 now, Black's king steps to d7 and soon wins it.
+  Push a passed pawn when your pieces can support it, or when the enemy king and pieces are too far away.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | A pawn majority
+goal: Turn three pawns against two into one passed pawn.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Count the pawns on each side of the board. On the left White has three against two, on the right Black has
+  four against three. This is called a pawn majority. If a majority moves forward correctly, it can make a passed
+  pawn.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: One of White's three pawns on the left should lead the way. Which one?
+right: The c-pawn | half-open:c=black
+wrong: The b-pawn | half-open:b=black | Black has a pawn on b7, straight in front of it.
+wrong: The a-pawn | half-open:a=black | Black has a pawn on a7, straight in front of it.
+done: Black has no pawn on the c-file. The pawn with a free file in front of it goes first, and the others help it.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: The c-pawn has gone ahead, and Black's king is far away. How do you make a passed pawn fastest?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | It still wins, but more slowly. The a-pawn was needed to take back on b5.
+wrong: c6 | Too early. Black takes with the b-pawn, and your majority is gone.
+done: If Black takes, your a-pawn takes back, and then c6 follows. If Black takes there too, do not take back. Push
+  the b-pawn on to b6, and it runs through, because Black's king is too far away.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: On the left Black has four pawns against three. Why is it hard to make a passed pawn there?
+right: Two of them are doubled | doubled:c6
+wrong: One of them is isolated | isolated:b7 | The pawn on b7 has neighbours on both sides.
+done: The second pawn of a doubled pair adds little. So look at which pawns can really move forward, not only at
+  how many there are.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: A majority counts most in an ending, above all on the side where the enemy king is not. With queens on the
+  board, do not hurry. Pawns that run ahead leave holes behind them, and an attack on your king can come first.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Three against two on the left, and the same number on the right. Win the game.
+goal: win
+done: In such endings the passed pawn keeps the enemy king busy on one side, and your own king is free to go to the
+  other.
+
+# strategy-chain | Attack a pawn chain
+goal: Find the pawn that holds a chain together, and attack that one.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: You have Black in the French Defence. White's pawns on d4 and e5 stand on one diagonal, and one protects the
+  other. This is a pawn chain. The front pawn takes the square f6 away from your knight.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Which pawn holds the chain together?
+right: The one on d4, because it guards e5 | attacks:d4-e5
+wrong: The one on e5, because it guards d4 | attacks:e5-d4 | Pawns guard only the squares in front of them, never
+  those behind.
+done: The pawn at the back is the base of the chain. If the base falls, the pawn in front loses its support.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Attack the base with a pawn.
+claim: moves:pawn
+claim: attacks:d4
+done: This is the main idea of the French Defence. White usually protects d4 with the c-pawn, and then your pieces
+  join the attack.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: Your queen and one knight already attack d4. Bring the other knight.
+claim: moves:knight
+claim: attacks:d4
+done: Three pieces now attack the base, and White has to keep enough guards near it. That is why this knight went
+  to e7 first.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Another move order. You attack d4 twice, and only the knight guards it. Can you take it now?
+right: No, that would cost the queen | loses:Nxd4
+wrong: Yes, that wins a pawn safely | not loses:Nxd4 | After the trades on d4 the white bishop checks on b5, and
+  White's queen takes yours.
+done: First play the bishop to d7. Then there is no check on b5, and the threat to d4 is real. Counting attackers
+  is not enough, look for checks too.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Here the chain runs from c3 to e5. Go for its base.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | This attacks d4, but the pawn on c3 protects that one.
+done: White's rook alone guards c3. If it takes on b3, your c-pawn takes back and runs to b1. If it does not, you
+  take on c3, and then d4 is weak too.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Here both sides have a chain. White's runs from e4 to d5, so you attack it with ...f5. Yours runs from c7 to
+  e5, and White will play c5. But look at your own king first. An attack with ...f5 also opens lines near it.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | The isolated queen's pawn
+goal: Play for activity with it, and for trades against it.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: White's pawn on d4 has no neighbours, so it is isolated. Such a pawn in the middle comes up in many openings,
+  and it has two sides. It gives White's pieces room and open lines, but no other pawn can protect it.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: First the good side. Tap the two squares in Black's half that this pawn guards.
+squares: attacks d4
+done: These squares are good places for your pieces. A knight on e5 is the most common one, once the pawn on d4 is
+  well protected.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: You have a half-open file as well. Put a rook on it.
+claim: moves:rook
+claim: lands:e1
+done: From e1 the rook supports a knight on e5. And if the black pawn ever leaves e6, it looks right into Black's
+  position.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: Your queen and bishop look at h7, and a rook is on the e-file. Use the pawn to open lines.
+claim: moves:pawn
+claim: lands:d5
+done: This push is the main idea with an isolated queen's pawn. If Black takes, the e-file is open and the weak
+  pawn is gone. Next your other bishop goes to g5, against the knight that guards h7.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Now most pieces have been traded. What is the pawn on d4 here?
+right: A weakness, no pawn can guard it | isolated:d4
+wrong: A strength, it is a passed pawn | passed:d4 | The black pawn on e6 guards d5, so it is not passed.
+done: With so few pieces White can hardly attack, and has to watch the pawn. So keep pieces on the board while you
+  have one.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Now Black has the isolated pawn, on d5. Which square should your pieces hold?
+right: d4, right in front of the pawn | outpost:d4=white
+wrong: c5, on the file next to it | outpost:c5=white | Black can play the pawn from b7 to b6 and chase your piece
+  away.
+done: A piece on d4 stops the pawn, and no black pawn can attack it there. Against an isolated pawn, first stop it,
+  then trade pieces, then attack it.
+
+# strategy-weak-squares | Weak squares
+goal: See which squares no pawn can guard any more, and put your pieces there.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: Look at e5. Black's pawns on d5 and f5 stand level with it, and pawns never move back, so they can never
+  guard it again. That makes it a weak square.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Tap every black pawn that stands on a light square.
+squares: square c6 d5 e6 f5 h7
+done: Five of eight, with all four in the centre. They guard only light squares, so the dark ones are left to the
+  pieces, above all to the bishop on d6.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: That bishop is the best guard of the dark squares. Offer a trade, on a square your pawn protects.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: If Black takes on f4, your g-pawn takes back and guards e5 as well. Trading the guard makes a weak square
+  weaker.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: The dark-squared bishops have been traded. Now use the weak square.
+claim: moves:knight
+claim: lands:e5
+done: No pawn can chase the knight, and Black's last bishop moves on light squares. To get rid of it, Black has to
+  trade its own knight.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Your own pawn moves leave weak squares too. Which two lose a guard if you play g4?
+right: f3 and h3 | attacks:g2-f3,h3
+wrong: f4 and h4 | attacks:g2-f4,h4 | The pawn on g2 does not guard those. It guards only one step ahead, to the
+  left and right.
+done: A pawn on g2 guards f3 and h3, close to your king. Before every pawn move, ask what it stops guarding.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: Black's g-pawn stands on g6, so f6 and h6 are weak. Your queen is on h6 already. What comes next?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | There is no time for that. Black can bring a piece back to defend the king.
+done: If the knight takes the bishop, your e-pawn takes back, and Qg7 is still mate. Weak squares next to a king
+  are the most dangerous ones.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: A weak square matters only if a piece can use it. Here Black has holes on f6 and h6, but White has no piece
+  left to go there. So first ask which of your pieces can reach the square, and who can still guard it.
+
+# strategy-blockade | The blockade
+goal: Stop a passed pawn with a piece that stands right in front of it.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: You have Black. White's pawn on d5 is passed, so no black pawn can stop it. A piece can. It has to stand
+  right in front of the pawn, on d6. This is called a blockade.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Set up the blockade with your knight.
+claim: moves:knight
+claim: lands:d6
+done: The pawn is stopped, and it even helps you. It stands in front of your knight like a shield, so White's rook
+  cannot attack the knight along the d-file.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: The knight blocks the pawn. Tap every square it can still jump to.
+squares: moves d6
+done: Six squares. A knight jumps past the pawn, so it stays active while it does its job.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Which piece would be the worst one for this job?
+right: The queen, because it is worth so much | value:queen=9
+wrong: The knight, because it is stuck there | not attacks:d6-b5 | It jumps past the pawn. You have just tapped six
+  squares for it.
+done: Every smaller piece can chase a queen away, and then the pawn runs. Good blockers are a knight, a bishop, and
+  in an ending the king.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: The e-pawn gives check, and the f-pawn wants to follow. Where does your king belong?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | Then f5 follows, and White's pawns walk on side by side.
+wrong: Kd7 | Then f5 follows, and White's pawns walk on side by side.
+done: Your king stands in front of the passed pawn, and f5 is under control as well. Two pawns side by side must be
+  stopped before they move on.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: Your rook holds the pawn on d7. Can it go to a different file now?
+right: No, the pawn would promote | loses:Rb8
+wrong: Yes, the pawn can wait | not loses:Rb8 | After ...Rb8 the pawn promotes with check, and White's rook mates
+  on d8 after the trade.
+done: A blocker is not free to leave. Bring the king with ...Kf8 and ...Ke7, and the pawn falls.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: A blockade holds only while the blocker cannot be chased away. Here White can attack it with the knight, so
+  keep it protected. And stopping the pawn is only the first half. The second is to attack it and win it.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | The minority attack
+goal: Attack three pawns with two, and leave the other side with a weak one.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: On the left White has two pawns and Black has three. Still White can attack there, with the b-pawn. It goes
+  to b4 and b5 to be traded, and what is left on c6 is a weak pawn. This is called a minority attack.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: This is what White hopes for after the trades. What is wrong with the pawn on c6?
+right: No pawn can protect it | backward:c6
+wrong: It is a doubled pawn | doubled:c6 | It is the only black pawn on the c-file.
+done: The a-pawn and the b-pawn are gone, and d5 is already ahead. Your pieces can attack c6 along the c-file for a
+  long time.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Begin the attack with the b-pawn.
+claim: moves:pawn
+claim: lands:b4
+done: That is what the rook on b1 is there for. If Black stops the b-pawn with ...a6, you play a4 first and then
+  b5.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Everything is ready. Attack c6.
+claim: moves:pawn
+claim: attacks:c6
+done: If the c-pawn ever takes on b5, the pawn on d5 loses its support. If Black leaves it, you take on c6
+  yourself, and the weak pawn is there.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Later in such a game. The square c5 is weak too. Send your knight to where it can jump to c5 next.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: On c5 the knight would stop the pawn, and no black pawn could chase it away. A weak pawn often has a weak
+  square in front of it.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: The pawn on c6 seems to guard d5. Does it really?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | A good plan in general, but here you can win a pawn at once.
+done: If the c-pawn takes your knight, your rook takes on c8 with check. Pressure on a weak pawn makes such chances
+  possible.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: The plan fits when Black has pawns on b7, c6 and d5 and you have no c-pawn. It is slow. Black meanwhile uses
+  the half-open e-file and attacks on the right, so stop to defend your king when it is needed.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | More space, less space
+goal: Know what to do when your pieces have little room, and when they have a lot.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: You have Black. White's pawns stand on c4 and e4, yours on d6 and e7. White's pieces have more room behind
+  their pawns. Players say that White has more space, and that your position is a little cramped.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Tap the squares in your half that the pawns on c4 and e4 guard.
+squares: square b5 d5 f5
+done: Three squares, and d5 is guarded twice. That makes it hard for you to play ...d5 and free your game.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Your pieces are in each other's way. Trade a pair of them.
+claim: captures:d4
+done: White takes back, and your bishop can go to d7 and c6. With less space, look for trades. With more space,
+  avoid them.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Another way out is a pawn move against the centre. Attack e4.
+claim: moves:pawn
+claim: attacks:e4
+done: Your rook on f8 gets to work, and your pawns take back some space. With little room, do not only wait. Look
+  for the pawn move that opens the position for you.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Space has its price. Which square did White's pawns leave behind for you?
+right: d4, no white pawn can guard it | outpost:d4=black
+wrong: f4, no white pawn can guard it | outpost:f4=black | White's g-pawn can still go to g3 and guard it.
+done: The c-pawn and the e-pawn have gone past d4. The more space you take, the more squares behind your pawns you
+  have to guard with pieces.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Here you have more space on the left, and the bishop on b3 has no room. Use your pawns.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | A good developing move, but White gets time to make room for the bishop.
+done: The bishop has no safe square left. This is an old opening trap, called the Noah's Ark trap. Pawns that take
+  space can also shut a piece in.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: So with less space, trade pieces or hit the centre with a pawn. With more space, keep the pieces on and do
+  not hurry. But do not push pawns further than your pieces can protect them, or they become targets.
+
+# strategy-trades | Which trades help you
+goal: Decide before every trade who will be happier afterwards.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: You have a knight more. If the rooks are traded, Black has no piece left to fight it, so the knight counts
+  for even more. When you are ahead, trade pieces. But keep some pawns, because a knight alone cannot give mate.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Now it is you who is a knight behind. What would you like to trade?
+right: Pawns, so that few are left | ahead:white=-3
+wrong: Rooks, so that it gets simple | ahead:white=0 | You are not level, you are a knight behind. Without rooks
+  that counts for even more.
+done: If all pawns disappear, a single knight cannot win. So the side that is behind trades pawns and keeps the
+  pieces.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: The pawns are level, and the bishops can be traded. Look at the kings before you decide.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | Black's bishop stays, and it can guard the squares where your king wants to go in.
+done: Your king goes to f5 next, and from there to g6 or to e5. Black's king cannot defend on both sides. A trade
+  is good if what is left is good for you.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Rook against rook, and Black has a pawn more. Should you trade?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | It attacks e6, but the rooks stay on, and Black's rook can stop your pawn.
+done: To take back, the black king had to go to d4. From there it comes too late, because your own king helps the
+  g-pawn. Count the steps before you trade.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: Your bishop is shut in behind c3 and d4. Black's is free. Offer to trade them.
+claim: moves:bishop
+claim: attacks:e7
+done: Points are the same, but you give your worst piece and get a better one. Trade what does little, and keep
+  what does a lot.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: More rules of this kind. If you attack the king, keep the queens on. If your king is in danger, trade them.
+  If you have little space, trade. And do not take only because you can, look first at which piece takes back.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: Again you are a knight ahead. Trade the rooks if you get the chance, and win the game.
+goal: win
+done: With an extra piece you can attack a pawn with one piece more than Black has to defend it. Fewer pieces make
+  that easier.
+
+# strategy-prophylaxis | What does the other side want?
+goal: Ask what your opponent plans, and stop it in time.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: White has just moved a pawn to h4. Before you think of your own move, ask what White would do next if you did
+  nothing. Here it is h5, against your bishop. To stop a plan before it happens is called prophylaxis.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Is that a danger? Tap every square your bishop on g6 can go to now.
+squares: moves g6
+done: Five squares, and White can take the bishop on every one of them. After h5 it would be in real trouble.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Move the h-pawn one step, so that the bishop gets the square h7.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | A normal move, but White plays h5, and the bishop has no good square.
+done: If h5 comes now, your bishop goes to h7 and is safe. One small move, and White's plan has lost its point.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: A knight on c5 would be good for you, but White could chase it with b4. Use your a-pawn to make that harder.
+claim: moves:pawn
+claim: lands:a5
+done: Now a white pawn on b4 can be taken. White has to prepare for longer, and your knight can go to a6 and then
+  to c5.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: The pawn on a2 is weak. Can your rook go to a3 and attack it right away?
+right: No, White mates on d8 | loses:Ra3
+wrong: Yes, White has no threat | not loses:Ra3 | Ask what White wants. The rook comes to d8, and your king has no
+  way out.
+done: First give your king a square, for example with ...g6, and then go after the pawn. A good plan can wait one
+  move.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: White would like to play b4 and stop your pawns on the left. What do you play?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | White plays b4, and your pawns on the left are stuck.
+done: Next comes ...a4, and you get a passed pawn far away from White's king. The best moves of this kind stop a
+  plan and help your own.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: Do not overdo it. If White's plan is slow or does no harm, go on with your own. If you can win something by
+  force, do that first. The question costs a few seconds, and you can ask it before every move.
+
+# strategy-plan | From the pawns to a plan
+goal: Read the pawns, choose a target, and bring your pieces to it.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Nothing can be won here at once, so you need a plan. Start with the pawns, because they change slowly. Ask
+  three things. Which pawns are weak? Which files are open for my rooks? Which squares can my pieces use?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: First question. Tap the two black pawns without a neighbour.
+squares: square a7 c6
+done: Both are isolated. The one on c6 stands on a file where you have a rook and no pawn, so that is the better
+  target.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Next, a square for your knight. Where can no black pawn attack it?
+right: On c5, in front of the weak pawn | outpost:c5=white
+wrong: On e5, in the middle of the board | outpost:e5=white | Black can play the pawn from f7 to f6 and chase it
+  away.
+done: Your pawn on d4 guards c5. That pawn is isolated too, so Black has a target as well. Few plans come without a
+  price.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Bring the knight to a square where nothing attacks it and from where it can go to c5.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | Guarded by your f-pawn, but Black can trade it there with ...Nxe4. You want to keep this knight for c5.
+done: The knight has also left the c-file, so your rook looks at c6 now. One move that serves the plan twice.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Third step. Move the rook from c1 up the file to a safe square, so that the other can stand behind it.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Next the other rook comes to c1. Black can still defend, but has to keep pieces near c6. Then you can look
+  for a second target.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: Other pawns, other plan. The centre is locked, and you have more room on the left. Prepare c5.
+claim: moves:pawn
+claim: controls:c5
+done: The aim is c5, against the pawn on d6. It may take a few more moves. When the centre is locked, play on the
+  side where your pawns are further ahead.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: Black has a plan here too. The knight on f6 will move away, and then the f-pawn attacks e4. So check before
+  every move whether something is under attack or about to be. A plan tells you what to do when nothing urgent
+  happens. It does not replace looking.

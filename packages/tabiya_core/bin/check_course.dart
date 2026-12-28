@@ -1,10 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/tabiya_core.dart';
 import 'package:tabiya_core/process_engine.dart';
+
+import 'src/results_file.dart';
 
 /// Checks course files: structure and claims always, engine soundness with `--engine`.
 ///
@@ -106,12 +107,8 @@ typedef _Evaluation = ({int value, String? best});
 /// Stockfish results by position, from the side to move's point of view.
 class _Evaluations {
   _Evaluations(this._file, this.nodes) {
-    if (!_file.existsSync()) return;
-    final saved = jsonDecode(_file.readAsStringSync()) as Map<String, dynamic>;
-    // Results from a different search effort are not comparable.
-    if (saved['nodes'] != nodes) return;
-    for (final MapEntry(:key, :value) in (saved['positions'] as Map<String, dynamic>).entries) {
-      final [score, best] = value as List<dynamic>;
+    for (final MapEntry(:key, :value) in savedResults(_file, nodes: nodes).entries) {
+      final [score, best] = value;
       _known[key] = (value: score as int, best: best as String?);
     }
   }
@@ -146,14 +143,12 @@ class _Evaluations {
           await engine.dispose();
         }(),
     ]);
-    final keys = _known.keys.toList()..sort();
-    _file.writeAsStringSync(
-      jsonEncode({
-        'nodes': nodes,
-        'positions': {
-          for (final key in keys) key: [_known[key]!.value, _known[key]!.best],
-        },
-      }),
+    saveResults(
+      _file,
+      nodes: nodes,
+      found: {
+        for (final MapEntry(:key, :value) in _known.entries) key: [value.value, value.best],
+      },
     );
   }
 }
