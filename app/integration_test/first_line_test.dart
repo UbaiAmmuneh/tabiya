@@ -29,6 +29,7 @@ void main() {
     await database.delete(database.quizAnswers).go();
     await database.delete(database.settings).go();
     var now = DateTime.now();
+    final sinceStart = Stopwatch()..start();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -93,6 +94,8 @@ void main() {
 
     const moves = ['e2e4', 'g1f3', 'f1c4', 'c2c3', 'd2d3'];
     await waitFor(find.text('Start with one line'));
+    // Every course has been read by now. The target is under 2 seconds in a release build.
+    debugPrint('START today: ${sinceStart.elapsedMilliseconds} ms');
     await shot('1-first-day');
     await tester.tap(find.text('Start'));
     await waitFor(find.text('The idea'));
@@ -172,8 +175,12 @@ void main() {
     await tester.tap(find.textContaining('Najdorf Variation').first);
     await waitFor(find.text('What people play here'));
     await shot('9-named-opening');
+
+    // The app must be gone first: closing waits for ever while a screen still watches the data.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
     await database.close();
-  });
+  }, timeout: const Timeout(Duration(minutes: 5)));
 
   testWidgets('the bundled content opens and answers fast', (tester) async {
     final watch = Stopwatch()..start();

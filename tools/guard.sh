@@ -4,6 +4,7 @@
 #   guard.sh light <cmd...>  wait until OK, run niced, stop it if the machine nears its limits
 #   guard.sh heavy <cmd...>  the same, holding the machine-wide lock for big jobs
 # The lock is shared with Daytide's guard, so only one heavy job runs across both projects.
+# A job that hangs is stopped after 40 minutes (GUARD_MAX_SEC), so it cannot keep the lock.
 # Never prints process command lines.
 LOCK=/tmp/daytide-heavy.lock
 read_state() {
@@ -24,11 +25,12 @@ in_danger() { [ "$FREE" -lt 18 ] || [ "$DISK" -lt 10 ] || { [ "$FREE" -lt 28 ] &
 kill_tree() { local c; for c in $(pgrep -P "$1"); do kill_tree "$c"; done; kill -TERM "$1" 2>/dev/null; }
 # Runs a command niced and stops it if the machine gets close to its limits.
 watch_job() {
-  show; nice -n 10 "$@" & local PID=$! BAD=0 LOW=$FREE
+  show; nice -n 10 "$@" & local PID=$! BAD=0 LOW=$FREE END=$((SECONDS + ${GUARD_MAX_SEC:-2400}))
   trap 'kill_tree $PID' INT TERM
   while kill -0 $PID 2>/dev/null; do
     sleep 1; read_state; [ "$FREE" -lt "$LOW" ] && LOW=$FREE
     if in_danger; then BAD=$((BAD+1)); else BAD=0; fi
+    if [ $SECONDS -ge $END ]; then echo "guard: STOPPING job, over its time limit"; show; kill_tree $PID; wait $PID; return 76; fi
     if [ $BAD -ge 3 ]; then echo "guard: STOPPING job"; show; kill_tree $PID; wait $PID; return 75; fi
   done
   wait $PID; local RC=$?; echo "guard: done rc=$RC lowest memfree=${LOW}%"; return $RC

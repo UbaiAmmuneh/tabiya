@@ -1,7 +1,8 @@
 # Working on Tabiya
 
 Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/PLAN.md`,
-`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md`.
+`docs/DECISIONS.md`. Phase results: `docs/PHASE-0.md`, `docs/PHASE-1.md`. How courses are written:
+`docs/COURSE-FORMAT.md`.
 
 ## Rules
 - The app must work with no network, always. No networking or analytics packages, no INTERNET
@@ -9,7 +10,11 @@ Offline chess teaching app, Flutter, iOS and Android. Plan and decisions: `docs/
 - Test on simulators and emulators only, never on the owner's phone.
 - The owner's Mac must never run out of memory. Run anything bigger than a unit test through
   `tools/guard.sh light` or `tools/guard.sh heavy`. Heavy jobs take turns with Daytide's.
+- Nothing may run without end. Set `GUARD_MAX_SEC` to a few times what the job should take (40 minutes
+  if not set), give long tests a `timeout`, and send output to a file you can read meanwhile. A test
+  that hung once held the shared lock for 14 hours.
 - Every taught move needs a true reason. Facts in lesson text are repeated as `[%claim ...]`.
+  Nothing checks the sentences around them, so read those against the board yourself.
 - Only use assets whose licence fits a GPL-3.0 app. Add them to `docs/LICENCES.md`.
 
 ## Commands
@@ -17,11 +22,17 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - Core tests: `dart test` in `packages/tabiya_core`
 - App tests: `flutter test` in `app`. Add `--update-goldens` only after looking at the new pictures.
 - Course check: `dart run tabiya_core:check_course --engine ../../content/courses/*.pgn`
+- Choosing lines: `dart run bin/scout.dart white "e4 e5 ..."` and `dart run bin/coverage.dart <courses>`
+  in `packages/tabiya_core`. Run one engine check at a time: they share a cache file.
 - Bot strength: `tools/build-light-engine.sh` once, then `dart run tabiya_core:calibrate --levels=6,7,8`
   in `packages/tabiya_core`. Never measure bots with Homebrew's Stockfish: its network is a hundred
   times larger than the app's. With 30 games a pair the result is only good to about 9 points.
 - Bundled data: `dart run tabiya_content:build_database ../../content ../../app/assets/content.db`
   in `packages/tabiya_content`
+- The learner's journey on a simulator, with pictures in `app/build/shots`:
+  `tools/guard.sh heavy tools/ios-test.sh integration_test/first_line_test.dart` (or `android-test.sh`)
+- Release build promises: `tools/guard.sh heavy tools/release-check.sh android` (or `ios`)
+- Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
 - Engines on a simulator: `tools/guard.sh heavy tools/ios-test.sh integration_test/engines_test.dart`
 - After editing a course: `tools/sync-content.sh`
 - After editing database tables: `dart run build_runner build` in `app`

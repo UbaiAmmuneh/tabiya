@@ -19,3 +19,23 @@ free with no ads). Use simulators, not a real phone. Watch the Mac's resources s
   not allow this use.
 
 2026-12-27, owner: Phase 0 checked ("looks good, continue"). Phase 1 started.
+
+2026-12-27, made while building Phase 1:
+- A card to remember is `side|position|move`, not a place in a line. A move learned in one course
+  counts in every other course that reaches the same position.
+- Every quiz answer has a claim the checker can prove: wrong answers a false one, right reasons a
+  true one. Right answers may not stand out by their length.
+- Lessons are checked with the full desktop Stockfish on purpose: the teaching should be right, not
+  only as right as the engine in the app. Bots are still measured only on the app's own engine.
+- Lines were chosen by how often people play the replies, counted from the Lichess games
+  (`bin/scout.dart`, `bin/coverage.dart`). A course has at most 20 lines, so rare replies wait.
+- No claim covers the prose around a move (ideas, plans, notes on wrong plans). A person has to read
+  it. Reading all eight courses once found about 40 sentences the checks had let through.
+
+Moved to a later phase:
+- "Play it", the last step of a lesson, needs the bots: Phase 2.
+- Puzzles in the daily session: Phase 3, with the puzzle trainer.
+- Choosing a level on first start: Phase 3, with the placement test. Until then the app starts with
+  the Italian Game, 1...e5 and the Queen's Gambit Declined, which can be changed in the settings.
+- The full opening explorer and the coverage figure inside the app: Phase 4. Phase 1 already shows
+  what people play in every named opening.

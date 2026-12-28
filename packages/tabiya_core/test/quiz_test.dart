@@ -52,6 +52,23 @@ void main() {
     }
   });
 
+  test('the name of an opening cannot be guessed from the look of the answers', () {
+    final asked = all.where((q) => q.kind == QuizKind.nameOpening).cast<ChoiceQuestion>().toList();
+    var longest = 0, shortest = 0;
+    for (final question in asked) {
+      final right = question.choices[question.answer].text.length;
+      final wrong = [
+        for (final (i, choice) in question.choices.indexed)
+          if (i != question.answer) choice.text.length,
+      ];
+      if (wrong.every((length) => length < right)) longest++;
+      if (wrong.every((length) => length > right)) shortest++;
+    }
+    // Four answers: by chance each happens a quarter of the time.
+    expect(longest / asked.length, lessThan(0.4));
+    expect(shortest / asked.length, lessThan(0.4));
+  });
+
   test('threats can be played, and pieces really end on their squares', () {
     for (final question in all.whereType<ThreatQuestion>()) {
       final move = Move.parse(question.threat.uci)!;

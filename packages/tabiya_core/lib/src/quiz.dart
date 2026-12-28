@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:collection/collection.dart';
 import 'package:dartchess/dartchess.dart';
 
 import 'course.dart';
@@ -183,13 +184,11 @@ class QuizMaker {
         chapter: {for (final move in chapter.moves) _pawns(move.fenAfter)},
   };
 
-  late final Map<Chapter, List<String>> _families = {
+  /// The named openings each line passes through, in order.
+  late final Map<Chapter, List<String>> _names = {
     for (final course in courses)
       for (final chapter in course.chapters)
-        chapter: {
-          for (final move in chapter.moves)
-            if (openingName(move.keyAfter) case final name?) _family(name),
-        }.toList(),
+        chapter: [for (final move in chapter.moves) ?openingName(move.keyAfter)],
   };
 
   /// [count] questions about [chapters], mixing kinds and lines as evenly as possible.
@@ -337,20 +336,36 @@ class QuizMaker {
   ChoiceQuestion? _name(Course course, Chapter chapter) {
     final named = chapter.moves.where((m) => openingName(m.keyAfter) != null).lastOrNull;
     if (named == null) return null;
-    final name = openingName(named.keyAfter)!;
-    final onTheWay = _families[chapter]!;
+    final onTheWay = _names[chapter]!.map(_family).toSet();
     bool related(String a, String b) => a.contains(b) || b.contains(a);
-    final others = {
-      for (final MapEntry(key: other, value: families) in _families.entries)
-        if (other.side == chapter.side && families.isNotEmpty) families.last,
-      for (final families in _families.values)
-        if (families.isNotEmpty) families.last,
-    }.where((f) => !onTheWay.any((mine) => related(f, mine))).toList();
-    if (others.length < 2) return null;
-    others.shuffle(_random);
-    return _choice(QuizKind.nameOpening, course, chapter, named, Choice(name), [
-      for (final other in others.take(3)) Choice(other, whyNot: ''),
-    ]);
+    // How many of the first two moves an opening shares with this one: more is harder to rule out.
+    int alike(Chapter other) => other.moves.first.uci != chapter.moves.first.uci
+        ? 0
+        : (other.moves[1].uci == chapter.moves[1].uci ? 2 : 1);
+    final others = [
+      for (final other in courses)
+        if (other.id != course.id)
+          for (final candidate in other.chapters)
+            if (_names[candidate]!.lastOrNull case final name?
+                when !onTheWay.any((mine) => related(_family(name), mine)))
+              (name, alike(candidate)),
+    ]..shuffle(_random);
+    others.sortBy<num>((other) => -other.$2);
+    // Full names on both sides, because an opening without its variation would give itself away. One
+    // of each opening, because two variations of the same one can be ruled out together.
+    final wrong = <String, String>{};
+    for (final (name, _) in others) {
+      wrong.putIfAbsent(_family(name), () => name);
+    }
+    if (wrong.length < 2) return null;
+    return _choice(
+      QuizKind.nameOpening,
+      course,
+      chapter,
+      named,
+      Choice(openingName(named.keyAfter)!),
+      [for (final name in wrong.values.take(3)) Choice(name, whyNot: '')],
+    );
   }
 
   ChoiceQuestion? _plan(Course course, Chapter chapter) => chapter.wrongPlans.length < 2

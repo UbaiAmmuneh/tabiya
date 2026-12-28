@@ -253,7 +253,8 @@ Question _question(QuizKind kind, {bool longest = false}) {
     allCourses,
     // Without a database of names, that kind is made up from the course's own data.
     openingName: kind == QuizKind.nameOpening
-        ? (key) => 'Opening ${key.hashCode % 9973}'
+        ? (key) =>
+              'Opening ${key.hashCode % 9973}: Neo-Grünfeld Variation, Long Main Line, Old Defense'
         : (_) => null,
     random: Random(1),
   );
