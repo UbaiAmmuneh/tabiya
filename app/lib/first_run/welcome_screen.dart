@@ -14,8 +14,14 @@ import 'level_test.dart';
 /// against 1. e4 and one against 1. d4 cover every game.
 const firstOpenings = (
   white: ['italian-game', 'ruy-lopez', 'scotch-game', 'queens-gambit', 'london-system'],
-  againstE4: ['open-games-black', 'caro-kann', 'french-defence', 'sicilian-najdorf'],
-  againstD4: ['queens-gambit-declined', 'slav-defence'],
+  againstE4: [
+    'open-games-black',
+    'caro-kann',
+    'french-defence',
+    'scandinavian-defence',
+    'sicilian-najdorf',
+  ],
+  againstD4: ['queens-gambit-declined', 'slav-defence', 'kings-indian'],
 );
 
 /// The three openings to suggest.
