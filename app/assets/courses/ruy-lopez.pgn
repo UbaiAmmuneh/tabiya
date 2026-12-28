@@ -31,7 +31,7 @@
 [Structure "Open e-file, with your pawn on d4 against Black's on d7"]
 
 1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bb5 { Put pressure on c6. } Nf6 { The Berlin. Black attacks e4. }
-4. O-O { Castle. If Black takes e4, your rook gets an open file against the king. [%claim castles] || The black king still stands on e8. Every open line in the centre helps you. [%right castles | It gets your king off the e-file in time.] [%wrong defends:e4 | The rook already protects the pawn on e4. | The rook is on f1. It goes to e1 only after Black has taken.] [%wrong attacks:f7 | The rook attacks f7. | Your own knight and pawn stand on the f-file. Castling is about safety and the e-file.] } ( 4. d3 { Quiet and good. You protect e4 and keep everything on the board. [%claim defends:e4] } ) Nxe4
+4. O-O { Castle. If Black takes e4, your rook comes to e1, opposite the king. [%claim castles] || The black king still stands on e8. Every open line in the centre helps you. [%right castles | It gets your king off the e-file in time.] [%wrong defends:e4 | The rook already protects the pawn on e4. | The rook is on f1. It goes to e1 only after Black has taken.] [%wrong attacks:f7 | The rook attacks f7. | Your own knight and pawn stand on the f-file. Castling is about safety and the e-file.] } ( 4. d3 { Quiet and good. You protect e4 and keep everything on the board. [%claim defends:e4] } ) Nxe4
 5. Re1 { Attack the knight. You win the pawn back by force. [%claim attacks:e4 reaches:e1-e4] || Knight, pawn and king all stand on the e-file, and your rook looks at them. [%cal Ge1e4] [%right attacks:e4 | It attacks the knight on e4.] [%wrong check | It gives check. | The knight on e4 and the pawn on e5 are in the way. It attacks the knight.] [%wrong defends:e4 | It protects the pawn on e4. | Your pawn is gone. A black knight stands there now.] } ( 5. d4 { The main line for experts. It often leads to an early trade of queens. [%claim attacks:e5] } ) Nd6 { [%threat Nxb5 | Your bishop is attacked.] }
 6. Nxe5 { Take the pawn back. If Black takes your bishop, you win a piece back at once. [%claim captures:e5 attacks:c6] || After 6...Nxb5 7. Nxc6+ your knight uncovers a check and attacks the black queen. [%cal Ge5c6] [%right captures:e5 | It wins the pawn back.] [%wrong safe | Nothing can take the knight on e5. | The knight on c6 can. Then your rook takes back with check.] [%wrong defends:b5 | It protects the bishop on b5. | It does not reach b5. The point is the discovered check if Black takes there.] } Be7 { Black blocks the e-file. }
 7. Bf1 { The bishop has done its work. It goes home, where nothing can attack it. [%claim escapes safe] || It is strange but strong: the bishop keeps the king safe and does not block the e-file. [%right escapes | It takes the bishop out of danger.] [%wrong opens:c1 | It opens the way for the other bishop. | The pawn on d2 does that when it moves. This bishop was attacked on b5.] [%wrong check | It uncovers a check from the rook. | Your knight on e5 and the bishop on e7 stand in between. The e-file stays open for later.] } O-O
@@ -58,7 +58,7 @@
 [Chapter "Steinitz with 4...Bd7"]
 [Tier "starter"]
 [Idea "Black breaks the pin first. Develop your knight and wait for the trade on d4, which gives you more space."]
-[Plan "Castle and bring a bishop to e3. You have more space, so let Black look for trades."]
+[Plan "Castle and bring a bishop to e3. You have more space, so let Black look for trades. If Black plays ...Nxd4, trade bishops on d7 before you take back. If Black plays ...a6, take on c6 with the bishop first."]
 [PlanMoves "O-O"]
 [NotPlan1 "e5 | Push the e-pawn at once. | Black takes it, and that pawn attacks your knight on d4."]
 [NotPlan2 "g3 | Prepare a bishop on g2. | That bishop already stands on b5, and the move costs time."]
@@ -101,7 +101,7 @@
 [Tier "starter"]
 [Kind "punish"]
 [Idea "Black protects e5 but forgets about the pin on c6. Take the centre with d4, and then push at the knight."]
-[Plan "Take the knight on c6. It is pinned to the king and can't move away."]
+[Plan "Take the knight on c6. It is pinned to the king and can't move away. If Black plays ...a6, step back to a4 first: the knight stays pinned."]
 [PlanMoves "dxc6+"]
 [NotPlan1 "Bd3 | Step back with the bishop. | That lets the knight go. The pin is what wins it."]
 [NotPlan2 "O-O | Castle first. | Black gets time to break the pin with the bishop. The knight was the prize."]
@@ -143,7 +143,7 @@
 [Chapter "The modest 3...Nge7"]
 [Tier "starter"]
 [Idea "Black protects c6 with the other knight and blocks the bishop on f8. There is nothing to attack yet, so build your centre."]
-[Plan "Play c3 and d4. Black needs several moves to bring out the bishop on f8, so the centre is yours."]
+[Plan "Play c3 and d4. Black needs several moves to bring out the bishop on f8, so the centre is yours. If Black plays ...b5, your bishop is attacked: step back to b3 first."]
 [PlanMoves "c3 d4 Re1"]
 [NotPlan1 "Bxc6 | Take on c6 now. | The other knight takes back and Black's problems are solved. Keep the bishop."]
 [NotPlan2 "d3 | Protect e4 with the d-pawn. | Nothing attacks e4 yet, and you want that pawn on d4. Don't stop halfway."]
@@ -187,17 +187,17 @@
 [Chapter "Black hunts the bishop: 4...b5 and 5...Na5"]
 [Tier "club"]
 [Idea "Black spends four moves to trade your bishop. Use the time to take the whole centre."]
-[Plan "Develop with Nc3. Take on e5 when it helps, and use the open a-file against Black's pawns."]
+[Plan "Develop with Nc3. Take on e5 when it helps, and use the half-open a-file against Black's pawns."]
 [PlanMoves "Nc3 dxe5"]
 [NotPlan1 "b4 | Fix the queenside pawns with b4. | It does nothing about the centre. Black gets time to develop at last."]
 [NotPlan2 "Re1 | Protect e4 with the rook. | Black takes on d4 or develops in peace. Bring out the knight, which protects e4 too."]
-[Structure "Your centre on d4 and e4, an open a-file, and doubled b-pawns"]
+[Structure "Your centre on d4 and e4, a half-open a-file, and doubled b-pawns"]
 
 1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bb5 { Put pressure on c6. } a6 4. Ba4 { Keep the pressure. } b5
 5. Bb3 { Step back to the diagonal towards f7. [%claim escapes] } Na5 { The knight wants your bishop. It leaves e5 alone. }
 6. O-O { Let Black take the bishop. Development is worth more. [%claim castles] || Black's knight has moved three times to trade a bishop. Meanwhile you are ready to open the centre. [%right castles | It uses the time Black spends on a trade.] [%wrong defends:b3 | It protects the bishop from the black knight. | The pawns on a2 and c2 do that already. You use the time to castle.] [%wrong attacks:a5 | It attacks the knight on a5. | Nothing attacks it. You ignore it and develop.] } d6
 7. d4 { Open the centre while the black king is still there. [%claim attacks:e5 opens:c1] [%cal Gd4e5] [%right attacks:e5 | It attacks the pawn on e5.] [%wrong defends:b3 | It protects the bishop on b3. | The pawns on a2 and c2 do that. You want the centre.] [%wrong attacks:d6 | It attacks the pawn on d6. | A pawn on d4 attacks c5 and e5. e5 is the target.] } Nxb3 { [%threat Nxa1 | The knight attacks your rook.] }
-8. axb3 { Take towards the centre and open the a-file for your rook. [%claim captures:b3 reaches:a1-a6] || Your rook now attacks a6 without having moved. [%cal Ga1a6] [%right reaches:a1-a6 | It opens the a-file for your rook.] [%wrong passed:b3 | It gives you a passed pawn. | Black has pawns on that side too. The gain is the open file for your rook.] [%wrong attacks:a5 | It attacks a piece on a5. | Nothing stands there now. The main point is the open a-file.] } *
+8. axb3 { Take towards the centre and open the a-file for your rook. [%claim captures:b3 reaches:a1-a6] || Your rook now attacks a6 without having moved. [%cal Ga1a6] [%right reaches:a1-a6 | It opens the a-file for your rook.] [%wrong passed:b3 | It gives you a passed pawn. | Black has pawns on that side too. The gain is the a-file for your rook.] [%wrong attacks:a5 | It attacks a piece on a5. | Nothing stands there now. The main point is the a-file.] } *
 
 [ChapterId "ruy-schliemann-club"]
 [Chapter "Schliemann: the wild 3...f5"]
@@ -211,8 +211,8 @@
 
 1. e4 { Take the centre. } e5 2. Nf3 { Attack e5. } Nc6 3. Bb5 { Put pressure on c6. } f5 { [%threat fxe4 | The pawn attacks e4, and your knight after that.] }
 4. d3 { Protect e4. Black has weakened the king, so there is no hurry. [%claim defends:e4 opens:c1] || The black king can't easily castle once your bishop comes to c4. [%right defends:e4 | It protects the pawn on e4.] [%wrong attacks:f5 | It attacks the pawn on f5. | Your e-pawn does. This move protects that e-pawn.] [%wrong controls:e5 | It takes control of e5. | A pawn on d3 guards c4 and e4. Your knight attacks e5.] } fxe4
-5. dxe4 { Take back. The d-file opens for your queen. [%claim captures:e4 reaches:d1-d7] [%right reaches:d1-d7 | It opens the d-file for your queen.] [%wrong attacks:e5 | The pawn now attacks Black's pawn on e5. | It stands in front of e5 and attacks d5 and f5. Your knight attacks e5.] [%wrong passed:e4 | It gives you a passed pawn. | Black still has pawns on d7 and e5 in the way. The open d-file is the point.] } Nf6
-6. O-O { Your king is safe, Black's is not. [%claim castles] || If Black takes on e4, the open e-file and Re1 give you a strong attack. } *
+5. dxe4 { Take back. The d-file opens for your queen. [%claim captures:e4 reaches:d1-d7] [%right reaches:d1-d7 | It opens the d-file for your queen.] [%wrong attacks:e5 | The pawn now attacks Black's pawn on e5. | It stands in front of e5 and attacks d5 and f5. Your knight attacks e5.] [%wrong passed:e4 | It gives you a passed pawn. | Black still has pawns on d7 and e5 in the way. The d-file is the point.] } Nf6
+6. O-O { Your king is safe, Black's is not. [%claim castles] || After 6...Nxe4 7. Qe2 you hit the knight, and the pawn on e5 falls next. } *
 
 [ChapterId "ruy-open-club"]
 [Chapter "The Open Ruy Lopez: 5...Nxe4"]

@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:dartchess/dartchess.dart';
 
 import 'course.dart';
+import 'opening_family.dart';
 
 /// The kinds of question a quiz can ask.
 enum QuizKind {
@@ -391,8 +392,15 @@ class QuizMaker {
               !_skeletons[candidate]!.contains(pawns))
             (other, candidate),
     ]..shuffle(_random);
-    // Different openings where possible, because two lines of one opening can look alike.
-    others.sort((a, b) => (a.$1.id == course.id ? 1 : 0) - (b.$1.id == course.id ? 1 : 0));
+    // Other openings with the same first moves. Two lines of one opening can look alike, and an opening
+    // from another part of chess gives itself away.
+    final family = OpeningFamily.of(course);
+    int distance(Course other) => other.id == course.id
+        ? 2
+        : OpeningFamily.of(other) == family
+        ? 0
+        : 1;
+    others.sort((a, b) => distance(a.$1) - distance(b.$1));
     if (others.length < 2) return null;
     String name((Course, Chapter) line) => '${line.$1.title}: ${line.$2.title}';
     return _choice(

@@ -84,6 +84,20 @@ void main() {
     }
   });
 
+  test('pawns are only compared with openings that begin alike', () {
+    final byTitle = {for (final course in courses) course.title: OpeningFamily.of(course)};
+    final asked = all.whereType<ChoiceQuestion>().where((q) => q.kind == QuizKind.structure);
+    expect(asked, isNotEmpty);
+    for (final question in asked) {
+      final family = OpeningFamily.of(question.course);
+      if (byTitle.values.where((other) => other == family).length < 3) continue;
+      for (final choice in question.choices) {
+        final title = byTitle.keys.where((title) => choice.text.startsWith('$title: ')).single;
+        expect(byTitle[title], family, reason: '${question.chapter.id}: ${choice.text}');
+      }
+    }
+  });
+
   test('the name of an opening cannot be guessed from the look of the answers', () {
     final asked = all.where((q) => q.kind == QuizKind.nameOpening).cast<ChoiceQuestion>().toList();
     var longest = 0, shortest = 0;
@@ -158,9 +172,11 @@ void main() {
   });
 
   test('weak lines are asked more', () {
-    final weak = courses.first.chapters.last.id;
+    // One opening, as somebody learns it. Among hundreds of lines a single one hardly ever comes up.
+    final lines = {for (final chapter in courses.first.chapters) chapter.id};
+    final weak = lines.last;
     int asked(double Function(Chapter) weakness) => [
-      for (var i = 0; i < 60; i++) ...maker.make(everything, count: 4, weakness: weakness),
+      for (var i = 0; i < 60; i++) ...maker.make(lines, count: 4, weakness: weakness),
     ].where((q) => q.chapter.id == weak).length;
     final normal = asked((_) => 1);
     expect(asked((c) => c.id == weak ? 20 : 1), greaterThan(max(1, normal) * 3));

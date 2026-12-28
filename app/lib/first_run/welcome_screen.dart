@@ -13,9 +13,9 @@ import 'level_test.dart';
 /// Good first openings, the one that suits most people first in each list: one as White, one
 /// against 1. e4 and one against 1. d4 cover every game.
 const firstOpenings = (
-  white: ['italian-game', 'ruy-lopez', 'queens-gambit', 'london-system'],
-  againstE4: ['open-games-black', 'caro-kann', 'sicilian-najdorf'],
-  againstD4: ['queens-gambit-declined'],
+  white: ['italian-game', 'ruy-lopez', 'scotch-game', 'queens-gambit', 'london-system'],
+  againstE4: ['open-games-black', 'caro-kann', 'french-defence', 'sicilian-najdorf'],
+  againstD4: ['queens-gambit-declined', 'slav-defence'],
 );
 
 /// The three openings to suggest.

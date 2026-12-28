@@ -153,7 +153,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     if (text.length > maxMoreLength) issues.add(CourseIssue('$id $name', 'is too long'));
   }
 
-  for (final name in ['Idea', 'Plan']) {
+  for (final name in ['Idea', 'Plan', 'Structure']) {
     prose(name, h[name] ?? '', path);
   }
   final (planMoves, wrongPlans) = _plans(h, position, side, id, issues);
@@ -349,7 +349,7 @@ CourseMove? _move(
 /// Whether a learner could pick the right answer just because it is the long one.
 bool _standsOut(String right, List<String> wrong) {
   final longest = wrong.map((w) => w.length).fold(0, max);
-  return right.length > longest + 16 && right.length > longest * 1.3;
+  return right.length >= longest + 10;
 }
 
 List<CourseIssue> _consistencyIssues(Course course) {

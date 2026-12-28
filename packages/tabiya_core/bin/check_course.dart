@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -22,6 +23,9 @@ Future<void> main(List<String> args) async {
   final files = args.where((a) => !a.startsWith('--')).toList();
   final results = {for (final path in files) path: parseCourse(File(path).readAsStringSync())};
   _Evaluations? evaluations;
+  final replies = _Replies(
+    File('${File(files.first).parent.parent.path}/generated/authoring-stats.json'),
+  );
   if (args.contains('--engine')) {
     final content = File(files.first).parent.parent.path;
     // One check at a time: they share the saved results, and all of them want the whole processor.
@@ -31,6 +35,15 @@ Future<void> main(List<String> args) async {
     await evaluations.search({
       for (final result in results.values)
         if (result.course != null) ..._positions(result.course!),
+    }, number('engines', 6));
+    // Only now the opponent's best reply to each chapter is known.
+    await evaluations.search({
+      for (final result in results.values)
+        for (final chapter in result.course?.chapters ?? const <Chapter>[])
+          for (final reply in replies.to(chapter, evaluations)) ...{
+            positionKey(reply.after),
+            if (_isPlayable(reply.after, chapter)) _after(reply.after, chapter.planMoves.first),
+          },
     }, number('engines', 6));
   }
 
@@ -42,7 +55,12 @@ Future<void> main(List<String> args) async {
     final issues = [...parsed.issues];
     final notes = <String>[];
     final course = parsed.course;
-    if (course != null && evaluations != null) _soundness(course, evaluations, issues, notes);
+    if (course != null && evaluations != null) {
+      _soundness(course, evaluations, issues, notes);
+      for (final chapter in course.chapters) {
+        issues.addAll(_plansThatFail(chapter, evaluations, replies));
+      }
+    }
     failed |= issues.isNotEmpty;
     stdout.writeln(
       '${issues.isEmpty ? 'OK  ' : 'FAIL'} ${path.split('/').last}: '
@@ -88,6 +106,86 @@ Position? _free(Chapter chapter) {
 
 String _after(Position position, String uci) =>
     positionKey(position.play(position.normalizeMove(Move.parse(uci)!)));
+
+/// What the opponent may do at the end of a line, before the learner gets to the plan.
+typedef _Reply = ({Move move, String san, double share, Position after});
+
+class _Replies {
+  _Replies(File statistics)
+    : _positions = statistics.existsSync()
+          ? (jsonDecode(statistics.readAsStringSync()) as Map<String, dynamic>)['positions']
+                as Map<String, dynamic>
+          : const {};
+
+  final Map<String, dynamic> _positions;
+
+  /// Replies that at least one opponent in twelve plays, and the engine's best.
+  List<_Reply> to(Chapter chapter, _Evaluations evaluations) {
+    final end = chapter.end;
+    if (end.turn == chapter.side || chapter.planMoves.isEmpty) return const [];
+    final played = {
+      for (final MapEntry(key: uci, value: results)
+          in (_positions[positionKey(end)] as Map<String, dynamic>? ?? const {}).entries)
+        end.normalizeMove(Move.parse(uci)!): (results as List<dynamic>).cast<int>().fold(
+          0,
+          (a, b) => a + b,
+        ),
+    };
+    final all = played.values.fold(0, (a, b) => a + b);
+    final best = Move.parse(evaluations[positionKey(end)].best ?? '');
+    return [
+      for (final move in {
+        // A handful of games says nothing about what people play.
+        if (all >= 40)
+          for (final MapEntry(key: move, value: count) in played.entries)
+            if (count / all >= 1 / 12) move,
+        if (best != null) end.normalizeMove(best),
+      })
+        if (end.makeSan(move) case (final after, final san))
+          (move: move, san: san, share: all == 0 ? 0 : (played[move] ?? 0) / all, after: after),
+    ];
+  }
+}
+
+bool _isPlayable(Position position, Chapter chapter) {
+  final move = position.normalizeMove(Move.parse(chapter.planMoves.first)!);
+  return position.isLegal(move);
+}
+
+/// Plans that lose a piece or the game to a reply the learner will meet, without a word about it.
+///
+/// The other checks let the opponent wait, which a real one does not.
+List<CourseIssue> _plansThatFail(Chapter chapter, _Evaluations evaluations, _Replies replies) => [
+  for (final (:move, :san, :share, :after) in replies.to(chapter, evaluations))
+    if (_isPlayable(after, chapter) && !_speaksOf(chapter.plan, san))
+      if (evaluations[positionKey(after)] case final best
+          when !_isBest(after, chapter.planMoves.first, best) &&
+              // Nobody has to be told to take back.
+              !(san.contains('x') && Move.parse(best.best!)!.to == move.to))
+        if (best.value + evaluations[_after(after, chapter.planMoves.first)].value case final loss
+            when loss > 120)
+          CourseIssue(
+            chapter.id,
+            'the plan loses ${loss}cp after $san (${(share * 100).round()}% of games), better is '
+            '${after.makeSan(after.normalizeMove(Move.parse(best.best!)!)).$2}. Say so in the plan',
+          ),
+];
+
+/// Whether [plan] says what to do about the reply [san]. A square with the same name does not count.
+bool _speaksOf(String plan, String san) {
+  final reply = RegExp(
+    '(?<![A-Za-z0-9])${RegExp.escape(san.replaceAll(RegExp('[+#]'), ''))}(?![a-z0-9])',
+  );
+  return plan
+      .split(RegExp(r'(?<=[A-Za-z0-9+#])[.!?](?=\s|$)'))
+      .any(
+        (sentence) =>
+            sentence.contains(
+              RegExp(r'\b(if|when|after|against|once|answer)\b', caseSensitive: false),
+            ) &&
+            reply.hasMatch(sentence),
+      );
+}
 
 /// The position the learner has to answer, the same with the opponent to move, and after the
 /// threat has been carried out.

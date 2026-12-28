@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../openings/openings_screen.dart' show familyName;
 import '../ui/choices.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
@@ -60,7 +61,11 @@ class _SetupFormState extends ConsumerState<SetupForm> {
       showDragHandle: true,
       isScrollControlled: true,
       backgroundColor: context.colors.paper,
-      builder: (_) => _StartSheet(setup: _setup, courses: courses),
+      builder: (_) => _StartSheet(
+        setup: _setup,
+        courses: courses,
+        chosen: ref.read(settingsProvider).value?.chosen ?? AppSettings.starterOpenings,
+      ),
     );
     if (chosen != null) _change(chosen);
   }
@@ -158,10 +163,13 @@ class _SetupFormState extends ConsumerState<SetupForm> {
 
 /// Where the game starts: anywhere, in an opening to rehearse, or in a pasted position.
 class _StartSheet extends StatefulWidget {
-  const _StartSheet({required this.setup, required this.courses});
+  const _StartSheet({required this.setup, required this.courses, required this.chosen});
 
   final GameSetup setup;
   final List<Course> courses;
+
+  /// The openings being learned, which come first.
+  final Iterable<String> chosen;
 
   @override
   State<_StartSheet> createState() => _StartSheetState();
@@ -196,6 +204,27 @@ class _StartSheetState extends State<_StartSheet> {
       title: Text(title, style: context.text.bodyLarge),
       onTap: run,
     );
+    List<Widget> section(String title, List<Course> courses) => [
+      if (courses.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
+          child: Semantics(header: true, child: Text(title, style: context.text.titleMedium)),
+        ),
+      for (final course in courses)
+        option(
+          course.title,
+          () => _use(course: course),
+          leading: LineBadge(LineStyle.of(course.id), size: 34),
+        ),
+    ];
+    final learned = [
+      for (final course in widget.courses)
+        if (widget.chosen.contains(course.id)) course,
+    ];
+    final others = [
+      for (final course in widget.courses)
+        if (!widget.chosen.contains(course.id)) course,
+    ];
     // As wide as the badges, so that all the names line up.
     Widget icon(IconData icon) => SizedBox(width: 34, child: Icon(icon, color: context.colors.ink));
     return SafeArea(
@@ -248,17 +277,16 @@ class _StartSheetState extends State<_StartSheet> {
                       child: Text(strings.rehearseExplained, style: context.text.bodyMedium),
                     ),
                     option(strings.anyOpening, _use, leading: icon(Icons.shuffle)),
-                    for (final course in widget.courses)
-                      option(
-                        course.title,
-                        () => _use(course: course),
-                        leading: LineBadge(LineStyle.of(course.id), size: 34),
-                      ),
                     option(
                       strings.pastePosition,
                       () => setState(() => _pasting = true),
                       leading: icon(Icons.content_paste),
                     ),
+                    ...section(strings.learning, learned),
+                    for (final family in OpeningFamily.values)
+                      if (others.where((course) => OpeningFamily.of(course) == family).toList()
+                          case final members)
+                        ...section(familyName(strings, family, members.length), members),
                     const SizedBox(height: 12),
                   ],
           ),

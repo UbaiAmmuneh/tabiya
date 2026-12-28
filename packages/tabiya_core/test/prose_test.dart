@@ -27,6 +27,24 @@ void main() {
     expect(checkProse('After 9. Nf3 all is well', path).single, contains('beyond'));
   });
 
+  test('a file is called open only when no pawn stands on it', () {
+    expect(checkProse('Use the open e-file.', path).single, contains('e-file is not open'));
+    expect(checkProse('Open e-file for both', path), isNotEmpty);
+    expect(checkProse('A half-open e-file. Half-open d-file.', path), isEmpty);
+    // It counts from the moment the last pawn is gone, also inside a line that is only shown.
+    var open = Chess.initial as Position;
+    for (final san in 'e4 e5 d4 exd4'.split(' ')) {
+      open = open.play(open.parseSan(san)!);
+    }
+    expect(
+      checkProse('3. e5 d6 4. exd6 cxd6 and you have an open e-file.', [
+        for (var n = 0; n < 4; n++) Chess.initial,
+        open,
+      ]),
+      isEmpty,
+    );
+  });
+
   test('a move without a number has to be playable by its side', () {
     // Black's d-pawn is pinned by the bishop on b5.
     var pinned = Chess.initial as Position;
