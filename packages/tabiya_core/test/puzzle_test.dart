@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:dartchess/dartchess.dart';
+import 'package:tabiya_core/src/bots.dart';
 import 'package:tabiya_core/src/endgame_judge.dart';
 import 'package:tabiya_core/src/lesson.dart';
 import 'package:tabiya_core/src/placement.dart';
