@@ -59,5 +59,9 @@ Facts are about a position. Claims, listed in `claims.dart`, are about a move. B
 `packages/tabiya_core` and a false one stops the build. One that makes no sense, such as a pawn that is
 not there, is an error and never counts as proof that a wrong answer is false.
 
-## Command
-`dart run tabiya_core:check_lessons --engine ../../content/lessons/*.txt`, in `packages/tabiya_core`.
+## Commands
+In `packages/tabiya_core`:
+
+- `dart run tabiya_core:check_lessons --engine ../../content/lessons/*.txt` checks everything above.
+- `dart run tabiya_core:scout_puzzles fork 600 900 10 --pieces=10` prints bundled puzzles as `find` steps,
+  the emptiest boards first.
