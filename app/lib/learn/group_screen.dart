@@ -6,6 +6,7 @@ import '../data/database.dart';
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/line_badge.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'learn_screen.dart';
 
@@ -30,7 +31,7 @@ class GroupScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(group.title)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(top: 8, bottom: 24),
           children: [
             Padding(

@@ -218,6 +218,14 @@ ThemeData buildTheme(Brightness brightness) {
       indicatorColor: colors.panel,
       labelTextStyle: WidgetStatePropertyAll(style(13, FontWeight.w500, 1.2)),
     ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: colors.paper,
+      indicatorColor: colors.panel,
+      selectedIconTheme: IconThemeData(color: colors.ink),
+      unselectedIconTheme: IconThemeData(color: colors.ink),
+      selectedLabelTextStyle: style(13, FontWeight.w500, 1.2),
+      unselectedLabelTextStyle: style(13, FontWeight.w500, 1.2),
+    ),
   );
 }
 

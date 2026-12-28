@@ -16,6 +16,7 @@ import '../quiz/quiz_screen.dart';
 import '../settings/settings_screen.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import '../ui/trouble.dart';
@@ -40,7 +41,7 @@ class TodayScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(top: 12, bottom: 24),
           children: [
             Padding(

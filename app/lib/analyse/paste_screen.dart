@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import 'analysis_screen.dart';
@@ -83,9 +84,9 @@ class _PasteScreenState extends State<PasteScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(strings.pasteGame)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          hidesKeyboard: true,
           children: [
             TextField(
               controller: _text,

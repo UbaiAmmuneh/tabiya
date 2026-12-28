@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/providers.dart';
 import '../today/session.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'about_page.dart';
 import 'data_page.dart';
@@ -92,7 +93,7 @@ class SettingsPage extends StatelessWidget {
         children: [
           ?top,
           Expanded(
-            child: ListView(padding: const EdgeInsets.only(bottom: 24), children: children),
+            child: PageList(padding: const EdgeInsets.only(bottom: 24), children: children),
           ),
         ],
       ),

@@ -81,6 +81,10 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
+  /// The width from which the tabs stand at the side, where they take no height.
+  static const _roomForRail = 840.0;
+
+  final _pages = GlobalKey();
   int _tab = 0;
   late final AppLifecycleListener _lifecycle;
 
@@ -109,8 +113,19 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(
+  Widget build(BuildContext context) {
+    final strings = context.strings;
+    final tabs = [
+      (Icons.today_outlined, strings.tabToday),
+      (Icons.alt_route, strings.tabOpenings),
+      (Icons.school_outlined, strings.tabLearn),
+      (Icons.castle_outlined, strings.tabPlay),
+      (Icons.manage_search, strings.tabAnalyse),
+    ];
+    void open(int tab) => setState(() => _tab = tab);
+    // Keeps its place in the tree when the screen is turned, and with it what every tab shows.
+    final pages = IndexedStack(
+      key: _pages,
       index: _tab,
       children: const [
         TodayScreen(),
@@ -119,32 +134,38 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         PlayScreen(),
         AnalyseScreen(),
       ],
-    ),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: _tab,
-      onDestinationSelected: (tab) => setState(() => _tab = tab),
-      destinations: [
-        NavigationDestination(
-          icon: const Icon(Icons.today_outlined),
-          label: context.strings.tabToday,
+    );
+    if (MediaQuery.sizeOf(context).width < _roomForRail) {
+      return Scaffold(
+        body: pages,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: open,
+          destinations: [
+            for (final (icon, label) in tabs) NavigationDestination(icon: Icon(icon), label: label),
+          ],
         ),
-        NavigationDestination(
-          icon: const Icon(Icons.alt_route),
-          label: context.strings.tabOpenings,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.school_outlined),
-          label: context.strings.tabLearn,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.castle_outlined),
-          label: context.strings.tabPlay,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.manage_search),
-          label: context.strings.tabAnalyse,
-        ),
-      ],
-    ),
-  );
+      );
+    }
+    return Scaffold(
+      body: Row(
+        children: [
+          SafeArea(
+            child: NavigationRail(
+              selectedIndex: _tab,
+              onDestinationSelected: open,
+              labelType: NavigationRailLabelType.all,
+              scrollable: true,
+              destinations: [
+                for (final (icon, label) in tabs)
+                  NavigationRailDestination(icon: Icon(icon), label: Text(label)),
+              ],
+            ),
+          ),
+          VerticalDivider(width: 1, color: context.colors.rule),
+          Expanded(child: pages),
+        ],
+      ),
+    );
+  }
 }

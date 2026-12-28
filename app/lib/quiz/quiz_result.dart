@@ -6,6 +6,7 @@ import '../data/providers.dart';
 import '../openings/lesson_screen.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 
 /// How a quiz went, and which lines deserve another look.
@@ -48,7 +49,7 @@ class QuizResult extends ConsumerWidget {
         child: Column(
           children: [
             Expanded(
-              child: ListView(
+              child: PageList(
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
                 children: [
                   Text(title, style: context.text.headlineMedium),
@@ -114,11 +115,13 @@ class QuizResult extends ConsumerWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-              child: LineButton(
-                label: strings.finish,
-                onPressed: () => Navigator.of(context).pop(true),
+            ReadingWidth(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                child: LineButton(
+                  label: strings.finish,
+                  onPressed: () => Navigator.of(context).pop(true),
+                ),
               ),
             ),
           ],

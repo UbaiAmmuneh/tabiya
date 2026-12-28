@@ -11,6 +11,7 @@ import '../data/providers.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/passage.dart';
 import '../ui/theme.dart';
 import '../ui/type_move.dart';
@@ -145,7 +146,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       return Scaffold(
         appBar: AppBar(title: Text(strings.yourMistakes)),
         body: SafeArea(
-          child: ListView(
+          child: PageList(
             padding: const EdgeInsets.all(20),
             children: [
               Passage(title: strings.mistakesDone, body: strings.mistakesDoneExplained),

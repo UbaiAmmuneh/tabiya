@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/database.dart';
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'review_screen.dart';
 
@@ -54,9 +55,9 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
                 padding: const EdgeInsets.all(20),
                 child: Text(strings.noGamesYet, style: context.text.bodyLarge),
               )
-            : ListView.builder(
+            : PageList.builder(
                 padding: const EdgeInsets.only(top: 8, bottom: 24),
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                hidesKeyboard: true,
                 itemCount: shown.isEmpty ? 2 : shown.length + 1,
                 itemBuilder: (context, i) {
                   if (i == 0) return _searchField(context);

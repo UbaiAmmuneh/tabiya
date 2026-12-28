@@ -6,6 +6,7 @@ import 'package:tabiya_core/tabiya_core.dart';
 import '../analyse/analysis_screen.dart';
 import '../data/providers.dart';
 import '../ui/line_badge.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'course_screen.dart';
 import 'named_opening_screen.dart';
@@ -58,7 +59,8 @@ class CoverageRow extends ConsumerWidget {
         onTap: () =>
             Navigator.of(context)
                 .push(MaterialPageRoute<void>(builder: (_) => CoverageScreen(side: side))),
-        child: Padding(
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
           child: Row(
             children: [
@@ -99,7 +101,7 @@ class CoverageScreen extends ConsumerWidget {
       body: SafeArea(
         child: preparation == null
             ? const SizedBox.shrink()
-            : ListView(
+            : PageList(
                 padding: const EdgeInsets.only(top: 8, bottom: 24),
                 children: [
                   Padding(

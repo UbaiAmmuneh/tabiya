@@ -10,7 +10,9 @@ import '../data/providers.dart';
 import '../play/game_setup.dart';
 import '../play/setup_form.dart';
 import '../ui/board.dart';
+import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
@@ -98,7 +100,7 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
         .firstOrNull;
 
     final board = BoardView(controller: _board, orientation: Side.white);
-    final details = ListView(
+    final details = PageList(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: [
         Row(
@@ -185,7 +187,7 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
             return orientation == Orientation.landscape
                 ? Row(
                     children: [
-                      AspectRatio(aspectRatio: 1, child: board),
+                      BoardSquare(child: board),
                       Expanded(
                         child: Column(
                           children: [
@@ -200,7 +202,7 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
                     children: [
                       track,
                       const SizedBox(height: 6),
-                      AspectRatio(aspectRatio: 1, child: board),
+                      BoardSquare(child: board),
                       Expanded(child: details),
                     ],
                   );

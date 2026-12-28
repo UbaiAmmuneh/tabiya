@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/content_database.dart';
 import '../data/providers.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'learning_store.dart';
 import 'puzzle_screen.dart';
@@ -43,7 +44,7 @@ class PuzzlesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(strings.puzzles)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(top: 4, bottom: 24),
           children: [
             Padding(
@@ -159,7 +160,7 @@ class _ThemesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(strings.puzzlesByTheme)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             for (final MapEntry(key: kind, value: themes) in puzzleThemes.entries) ...[
@@ -197,7 +198,7 @@ class _PuzzleOpeningsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(strings.puzzlesByOpening)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             for (final opening in openings)

@@ -9,7 +9,9 @@ import '../l10n/app_localizations.dart';
 import '../play/game_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../ui/board.dart';
+import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/passage.dart';
 import '../ui/quiet_button.dart';
 import '../ui/theme.dart';
@@ -124,36 +126,37 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             builder: (context, orientation) {
               final wide = orientation == Orientation.landscape;
               final track = Track(line: line, position: _lesson.index, stops: _stops());
-              final panel = Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      controller: _panel,
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                      child: _Words(
-                        lesson: _lesson,
-                        line: line,
-                        onPlay: () => playLine(context, ref, widget.course, widget.chapter),
+              final panel = ReadingWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        controller: _panel,
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                        child: _Words(
+                          lesson: _lesson,
+                          line: line,
+                          onPlay: () => playLine(context, ref, widget.course, widget.chapter),
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                    child: _Actions(
-                      lesson: _lesson,
-                      line: line,
-                      onAgain: _again,
-                      onFinish: _finish,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                      child: _Actions(
+                        lesson: _lesson,
+                        line: line,
+                        onAgain: _again,
+                        onFinish: _finish,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
               if (wide) {
                 return Row(
                   children: [
-                    AspectRatio(
-                      aspectRatio: 1,
+                    BoardSquare(
                       child: _Board(lesson: _lesson, line: line),
                     ),
                     Expanded(
@@ -173,8 +176,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   const SizedBox(height: 4),
                   track,
                   const SizedBox(height: 6),
-                  AspectRatio(
-                    aspectRatio: 1,
+                  BoardSquare(
                     child: _Board(lesson: _lesson, line: line),
                   ),
                   Expanded(child: panel),

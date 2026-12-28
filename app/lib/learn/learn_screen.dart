@@ -6,6 +6,7 @@ import '../data/providers.dart';
 import '../today/session.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'endings_screen.dart';
@@ -32,7 +33,7 @@ class LearnScreen extends ConsumerWidget {
               error: (_, _) => Center(
                 child: inset(Text(strings.learnUnreadable, style: context.text.bodyLarge)),
               ),
-              data: (groups) => ListView(
+              data: (groups) => PageList(
                 padding: const EdgeInsets.only(top: 20, bottom: 24),
                 children: [
                   inset(Text(strings.tabLearn, style: context.text.headlineMedium)),

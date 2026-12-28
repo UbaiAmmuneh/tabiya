@@ -12,6 +12,7 @@ import '../quiz/quiz_screen.dart';
 import '../today/session.dart';
 import '../ui/line_badge.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_screen.dart';
@@ -121,7 +122,7 @@ class CourseScreen extends ConsumerWidget {
         child: Column(
           children: [
             Expanded(
-              child: ListView(
+              child: PageList(
                 padding: const EdgeInsets.only(bottom: 24),
                 children: [
                   Padding(
@@ -181,14 +182,16 @@ class CourseScreen extends ConsumerWidget {
               ),
             ),
             if (next != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                child: LineButton(
-                  line: line,
-                  label: course.chapters.any((c) => learned.contains(c.id))
-                      ? context.strings.learnNextLine
-                      : context.strings.learnFirstLine,
-                  onPressed: () => learn(next),
+              ReadingWidth(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: LineButton(
+                    line: line,
+                    label: course.chapters.any((c) => learned.contains(c.id))
+                        ? context.strings.learnNextLine
+                        : context.strings.learnFirstLine,
+                    onPressed: () => learn(next),
+                  ),
                 ),
               ),
           ],

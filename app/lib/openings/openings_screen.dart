@@ -7,6 +7,7 @@ import '../data/content_database.dart';
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/line_badge.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'course_screen.dart';
 import 'coverage_screen.dart';
@@ -43,9 +44,9 @@ class _OpeningsScreenState extends ConsumerState<OpeningsScreen> {
               child: Text(strings.openingsUnreadable, style: context.text.bodyLarge),
             ),
           ),
-          data: (all) => ListView(
+          data: (all) => PageList(
             padding: const EdgeInsets.only(top: 20, bottom: 24),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            hidesKeyboard: true,
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),

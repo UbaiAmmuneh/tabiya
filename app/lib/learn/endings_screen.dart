@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'step_screen.dart';
 
@@ -29,7 +30,7 @@ class EndingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(strings.endings)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(top: 4, bottom: 24),
           children: [
             Padding(

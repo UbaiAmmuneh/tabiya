@@ -5,6 +5,7 @@ import 'package:tabiya_core/tabiya_core.dart';
 import '../data/database.dart';
 import '../data/providers.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'clock_choices.dart';
 import 'game_screen.dart';
@@ -46,7 +47,7 @@ class PlayScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(top: 20, bottom: 24),
           children: [
             inset(Text(strings.tabPlay, style: context.text.headlineMedium)),
@@ -123,7 +124,7 @@ class _TwoPlayersScreenState extends ConsumerState<_TwoPlayersScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(strings.twoPlayers)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             Padding(

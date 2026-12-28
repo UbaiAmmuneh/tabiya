@@ -10,6 +10,7 @@ import '../learn/learning_store.dart';
 import '../learn/puzzle_screen.dart';
 import '../openings/course_screen.dart';
 import '../ui/line_badge.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'progress_charts.dart';
 import 'progress_data.dart';
@@ -29,7 +30,7 @@ class ProgressScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(strings.yourProgress)),
       body: SafeArea(
-        child: ListView(
+        child: PageList(
           padding: const EdgeInsets.only(bottom: 32),
           children: [
             if (openings.isNotEmpty) ...[

@@ -5,6 +5,7 @@ import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/database.dart';
 import '../data/providers.dart';
+import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'analysis_screen.dart';
 import 'analysis_store.dart';
@@ -67,7 +68,7 @@ class AnalyseScreen extends ConsumerWidget {
     ];
     return Scaffold(
       body: SafeArea(
-        child: ListView.builder(
+        child: PageList.builder(
           padding: const EdgeInsets.only(top: 20, bottom: 24),
           itemCount: top.length + saved.length,
           itemBuilder: (context, i) {

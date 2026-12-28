@@ -7,7 +7,9 @@ import 'package:tabiya_core/tabiya_core.dart';
 import '../data/providers.dart';
 import '../ui/answer_button.dart';
 import '../ui/board.dart';
+import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
+import '../ui/page_list.dart';
 import '../ui/passage.dart';
 import '../ui/theme.dart';
 import '../ui/type_move.dart';
@@ -154,33 +156,35 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               // Written answers need room to be read, so the board steps back for them.
               final small = !wide && question is ChoiceQuestion;
               final board = _QuizBoard(quiz: _quiz, line: line);
-              final panel = Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      controller: _panel,
-                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-                      child: _Panel(quiz: _quiz, line: line),
-                    ),
-                  ),
-                  if (_quiz.correct != null && (!_quiz.isSpeedRun || _quiz.correct == false))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                      child: LineButton(
-                        line: line,
-                        label: _quiz.isSpeedRun || _quiz.index == _quiz.questions.length - 1
-                            ? strings.seeResult
-                            : strings.next,
-                        onPressed: _quiz.next,
+              final panel = ReadingWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        controller: _panel,
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
+                        child: _Panel(quiz: _quiz, line: line),
                       ),
                     ),
-                ],
+                    if (_quiz.correct != null && (!_quiz.isSpeedRun || _quiz.correct == false))
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                        child: LineButton(
+                          line: line,
+                          label: _quiz.isSpeedRun || _quiz.index == _quiz.questions.length - 1
+                              ? strings.seeResult
+                              : strings.next,
+                          onPressed: _quiz.next,
+                        ),
+                      ),
+                  ],
+                ),
               );
               if (wide) {
                 return Row(
                   children: [
-                    AspectRatio(aspectRatio: 1, child: board),
+                    BoardSquare(child: board),
                     Expanded(child: panel),
                   ],
                 );
@@ -189,7 +193,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                 children: [
                   FractionallySizedBox(
                     widthFactor: small ? 0.66 : 1,
-                    child: AspectRatio(aspectRatio: 1, child: board),
+                    child: BoardSquare(child: board),
                   ),
                   Expanded(child: panel),
                 ],
