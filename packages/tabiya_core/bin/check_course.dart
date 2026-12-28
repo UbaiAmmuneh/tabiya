@@ -10,7 +10,8 @@ import 'package:tabiya_core/process_engine.dart';
 ///
 ///     dart run tabiya_core:check_course [--engine] [--nodes=N] [--engines=N] file.pgn...
 ///
-/// Engine results are kept in `content/.engine-cache.json`, so only new positions are searched.
+/// Engine results are kept in `content/.engine-cache.json`, so only new positions are searched. A second
+/// check waits for the first.
 Future<void> main(List<String> args) async {
   int number(String name, int fallback) {
     final given = args.where((a) => a.startsWith('--$name=')).firstOrNull;
@@ -21,10 +22,11 @@ Future<void> main(List<String> args) async {
   final results = {for (final path in files) path: parseCourse(File(path).readAsStringSync())};
   _Evaluations? evaluations;
   if (args.contains('--engine')) {
-    evaluations = _Evaluations(
-      File('${File(files.first).parent.parent.path}/.engine-cache.json'),
-      number('nodes', 400000),
-    );
+    final content = File(files.first).parent.parent.path;
+    // One check at a time: they share the saved results, and all of them want the whole processor.
+    final turn = File('$content/.engine-cache.lock').openSync(mode: FileMode.write);
+    await turn.lock(FileLock.blockingExclusive);
+    evaluations = _Evaluations(File('$content/.engine-cache.json'), number('nodes', 400000));
     await evaluations.search({
       for (final result in results.values)
         if (result.course != null) ..._positions(result.course!),

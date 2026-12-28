@@ -47,6 +47,9 @@ Future<void> main(List<String> args) async {
     final end = idle(line.last.$1);
     if (end != null) jobs[positionKey(end)] = 60;
   }
+  // Several people may write courses at the same time. The engine takes one of them after the other.
+  final turn = io.File('../../content/.engine-cache.lock').openSync(mode: io.FileMode.write);
+  await turn.lock(io.FileLock.blockingExclusive);
   final cacheFile = io.File('../../content/.scout-cache.json');
   final cache = cacheFile.existsSync()
       ? jsonDecode(cacheFile.readAsStringSync()) as Map<String, dynamic>
@@ -90,6 +93,7 @@ Future<void> main(List<String> args) async {
   ]);
 
   cacheFile.writeAsStringSync(jsonEncode(cache));
+  turn.closeSync();
 
   String san(Position p, String uci) => p.makeSan(p.normalizeMove(Move.parse(uci)!)).$2;
   final shown = <String>{};
