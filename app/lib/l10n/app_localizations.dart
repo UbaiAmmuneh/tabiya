@@ -3241,6 +3241,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Against other first moves: 1 opening} other{Against other first moves: {count} openings}}'**
   String familyAgainstOthers(int count);
+
+  /// No description provided for @puzzlesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles from this opening'**
+  String get puzzlesHere;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

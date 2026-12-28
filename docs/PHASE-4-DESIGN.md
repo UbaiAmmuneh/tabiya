@@ -10,8 +10,8 @@ own, coverage, and an analysis board.
   side. That makes 51.
 - Every file passes `check_course --engine`, is compared with `coverage`, and is then read by someone
   who did not write it.
-- The hundreds of `Order` name the family (1. e4, 1. d4, flank and so on). The library shows one section
-  for each family, with the openings being learned above them all.
+- The library has a part for each colour. The openings being learned stand first in it. The others are
+  folded under their first moves, which are read from the course itself (`OpeningFamily`).
 - Inside the app the claims are not proven again. They were proven when the files were built.
 - A course links to its puzzles, where the database has enough of them.
 
@@ -45,11 +45,12 @@ out, the engine's best moves take their place, and the panel says so.
 ## Coverage
 "You have an answer to 82% of what people play in the first five moves." Counted by walking through the
 statistics of the learner's rating band: at each reply of the opponent, how many games go on where the
-repertoire has an answer. Two figures, for the lines learned and for all lines chosen. Below them the
+repertoire has an answer. Someone who knows two moves in a position is counted with the better prepared
+one, so learning more never lowers the figure. Two figures, for the lines learned and for all lines chosen. Below them the
 largest gaps, each of which opens the explorer at that position.
 
 ## Data
-Version 5 of the database, or 4 if no build with 4 has been handed out: `Analyses` (title, PGN, when) and
+Version 6 of the database: `Analyses` (title, PGN, when) and
 `OwnLines` (side, title, moves, comments, when).
 
 ## Order of work

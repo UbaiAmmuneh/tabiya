@@ -73,6 +73,15 @@ Narrower than the plan, told to the owner on 2026-12-28:
 - Database version 3 is the one in the Phase 2 test build. Any later change needs version 4, with a
   step in the upgrade and a test for it.
 
+2026-12-28, made while building Phase 4:
+- No model games. The plan had them in section 4.3, but nothing depends on them and no collection was
+  found that may certainly be passed on.
+- Survival against rare openings is two courses, because a course has one side. That makes 51 courses.
+- Lines of the learner's own are ordinary courses made while the app runs, one for each colour. They
+  share the memory of a move with every bundled course that teaches it.
+- The coach may call a move of such a line a mistake. Nobody has checked it.
+- What the learner has an answer to is counted up to their fifth move. Later, too few games are known.
+
 Open, for the owner before any build is handed out:
 - A release signing key for Android. The release build still uses the debug key. The key is the owner's
   secret and never goes into this repository.

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
@@ -96,6 +97,29 @@ class ContentDatabase {
       positionHash(key),
     ]).firstOrNull;
     return row == null ? const [] : unpackMoves(row['moves'] as Uint8List);
+  }
+
+  /// The puzzles that fit [course], if there are enough: those of the opening that at least two in five of
+  /// its lines go through, and reach last.
+  PuzzleOpening? puzzlesFor(Course course) {
+    final puzzles = {for (final opening in puzzleOpenings()) opening.name: opening};
+    final (lines, latest) = (<String, int>{}, <String, int>{});
+    for (final chapter in course.chapters) {
+      final reached = <String, int>{};
+      for (final move in chapter.moves) {
+        final name = openingName(move.keyAfter)?.split(':').first;
+        if (puzzles.containsKey(name)) reached.putIfAbsent(name!, () => move.ply);
+      }
+      for (final MapEntry(key: name, value: ply) in reached.entries) {
+        lines.update(name, (n) => n + 1, ifAbsent: () => 1);
+        latest.update(name, (at) => max(at, ply), ifAbsent: () => ply);
+      }
+    }
+    final fitting = [
+      for (final MapEntry(key: name, value: count) in lines.entries)
+        if (count * 5 >= course.chapters.length * 2) name,
+    ]..sort((a, b) => latest[b]!.compareTo(latest[a]!));
+    return puzzles[fitting.firstOrNull];
   }
 
   /// The openings that have puzzles of their own, most first.

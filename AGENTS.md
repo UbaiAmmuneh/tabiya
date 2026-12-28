@@ -42,7 +42,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - The owner's iPhone: `tools/guard.sh heavy tools/install-iphone.sh` updates the app on it and keeps its
   data. Never run `integration_test` there. To measure on it: `tools/phone-probe.sh`.
 - Start-up time of the release app: `tools/guard.sh heavy tools/startup-check.sh`
-- After editing a course: `tools/sync-content.sh`
+- After editing a course or lessons: `tools/sync-content.sh`. Files named in `content/DRAFTS` stay out of
+  the app. A name comes off that list once the file passed its check and somebody else has read it.
 - After editing database tables: `dart run build_runner build` in `app`
 
 On this Mac `rm` and `cp` may ask for confirmation. Use `rm -f` and `/bin/cp -f` in scripts.

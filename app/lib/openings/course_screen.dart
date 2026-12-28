@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../analyse/analysis_screen.dart';
+import '../data/content_database.dart';
 import '../data/providers.dart';
+import '../learn/learning_store.dart';
+import '../learn/puzzle_screen.dart';
 import '../play/game_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../today/session.dart';
@@ -29,6 +32,10 @@ import 'own_lines_store.dart';
   }
   return (tree, end);
 }
+
+final _puzzlesProvider = Provider.family<PuzzleOpening?, Course>(
+  (ref, course) => ref.watch(contentProvider).value?.puzzlesFor(course),
+);
 
 /// The Opening Map: every line of an opening, where it branches, and how well it is remembered.
 class CourseScreen extends ConsumerWidget {
@@ -97,6 +104,7 @@ class CourseScreen extends ConsumerWidget {
     }
 
     final interchanges = _interchanges(course);
+    final puzzles = course.isOwn ? null : ref.watch(_puzzlesProvider(course));
     return Scaffold(
       appBar: AppBar(
         title: Text(course.title),
@@ -131,6 +139,23 @@ class CourseScreen extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                       child: _ChosenSwitch(course: course, settings: settings),
+                    ),
+                  if (puzzles != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.extension_outlined),
+                          label: Text(strings.puzzlesHere),
+                          onPressed: () => openPuzzles(
+                            context,
+                            PuzzleMode.theme,
+                            theme: puzzles.theme,
+                            title: puzzles.name,
+                          ),
+                        ),
+                      ),
                     ),
                   if (dueCount > 0)
                     Padding(

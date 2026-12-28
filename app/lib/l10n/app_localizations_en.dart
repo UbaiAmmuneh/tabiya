@@ -2554,4 +2554,7 @@ class StringsEn extends Strings {
     );
     return '$_temp0';
   }
+
+  @override
+  String get puzzlesHere => 'Puzzles from this opening';
 }

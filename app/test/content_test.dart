@@ -44,6 +44,17 @@ void main() {
   );
   tearDownAll(() => content.close());
 
+  test('every opening leads to puzzles that fit it', () {
+    String? puzzles(String id) =>
+        content.puzzlesFor(allCourses.firstWhere((course) => course.id == id))?.name;
+    expect(puzzles('italian-game'), 'Italian Game');
+    expect(puzzles('caro-kann'), 'Caro-Kann Defense');
+    expect(puzzles('sicilian-najdorf'), 'Sicilian Defense');
+    // Its lines go to many openings, which have only the first moves in common.
+    expect(puzzles('open-games-black'), "King's Pawn Game");
+    expect(allCourses.where((course) => content.puzzlesFor(course) == null), isEmpty);
+  });
+
   test('new content of the same size replaces the old', () async {
     final folder = Directory.systemTemp.createTempSync('tabiya');
     addTearDown(() => folder.deleteSync(recursive: true));
