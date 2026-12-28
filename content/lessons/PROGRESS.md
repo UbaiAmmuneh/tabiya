@@ -9,6 +9,6 @@ A group is done when the engine check passes and someone who did not write it ha
 | tactics | 25 | 25 | passed | read, corrected |
 | mates | 15 | 15 | passed | read, corrected |
 | strategy | 25 | | | |
-| endgames | 20 | | | |
-| calculation | 8 | | | |
+| endgames | 20 | 20 | passed | read, corrected |
+| calculation | 8 | 8 | passed | read, corrected |
 | vision | 5 | 5 | passed | read, corrected |

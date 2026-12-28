@@ -1,0 +1,436 @@
+group: calculation | Calculation | See what happens next, before you touch a piece.
+
+# calculation-candidates | Collect your candidates
+goal: Find two or three moves worth a closer look before you calculate any of them.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: A candidate is a move that deserves a closer look. Do not follow the first good move you see. Collect two or
+  three, and only then look deeper. Here your knight stands between your queen and the black king, so any knight
+  move gives check.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: The knight can go to six squares, always with check. Look at each. Which one leads to mate?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | After 1. Nd8+ Kh8 the check is over. After 2. Qxa8 Qc7+ 3. f4 Rxd8 the knight is gone, and White is a
+  rook and a bishop down.
+wrong: Nh8+ | After 1. Nh8+ Kxh8 the knight is gone, and nothing has been won.
+done: Only from h6 does the knight give check together with the queen. The king has to go to h8, and there its own
+  rook takes away the last free square.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: Black is to move and has three candidates. Follow each line. Which one wins something?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | Both queens are gone, and both sides still have a rook. Nothing is
+  won.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | Both sides have taken a rook. Nothing is won.
+done: The rook on e7 was attacked. It leaves with a check, and the next move takes a rook for nothing. Whoever
+  stops at the first capture never sees this.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: All four rooks are attacked. Collect the captures, look at the answer to each, then choose.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | After 1. Kxe4 Rxg2 each side has one rook, and Black has far more pawns.
+done: One capture came with check, so Black had no time to take on g2. In the end you are a rook up.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Forcing moves first
+goal: Look at checks, captures and threats before anything else.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: A forcing move leaves your opponent few answers. Checks force the most, then captures, then threats. The
+  fewer answers there are, the further you can see. So start with them, in this order, even when a move looks
+  absurd.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: White has just one check here, and it looks absurd. Follow it to the end.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | After 1. Qxe4 Qxe4 you have lost your queen for a rook.
+done: Black has just one answer each time: 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. With so few answers you can see all
+  the way to mate.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: You have Black, and your queen is attacked. Do not save it yet. Look at every check first.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | After 1...Qxe4 2. Rxe4 the queens are gone, and the game is even. There was more.
+wrong: Rf1+ | After 1...Rf1+ 2. Rxf1 you have lost a rook, and after 2...Qxe4 3. Rf8# White even mates.
+done: Every move was a check, and White never had a choice that helped. The queen was worth less than the open last
+  row.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: The checks lead nowhere this time. Find a move that threatens mate at once.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | The king simply takes the queen.
+wrong: Bh4 | That only prepares Bf6, and Black has time to stop it: 1. Bh4 f6.
+done: The threat was mate on g7. Black took the bishop, but now a pawn stands on f6 and threatens the same mate
+  again. A threat of mate can force as much as a check.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: White can give a check on g8. Is a check always worth playing?
+right: No, it can help the other side | attacks:g6-h7
+wrong: Yes, it always gains something | not attacks:g6-h7 | After 1. Rg8+ Kh7 the king attacks your rook, and you
+  have gained nothing.
+done: Forcing moves come first when you look, not always when you play. After 1. Rg8+ Kh7 the rook has to run.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | See moves that are not played
+goal: Follow a line in your head while the board stands still.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: When you move a piece in your head, two things change: the new square is taken, and the old one is empty.
+  Many mistakes come from a piece that you still see on its old square. Practise with short lines, and say each new
+  square to yourself.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Think: 1. Rxd8+ Kb7 2. gxf3 Kc7. Now one white piece is attacked. Tap its square.
+squares: square d8
+done: The white rook has gone to d8, and the black king has walked to c7, right next to it. The rook on the board
+  still stands on d1, but in your head it has moved.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Think: 1. Ng5+ hxg5 2. Rh3+ Bh5. Now the rook gives mate. Tap the square it goes to.
+squares: square h5
+done: The knight had left f3, so the rook could pass to h3. The pawn had left h6, so the h-file was open. The
+  knight on e7 guards g6 and g8, so the king has nowhere to go.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: White would like to take the knight. What does Black answer to 1. cxb5?
+right: The rook on c6 takes on c1 | loses:cxb5
+wrong: Nothing, a knight is won | not loses:cxb5 | The pawn has left c4, so the c-file is open. After 1. cxb5 Rxc1
+  White has lost a rook for a knight.
+done: In your head the c4-pawn has to disappear from c4. Then you see that the two rooks face each other.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: The same position. How do you win the knight without losing the rook?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | The knight is not attacked any more, and it will be happy to jump to d4.
+done: First the rook leaves the c-file with a check, and then the pawn takes. Now the pawn even attacks the black
+  rook.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: Black thinks about 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5. What decides the game then?
+right: The white g-pawn promotes | loses:Kxb4
+wrong: The two black pawns win | not loses:Kxb4 | The g-pawn needs only two more steps. The black pawns have not
+  even started.
+done: The bishop on b3 was the only piece that could stop the g-pawn. At the end of the line it is gone. Always
+  look at the whole board once more at the end of a line.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | Look for the best answer
+goal: Ask what your opponent will really play, not what you hope for.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: It is easy to see the answer you hope for. But your opponent looks for the one you do not like. So after
+  every idea, turn the board around in your head and look for checks, captures and threats with the other side's
+  eyes.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: You have Black and could take a pawn with 1...Rxh4. What is White's best answer?
+right: The rook goes to d8 | loses:Rxh4
+wrong: The pawn goes to e6 | not loses:Rxh4 | You would like that. But after 1...Rxh4 2. Rd8# it is mate at once.
+done: The white king guards f7, g7 and h7. So every check on the last row can be mate.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Then what do you play instead? Find the move that stops the mate and still holds.
+line: Kf8
+wrong: Rf8 | After 1...Rf8 2. e6 your rook is tied to the last row, and the pawn marches on.
+wrong: Rg4+ | After 1...Rg4+ 2. Kxh5 the king has taken a pawn and attacks your rook.
+done: Now a check on d8 is harmless: after 1...Kf8 2. Rd8+ Ke7 your king attacks the rook. And the pawn on h4 is
+  still weak.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Black would like to take on d3. Where does the white rook give mate then? Tap the square.
+squares: square a8
+done: The white king guards b5 and b6, your own pawn stands on b4, and the rook would guard the whole a-file. So
+  White threatens this mate right now, whatever Black takes.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: You have Black. Stop the mate.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | After 1...Rxd3 2. Ra8# it is mate. The pawn did not matter.
+wrong: Rb1 | After 1...Rb1 2. Ra8# it is mate. The rook had to do something about the threat.
+done: The check drives the white king away from c5, and your king can breathe again. Moving it to a6 at once also
+  holds.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: Queen and rook both attack the pawn on b5. Can Black take it with the queen?
+right: No, a check on c8 follows | loses:Qxb5
+wrong: Yes, the rook protects the queen | not loses:Qxb5 | After 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5 the rook had to
+  leave, and the queen is lost.
+done: The rook on b8 had two jobs, the last row and the queen. The best answer attacks one of them.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | The only move
+goal: Save yourself by crossing out the moves that fail.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: A defender has one advantage: there are few moves to check. When you are in check, count your legal moves:
+  take the piece, step in between, or move the king. Then cross out what fails. What is left has to be played, even
+  if it looks strange.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: You have Black. There are three legal moves: a pawn move and two king moves. Cross out two.
+line: e5
+wrong: Ke6 | After 1...Ke6 2. Bc4+ the other bishop gets away from your rook with a check.
+wrong: Kf7 | After 1...Kf7 2. Bc4+ the other bishop gets away from your rook with a check.
+done: The pawn attacks one bishop, your rook attacks the other, and White cannot save both. The f-pawn cannot take
+  on e5, because the bishop on h6 pins it to the king.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: You threaten mate on g2, but you are in check. Again there are three answers. Which is right?
+line: Rc7
+wrong: Kd7 | After 1...Kd7 2. Qb5+ White gets one more check and with it the time to stop the mate.
+wrong: Ke8 | After 1...Ke8 2. Qb5+ Bc6 3. Qf1 the queen guards g2, and your attack is over.
+done: The rook blocks the check and is protected by your king. White has no good check left and has to do something
+  about the mate.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: Both sides have a pawn, and Black is in check. Who promotes first after 1...Ka8 2. Kc7?
+right: White, with checks on the way | loses:Ka8
+wrong: Black, the g-pawn is faster | not loses:Ka8 | After 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+ White has a queen,
+  and your pawn is on g3.
+done: So this answer is crossed out. Two others are left.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Now find the only move that does not lose.
+line: Kb8
+wrong: Ka6 | After 1...Ka6 2. b7 nothing stops the pawn, and yours is far too slow.
+wrong: Ka8 | After 1...Ka8 2. Kc7 the pawn goes to b7 with check and promotes.
+done: The king stands in front of the pawn and stops it. White's king has to run after your g-pawn now, and it
+  comes too late. The only move even wins.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: You have White. Do not touch the g-pawn before you know what Black threatens. Then find a defence.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | After 1. Rxg6 Rc1# it is mate.
+wrong: Rg1 | After 1. Rg1 Rc1# it is mate all the same.
+done: The threat was mate on c1. Now the king can step aside. When you are not in check, ask first what is threatened.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Answer a threat with a bigger one
+goal: Use a move in between before you take back or run away.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: All four rooks are attacked. If Black takes one, White takes one too. But Black has a move in between:
+  1...Rb1+ 2. Kh2 Rxa7. The check had to be answered, and White had no time to take. Check first, then take.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: You have Black. White attacks your rook, and the white rook on b4 is not protected. What comes first?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | After 1...Qxb4 2. Qxd8+ the rooks are traded, and White is two pawns up.
+done: The attacked rook moved away with check. Only after that did the queen take.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: The black rook on d1 is not protected. Should White take it at once?
+right: No, a knight check comes back | loses:Kxd1
+wrong: Yes, a rook is a rook | not loses:Kxd1 | After 1. Kxd1 Nc3+ the knight forks king and rook, and your rook is
+  lost too.
+done: Black gave the rook because of this fork. It works only while your own rook stands on b5.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: So what do you play before you take the rook?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | After 1. Rb1 Rxb1 the rook is lost.
+done: The rook left the square of the fork with a check, and the black rook could not run away in the meantime.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: You have Black. Your rook is attacked, and so is White's on c4. Look for something bigger.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | After 1...Nxc4 2. Kxb3 White has taken your rook too, and now the king attacks your knight.
+done: The check came first, and then the capture was mate. Before you take back, look for a check in between.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: You have White. Both knights are attacked. Win one without losing the other.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | After 1. Kxf2 Kxd4 both knights are gone, and Black's extra pawn decides.
+done: The knight went to a protected square and gave check on the way. The strongest move in between is a check,
+  because it must be answered at once.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | Two lines, one choice
+goal: Follow two good moves to the end and compare what is left on the board.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: Often two moves look good. Do not compare the moves, compare the positions at the end of the two lines: who
+  has more pieces, whose king is safer, which pawn runs? Follow each line until nothing is attacked any more, then
+  decide.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: The pawn can take the knight or walk past it. Compare what is left at the end.
+line: a7 Nd6+ Ka6
+wrong: axb7 | After 1. axb7 Kxb7 only the two kings are left. That is a draw.
+done: Your king keeps the black king away from b7, so nothing stops the pawn. The move that takes something was the
+  worse one.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: White can give up the rook or the queen. Follow both lines. Which one is right?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | The black king walks out over g5, and White has no queen any
+  more.
+done: The same two moves in another order. In one line the king is shut in, in the other it gets out.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: You have Black. Trade rooks on f6, or move yours to safety? Compare the two lines.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | After 1...Ra4 2. Rxf7+ the pawn is gone, and only a draw is left.
+done: At the end of this line White has to move, and the king must let go of the f6-pawn. You take it, and your own
+  pawn promotes.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: You have Black. After 1...Rxc6 2. Rxc6 Kxc6 3. Kh5 only pawns are left. Is that good for you?
+right: No, the h-pawn is lost | loses:Rxc6
+wrong: Yes, it is an easy draw | not loses:Rxc6 | White takes on h6 next, and your king is too far away to stop the
+  white pawn.
+done: The rook trade before this one was good, and this one is bad. With the rooks on the board Black holds the draw.
+  Only the end of the line tells you which is which.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: Your bishop is attacked, and so is Black's on b3. Compare taking at once with a quieter move.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | After 1. Rxb3 gxf6 both sides have taken a bishop. Nothing is won.
+wrong: Bxg7 | After 1. Bxg7 Kxg7 2. Rxb3 both sides have lost a bishop, and the pawns are even.
+done: The bishop went to safety and attacked the rook at the same time. Black could not save rook and bishop with
+  one move.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | The last look
+goal: Ask three questions before every move, and most blunders disappear.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: You have found your move. Before you play it, ask three questions. Is the new square safe? What did the piece
+  guard or block on its old square? Which checks, captures and threats does my opponent have now?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: White wants to take on a3 with the b2-pawn. Tap the squares this pawn guards now.
+squares: attacks b2
+done: It guards a3 and c3. If it takes on a3, nobody guards c3 any more.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: So is it safe for White to take on a3?
+right: No, a knight fork wins the queen | loses:bxa3
+wrong: Yes, the pawn on a3 is free | not loses:bxa3 | After 1. bxa3 Nc3+ 2. Kb2 Nxe4 the queen is lost.
+done: The second question finds the mistake: the pawn had a job on b2. A pawn that captures always leaves something
+  behind.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: You have White. The pawn on a3 looks free. Ask the three questions, then play the best move.
+line: Nb4+
+wrong: Nxa3 | After 1. Nxa3 Ra1+ 2. Nb1 Rxb1# it is mate.
+wrong: Rxa3+ | After 1. Rxa3+ Rxa3 2. Nxa3 only the knight is left, and that is a draw.
+done: The third question shows the check on a1. And while you look for checks, you see your own: the knight forks
+  king and rook.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: Can White take the pawn on b5?
+right: No, a pawn move opens the row | loses:Rxb5
+wrong: Yes, the d5-pawn blocks the rook | not loses:Rxb5 | After 1. Rxb5 d4+ the pawn gives check, and the black
+  rook now attacks yours.
+done: A piece that stands in the way can move, and with a check it moves for free. Look through such pieces when
+  you ask the third question.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: You have Black. What is wrong with 1...hxg5?
+right: It opens the h-file | loses:hxg5
+wrong: Nothing, it wins a pawn | not loses:hxg5 | After 1...hxg5 2. Rh1+ Rh2 3. Rxh2# it is mate.
+done: The h6-pawn blocked the file in front of your king. Three short questions take ten seconds, and they save
+  many games.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

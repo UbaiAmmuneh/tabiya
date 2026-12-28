@@ -1,0 +1,1004 @@
+group: endgames | Endgames | Win what is won, and save what can be saved, when few pieces are left.
+
+# endgames-rook-mate | Mate with a rook
+goal: Win with king and rook against a bare king.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: The rook is a wall. From h4 it guards the whole fourth row, so the black king cannot come down. But a check
+  on h5 would only let the king step down past it. A rook cannot give mate alone. Your king has to come and help.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Now the kings face each other. Push the black king back one row with a check.
+claim: lands:h5
+wrong: Re4+ | The rook is safe there, but the black king steps to d5 or f5 and stays on the same row.
+done: Your king guards d4, e4 and f4, so the black king cannot come forward. It has to go back to the sixth row,
+  and the wall moves up.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: The kings do not face each other yet. Make a waiting move with the rook: go down the b-file.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | That mates as well: 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. But here, practise the waiting move, and keep the
+  rook on the b-file.
+done: Black has to step in front of your king: 1. Rb1 Ka6 2. Ra1# is mate, and so is 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1#.
+  A check works when the kings face each other.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: The black king attacks your rook. Keep the wall on the third row, but go where the king cannot reach you.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | The rook is safe there, but the wall is gone, and the black king can come down.
+done: The wall still stands. The further away the rook is, the longer the king needs to attack it again.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: The king is in the corner. Mate in two moves.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Now Black is not in check and has no move. That is stalemate, only a draw.
+done: Black had only one move, and it led to the square opposite your king. Then the check on the last row was
+  mate.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: King and rook against king. Make its space smaller, bring your king closer, and give mate.
+goal: win
+done: Wall, king, check. When the moment for the check has not come, a quiet rook move passes the turn to Black.
+
+# endgames-bishops-mate | Mate with two bishops
+goal: Drive the bare king into a corner with two bishops and your king.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Two bishops side by side guard diagonals that lie next to each other. The black king cannot cross such a
+  wall. A single bishop would leave it every square of the other colour.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Tap every square the black king could go to.
+squares: moves e6
+done: Four squares, and none of them leads out. But the bishops cannot do the rest alone, so the white king comes
+  up.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: This is what you are aiming for. The king is in a corner. One bishop gives check, the other guards b8, and
+  your king guards a7 and b7. Every corner is good enough, because you have a bishop for each colour.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: The bishop on c5 already guards f8. Mate in two moves.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Now nobody guards f8, and the black king slips out there.
+done: First one bishop drives the king into the corner, then the other gives mate.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: The king is already in the corner. What does the quiet move Bc4 lead to?
+right: It is a draw at once | loses:Bc4
+wrong: It is checkmate | mate | The bishop on c4 guards g8, but nobody attacks the king on h8.
+wrong: Black is lost, mate follows | not loses:Bc4 | Black cannot move at all now, and it is not in check. That is
+  stalemate.
+done: g7, h7 and g8 are all guarded, and h8 is not attacked. In the corner, always leave the king a square or give
+  check.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: King and two bishops against king. Keep the wall, bring your king, and drive the black king into a corner.
+goal: win
+done: First the wall, then the king, then the corner. With a bishop for each colour, no square is out of reach.
+
+# endgames-square | The square of the pawn
+goal: See at a glance whether a king can catch a lonely pawn.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: This pawn runs alone, and it is Black's turn. Draw a square from the pawn to the last row, and just as far to
+  the side: b4, b8, f8, f4. A king that can step into the square now catches the pawn. Here it can, on f4.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: This pawn has three steps to go. Tap the four corners of its square, drawn to the right.
+squares: square c5 c8 f8 f5
+done: Three rows up, so three files to the side. When the pawn moves on, the square shrinks.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: You have Black. Catch the pawn.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Still outside. After 2. b6 Kd5 3. b7 Kc6 4. b8=Q the king is one step late.
+wrong: Kf5 | Still outside. After 2. b6 Ke6 3. b7 Kd7 4. b8=Q the king is one step late.
+done: The square is b5, b8, e8, e5. After 1...Ke5 2. b6 Kd6 3. b7 Kc7 the king is there in time.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: You have White. The pawn is still on its first square. Win the race.
+line: b4
+claim: lands:b4
+wrong: b3 | After 1. b3 Kg5 the black king is inside the square and catches the pawn.
+done: A pawn on the second row can go two steps at once. So draw its square from the third row: b3, b8, g8, g3. The
+  king on h5 is outside.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Look at the path too. The king on d5 is inside the square a5, a8, d8, d5. But its own pawn on c6 is in the
+  way. After 1. a6 Kd6 2. a7 Kc7 3. a8=Q it comes too late.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: Your pawn will fall, and the black pawn runs away. One idea still saves the draw.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Along the edge your king only runs after the h-pawn and never catches it. Your own pawn needs it as
+  well.
+done: The king walks with two aims. If Black takes with ...Kxc6, then Kf4 catches the pawn. If it runs on with
+  ...h3, then Kd6 brings your own pawn home. A diagonal is as quick as a straight line.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: King and pawn against king, you have Black. The white king is outside the square: make a queen and mate.
+goal: win
+done: First look at the square, then run. The mate with king and queen you know already.
+
+# endgames-opposition | The opposition
+goal: Use the strongest weapon of the king: standing face to face.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: The kings face each other with one square between them. Neither may step closer. The side that has to move
+  must give way, and the other side is said to have the opposition. Here it is Black's turn, so White has it.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Black to move. Tap every square the black king can go to.
+squares: moves e8
+done: Either way your king passes on the other side: 1...Kd8 2. Kf7 or 1...Kf8 2. Kd7. Then nothing can stop the
+  pawn.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: You have White. Get your king in front of the pawn, and take the opposition again and again.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | After 1. g4 Kf6 the black king gets in front of the pawn, and it is a draw.
+wrong: Ke3 | After 1. Ke3 Ke5 Black has the opposition, and now you have to give way.
+done: Each time Black had to move and give way. Your king leads, the pawn follows.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Now you have Black and want a draw. Find the only square for your king.
+line: Ke7
+wrong: Kd8 | White answers 2. Kd6 and has the opposition. Your king has to give way.
+wrong: Kc7 | White answers 2. Ke6, and the king escorts the pawn to d8.
+done: Now White has to move. After 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8 you face the king again.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: The kings can face each other from afar too, with three squares in between. You have White and want to win.
+line: Ke4
+wrong: Ke3 | Black answers 1...Ke7, and there are three squares between the kings again. Now you are the one to
+  move.
+done: This is the distant opposition. With one, three or five squares between the kings, the side that need not
+  move has it.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: King and pawn against king. Take the opposition, let your king lead, and turn the pawn into a queen.
+goal: win
+done: Ask it before every king move in such endings: when the kings face each other, who has to move?
+
+# endgames-key-squares | Key squares
+goal: Know where your king has to go so that the pawn is sure to promote.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Every pawn has key squares. If your king reaches one of them, the pawn becomes a queen, no matter who is to
+  move. For a pawn on the second, third or fourth row there are three. They lie two rows in front of it.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Tap the three key squares of this pawn.
+squares: square b5 c5 d5
+done: Two rows ahead: the square on its own file and the ones on both sides of it. Only one thing comes first: if
+  the black king is about to take the pawn, save it.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: Your king stands on a key square of this pawn. Should the pawn go to e4 now?
+right: No, that gives the win away | loses:e4
+wrong: Yes, it comes closer to e8 | not loses:e4 | After 1. e4 Ke7 the key squares have moved up to d6, e6 and f6,
+  and Black guards them all.
+done: When the pawn moves, its key squares move too. First the king, then the pawn. A spare pawn move is worth
+  keeping.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: The key squares are b6, c6 and d6. Go to the side that is far from the black king.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | After 1. Kd3 Ke6 the black king is just as fast on this side and guards the key squares.
+wrong: c5 | After 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6 the black king stands in front of the pawn, and it is a draw.
+done: Black has to give way. After ...Kd7 you play Kb6, after ...Kb7 you play Kd6, and your king stands on a key
+  square.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: On the fifth row a pawn has six key squares: the row right in front of it counts as well. The same is true on
+  the sixth row. Pawns on the a-file and the h-file follow other rules, and they get a lesson of their own.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: King and pawn against king. Lead your king to a key square of the f-pawn, then promote and win.
+goal: win
+done: With key squares you need not count moves. You only ask which king gets there first.
+
+# endgames-pawn-draw | Hold king against king and pawn
+goal: Save the draw when your opponent has the last pawn.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: You are a pawn down, but a bare king can hold this. Stay in front of the pawn as long as you can. If you have
+  to step back, go straight back on the pawn's file. Then you can face the white king wherever it comes up.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: You have Black. The white king wants to come forward. Hold the draw.
+line: Kf7
+wrong: Ke8 | Straight back, but too early. After 2. Ke6 White has the opposition and wins.
+wrong: Kd7 | After 2. Kf6 the white king stands beside the pawn's path and leads it home.
+done: Now the kings face each other, and White has to move. After 1...Kf7 2. e6+ Ke7 3. Ke5 the next question
+  comes.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Now you have to step back. There are three squares, and only one of them holds.
+line: Ke8
+wrong: Kd8 | After 2. Kd6 Ke8 3. e7 Kf7 4. Kd7 the pawn goes through.
+wrong: Kf8 | After 2. Kf6 Ke8 3. e7 Kd7 4. Kf7 the pawn goes through.
+done: Straight back. After 1...Ke8 2. Kd6 Kd8 or 1...Ke8 2. Kf6 Kf8 you face the white king in time.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: The white king has chosen a side. Answer it.
+line: Kd8
+wrong: Kf8 | After 2. Kd7 the white king guards e8, and the pawn walks on.
+done: After 1...Kd8 2. e7+ Ke8 White can only keep the pawn with 3. Ke6, and that is stalemate.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: The same position, but this time it is White's turn. Can Black still hold it?
+right: No, the pawn gets through | not loses:e7
+wrong: Yes, exactly as before | loses:e7 | After 1. e7 Kf7 2. Kd7 the pawn promotes. Black had to leave the square
+  in front of it.
+done: A good sign when the white king stands beside its pawn: if the pawn reaches the seventh row with check, it is a
+  draw. If it arrives without check, it wins.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: King against king and pawn, you have Black. Stay in front of the pawn and hold the draw.
+goal: draw
+done: In front of the pawn, straight back, then face the king. Three rules save the draw again and again.
+
+# endgames-rook-pawn | The rook pawn
+goal: Know why a pawn on the edge wins so rarely.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: Pawns on the a-file and the h-file are called rook pawns. Next to them the board ends, so the attacking king
+  cannot come round the other side. If the defending king reaches the corner in front of the pawn, it is a draw.
+  Here it is stalemate.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: You have Black. Run towards the corner before the white king shuts you out.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Outside the square of the pawn. After 2. a6 Kd7 3. a7 Kc7 4. a8=Q you are too late.
+wrong: Kd5 | After 2. Kb5 the white king stands in your way and goes on to b6 and b7.
+done: From d7 or d6 you reach the corner in time. And if the white king walks in front of its own pawn, you shut it
+  in from c7.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: This is the other way to a draw. The white king went into the corner itself, in front of its own pawn, and
+  the black king locked the door on c7. White has no move left. This is stalemate too.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Now you have White. Keep the black king out of the corner.
+line: Kb7
+also: Kb6
+wrong: Ka7 | After 1. Ka7 Kc7 your own king is shut in front of the pawn, and it is a draw.
+wrong: Kb5 | After 1. Kb5 Kc7 the black king gets to b8 or a8.
+done: A rook pawn has only two key squares, here b7 and b8. From them the king guards a8, and the pawn can walk.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: You have Black and win a pawn. Then keep the white king away from the corner a1.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | White captures en passant: 1...a5 2. bxa6 Kb6 3. a7 Kxa7, and only the kings are left.
+done: The king goes first, down the file next to the pawn. From b2 it guards a1, and the pawn can walk.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: King against king and rook pawn, you have Black. Run to the corner in front of the pawn and hold the draw.
+goal: draw
+done: Two ways to the draw: reach the corner yourself, or shut the white king in front of its own pawn.
+
+# endgames-outside | The outside passed pawn
+goal: Use a pawn far away from the others to win on the other side.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: A passed pawn has no enemy pawn in front of it, neither on its own file nor on the files next to it. The pawn
+  on a5 is passed, and it is far from all the others. That is an outside passed pawn.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Both sides have a passed pawn here. Tap the one that is further away from the other pawns.
+squares: square a7
+done: The pawn on a7. A king that has to stop it is a long way from the pawns on the other side.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: The pawn does not have to become a queen. It is a decoy. After 1. a6 Kc6 the black king has to walk to the
+  a-file. Your king walks the other way, to the pawns that nobody guards any more.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Black is about to take the a-pawn. Let it go. Step with your king towards the black pawns.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | This still wins, but it goes the wrong way. The a-pawn has done its work, and the black pawns are on the
+  other side.
+done: While Black takes the pawn, you come closer: 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7, and the pawn on g6 falls next.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: You have Black, and White wants to take on a5. Use the pawn as a decoy.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | After 1...axb4 2. Kxb4 your decoy is gone, and the white king marches through the middle.
+done: Count the steps: the white king stands on a3, yours on b5. You reach the pawns on e4 and g3 first.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Pawn ending with an outside passed pawn. Lure the black king away, take the other pawns, and promote.
+goal: win
+done: A decoy on one side, a harvest on the other. That is why a distant passed pawn is worth so much.
+
+# endgames-breakthrough | The breakthrough
+goal: Give up two pawns so that the third becomes a queen.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Three pawns against three, and none of them is passed. But the white pawns are far up the board, and the
+  black king is far away. If two pawns give themselves up, the third gets through. This is called a breakthrough.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: White to move. Which pawn has to go first? Follow it through to the end.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | After 1. a6 bxa6 2. bxa6 your pawns are stuck, and the black king comes to collect them.
+wrong: c6 | After 1. c6 bxc6 2. bxc6 your pawns are stuck, and the black king comes to collect them.
+done: The black pawn from a7 left its file when it captured, and on that file your pawn runs. The king on g7 is
+  outside the square.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: This time Black took on b6 with the c-pawn. Which pawn gets through now?
+line: a6 bxa6 c6
+wrong: axb6 | After 1. axb6 axb6 2. cxb6 your last pawn is stuck in front of b7.
+done: Now the c-file was left empty, so the c-pawn runs. Give up the pawn on the other side first.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Now you have Black, and White is closer to your pawns than you are. Break through.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | After 1...a3 2. b3 the white pawns hold, and the king comes back to collect yours.
+done: The same pattern from the other side. A pawn three steps from promotion is worth two sacrifices.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: You have Black, but this time you have to defend. Stop the breakthrough.
+line: b6
+wrong: a6 | After 2. c6 one of the white pawns gets through.
+wrong: c6 | After 2. a6 one of the white pawns gets through.
+done: The break starts on b6, so put your own pawn there first. Then take back with the pawn from the same file:
+  1...b6 2. axb6 axb6 or 1...b6 2. cxb6 cxb6. With the other pawn you would let White through.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Look at the enemy king before you start. Here it is close, and the idea fails: after 1. b6 cxb6 2. a6 bxa6 3. c6
+  Kd6 the king takes the last pawn next, and Black has three pawns left.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Three pawns against three, you have Black. Break through, make a queen, and win.
+goal: win
+done: Middle pawn first, then look at which file was left open. Know the pattern, and you find it in seconds.
+
+# endgames-triangulation | Losing a move on purpose
+goal: Reach the same position again, but with your opponent to move.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Black is to move and would rather pass. After 1...Kc7 2. Kc5 White goes to b6 and takes the a-pawn. After
+  1...Kd8 or 1...Kb8 2. Kd6 Kc8 3. c7 the c-pawn wins. When every move makes things worse, it is called zugzwang.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: The same position, but White is to move. The direct ways fail: 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 is stalemate, and
+  after 1. Kc5 Kc7 White has to go back. If only it were Black's turn.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Take a detour. Step back to a square from which both c5 and d5 are one step away.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | After 1. c7 Kxc7 the pawn is gone, and the win with it.
+done: If the black king steps to c7 now, Kc5 is strong at once. So it can only wait on the last row.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: White's king is on c4, Black's on d8. Do not go back to d5 yet: make the second side of a triangle.
+claim: lands:d4
+wrong: Kd5 | After 1. Kd5 Kc8 it is your turn again, and nothing has been gained.
+done: From d4 you still reach c5 and d5. Black has to move again, and only the last row is safe.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: Black is back on c8. Complete the triangle.
+claim: lands:d5
+wrong: Kc5 | After 1. Kc5 Kc7 the black king holds you off, and you have to start again.
+done: The position from the beginning, but now it is Black's turn. You took three moves to come back to d5, the
+  black king needed two. This is called triangulation.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Pawn ending, you have Black, and it is your turn. Lose a move with a triangle, then win.
+goal: win
+done: It works when your king has more squares to move on than the other one. Count them before you try.
+
+# endgames-queen-pawn | Queen against a pawn on the seventh
+goal: Stop a pawn that is one step from promotion, and know when it cannot be done.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: The black pawn stands on its seventh row, one step from promotion, and its king protects it. White wins with a
+  simple idea: give checks until the black king has to stand in front of its own pawn. Then the pawn cannot move, and
+  your king can come closer.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Find the check after which the black king has to block its pawn or lose it.
+claim: lands:f3
+wrong: Qxe2+ | The king takes the queen, and only the two kings are left.
+wrong: Qf4+ | That check leaves g2 open. The king steps out there, and you have to start again.
+done: On e1 the king blocks its own pawn. If it goes to g1 instead, your queen takes the pawn for free.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: The pawn is blocked, so you have a free move. Bring your king closer to the pawn.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | The king takes the queen, and only the two kings are left.
+done: Then it all repeats: the black king steps out, the queen drives it back to e1, and your king takes another
+  step. In the end king and queen win the pawn or give mate.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: You have Black and a c-pawn, and the white queen gives check. Save the draw.
+line: Ka1
+wrong: Kc1 | This is what White hopes for. The king blocks the pawn, and the white king has time to come closer.
+done: Leave the pawn alone. After 1...Ka1 2. Qxc2 Black has no move and is not in check: stalemate. Otherwise White
+  has to go on giving checks, and its own king never gets time to come closer.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: A rook pawn draws too. The black king sits in the corner and has no move, so White has to let it out again at
+  once and never gets time for the king. Pawns on a, c, f and h draw like this if the white king is far away.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Now the pawn is on the b-file, and the black king hides in the corner again. Is this a draw too?
+right: No, White goes on with Qa4+ | not loses:Qa4+
+wrong: Yes, it is the same trick | loses:Qa4+ | There is no stalemate here, because the king can always step to b1.
+done: After 1. Qa4+ Kb1 the king is in front of its pawn, and 2. Kg2 comes one step closer. Pawns on b, d, e and g
+  lose as a rule.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: Queen against a pawn on the seventh. Check the king in front of its pawn, step closer, and repeat.
+goal: win
+done: Check, block, one step with the king. Look at the file of the pawn first, and you know the result.
+
+# endgames-lucena | Build a bridge
+goal: Win with rook and pawn against rook when your king is in front of the pawn.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: The pawn is one step from promotion, but your own king stands in its way. The black rook guards the a-file
+  and the black king guards c7 and c8, so it cannot get out. This is the Lucena position, and White wins it with a
+  plan worth knowing by heart.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: First drive the black king one file further away.
+claim: lands:d1
+wrong: Rc8+ | After 1. Rc8+ Kd7 the black king is as close as before.
+done: The black king has to go to e7 or e8. Now c7 is free, and your king can come out.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: But do not hurry. If the king comes out at once, the black rook chases it: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6
+  Rc2+, and there is no shelter anywhere. So your rook has to prepare one.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Prepare the shelter. Put your rook on the fourth row.
+claim: lands:d4
+done: It looks modest, but it is the key move. Building a bridge is the name of this plan. You will see in a moment
+  what the rook does there.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Now the king comes out, and the checks begin: 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Step by step
+  the king has walked down towards its own rook.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: The black rook gives one more check. Put an end to it.
+claim: blocks:b1-b5
+wrong: Kc6 | That is no mistake, but the checks go on. Something better is possible.
+done: The bridge is finished. After 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q the pawn is through. With an a-pawn or h-pawn
+  the plan usually fails, because the king can only come out on one side.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Rook and pawn against rook, king in front of the pawn. Build the bridge, promote, and win.
+goal: win
+done: Cut the king off, rook to the fourth row, king out, and block the last check.
+
+# endgames-philidor | Philidor's wall
+goal: Hold rook against rook and pawn when your king stands in front of the pawn.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: Black is a pawn down but does not lose. The black king stands in front of the pawn, and the rook guards the
+  whole sixth row, so the white king cannot come forward. The set-up is named after Philidor, a master of the 18th
+  century.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: You have Black. Build the wall before the white king comes forward.
+claim: lands:a6
+wrong: Ra8 | The rook is not safe there. After 2. Rh8+ Ke7 3. Rxa8 it is gone.
+done: As long as the pawn stays on e5, you just move the rook along the sixth row, out of the king's reach. White
+  gets nowhere.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: White has pushed the pawn. Now go behind it: take your rook down the a-file as far as it goes.
+claim: lands:a1
+wrong: Rxe6 | The king simply takes the rook.
+done: With the pawn on e6, the white king has nothing left to hide behind. That is why you wait for this moment
+  before the rook goes behind it.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: White threatens mate on h8. What do you do?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | After 2. e7+ Kg8 3. e8=Q+ Kxh7 White has a queen against your rook, and that is lost.
+wrong: Kd8 | After 2. Rh8# it is mate at once.
+done: Check, and check again. The white king finds no shelter: if it goes far away, you win the pawn on e6.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: This time you forgot the wall. The white king is on e6, and mate on a8 is threatened. Save yourself.
+line: Rc6+
+wrong: Rc8 | That stops the mate, but your rook is tied to the last row, and the white king and pawn go forward.
+wrong: Kd8 | After 2. Ra8+ Kc7 3. Kf7 your king has been driven away from the front of the pawn.
+done: The check sends the king away from e6, and the wall on the sixth row stands again. Without this check Black
+  would be lost.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Rook against rook and pawn, you have Black. Build the wall, wait, then check from behind. Hold the draw.
+goal: draw
+done: Wall on the sixth row until the pawn steps there. Then the rook goes behind and gives checks.
+
+# endgames-rook-behind | Rooks belong behind passed pawns
+goal: Place your rook where every step of the pawn helps it.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: The white rook stands behind its passed pawn. With every step of the pawn it gets more room. The black rook
+  stands in front, and with every step it gets less. That is why rooks belong behind passed pawns.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: White to move. Follow the rule: put your rook behind your passed pawn.
+claim: lands:a1
+done: Behind the pawn. From here it guards every square the pawn will ever step on.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: The rule is just as good against enemy pawns. You have White. Win the h-pawn.
+line: Rh7
+wrong: Kd4 | After 1. Kd4 h3 2. Ke3 h2 the black king protects the pawn, and your rook comes too late.
+wrong: Rf4 | After 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2 the black king supports the pawn, and in the end you have to give
+  your rook for it.
+done: From behind the rook keeps the pawn in its sights all the way: 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Now you have Black. Get behind the white passed pawn.
+claim: lands:a2
+done: Your rook attacks the pawn and follows it wherever it goes. The white rook has to guard it and is not free.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: See what happens the other way round. The white rook is buried in front of its own pawn. If it leaves, the
+  pawn falls. If the king comes to help, the black rook gives checks from behind. White cannot win this.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Rook and pawn against rook, your rook behind the pawn. Lead the king to the pawn, promote, and win.
+goal: win
+done: The rook works from behind, the king clears the way in front. Even a rook pawn wins like this.
+
+# endgames-rook-cut | Cut off the king
+goal: Use your rook as a wall that keeps the enemy king away from your pawn.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: The rook on f1 guards the whole f-file. The black king cannot cross it, so it never gets in front of the
+  pawn. This is called cutting off the king, and in rook endings it often decides the game.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: The black king wants to stand in front of your pawn. Which rook move prevents it?
+line: Re1
+wrong: Kc6 | After 1. Kc6 Ke7 the black king is just in time.
+wrong: Rf1+ | After 1. Rf1+ Ke7 the check has only driven the king to where it wants to go.
+done: The wall now stands on the e-file, right between the king and the pawn. A quiet move was stronger than a
+  check.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: It is Black's turn. Tap every square the black king can go to.
+squares: moves f7
+done: Not one of them is on the e-file. The king has to look on from the wrong side of the wall.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Now you have Black, and the wall is not built yet. What must you do at once?
+line: Ke7
+wrong: Kf5 | After 2. Re1 the wall stands, and your king is on the wrong side of it.
+wrong: Rc2+ | After 2. Kd6 the white king supports its pawn, and your own king is still outside.
+done: In front of the pawn your king holds the draw, as you know from Philidor's wall.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: A wall can also run along a row. The black king is stuck behind the pawn, and White wins. Remember one more
+  thing: if your pawn still has a long way to go, a king that is cut off by just one file often holds. Two or three
+  files are better.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Rook and pawn against rook, and the black king is cut off. Push the pawn, build a bridge, and win.
+goal: win
+done: Wall first, then the pawn, then the bridge. Many won rook endings with one pawn follow this order.
+
+# endgames-vancura | Hold a rook pawn from the side
+goal: Draw rook against rook and rook pawn by attacking the pawn from the side.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: White's rook stands in front of its own pawn. The black rook attacks the pawn from the side, so the white
+  rook cannot leave. The black king waits on g7 or h7. This is the Vancura position, and it is a draw.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: You have Black. The white king is on its way to the pawn. Where does your rook belong?
+line: Re6
+wrong: Ra1 | After 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7 the king hides in front of its pawn, and later the white rook gets
+  out.
+wrong: Rd1+ | After 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7 the king hides in front of its pawn, and you have no more
+  checks.
+done: From the side the rook attacks the pawn all the time. White's rook has to stay on a8 and guard it.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: The white king guards the pawn now, so the rook on a8 is free to leave. What do you do?
+line: Rf5+
+wrong: Kh7 | After 2. Rb8 the white rook is out, and nothing stops the pawn any more.
+done: After 1...Rf5+ 2. Kb6 Rf6+ the checks go on. They come from the side, so the pawn gives the king no shelter.
+  If the king walks away, you attack the pawn again.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: This time the pawn has gone to a7. Where does your rook belong now?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | After 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8 White is a rook up.
+done: Now the rook belongs behind the pawn. The pawn itself stands on a7, so the white king cannot hide there, and
+  your checks from behind never end.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: Black has to make a move. Is f7 a good square for the king?
+right: No, it walks into a trick | loses:Kf7
+wrong: Yes, it comes closer | not loses:Kf7 | After 1...Kf7 2. Rh8 Rxa7 3. Rh7+ White wins the rook.
+done: Rh8 threatens to promote, and if the rook takes the pawn, a check along the seventh row wins it. On g7 or h7
+  the king guards h8, and the trick is gone.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Rook against rook and a-pawn, you have Black. Attack the pawn from the side, give checks, and hold the draw.
+goal: draw
+done: Rook at the side, king on g7 or h7, and a check whenever the white king guards the pawn.
+
+# endgames-opposite-bishops | Bishops that never meet
+goal: Hold a draw two pawns down, because your bishop owns the other colour.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: One bishop runs on light squares, the other on dark ones. These are opposite bishops, and they can never
+  meet. Black is two pawns up, but nothing drives White away from d3 and e4, which are light squares. It is a draw.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Tap every square the black bishop can move to.
+squares: moves f8
+done: All of them are dark, and that never changes. The light squares belong to White.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: The black pawns want to move forward side by side. Where does your bishop stop that?
+line: Bf5
+wrong: Kd3 | After 1. Kd3 e4+ the d-pawn guards the e-pawn, and both go on over the dark squares, where your bishop
+  cannot stop them.
+done: The bishop guards e4. After 1. Bf5 d4+ 2. Kd3 your king and bishop hold the light squares in front of the
+  pawns, as before.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: Black has only one pawn left. End all danger at once.
+claim: captures:d3
+done: King and bishop alone cannot give mate. If your opponent has only a bishop and one pawn left, it is worth giving
+  your bishop for that pawn.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: But be careful. Here the two pawns are far apart, and king and bishop cannot stop both. White loses. And
+  while queens or rooks are on the board, opposite bishops help the attacker, because the defending bishop cannot
+  guard the same squares.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Opposite bishops, and Black is two pawns up. Keep king and bishop on the light squares, and hold the draw.
+goal: draw
+done: The black pawns never got past the light squares. Two pawns next to each other are not always enough.
+
+# endgames-wrong-bishop | The wrong bishop
+goal: Know when a bishop and a rook pawn cannot win.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: White has a bishop and a pawn more, and still it is a draw. The pawn has to promote on h8. That is a dark
+  square, and the bishop runs on light ones, so it can never drive the king out of the corner. It is the wrong
+  bishop.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: Which bishop would White need to win with this pawn?
+right: One on the dark squares | dark:h8
+wrong: One on the light squares | light:h8 | It never attacks h8, and the black king simply stays in the corner.
+done: The bishop has to guard the corner where the pawn promotes. This matters for a-pawns and h-pawns only. With
+  other pawns a bishop more almost always wins.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: You have Black. White has the wrong bishop, but you are not in the corner yet. What do you play?
+line: Kg7
+also: Kf7
+wrong: Ke7 | After 2. h6 Kf7 3. Bh7 the way to the corner is closed.
+done: Now nobody can keep you away from h8. Once your king is there, White cannot make progress.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Now you have White. The black king is one step late. How do you win?
+line: Bh7
+wrong: h7 | After 1...Kg7 the king reaches h8, and it is a draw.
+wrong: Kg5 | After 1...Kg8 the king reaches the corner, and it is a draw.
+done: The pawn guards g7 and the bishop guards g8, so the black king cannot get to the corner. Your own king now
+  comes to help the pawn.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: You have Black and are two pawns down. Find the way into a draw.
+line: Nxg5
+wrong: Nf4 | After 2. Kxf4 White keeps both pawns, and the g-pawn wins.
+done: After 1...Nxg5 2. Kxg5 only the h-pawn and the wrong bishop are left, and your king is next to the corner.
+  When you are losing, look for this ending.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: White has an h-pawn and a bishop that cannot guard h8. Bring your king to the corner and hold the draw.
+goal: draw
+done: From the corner you just move between h8 and the squares next to it. White can take squares away, but that
+  only leads to stalemate.
+
+# endgames-knight-pawn | A knight stops a pawn
+goal: Hold a pawn that is about to promote with nothing but a knight.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: White's king is far away, but the knight guards b1. If the pawn promotes, the knight takes the new queen, and
+  two bare kings are a draw. So a knight can often stop a pawn on its own. First of all it has to guard a square in
+  front of it.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Another pawn, on c2. From which squares can a knight guard c1? Tap them all.
+squares: square a2 b3 d3 e2
+done: There are four. When a king drives the knight away from one of them, it has to find the way to another, and a
+  check often gives it the time.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: You have White, and the pawn is about to promote. Stop it with your knight.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | After 1...Kd3 the knight has no way back to b1, and the pawn promotes.
+wrong: Kg2 | Your king is much too far away. The pawn simply promotes.
+done: The check won time, and on b1 the knight blocks the pawn. If the king comes to c2 to attack it, the knight
+  goes back to a3 with another check.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: A rook pawn is harder, because the knight has less room at the edge. Stop it.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | After 1...a2 the pawn attacks the knight, and it promotes on a1 or on b1.
+done: From c1 the knight guards a2. When the king attacked it, it left with a check. If the king goes back to c3,
+  the knight goes back to c1.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Here the rook pawn is already on a2. Black is to move. Does the knight hold it?
+right: No, the king drives it off | not loses:Kb3
+wrong: Yes, it guards a1 | loses:Kb3 | After 1...Kb3 2. Na1+ Kb2 the knight is caught in the corner.
+done: Only c2 and b3 lie a knight's jump from a1. That is why a rook pawn on its seventh row usually beats a lone
+  knight. You have to stop it earlier.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Knight against pawn, and your king is far away. Hold the pawn with the knight, and draw.
+goal: draw
+done: Guard the square in front of the pawn, and use checks to win time. When you can, give the knight for the
+  pawn.
+
+# endgames-simplify | Trade into a won ending
+goal: Trade the last pieces when the pawn ending is won, and only then.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: White can trade rooks: 1. Rxa5 Kxa5 2. f5. The black king is outside the square of the pawn, so the pawn
+  promotes. With rooks on the board Black would hold. A trade into a pawn ending cannot be taken back, so count it
+  to the end first.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Bishop against knight, and one pawn each. Find the way to win.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | The bishop is safe, but the black king and knight hold together. Something better is possible.
+done: Without the pieces only the kings count, and yours is closer to the pawns. It takes on b5 and leads its own
+  pawn home.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: You have Black, a pawn down. Should you trade the rooks on f4?
+right: No, the pawn ending is lost | loses:Rxf4
+wrong: Yes, trades help the defender | not loses:Rxf4 | After 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6 the
+  pawn gets through.
+done: The side with fewer pawns should trade pawns, not pieces. With rooks on the board Black can still hold, for
+  example with checks and a wall.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: You have Black, with one pawn each. Can you trade and win? Think of the square.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | The check changes nothing. With the rooks on the board White holds.
+done: After 2...a5 the white king is outside the square of the a-pawn, and White's own pawn is too slow.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: You have Black. Two captures lead to a won pawn ending. See it to the end.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | That stops the pawn, but White holds. The pawn on a3 can be taken with check.
+done: The kings face each other and White has to move. You have the opposition, your king gets in front of the
+  c-pawn, and the pawn promotes.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: One rook each, and you have a pawn more. Trade the rooks, keep your king in front of the pawn, and win.
+goal: win
+done: After the trade it was king and pawn against king, and you know how to win that. This is why simple endings
+  are worth knowing: they tell you which trades are good.
