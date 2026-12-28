@@ -16,12 +16,18 @@ class WeekTrack extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.strings;
     final streak = practiceStreak(practised, now);
-    final language = Localizations.localeOf(context).toLanguageTag();
+    final language = context.dateLanguage;
     final days = [for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day - i, 12)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(strings.streak(streak), style: context.text.titleMedium),
+        Row(
+          children: [
+            Expanded(child: Text(strings.streak(streak), style: context.text.titleMedium)),
+            // The line leads to the page about everything reached so far.
+            Icon(Icons.chevron_right, semanticLabel: strings.yourProgress),
+          ],
+        ),
         const SizedBox(height: 10),
         ExcludeSemantics(
           child: Stack(

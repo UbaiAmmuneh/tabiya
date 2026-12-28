@@ -24,6 +24,7 @@ export 'src/own_lines.dart';
 export 'src/placement.dart';
 export 'src/player_rating.dart';
 export 'src/position_key.dart';
+export 'src/progress.dart';
 export 'src/prose_check.dart';
 export 'src/puzzle.dart';
 export 'src/quiz.dart';

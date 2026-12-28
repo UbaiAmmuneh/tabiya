@@ -11,6 +11,7 @@ import '../learn/puzzle_screen.dart';
 import '../openings/course_screen.dart';
 import '../openings/lesson_screen.dart';
 import '../play/mistakes_screen.dart';
+import '../progress/progress_screen.dart';
 import '../quiz/quiz_screen.dart';
 import '../settings/settings_screen.dart';
 import '../ui/line_badge.dart';
@@ -58,10 +59,18 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
             if (days.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              inset(WeekTrack(practised: days, now: ref.watch(nowProvider))),
+              const SizedBox(height: 4),
+              InkWell(
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => const ProgressScreen())),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  child: WeekTrack(practised: days, now: ref.watch(nowProvider)),
+                ),
+              ),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
             inset(
               Text(
                 isFirstDay

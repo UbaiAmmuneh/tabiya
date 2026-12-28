@@ -207,6 +207,12 @@ extension LearningStore on AppDatabase {
     ];
   }
 
+  /// The puzzle rating after every puzzle or test that changed it.
+  Stream<List<({DateTime at, double value})>> watchPuzzleRatings() =>
+      (select(puzzleAttempts)..where((a) => a.ratingAfter.isNotNull())).watch().map(
+        (rows) => [for (final row in rows) (at: row.at, value: row.ratingAfter!)],
+      );
+
   Stream<List<PuzzleAttempt>> watchPuzzleAttempts() =>
       (select(puzzleAttempts)
             ..where((a) => a.puzzle.isNotValue(''))

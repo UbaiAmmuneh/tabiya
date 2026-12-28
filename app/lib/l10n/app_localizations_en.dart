@@ -2756,4 +2756,136 @@ class StringsEn extends Strings {
   String versionNumber(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get yourProgress => 'Your progress';
+
+  @override
+  String get progressOpenings => 'Openings in your memory';
+
+  @override
+  String get progressOpeningsAbout => 'How well you know the moves of each opening.';
+
+  @override
+  String get memoryUnseen => 'Not learned yet';
+
+  @override
+  String get memoryLearning => 'New';
+
+  @override
+  String get memoryFamiliar => 'Familiar';
+
+  @override
+  String get memorySolid => 'Known well';
+
+  @override
+  String memorySpoken(String opening, int solid, int familiar, int learning, int unseen) {
+    return '$opening: $solid moves known well, $familiar familiar, $learning new, $unseen not learned yet';
+  }
+
+  @override
+  String movesKnown(int known, int all) {
+    return '$known of $all moves';
+  }
+
+  @override
+  String get progressReviews => 'Reviews to come';
+
+  @override
+  String progressReviewsAbout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves fall due in the next seven days.',
+      one: '1 move falls due in the next seven days.',
+      zero: 'Nothing falls due in the next seven days.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewsOnDay(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves',
+      one: '1 move',
+      zero: 'no moves',
+    );
+    return '$day: $_temp0';
+  }
+
+  @override
+  String get progressGames => 'Against the computer';
+
+  @override
+  String get progressPuzzles => 'Puzzles';
+
+  @override
+  String ratingFrom(int before, String date) {
+    return '$before on $date';
+  }
+
+  @override
+  String ratingSpoken(String name, int before, String date, int now) {
+    return '$name: from $before on $date to $now';
+  }
+
+  @override
+  String get progressWeak => 'Themes to work on';
+
+  @override
+  String get progressWeakAbout => 'These go worse than your other puzzles.';
+
+  @override
+  String themeSolved(int solved, int tried) {
+    return '$solved of $tried solved';
+  }
+
+  @override
+  String get progressMilestones => 'Stations on your way';
+
+  @override
+  String get milestoneFirstLine => 'First line known by heart';
+
+  @override
+  String get milestoneFirstLesson => 'First lesson';
+
+  @override
+  String milestoneGroup(String group) {
+    return 'Every lesson of $group';
+  }
+
+  @override
+  String milestoneOpening(String opening) {
+    return 'The whole $opening';
+  }
+
+  @override
+  String milestoneLevel(int level) {
+    return 'Level $level beaten';
+  }
+
+  @override
+  String milestonePuzzles(int count) {
+    return '$count puzzles solved';
+  }
+
+  @override
+  String milestoneDays(int count) {
+    return '$count days of practice';
+  }
+
+  @override
+  String milestoneNext(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String milestonesAll(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get nextStations => 'Next';
 }

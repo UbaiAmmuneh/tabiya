@@ -40,7 +40,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     final strings = context.strings;
     final games = ref.watch(finishedGamesProvider).value ?? const <SavedGame>[];
     final words = _search.text.toLowerCase().split(' ').where((w) => w.isNotEmpty);
-    final dates = DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag());
+    final dates = DateFormat.yMMMd(context.dateLanguage);
     final shown = [
       for (final game in games)
         if (words.every('${gameTitle(strings, game)} ${game.opening ?? ''}'.toLowerCase().contains))

@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -223,4 +225,15 @@ extension ThemeShortcuts on BuildContext {
   MapColors get colors => Theme.of(this).extension<MapColors>()!;
   TextTheme get text => Theme.of(this).textTheme;
   Strings get strings => Strings.of(this);
+
+  /// How days and numbers are written: as the phone does it in the app's language. English without a
+  /// country is British here, like the texts.
+  String get dateLanguage {
+    final language = Localizations.localeOf(this);
+    final phone = PlatformDispatcher.instance.locales
+        .where((locale) => locale.languageCode == language.languageCode)
+        .firstOrNull;
+    if (phone?.countryCode != null && phone!.languageCode == 'en') return phone.toLanguageTag();
+    return language.languageCode == 'en' ? 'en-GB' : language.toLanguageTag();
+  }
 }

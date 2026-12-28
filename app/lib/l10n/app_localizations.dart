@@ -3559,6 +3559,186 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String versionNumber(String version);
+
+  /// No description provided for @yourProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress'**
+  String get yourProgress;
+
+  /// No description provided for @progressOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Openings in your memory'**
+  String get progressOpenings;
+
+  /// No description provided for @progressOpeningsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'How well you know the moves of each opening.'**
+  String get progressOpeningsAbout;
+
+  /// No description provided for @memoryUnseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not learned yet'**
+  String get memoryUnseen;
+
+  /// No description provided for @memoryLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get memoryLearning;
+
+  /// No description provided for @memoryFamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Familiar'**
+  String get memoryFamiliar;
+
+  /// No description provided for @memorySolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Known well'**
+  String get memorySolid;
+
+  /// No description provided for @memorySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{opening}: {solid} moves known well, {familiar} familiar, {learning} new, {unseen} not learned yet'**
+  String memorySpoken(String opening, int solid, int familiar, int learning, int unseen);
+
+  /// No description provided for @movesKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'{known} of {all} moves'**
+  String movesKnown(int known, int all);
+
+  /// No description provided for @progressReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews to come'**
+  String get progressReviews;
+
+  /// No description provided for @progressReviewsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing falls due in the next seven days.} =1{1 move falls due in the next seven days.} other{{count} moves fall due in the next seven days.}}'**
+  String progressReviewsAbout(int count);
+
+  /// No description provided for @reviewsOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {count, plural, =0{no moves} =1{1 move} other{{count} moves}}'**
+  String reviewsOnDay(String day, int count);
+
+  /// No description provided for @progressGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Against the computer'**
+  String get progressGames;
+
+  /// No description provided for @progressPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles'**
+  String get progressPuzzles;
+
+  /// No description provided for @ratingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} on {date}'**
+  String ratingFrom(int before, String date);
+
+  /// No description provided for @ratingSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: from {before} on {date} to {now}'**
+  String ratingSpoken(String name, int before, String date, int now);
+
+  /// No description provided for @progressWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Themes to work on'**
+  String get progressWeak;
+
+  /// No description provided for @progressWeakAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'These go worse than your other puzzles.'**
+  String get progressWeakAbout;
+
+  /// No description provided for @themeSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{solved} of {tried} solved'**
+  String themeSolved(int solved, int tried);
+
+  /// No description provided for @progressMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations on your way'**
+  String get progressMilestones;
+
+  /// No description provided for @milestoneFirstLine.
+  ///
+  /// In en, this message translates to:
+  /// **'First line known by heart'**
+  String get milestoneFirstLine;
+
+  /// No description provided for @milestoneFirstLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'First lesson'**
+  String get milestoneFirstLesson;
+
+  /// No description provided for @milestoneGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Every lesson of {group}'**
+  String milestoneGroup(String group);
+
+  /// No description provided for @milestoneOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole {opening}'**
+  String milestoneOpening(String opening);
+
+  /// No description provided for @milestoneLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} beaten'**
+  String milestoneLevel(int level);
+
+  /// No description provided for @milestonePuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} puzzles solved'**
+  String milestonePuzzles(int count);
+
+  /// No description provided for @milestoneDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days of practice'**
+  String milestoneDays(int count);
+
+  /// No description provided for @milestoneNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String milestoneNext(int done, int total);
+
+  /// No description provided for @milestonesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String milestonesAll(int count);
+
+  /// No description provided for @nextStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextStations;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

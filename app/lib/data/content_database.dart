@@ -164,6 +164,26 @@ class ContentDatabase {
       row['name'] as String,
   };
 
+  /// How often puzzles of each theme were solved, from the results of single puzzles by their code.
+  List<ThemeResult> themeResults(Map<String, bool> results) {
+    final (tried, solved) = (<String, int>{}, <String, int>{});
+    for (final row in _db.select(
+      // The themes go first: with one of them and a rating, their rows are found at once.
+      'SELECT code, name FROM puzzles CROSS JOIN themes CROSS JOIN puzzle_themes '
+      'WHERE code IN (SELECT value FROM json_each(?)) AND name NOT LIKE ? '
+      'AND theme = themes.id AND puzzle_themes.rating = puzzles.rating AND puzzle = puzzles.id',
+      [jsonEncode(results.keys.toList()), '$_opening%'],
+    )) {
+      final theme = row['name'] as String;
+      tried.update(theme, (n) => n + 1, ifAbsent: () => 1);
+      if (results[row['code']]!) solved.update(theme, (n) => n + 1, ifAbsent: () => 1);
+    }
+    return [
+      for (final MapEntry(key: theme, value: count) in tried.entries)
+        (theme: theme, solved: solved[theme] ?? 0, tried: count),
+    ];
+  }
+
   /// Random puzzles near [rating], optionally with one [theme], but none of those in [seen].
   ///
   /// Where a theme has too few near the rating, it looks further away.

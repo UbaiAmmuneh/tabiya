@@ -21,7 +21,7 @@ class AnalyseScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.strings;
     final saved = ref.watch(analysesProvider).value ?? const <SavedAnalysis>[];
-    final dates = DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag());
+    final dates = DateFormat.yMMMd(context.dateLanguage);
     void show(Widget page) =>
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
     Widget way(IconData icon, String title, String about, Widget Function() page) => ListTile(
