@@ -274,7 +274,10 @@ class _CourseRow extends StatelessWidget {
 String familyName(Strings strings, OpeningFamily family, int count) => switch (family) {
   OpeningFamily.e4e5 => strings.familyE4e5(count),
   OpeningFamily.e4Others => strings.familyE4Others(count),
+  OpeningFamily.d4 => strings.familyD4(count),
   OpeningFamily.otherFirst => strings.familyOtherFirst(count),
   OpeningFamily.againstE4 => strings.familyAgainstE4(count),
+  OpeningFamily.sicilian => strings.familySicilian(count),
+  OpeningFamily.againstD4 => strings.familyAgainstD4(count),
   OpeningFamily.againstOthers => strings.familyAgainstOthers(count),
 };

@@ -3272,6 +3272,12 @@ abstract class Strings {
   /// **'{count, plural, =1{1. e4 and other replies: 1 opening} other{1. e4 and other replies: {count} openings}}'**
   String familyE4Others(int count);
 
+  /// No description provided for @familyD4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1. d4: 1 opening} other{1. d4: {count} openings}}'**
+  String familyD4(int count);
+
   /// No description provided for @familyOtherFirst.
   ///
   /// In en, this message translates to:
@@ -3283,6 +3289,18 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Against 1. e4: 1 opening} other{Against 1. e4: {count} openings}}'**
   String familyAgainstE4(int count);
+
+  /// No description provided for @familySicilian.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Against 1. e4, the Sicilian: 1 opening} other{Against 1. e4, the Sicilian: {count} openings}}'**
+  String familySicilian(int count);
+
+  /// No description provided for @familyAgainstD4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Against 1. d4: 1 opening} other{Against 1. d4: {count} openings}}'**
+  String familyAgainstD4(int count);
 
   /// No description provided for @familyAgainstOthers.
   ///

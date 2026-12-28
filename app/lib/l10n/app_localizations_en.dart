@@ -2558,6 +2558,17 @@ class StringsEn extends Strings {
   }
 
   @override
+  String familyD4(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1. d4: $count openings',
+      one: '1. d4: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String familyOtherFirst(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2575,6 +2586,28 @@ class StringsEn extends Strings {
       locale: localeName,
       other: 'Against 1. e4: $count openings',
       one: 'Against 1. e4: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familySicilian(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Against 1. e4, the Sicilian: $count openings',
+      one: 'Against 1. e4, the Sicilian: 1 opening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String familyAgainstD4(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Against 1. d4: $count openings',
+      one: 'Against 1. d4: 1 opening',
     );
     return '$_temp0';
   }

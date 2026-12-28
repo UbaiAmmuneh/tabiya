@@ -70,11 +70,13 @@ void main() {
     await app.pump(tester);
     await tester.tap(find.text('Openings'));
     await settle(tester);
+    final count = allCourses.where((course) => OpeningFamily.of(course) == OpeningFamily.d4).length;
+    final queensPawn = find.text('1. d4: $count openings');
     expect(find.text('London System'), findsNothing);
-    await tester.tap(find.text('Other first moves: 2 openings'));
+    await tester.tap(queensPawn);
     await settle(tester);
     expect(find.text('London System'), findsOneWidget);
-    await tester.tap(find.text('Other first moves: 2 openings'));
+    await tester.tap(queensPawn);
     await settle(tester);
     expect(find.text('London System'), findsNothing);
     await tester.enterText(find.byType(EditableText), 'london');
