@@ -7,10 +7,10 @@ Goal: a complete opening trainer with the first eight courses. Measured on 2026-
 | Are the eight courses finished? | Yes: 152 lines and 566 different moves to remember. See the table below. |
 | Is every taught fact checked? | Every move, plan and threat passes the engine check with the full desktop Stockfish, and every claim about the board is proven by the rules checker. The sentences around them were read by hand; about 40 were corrected. |
 | Does the learner's whole journey work? | Yes, on the iPhone simulator and the Android emulator, with the real engine and database: learn a line, get corrected, answer three questions, come back three days later to review, start a Black line, open the map, look up the Najdorf. |
-| Does it work with no network? | Yes. The Android release has no internet permission, and on Android the whole journey above ran in airplane mode on a freshly installed app. The speed run, the weekly exam and the settings were not part of that run. |
+| Does it work with no network? | Yes. The Android release has no internet permission, and on Android the whole journey above ran in airplane mode. The release app, with its data cleared, also starts and reaches Today that way. The speed run, the weekly exam and the settings were not part of the run. The iPhone app was not run offline; it contains no networking package. |
 | Does it start in under 2 seconds? | Yes, 1.7 seconds for the release app on the Android emulator, middle value of five cold starts, until the Today screen is complete. The first frame comes after 0.4 seconds. The very first start after installing takes 3.2 seconds. A release build cannot run on the iPhone simulator; the slower test build shows Today there in 0.9 seconds, not counting the start of the app itself. |
 | Is the app small enough? | iPhone 28.4 MB, measured by zipping the unsigned build. Android 43.5 MB. Limit: 150 MB. |
-| Automated tests | 50 core tests and 35 app tests pass. The app tests cover light, dark, large text and right-to-left. |
+| Automated tests | 51 core tests and 35 app tests pass. The app tests cover light, dark, large text and right-to-left. |
 
 ## Courses
 
@@ -45,9 +45,13 @@ Largest gaps: 1...c6 against the London (3.9%) and 5...c6 in the Queen's Gambit 
 - One taught move gives up more than the usual limit: 8. h4 against the Damiano Defence, about 0.6 of a
   pawn. It is marked as risky in the course. No line leaves the learner worse than about half a pawn.
 - No strong player has read the courses yet. That is planned before the public release.
-- In "why" and "plan" questions the right answer is the longest one about half the time, where chance
-  would be a third. The difference is at least ten letters in 11% of the "why" and 20% of the "plan"
-  questions. Better balanced wrong answers would fix it, best done when a strong player reads them.
+- **Open defect, to fix at the start of Phase 2.** Our own rule says a right answer may not stand out by
+  its length. In "why" and "plan" questions it is the longest one 53% and 55% of the time, where chance
+  is 33%. It is longer by ten letters or more in 11% and 20% of them. Fixing it means rewriting wrong
+  answers in the courses. Until then a test keeps it from getting worse.
+- Start-up is inside the limit by a small margin, on an emulator that runs at the speed of a Mac. A real
+  phone may miss it. The courses are read again at every start, so it has to be measured again when
+  more are added.
 - Simulators do not show speed, heat, battery use or how the board feels under a finger.
 - Moved to later phases, with reasons in `docs/DECISIONS.md`: "Play it" after a lesson, puzzles in the
   daily session, choosing a level on first start, the full explorer.

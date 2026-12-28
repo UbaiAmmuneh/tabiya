@@ -69,6 +69,21 @@ void main() {
     expect(shortest / asked.length, lessThan(0.4));
   });
 
+  test('right reasons and plans do not get easier to spot by their length', () {
+    // Known defect, see docs/PHASE-1.md: these limits are where the courses stand today. Lower them as
+    // the wrong answers are rewritten, never raise them.
+    for (final (kind, limit) in [(QuizKind.why, 0.12), (QuizKind.plan, 0.21)]) {
+      final asked = all.where((q) => q.kind == kind).cast<ChoiceQuestion>().toList();
+      final obvious = asked.where((question) {
+        final right = question.choices[question.answer].text.length;
+        return question.choices.indexed.every(
+          (c) => c.$1 == question.answer || c.$2.text.length + 10 <= right,
+        );
+      });
+      expect(obvious.length / asked.length, lessThan(limit), reason: kind.name);
+    }
+  });
+
   test('threats can be played, and pieces really end on their squares', () {
     for (final question in all.whereType<ThreatQuestion>()) {
       final move = Move.parse(question.threat.uci)!;
