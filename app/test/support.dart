@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' show Random;
 
@@ -208,6 +209,9 @@ class FakeHub implements EngineHub {
   /// The evaluation after the given moves, for the side to move.
   final PositionEval? Function(List<String> moves)? eval;
 
+  /// While set, evaluations wait for it, as on a slow phone.
+  Completer<void>? gate;
+
   /// While set, nothing gets an answer.
   bool isBroken = false;
   int botMoves = 0;
@@ -244,6 +248,7 @@ class FakeHub implements EngineHub {
     Cancellation? cancellation,
   }) async {
     looks++;
+    if (gate case final gate?) await gate.future;
     if (isBroken) throw const EngineFailure('broken');
     if (cancellation?.isCancelled ?? false) throw const SearchCancelled();
     final found =

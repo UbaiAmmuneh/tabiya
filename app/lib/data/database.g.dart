@@ -1870,6 +1870,15 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _ratedAsMeta = const VerificationMeta('ratedAs');
+  @override
+  late final GeneratedColumn<int> ratedAs = GeneratedColumn<int>(
+    'rated_as',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1891,6 +1900,7 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
     opening,
     ratingBefore,
     ratingAfter,
+    ratedAs,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1991,6 +2001,9 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
         ratingAfter.isAcceptableOrUnknown(data['rating_after']!, _ratingAfterMeta),
       );
     }
+    if (data.containsKey('rated_as')) {
+      context.handle(_ratedAsMeta, ratedAs.isAcceptableOrUnknown(data['rated_as']!, _ratedAsMeta));
+    }
     return context;
   }
 
@@ -2067,6 +2080,10 @@ class $GamesTable extends Games with TableInfo<$GamesTable, SavedGame> {
         DriftSqlType.double,
         data['${effectivePrefix}rating_after'],
       ),
+      ratedAs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rated_as'],
+      ),
     );
   }
 
@@ -2133,6 +2150,10 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
   /// The learner's rating around a serious game.
   final double? ratingBefore;
   final double? ratingAfter;
+
+  /// 1 for the first rated game that ended, 2 for the second. Games may end in another order than
+  /// they began.
+  final int? ratedAs;
   const SavedGame({
     required this.id,
     required this.startedAt,
@@ -2153,6 +2174,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     this.opening,
     this.ratingBefore,
     this.ratingAfter,
+    this.ratedAs,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2202,6 +2224,9 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     if (!nullToAbsent || ratingAfter != null) {
       map['rating_after'] = Variable<double>(ratingAfter);
     }
+    if (!nullToAbsent || ratedAs != null) {
+      map['rated_as'] = Variable<int>(ratedAs);
+    }
     return map;
   }
 
@@ -2228,6 +2253,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
           ? const Value.absent()
           : Value(ratingBefore),
       ratingAfter: ratingAfter == null && nullToAbsent ? const Value.absent() : Value(ratingAfter),
+      ratedAs: ratedAs == null && nullToAbsent ? const Value.absent() : Value(ratedAs),
     );
   }
 
@@ -2255,6 +2281,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
       opening: serializer.fromJson<String?>(json['opening']),
       ratingBefore: serializer.fromJson<double?>(json['ratingBefore']),
       ratingAfter: serializer.fromJson<double?>(json['ratingAfter']),
+      ratedAs: serializer.fromJson<int?>(json['ratedAs']),
     );
   }
   @override
@@ -2280,6 +2307,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
       'opening': serializer.toJson<String?>(opening),
       'ratingBefore': serializer.toJson<double?>(ratingBefore),
       'ratingAfter': serializer.toJson<double?>(ratingAfter),
+      'ratedAs': serializer.toJson<int?>(ratedAs),
     };
   }
 
@@ -2303,6 +2331,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     Value<String?> opening = const Value.absent(),
     Value<double?> ratingBefore = const Value.absent(),
     Value<double?> ratingAfter = const Value.absent(),
+    Value<int?> ratedAs = const Value.absent(),
   }) => SavedGame(
     id: id ?? this.id,
     startedAt: startedAt ?? this.startedAt,
@@ -2323,6 +2352,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     opening: opening.present ? opening.value : this.opening,
     ratingBefore: ratingBefore.present ? ratingBefore.value : this.ratingBefore,
     ratingAfter: ratingAfter.present ? ratingAfter.value : this.ratingAfter,
+    ratedAs: ratedAs.present ? ratedAs.value : this.ratedAs,
   );
   SavedGame copyWithCompanion(GamesCompanion data) {
     return SavedGame(
@@ -2345,6 +2375,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
       opening: data.opening.present ? data.opening.value : this.opening,
       ratingBefore: data.ratingBefore.present ? data.ratingBefore.value : this.ratingBefore,
       ratingAfter: data.ratingAfter.present ? data.ratingAfter.value : this.ratingAfter,
+      ratedAs: data.ratedAs.present ? data.ratedAs.value : this.ratedAs,
     );
   }
 
@@ -2369,7 +2400,8 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
           ..write('winner: $winner, ')
           ..write('opening: $opening, ')
           ..write('ratingBefore: $ratingBefore, ')
-          ..write('ratingAfter: $ratingAfter')
+          ..write('ratingAfter: $ratingAfter, ')
+          ..write('ratedAs: $ratedAs')
           ..write(')'))
         .toString();
   }
@@ -2395,6 +2427,7 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
     opening,
     ratingBefore,
     ratingAfter,
+    ratedAs,
   );
   @override
   bool operator ==(Object other) =>
@@ -2418,7 +2451,8 @@ class SavedGame extends DataClass implements Insertable<SavedGame> {
           other.winner == this.winner &&
           other.opening == this.opening &&
           other.ratingBefore == this.ratingBefore &&
-          other.ratingAfter == this.ratingAfter);
+          other.ratingAfter == this.ratingAfter &&
+          other.ratedAs == this.ratedAs);
 }
 
 class GamesCompanion extends UpdateCompanion<SavedGame> {
@@ -2441,6 +2475,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
   final Value<String?> opening;
   final Value<double?> ratingBefore;
   final Value<double?> ratingAfter;
+  final Value<int?> ratedAs;
   const GamesCompanion({
     this.id = const Value.absent(),
     this.startedAt = const Value.absent(),
@@ -2461,6 +2496,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     this.opening = const Value.absent(),
     this.ratingBefore = const Value.absent(),
     this.ratingAfter = const Value.absent(),
+    this.ratedAs = const Value.absent(),
   });
   GamesCompanion.insert({
     this.id = const Value.absent(),
@@ -2482,6 +2518,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     this.opening = const Value.absent(),
     this.ratingBefore = const Value.absent(),
     this.ratingAfter = const Value.absent(),
+    this.ratedAs = const Value.absent(),
   }) : startedAt = Value(startedAt),
        playedAt = Value(playedAt),
        withCoach = Value(withCoach);
@@ -2505,6 +2542,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     Expression<String>? opening,
     Expression<double>? ratingBefore,
     Expression<double>? ratingAfter,
+    Expression<int>? ratedAs,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2526,6 +2564,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
       if (opening != null) 'opening': opening,
       if (ratingBefore != null) 'rating_before': ratingBefore,
       if (ratingAfter != null) 'rating_after': ratingAfter,
+      if (ratedAs != null) 'rated_as': ratedAs,
     });
   }
 
@@ -2549,6 +2588,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     Value<String?>? opening,
     Value<double?>? ratingBefore,
     Value<double?>? ratingAfter,
+    Value<int?>? ratedAs,
   }) {
     return GamesCompanion(
       id: id ?? this.id,
@@ -2570,6 +2610,7 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
       opening: opening ?? this.opening,
       ratingBefore: ratingBefore ?? this.ratingBefore,
       ratingAfter: ratingAfter ?? this.ratingAfter,
+      ratedAs: ratedAs ?? this.ratedAs,
     );
   }
 
@@ -2633,6 +2674,9 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
     if (ratingAfter.present) {
       map['rating_after'] = Variable<double>(ratingAfter.value);
     }
+    if (ratedAs.present) {
+      map['rated_as'] = Variable<int>(ratedAs.value);
+    }
     return map;
   }
 
@@ -2657,7 +2701,8 @@ class GamesCompanion extends UpdateCompanion<SavedGame> {
           ..write('winner: $winner, ')
           ..write('opening: $opening, ')
           ..write('ratingBefore: $ratingBefore, ')
-          ..write('ratingAfter: $ratingAfter')
+          ..write('ratingAfter: $ratingAfter, ')
+          ..write('ratedAs: $ratedAs')
           ..write(')'))
         .toString();
   }
@@ -2877,6 +2922,14 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  @override
+  late final GeneratedColumnWithTypeConverter<Role?, String> lastTaken = GeneratedColumn<String>(
+    'last_taken',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<Role?>($MistakesTable.$converterlastTakenn);
   static const VerificationMeta _playedMeta = const VerificationMeta('played');
   @override
   late final GeneratedColumn<String> played = GeneratedColumn<String>(
@@ -2929,6 +2982,7 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     ply,
     fen,
     lastMove,
+    lastTaken,
     played,
     before,
     after,
@@ -3012,6 +3066,12 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
         DriftSqlType.string,
         data['${effectivePrefix}last_move'],
       ),
+      lastTaken: $MistakesTable.$converterlastTakenn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}last_taken'],
+        ),
+      ),
       played: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}played'],
@@ -3036,6 +3096,11 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
   $MistakesTable createAlias(String alias) {
     return $MistakesTable(attachedDatabase, alias);
   }
+
+  static JsonTypeConverter2<Role, String, String> $converterlastTaken =
+      const EnumNameConverter<Role>(Role.values);
+  static JsonTypeConverter2<Role?, String?, String?> $converterlastTakenn =
+      JsonTypeConverter2.asNullable($converterlastTaken);
 }
 
 class Mistake extends DataClass implements Insertable<Mistake> {
@@ -3047,6 +3112,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
 
   /// The opponent's move that led here, if there was one.
   final String? lastMove;
+
+  /// The piece that move took.
+  final Role? lastTaken;
   final String played;
 
   /// `PositionEval`s before and after the mistake, as JSON.
@@ -3060,6 +3128,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     required this.ply,
     required this.fen,
     this.lastMove,
+    this.lastTaken,
     required this.played,
     required this.before,
     required this.after,
@@ -3076,6 +3145,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     if (!nullToAbsent || lastMove != null) {
       map['last_move'] = Variable<String>(lastMove);
     }
+    if (!nullToAbsent || lastTaken != null) {
+      map['last_taken'] = Variable<String>($MistakesTable.$converterlastTakenn.toSql(lastTaken));
+    }
     map['played'] = Variable<String>(played);
     map['before'] = Variable<String>(before);
     map['after'] = Variable<String>(after);
@@ -3091,6 +3163,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       ply: Value(ply),
       fen: Value(fen),
       lastMove: lastMove == null && nullToAbsent ? const Value.absent() : Value(lastMove),
+      lastTaken: lastTaken == null && nullToAbsent ? const Value.absent() : Value(lastTaken),
       played: Value(played),
       before: Value(before),
       after: Value(after),
@@ -3107,6 +3180,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       ply: serializer.fromJson<int>(json['ply']),
       fen: serializer.fromJson<String>(json['fen']),
       lastMove: serializer.fromJson<String?>(json['lastMove']),
+      lastTaken: $MistakesTable.$converterlastTakenn.fromJson(
+        serializer.fromJson<String?>(json['lastTaken']),
+      ),
       played: serializer.fromJson<String>(json['played']),
       before: serializer.fromJson<String>(json['before']),
       after: serializer.fromJson<String>(json['after']),
@@ -3123,6 +3199,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       'ply': serializer.toJson<int>(ply),
       'fen': serializer.toJson<String>(fen),
       'lastMove': serializer.toJson<String?>(lastMove),
+      'lastTaken': serializer.toJson<String?>(
+        $MistakesTable.$converterlastTakenn.toJson(lastTaken),
+      ),
       'played': serializer.toJson<String>(played),
       'before': serializer.toJson<String>(before),
       'after': serializer.toJson<String>(after),
@@ -3137,6 +3216,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     int? ply,
     String? fen,
     Value<String?> lastMove = const Value.absent(),
+    Value<Role?> lastTaken = const Value.absent(),
     String? played,
     String? before,
     String? after,
@@ -3148,6 +3228,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     ply: ply ?? this.ply,
     fen: fen ?? this.fen,
     lastMove: lastMove.present ? lastMove.value : this.lastMove,
+    lastTaken: lastTaken.present ? lastTaken.value : this.lastTaken,
     played: played ?? this.played,
     before: before ?? this.before,
     after: after ?? this.after,
@@ -3161,6 +3242,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       ply: data.ply.present ? data.ply.value : this.ply,
       fen: data.fen.present ? data.fen.value : this.fen,
       lastMove: data.lastMove.present ? data.lastMove.value : this.lastMove,
+      lastTaken: data.lastTaken.present ? data.lastTaken.value : this.lastTaken,
       played: data.played.present ? data.played.value : this.played,
       before: data.before.present ? data.before.value : this.before,
       after: data.after.present ? data.after.value : this.after,
@@ -3177,6 +3259,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           ..write('ply: $ply, ')
           ..write('fen: $fen, ')
           ..write('lastMove: $lastMove, ')
+          ..write('lastTaken: $lastTaken, ')
           ..write('played: $played, ')
           ..write('before: $before, ')
           ..write('after: $after, ')
@@ -3187,7 +3270,8 @@ class Mistake extends DataClass implements Insertable<Mistake> {
   }
 
   @override
-  int get hashCode => Object.hash(id, game, ply, fen, lastMove, played, before, after, state, due);
+  int get hashCode =>
+      Object.hash(id, game, ply, fen, lastMove, lastTaken, played, before, after, state, due);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3197,6 +3281,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           other.ply == this.ply &&
           other.fen == this.fen &&
           other.lastMove == this.lastMove &&
+          other.lastTaken == this.lastTaken &&
           other.played == this.played &&
           other.before == this.before &&
           other.after == this.after &&
@@ -3210,6 +3295,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
   final Value<int> ply;
   final Value<String> fen;
   final Value<String?> lastMove;
+  final Value<Role?> lastTaken;
   final Value<String> played;
   final Value<String> before;
   final Value<String> after;
@@ -3222,6 +3308,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     this.ply = const Value.absent(),
     this.fen = const Value.absent(),
     this.lastMove = const Value.absent(),
+    this.lastTaken = const Value.absent(),
     this.played = const Value.absent(),
     this.before = const Value.absent(),
     this.after = const Value.absent(),
@@ -3235,6 +3322,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     required int ply,
     required String fen,
     this.lastMove = const Value.absent(),
+    this.lastTaken = const Value.absent(),
     required String played,
     required String before,
     required String after,
@@ -3256,6 +3344,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Expression<int>? ply,
     Expression<String>? fen,
     Expression<String>? lastMove,
+    Expression<String>? lastTaken,
     Expression<String>? played,
     Expression<String>? before,
     Expression<String>? after,
@@ -3269,6 +3358,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       if (ply != null) 'ply': ply,
       if (fen != null) 'fen': fen,
       if (lastMove != null) 'last_move': lastMove,
+      if (lastTaken != null) 'last_taken': lastTaken,
       if (played != null) 'played': played,
       if (before != null) 'before': before,
       if (after != null) 'after': after,
@@ -3284,6 +3374,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Value<int>? ply,
     Value<String>? fen,
     Value<String?>? lastMove,
+    Value<Role?>? lastTaken,
     Value<String>? played,
     Value<String>? before,
     Value<String>? after,
@@ -3297,6 +3388,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       ply: ply ?? this.ply,
       fen: fen ?? this.fen,
       lastMove: lastMove ?? this.lastMove,
+      lastTaken: lastTaken ?? this.lastTaken,
       played: played ?? this.played,
       before: before ?? this.before,
       after: after ?? this.after,
@@ -3323,6 +3415,11 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     }
     if (lastMove.present) {
       map['last_move'] = Variable<String>(lastMove.value);
+    }
+    if (lastTaken.present) {
+      map['last_taken'] = Variable<String>(
+        $MistakesTable.$converterlastTakenn.toSql(lastTaken.value),
+      );
     }
     if (played.present) {
       map['played'] = Variable<String>(played.value);
@@ -3353,6 +3450,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
           ..write('ply: $ply, ')
           ..write('fen: $fen, ')
           ..write('lastMove: $lastMove, ')
+          ..write('lastTaken: $lastTaken, ')
           ..write('played: $played, ')
           ..write('before: $before, ')
           ..write('after: $after, ')
@@ -4509,6 +4607,7 @@ typedef $$GamesTableCreateCompanionBuilder = GamesCompanion Function({
   Value<String?> opening,
   Value<double?> ratingBefore,
   Value<double?> ratingAfter,
+  Value<int?> ratedAs,
 });
 typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<int> id,
@@ -4530,6 +4629,7 @@ typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<String?> opening,
   Value<double?> ratingBefore,
   Value<double?> ratingAfter,
+  Value<int?> ratedAs,
 });
 
 class $$GamesTableFilterComposer extends Composer<_$AppDatabase, $GamesTable> {
@@ -4602,6 +4702,9 @@ class $$GamesTableFilterComposer extends Composer<_$AppDatabase, $GamesTable> {
 
   ColumnFilters<double> get ratingAfter =>
       $composableBuilder(column: $table.ratingAfter, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get ratedAs =>
+      $composableBuilder(column: $table.ratedAs, builder: (column) => ColumnFilters(column));
 }
 
 class $$GamesTableOrderingComposer extends Composer<_$AppDatabase, $GamesTable> {
@@ -4668,6 +4771,9 @@ class $$GamesTableOrderingComposer extends Composer<_$AppDatabase, $GamesTable> 
 
   ColumnOrderings<double> get ratingAfter =>
       $composableBuilder(column: $table.ratingAfter, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get ratedAs =>
+      $composableBuilder(column: $table.ratedAs, builder: (column) => ColumnOrderings(column));
 }
 
 class $$GamesTableAnnotationComposer extends Composer<_$AppDatabase, $GamesTable> {
@@ -4733,6 +4839,9 @@ class $$GamesTableAnnotationComposer extends Composer<_$AppDatabase, $GamesTable
 
   GeneratedColumn<double> get ratingAfter =>
       $composableBuilder(column: $table.ratingAfter, builder: (column) => column);
+
+  GeneratedColumn<int> get ratedAs =>
+      $composableBuilder(column: $table.ratedAs, builder: (column) => column);
 }
 
 class $$GamesTableTableManager
@@ -4779,6 +4888,7 @@ class $$GamesTableTableManager
                 Value<String?> opening = const Value.absent(),
                 Value<double?> ratingBefore = const Value.absent(),
                 Value<double?> ratingAfter = const Value.absent(),
+                Value<int?> ratedAs = const Value.absent(),
               }) => GamesCompanion(
                 id: id,
                 startedAt: startedAt,
@@ -4799,6 +4909,7 @@ class $$GamesTableTableManager
                 opening: opening,
                 ratingBefore: ratingBefore,
                 ratingAfter: ratingAfter,
+                ratedAs: ratedAs,
               ),
           createCompanionCallback:
               ({
@@ -4821,6 +4932,7 @@ class $$GamesTableTableManager
                 Value<String?> opening = const Value.absent(),
                 Value<double?> ratingBefore = const Value.absent(),
                 Value<double?> ratingAfter = const Value.absent(),
+                Value<int?> ratedAs = const Value.absent(),
               }) => GamesCompanion.insert(
                 id: id,
                 startedAt: startedAt,
@@ -4841,6 +4953,7 @@ class $$GamesTableTableManager
                 opening: opening,
                 ratingBefore: ratingBefore,
                 ratingAfter: ratingAfter,
+                ratedAs: ratedAs,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -4988,6 +5101,7 @@ typedef $$MistakesTableCreateCompanionBuilder = MistakesCompanion Function({
   required int ply,
   required String fen,
   Value<String?> lastMove,
+  Value<Role?> lastTaken,
   required String played,
   required String before,
   required String after,
@@ -5001,6 +5115,7 @@ typedef $$MistakesTableUpdateCompanionBuilder = MistakesCompanion Function({
   Value<int> ply,
   Value<String> fen,
   Value<String?> lastMove,
+  Value<Role?> lastTaken,
   Value<String> played,
   Value<String> before,
   Value<String> after,
@@ -5031,6 +5146,11 @@ class $$MistakesTableFilterComposer extends Composer<_$AppDatabase, $MistakesTab
 
   ColumnFilters<String> get lastMove =>
       $composableBuilder(column: $table.lastMove, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<Role?, Role, String> get lastTaken => $composableBuilder(
+    column: $table.lastTaken,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 
   ColumnFilters<String> get played =>
       $composableBuilder(column: $table.played, builder: (column) => ColumnFilters(column));
@@ -5071,6 +5191,9 @@ class $$MistakesTableOrderingComposer extends Composer<_$AppDatabase, $MistakesT
   ColumnOrderings<String> get lastMove =>
       $composableBuilder(column: $table.lastMove, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get lastTaken =>
+      $composableBuilder(column: $table.lastTaken, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get played =>
       $composableBuilder(column: $table.played, builder: (column) => ColumnOrderings(column));
 
@@ -5109,6 +5232,9 @@ class $$MistakesTableAnnotationComposer extends Composer<_$AppDatabase, $Mistake
 
   GeneratedColumn<String> get lastMove =>
       $composableBuilder(column: $table.lastMove, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Role?, String> get lastTaken =>
+      $composableBuilder(column: $table.lastTaken, builder: (column) => column);
 
   GeneratedColumn<String> get played =>
       $composableBuilder(column: $table.played, builder: (column) => column);
@@ -5157,6 +5283,7 @@ class $$MistakesTableTableManager
                 Value<int> ply = const Value.absent(),
                 Value<String> fen = const Value.absent(),
                 Value<String?> lastMove = const Value.absent(),
+                Value<Role?> lastTaken = const Value.absent(),
                 Value<String> played = const Value.absent(),
                 Value<String> before = const Value.absent(),
                 Value<String> after = const Value.absent(),
@@ -5169,6 +5296,7 @@ class $$MistakesTableTableManager
                 ply: ply,
                 fen: fen,
                 lastMove: lastMove,
+                lastTaken: lastTaken,
                 played: played,
                 before: before,
                 after: after,
@@ -5183,6 +5311,7 @@ class $$MistakesTableTableManager
                 required int ply,
                 required String fen,
                 Value<String?> lastMove = const Value.absent(),
+                Value<Role?> lastTaken = const Value.absent(),
                 required String played,
                 required String before,
                 required String after,
@@ -5195,6 +5324,7 @@ class $$MistakesTableTableManager
                 ply: ply,
                 fen: fen,
                 lastMove: lastMove,
+                lastTaken: lastTaken,
                 played: played,
                 before: before,
                 after: after,

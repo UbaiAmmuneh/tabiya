@@ -119,7 +119,7 @@ String? readFen(String text) {
   try {
     final setup = Setup.parseFen(text.trim());
     final position = Chess.fromSetup(setup);
-    return position.isGameOver ? null : position.fen;
+    return ChessGame(startFen: position.fen).result == null ? position.fen : null;
   } catch (_) {
     return null;
   }

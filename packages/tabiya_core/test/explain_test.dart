@@ -144,4 +144,33 @@ void main() {
     );
     expect(reason, isNull);
   });
+
+  group('a piece that was just taken', () {
+    /// Black answers 4. Bxc6 with 4... h6 instead of taking back.
+    final game = ChessGame(
+      moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5c6', 'h7h6'],
+    );
+    Reason? reason({required bool isKnown}) => explain(
+      before: game.positions[7],
+      played: Move.parse('h7h6')!,
+      best: ['d7c6', 'e1g1', 'g8f6'],
+      reply: ['c6a4', 'd7d6', 'e1g1'],
+      justLost: isKnown ? takenBy(game.positions[6], game.moves[6]) : null,
+    );
+
+    test('is found, with the square', () {
+      expect(takenBy(game.positions[6], 'b5c6'), (Role.knight, Square.c6));
+      expect(takenBy(game.positions[5], 'a7a6'), isNull);
+      // En passant, where the pawn does not stand on the square it is taken on.
+      expect(takenBy(_at('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1'), 'e5d6'), (Role.pawn, Square.d6));
+    });
+
+    test('is taken back, not won for nothing', () {
+      expect(reason(isKnown: false)!.gain, isA<WinsPiece>());
+      final known = reason(isKnown: true)!;
+      expect(known.isMissed, isTrue);
+      final gain = known.gain as TakesBack;
+      expect((gain.move, gain.won, gain.lost), ('dxc6', Role.bishop, Role.knight));
+    });
+  });
 }

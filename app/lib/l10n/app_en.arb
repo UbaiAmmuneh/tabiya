@@ -612,6 +612,7 @@
   "withCoach": "With the coach",
   "serious": "Serious",
   "coachExplained": "The coach warns you before a bad mistake, gives hints and lets you take moves back. The game is not rated.",
+  "seriousUnrated": "No help and no taking back. The game is not rated, because it does not start from the first move.",
   "seriousExplained": "No help and no taking back. The result changes your rating.",
   "clockTitle": "Clock",
   "noClock": "No clock",
@@ -743,6 +744,7 @@
       }
     }
   },
+  "wouldBeDraw": "This ends the game in a draw.",
   "lookAgainExplained": "Take it back and look for a stronger move, or play on.",
   "strongAnswer": "The strong answer is {reply}.",
   "@strongAnswer": {
@@ -813,6 +815,20 @@
         "type": "String"
       },
       "square": {
+        "type": "String"
+      }
+    }
+  },
+  "gainTakeBack": "{move} takes a {won, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} back for the lost {lost, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}.",
+  "@gainTakeBack": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "won": {
+        "type": "String"
+      },
+      "lost": {
         "type": "String"
       }
     }

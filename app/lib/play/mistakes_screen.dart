@@ -215,6 +215,10 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       reply: _after.line,
       bestScore: _before.score,
       replyScore: _after.score,
+      justLost: switch ((mistake.lastTaken, readMove(mistake.lastMove))) {
+        (final taken?, NormalMove(:final to)) => (taken, to),
+        _ => null,
+      },
     );
     final why = reason == null
         ? null

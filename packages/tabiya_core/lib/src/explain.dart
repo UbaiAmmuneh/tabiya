@@ -38,6 +38,13 @@ class WinsExchange extends Gain {
   final Role given;
 }
 
+/// Takes a piece where the opponent has just taken one.
+class TakesBack extends Gain {
+  const TakesBack(super.move, {required this.won, required this.lost});
+  final Role won;
+  final Role lost;
+}
+
 /// Attacks several pieces at once with one, and takes one of them next.
 class Forks extends Gain {
   const Forks(super.move, {required this.by, required this.targets, required this.won});
@@ -75,7 +82,8 @@ class Reason {
 
 /// Explains why [played] is worse than the best move, or returns null when nothing can be proven.
 ///
-/// [best] is the engine's line from [before], and [reply] its line after [played].
+/// [best] is the engine's line from [before], and [reply] its line after [played]. [justLost] is the
+/// piece the opponent took with the move before, and where: winning it back is no gain.
 Reason? explain({
   required Position before,
   required Move played,
@@ -83,6 +91,7 @@ Reason? explain({
   required List<String> reply,
   Score? bestScore,
   Score? replyScore,
+  (Role, Square)? justLost,
 }) {
   final move = before.normalizeMove(played);
   final after = before.play(move);
@@ -107,8 +116,24 @@ Reason? explain({
       ? provenGain(after, reply, answers: taken == null ? null : (taken, (move as NormalMove).to))
       : null;
   if (allowed != null) return Reason.allows(allowed);
-  final missed = provenGain(before, best);
+  final missed = provenGain(before, best, answers: justLost) ?? _takesBack(before, best, justLost);
   return missed == null ? null : Reason.misses(missed);
+}
+
+/// The piece that [uci] takes when played in [before], and the square it lands on, or null.
+(Role, Square)? takenBy(Position before, String uci) {
+  final move = readMove(uci);
+  final normal = move == null ? null : before.normalizeMove(move);
+  if (normal is! NormalMove) return null;
+  final taken = _taken(before, normal);
+  return taken == null ? null : (taken, normal.to);
+}
+
+Gain? _takesBack(Position before, List<String> best, (Role, Square)? justLost) {
+  final won = best.isEmpty ? null : takenBy(before, best.first);
+  if (won == null || won.$2 != justLost?.$2) return null;
+  final name = before.makeSan(before.normalizeMove(readMove(best.first)!)).$2;
+  return TakesBack(name, won: won.$1, lost: justLost!.$1);
 }
 
 /// The first moves of an engine line, played out on a board.

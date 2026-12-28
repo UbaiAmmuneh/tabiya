@@ -30,7 +30,8 @@ class PlayScreen extends ConsumerWidget {
     final mistakes = ref.watch(mistakesProvider).value ?? const <Mistake>[];
     final due = ref.watch(dueMistakesProvider);
     // The form starts from the saved choices, so it has to wait for them.
-    if (settings == null) return const Scaffold();
+    // A game that is carried on needs the courses, to know what it rehearses.
+    if (settings == null || ref.watch(coursesProvider).isLoading) return const Scaffold();
     Widget inset(Widget child) =>
         Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
     Widget row(IconData icon, String title, String about, VoidCallback? onTap) => ListTile(

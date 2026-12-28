@@ -122,8 +122,14 @@ class GameReview {
 }
 
 /// Puts the verdicts together. [evals] has one entry for every position of [game], and the first
-/// [bookMoves] moves are opening theory.
-GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves = 0}) {
+/// [bookMoves] moves are opening theory. The first [givenMoves] were on the board when the game
+/// began, so nobody is praised or blamed for them.
+GameReview reviewGame(
+  ChessGame game,
+  List<PositionEval> evals, {
+  int bookMoves = 0,
+  int givenMoves = 0,
+}) {
   final positions = game.positions;
   if (evals.length != positions.length) {
     throw ArgumentError('${evals.length} evaluations for ${positions.length} positions');
@@ -146,7 +152,8 @@ GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves =
     final (before, after) = (scores[i], scores[i + 1].flipped);
     final best = readMove(evals[i].line.firstOrNull);
     final wasBest = best == null || sameMove(position, best, played);
-    final loss = wasBest ? null : judgeLoss(before, after);
+    final isGiven = i < givenMoves;
+    final loss = wasBest || isGiven ? null : judgeLoss(before, after);
     final reply = readMove(evals[i + 1].line.firstOrNull);
     reviewed.add(
       ReviewedMove(
@@ -155,7 +162,7 @@ GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves =
         uci: uci,
         name: game.names[i],
         side: position.turn,
-        label: i < bookMoves && (loss == null || loss == MoveLabel.inaccuracy)
+        label: isGiven || (i < bookMoves && (loss == null || loss == MoveLabel.inaccuracy))
             ? MoveLabel.book
             : loss ?? (wasBest ? MoveLabel.best : MoveLabel.good),
         before: winPercent(before),
@@ -174,6 +181,7 @@ GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves =
                 reply: evals[i + 1].line,
                 bestScore: before,
                 replyScore: scores[i + 1],
+                justLost: i == 0 ? null : takenBy(positions[i - 1], game.moves[i - 1]),
               ),
       ),
     );
@@ -183,7 +191,11 @@ GameReview reviewGame(ChessGame game, List<PositionEval> evals, {int bookMoves =
     whiteChances: white,
     accuracy: {
       for (final side in Side.values)
-        side: gameAccuracy(white, isWhite: side == Side.white, whiteStarts: whiteStarts),
+        side: gameAccuracy(
+          white.sublist(givenMoves),
+          isWhite: side == Side.white,
+          whiteStarts: positions[givenMoves].turn == Side.white,
+        ),
     },
   );
 }
@@ -203,16 +215,18 @@ class LeftOpening {
 
 /// The first of [side]'s moves that differs from what the learner knows, or null.
 ///
-/// [knows] tells whether a card has been learned: nobody has left a line they never saw.
+/// [knows] tells whether a card has been learned: nobody has left a line they never saw. The first
+/// [givenMoves] were on the board when the game began.
 LeftOpening? leftOpening(
   ChessGame game,
   Side side,
   TaughtMoves taught, {
   required bool Function(String card) knows,
+  int givenMoves = 0,
 }) {
   for (final (i, uci) in game.moves.indexed) {
     final position = game.positions[i];
-    if (position.turn != side) continue;
+    if (i < givenMoves || position.turn != side) continue;
     final lines = taught.at(side, positionKey(position)).where((l) => knows(l.$2.card)).toList();
     if (lines.isEmpty) continue;
     final played = Move.parse(uci)!;

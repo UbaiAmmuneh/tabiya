@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'dart:math' show Random;
 
 import 'package:dartchess/dartchess.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabiya/data/database.dart';
+import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/play/game_controller.dart';
 import 'package:tabiya/play/game_reviewer.dart';
 import 'package:tabiya/play/game_setup.dart';
@@ -430,6 +433,254 @@ void main() {
     expect((hub.botMoves, hub.looks), (0, 0));
     expect((await live(tester, store.watchRating().getFirst)).games, 0);
     await close(tester, game);
+  });
+
+  group('regressions:', () {
+    testWidgets('a game is kept once the learner has moved, whoever began', (tester) async {
+      for (final setup in const [
+        GameSetup(
+          side: Side.black,
+          withCoach: false,
+          startMoves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5'],
+        ),
+        GameSetup(
+          side: Side.black,
+          withCoach: false,
+          startFen: '4k3/4p3/8/8/8/8/4P3/4K3 b - - 0 1',
+        ),
+      ]) {
+        final game = await start(tester, setup);
+        game.play(Move.parse(setup.startFen == null ? 'a7a6' : 'e7e5')!);
+        game
+          ..leave()
+          ..dispose();
+        await wait(tester);
+      }
+      expect(await live(tester, store.watchOpenGames().getFirst), hasLength(2));
+      await tester.runAsync(store.close);
+    });
+
+    testWidgets('a hint is for the position on the board', (tester) async {
+      final hub = FakeHub(
+        bot: (moves) => moves.length == 1 ? 'e7e5' : 'b8c6',
+        eval: (moves) => switch (moves.length) {
+          2 => _eval(20, 'g1f3 b8c6'),
+          4 => _eval(20, 'f1b5 a7a6'),
+          _ => null,
+        },
+      );
+      final game = await start(tester, coached, hub: hub);
+      await play(tester, game, 'e2e4');
+      game.play(Move.parse('g1f3')!);
+      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pump(const Duration(milliseconds: 1));
+      hub.gate = Completer();
+      await wait(tester);
+      expect(game.game.names, ['e4', 'e5', 'Nf3', 'Nc6']);
+      unawaited(game.hint());
+      await tester.pump(const Duration(milliseconds: 50));
+      game.takeBack();
+      hub.gate!.complete();
+      hub.gate = null;
+      await wait(tester);
+      await game.hint();
+      expect((game.hintMove, game.hintStep), ('g1f3', 1));
+      await close(tester, game);
+    });
+
+    testWidgets('an engine that stays silent loses no game on time', (tester) async {
+      final hub = FakeHub()..isBroken = true;
+      final game = await start(
+        tester,
+        const GameSetup(
+          level: 20,
+          side: Side.white,
+          withCoach: false,
+          clock: TimeControl(Duration(minutes: 3)),
+        ),
+        hub: hub,
+      );
+      await play(tester, game, 'e2e4');
+      expect(game.hasFailed, isTrue);
+      now = now.add(const Duration(minutes: 5));
+      await wait(tester);
+      expect(game.result, isNull);
+      hub.isBroken = false;
+      game.retry();
+      await wait(tester);
+      expect(game.game.length, 2);
+      expect(game.clock!.running, Side.white);
+      expect(game.clock!.left(Side.black, now), greaterThan(const Duration(minutes: 2)));
+      await close(tester, game);
+    });
+
+    testWidgets('the failure is forgotten when the bot answers after all', (tester) async {
+      final hub = FakeHub()..isBroken = true;
+      final game = await start(tester, serious, hub: hub);
+      await play(tester, game, 'e2e4');
+      expect(game.hasFailed, isTrue);
+      game.pause();
+      hub.isBroken = false;
+      game.resume();
+      await wait(tester);
+      expect((game.game.length, game.hasFailed), (2, false));
+      await close(tester, game);
+    });
+
+    testWidgets('only games from the first move are rated', (tester) async {
+      final game = await start(
+        tester,
+        const GameSetup(
+          level: 20,
+          side: Side.black,
+          withCoach: false,
+          startMoves: ['f2f3', 'e7e5', 'g2g4'],
+        ),
+      );
+      await play(tester, game, 'd8h4');
+      expect(game.result!.winner, Side.black);
+      expect((await live(tester, store.watchRating().getFirst)).games, 0);
+      final saved = (await live(tester, store.watchFinishedGames().getFirst)).single;
+      final container = ProviderContainer(
+        overrides: [
+          finishedGamesProvider.overrideWith((ref) => Stream.value([saved])),
+        ],
+      )..listen(beatenProvider, (_, _) {});
+      await tester.runAsync(() => container.read(finishedGamesProvider.future));
+      expect(container.read(beatenProvider), isEmpty);
+      container.dispose();
+      await close(tester, game);
+    });
+
+    test('the rating follows the game that ended last, not the one that began last', () async {
+      const setup = GameSetup(level: 5, side: Side.white, withCoach: false);
+      const won = GameResult(GameEnding.resignation, winner: Side.white);
+      final a = await store.startGame(setup, learner: Side.white, now: now);
+      final b = await store.startGame(setup, learner: Side.white, now: now);
+      final first = await store.finishGame(b.id, won, opponent: 1000);
+      final second = await store.finishGame(a.id, won, opponent: 1000);
+      expect(second.ratingBefore, first.ratingAfter);
+      final rating = await store.watchRating().first;
+      expect((rating.value, rating.games), (second.ratingAfter, 2));
+      await store.close();
+    });
+
+    testWidgets('the coach warns before a won game becomes a draw', (tester) async {
+      const queenEnding = GameSetup(side: Side.white, startFen: '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1');
+      final hub = FakeHub(eval: (_) => const PositionEval(Score.mate(2), ['g1g3']));
+      final game = await start(tester, queenEnding, hub: hub);
+      await play(tester, game, 'g1g6');
+      expect((game.note! as DrawNote).ending, GameEnding.stalemate);
+      expect(game.result, isNull);
+      game.takeBack();
+      await wait(tester);
+      expect((game.game.length, game.mover), (0, Side.white));
+      await play(tester, game, 'g1g6');
+      game.keepMove();
+      await wait(tester);
+      expect(game.result, const GameResult(GameEnding.stalemate));
+      await close(tester, game);
+    });
+
+    testWidgets('a draw that saves a lost game needs no warning', (tester) async {
+      final hub = FakeHub(eval: (_) => _eval(-900, 'g1g3'));
+      final game = await start(
+        tester,
+        const GameSetup(side: Side.white, startFen: '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1'),
+        hub: hub,
+      );
+      await play(tester, game, 'g1g6');
+      expect(game.result, const GameResult(GameEnding.stalemate));
+      await close(tester, game);
+    });
+
+    testWidgets('a refused draw is not mentioned after taking back', (tester) async {
+      final game = await start(tester, coached);
+      await play(tester, game, 'e2e4');
+      await game.offerDraw();
+      expect(game.isDrawDeclined, isTrue);
+      game.takeBack();
+      await wait(tester);
+      expect(game.isDrawDeclined, isFalse);
+      await close(tester, game);
+    });
+
+    test('moves that were on the board are nobody\'s mistakes', () async {
+      const given = ['e2e4', 'e7e5', 'g1f3', 'f7f6'];
+      final row = await store.startGame(
+        const GameSetup(side: Side.black, startMoves: given),
+        learner: Side.black,
+        now: now,
+      );
+      await store.saveMoves(row.id, [...given, 'f1c4', 'b8c6'], now: now);
+      final saved = await store.finishGame(
+        row.id,
+        const GameResult(GameEnding.resignation, winner: Side.white),
+      );
+      final hub = FakeHub(
+        eval: (moves) => switch (moves.length) {
+          3 => _eval(-30, 'b8c6 f1b5'),
+          4 => _eval(170, 'f3e5 f6e5 d1h5'),
+          _ => null,
+        },
+      );
+      final reviewer = GameReviewer(saved: saved, store: store, hub: hub, now: () => now);
+      await reviewer.run();
+      expect(reviewer.review!.moves[3].label, MoveLabel.book);
+      expect(reviewer.review!.keyMoments(Side.black), isEmpty);
+      expect(await store.watchMistakes().first, isEmpty);
+      reviewer.dispose();
+      await store.close();
+    });
+
+    test('a draw by repetition ends the graph in the middle', () async {
+      const shuffle = ['b1c1', 'h8g8', 'c1b1', 'g8h8'];
+      const moves = [...shuffle, ...shuffle];
+      final row = await store.startGame(
+        const GameSetup(side: Side.black, startFen: '7k/6pp/8/8/8/8/PP6/KQ6 w - - 0 1'),
+        learner: Side.black,
+        now: now,
+      );
+      await store.saveMoves(row.id, moves, now: now);
+      final saved = await store.finishGame(row.id, const GameResult(GameEnding.repetition));
+      final hub = FakeHub(
+        eval: (played) => _eval(
+          played.length.isEven ? 1000 : -1000,
+          played.length < 8 ? moves[played.length] : '',
+        ),
+      );
+      final reviewer = GameReviewer(saved: saved, store: store, hub: hub, now: () => now);
+      await reviewer.run();
+      expect(reviewer.review!.whiteChances.last, 50);
+      expect(hub.looks, 8);
+      reviewer.dispose();
+      await store.close();
+    });
+
+    test('a review goes on after a quick trip to the background', () async {
+      final row = await store.startGame(coached, learner: Side.white, now: now);
+      await store.saveMoves(row.id, ['e2e4', 'e7e5'], now: now);
+      final saved = await store.finishGame(
+        row.id,
+        const GameResult(GameEnding.resignation, winner: Side.black),
+      );
+      final hub = FakeHub()..gate = Completer();
+      final reviewer = GameReviewer(saved: saved, store: store, hub: hub, now: () => now);
+      final done = Completer<void>();
+      reviewer.addListener(() {
+        if (reviewer.review != null && !done.isCompleted) done.complete();
+      });
+      unawaited(reviewer.run());
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      reviewer.pause();
+      // Back before the engine has let go of the search.
+      unawaited(reviewer.run());
+      hub.gate!.complete();
+      hub.gate = null;
+      await done.future.timeout(const Duration(seconds: 5));
+      reviewer.dispose();
+      await store.close();
+    });
   });
 
   group('a review', () {

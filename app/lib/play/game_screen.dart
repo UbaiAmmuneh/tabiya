@@ -361,6 +361,13 @@ class _Words extends StatelessWidget {
               ? strings.lookAgainExplained
               : strings.strongAnswer(reply),
         );
+      case DrawNote(:final played, :final ending):
+        return Passage(
+          icon: Icons.warning_amber_rounded,
+          color: colors.wrong,
+          title: strings.isAMistake(played),
+          body: '${strings.wouldBeDraw} ${strings.endingOf(ending.name)}',
+        );
       case LeftLineNote(:final course, :final expected):
         return Passage(
           icon: Icons.alt_route,

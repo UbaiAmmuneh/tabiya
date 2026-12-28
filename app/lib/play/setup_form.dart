@@ -103,7 +103,11 @@ class _SetupFormState extends ConsumerState<SetupForm> {
                 title: strings.helpTitle,
                 options: {true: strings.withCoach, false: strings.serious},
                 value: _setup.withCoach,
-                explained: _setup.withCoach ? strings.coachExplained : strings.seriousExplained,
+                explained: _setup.withCoach
+                    ? strings.coachExplained
+                    : _setup.startFen != null || _setup.startMoves.isNotEmpty
+                    ? strings.seriousUnrated
+                    : strings.seriousExplained,
                 onChanged: (coach) =>
                     _change(_setup.copyWith(withCoach: coach, clock: coach ? () => null : null)),
               ),

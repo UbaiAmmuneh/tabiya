@@ -684,6 +684,10 @@ class StringsEn extends Strings {
       'The coach warns you before a bad mistake, gives hints and lets you take moves back. The game is not rated.';
 
   @override
+  String get seriousUnrated =>
+      'No help and no taking back. The game is not rated, because it does not start from the first move.';
+
+  @override
   String get seriousExplained => 'No help and no taking back. The result changes your rating.';
 
   @override
@@ -856,6 +860,9 @@ class StringsEn extends Strings {
   }
 
   @override
+  String get wouldBeDraw => 'This ends the game in a draw.';
+
+  @override
   String get lookAgainExplained => 'Take it back and look for a stronger move, or play on.';
 
   @override
@@ -921,6 +928,27 @@ class StringsEn extends Strings {
       'other': 'king',
     });
     return '$move wins the $_temp0 on $square.';
+  }
+
+  @override
+  String gainTakeBack(String move, String won, String lost) {
+    String _temp0 = intl.Intl.selectLogic(won, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(lost, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return '$move takes a $_temp0 back for the lost $_temp1.';
   }
 
   @override

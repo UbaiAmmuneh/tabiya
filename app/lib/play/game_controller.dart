@@ -32,6 +32,12 @@ class MistakeNote extends CoachNote {
   final String? replyUci;
 }
 
+/// The move ends a better game in a draw.
+class DrawNote extends CoachNote {
+  const DrawNote(super.played, this.ending);
+  final GameEnding ending;
+}
+
 /// The move is not the one the opening being rehearsed plays.
 class LeftLineNote extends CoachNote {
   const LeftLineNote(super.played, this.course, this.expected);
@@ -150,7 +156,12 @@ class GameController extends ChangeNotifier {
     return learner == null || learner == turn ? turn : null;
   }
 
-  bool get hasLearnerMoved => game.length > saved.givenMoves + (learner == Side.black ? 1 : 0);
+  bool get hasLearnerMoved {
+    for (var i = saved.givenMoves; i < game.length; i++) {
+      if (learner == null || game.positions[i].turn == learner) return true;
+    }
+    return false;
+  }
 
   /// Starts the game, or goes on with it.
   void begin() {
@@ -220,24 +231,39 @@ class GameController extends ChangeNotifier {
 
   /// Asks the coach about the learner's last move.
   Future<void> _check() async {
-    if (_finishIfOver()) return;
+    final over = game.result;
+    if (over?.winner != null) return _finish(over!);
     final ticket = _letGo();
     isChecking = true;
     _update();
     final ply = game.length - 1;
     CoachNote? found;
     try {
-      final (before, after) = await (_look(ply), _look(ply + 1)).wait.timeout(_patience);
-      found = _judge(ply, before, after);
+      if (over != null) {
+        found = _judgeDraw(ply, await _look(ply).timeout(_patience), over.ending);
+      } else {
+        final (before, after) = await (_look(ply), _look(ply + 1)).wait.timeout(_patience);
+        found = _judge(ply, before, after);
+      }
     } catch (_) {
       // Without an engine the game simply goes on.
     }
     if (ticket != _ticket) return;
     isChecking = false;
     _checkedLength = game.length;
-    note = found ?? _leftLine(ply);
+    note = found ?? (over == null ? _leftLine(ply) : null);
     if (note == null) _next();
     _update();
+  }
+
+  /// A draw is a mistake for someone who was winning, and nothing to talk about otherwise.
+  CoachNote? _judgeDraw(int ply, PositionEval before, GameEnding ending) {
+    final was = before.score;
+    if (was == null) return null;
+    final loss = judgeLoss(was, const Score.centipawns(0));
+    return loss == MoveLabel.mistake || loss == MoveLabel.blunder
+        ? DrawNote(game.names[ply], ending)
+        : null;
   }
 
   CoachNote? _judge(int ply, PositionEval before, PositionEval after) {
@@ -265,6 +291,7 @@ class GameController extends ChangeNotifier {
         reply: after.line,
         bestScore: was,
         replyScore: now,
+        justLost: ply == 0 ? null : takenBy(game.positions[ply - 1], game.moves[ply - 1]),
       ),
     );
   }
@@ -305,6 +332,7 @@ class GameController extends ChangeNotifier {
     hintStep = 0;
     hintMove = null;
     hasFailed = false;
+    isDrawDeclined = false;
     _checkedLength = game.length;
     _shown = game.length;
     // Two people may use clocks; the time already spent stays spent.
@@ -324,16 +352,15 @@ class GameController extends ChangeNotifier {
   Future<void> hint() async {
     if (!canHint) return;
     final ticket = _ticket;
-    if (hintMove == null) {
-      try {
-        hintMove =
-            _rehearsal?.expected(game.position).firstOrNull?.uci ??
-            (await _look(game.length)).line.firstOrNull;
-      } catch (_) {
-        return;
-      }
+    var move = hintMove ?? _rehearsal?.expected(game.position).firstOrNull?.uci;
+    try {
+      move ??= (await _look(game.length)).line.firstOrNull;
+    } catch (_) {
+      return;
     }
-    if (ticket != _ticket || hintMove == null || !canHint) return;
+    // The learner may have moved or taken back in the meantime.
+    if (ticket != _ticket || move == null || !canHint) return;
+    hintMove = move;
     hintStep++;
     _update();
   }
@@ -374,7 +401,7 @@ class GameController extends ChangeNotifier {
 
   /// Tries again after the engine failed.
   void retry() {
-    hasFailed = false;
+    clock?.run(game.position.turn, _now());
     _next();
     _update();
   }
@@ -391,6 +418,7 @@ class GameController extends ChangeNotifier {
 
   Future<void> _botMove() async {
     final ticket = _letGo();
+    hasFailed = false;
     isThinking = true;
     _update();
     final pause = Future<void>.delayed(_thinkingTime());
@@ -410,6 +438,8 @@ class GameController extends ChangeNotifier {
     final move = readMove(uci);
     if (move == null || !game.play(move)) {
       hasFailed = true;
+      // Nobody should win because an engine did not start.
+      clock?.pause(_now());
       _update();
       return;
     }
@@ -482,7 +512,7 @@ class GameController extends ChangeNotifier {
     _save();
     final opening = _nameOpening();
     // Help, or a position of one's own choosing, would make the rating mean nothing.
-    final isRated = isBotGame && !saved.withCoach && saved.startFen == null;
+    final isRated = isBotGame && !saved.withCoach && saved.isFromTheStart;
     _write(() async {
       saved = await _store.finishGame(
         saved.id,

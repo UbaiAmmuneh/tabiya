@@ -185,6 +185,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final strings = context.strings;
     final moments = _moments(review);
     final left = _leftOpening();
+    final line = left == null ? null : _lineWith(left);
     Widget gap(double height) => SizedBox(height: height);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -215,14 +216,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               ),
             ),
           ),
-        if (left != null) ...[
+        if (left != null && line != null) ...[
           gap(20),
           Text(
-            strings.leftOpening(left.course.title, _game.names[left.ply], left.expected.san),
+            strings.leftOpening(line.$1.title, _game.names[left.ply], left.expected.san),
             style: context.text.bodyLarge,
           ),
           gap(8),
-          QuietButton(label: strings.practiseLine, onPressed: () => _practise(left)),
+          QuietButton(label: strings.practiseLine, onPressed: () => _practise(line.$1, line.$2)),
         ],
         if (_reviewer.kept > 0) ...[
           gap(20),
@@ -243,18 +244,36 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final side = widget.saved.learner;
     if (side == null || widget.saved.startFen != null) return null;
     final cards = ref.watch(cardsProvider).value ?? const {};
-    return leftOpening(_game, side, ref.watch(taughtProvider), knows: cards.containsKey);
+    return leftOpening(
+      _game,
+      side,
+      ref.watch(taughtProvider),
+      knows: cards.containsKey,
+      givenMoves: widget.saved.givenMoves,
+    );
   }
 
-  /// Replays the line that was left, from memory.
-  void _practise(LeftOpening left) {
-    final chapter = left.course.chapters.firstWhere(
-      (c) => c.learnerMoves.any((m) => m.card == left.expected.card),
-    );
+  /// The line to practise. Several lines share their first moves, so one the learner has finished
+  /// comes first: the others hold moves they never saw.
+  (Course, Chapter) _lineWith(LeftOpening left) {
+    final learned = ref.watch(learnedProvider).value ?? const {};
+    final courses = ref.watch(coursesProvider).value ?? const <Course>[];
+    bool teaches(Chapter chapter) =>
+        chapter.learnerMoves.any((move) => move.card == left.expected.card);
+    for (final course in courses) {
+      for (final chapter in course.chapters) {
+        if (learned.containsKey(chapter.id) && teaches(chapter)) return (course, chapter);
+      }
+    }
+    return (left.course, left.course.chapters.firstWhere(teaches));
+  }
+
+  /// Replays a line from memory.
+  void _practise(Course course, Chapter chapter) {
     Navigator.of(context).push(
       MaterialPageRoute<bool>(
         builder: (_) => LessonScreen(
-          course: left.course,
+          course: course,
           chapter: chapter,
           review: ReviewRun(chapter, [for (final move in chapter.learnerMoves) move.card]),
         ),

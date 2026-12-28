@@ -248,6 +248,87 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('an opening that ends in mate cannot be played on', (tester) async {
+    final app = TestApp();
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Openings');
+    await tester.enterText(find.byType(EditableText), "fool's mate");
+    await settle(tester);
+    await tester.tap(find.textContaining("Fool's Mate").last);
+    await settle(tester);
+    expect(find.text('Play from here'), findsNothing);
+    await tester.tap(find.byTooltip('Back one move'));
+    await settle(tester);
+    expect(find.text('Play from here'), findsOneWidget);
+    await app.close(tester);
+  });
+
+  testWidgets('leaving a line leads back to the line that was learned', (tester) async {
+    final app = TestApp();
+    final chapter = italian.chapters[1];
+    final game = await live(tester, () async {
+      final scheduler = MemoryScheduler(fuzz: false);
+      for (final move in chapter.learnerMoves) {
+        await app.database.record(
+          scheduler,
+          cardId: move.card,
+          courseId: italian.id,
+          answer: const Answer(wrongTries: 0, usedHint: false, took: Duration(seconds: 5)),
+          now: app.now,
+        );
+      }
+      await app.database.markLearned(chapter.id, app.now);
+      final game = await app.database.startGame(
+        const GameSetup(side: Side.white),
+        learner: Side.white,
+        now: app.now,
+      );
+      await app.database.saveMoves(game.id, [
+        'e2e4',
+        'e7e5',
+        'g1f3',
+        'b8c6',
+        'h2h3',
+        'g8f6',
+      ], now: app.now);
+      return app.database.finishGame(
+        game.id,
+        const GameResult(GameEnding.resignation, winner: Side.black),
+      );
+    });
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Play');
+    await tapAndSettle(tester, 'Your games');
+    expect(game.learner, Side.white);
+    await tapAndSettle(tester, 'Lost against level 3');
+    await tapAndSettle(tester, 'Practise this line');
+    expect(find.text(chapter.title), findsOneWidget);
+    await app.close(tester);
+  });
+
+  testWidgets('stalemating a won game is stopped by the coach', (tester) async {
+    final app = TestApp(hub: FakeHub(eval: (_) => const PositionEval(Score.mate(2), ['g1g3'])));
+    await app.pump(tester);
+    await tapAndSettle(tester, 'Play');
+    await tapAndSettle(tester, 'White');
+    await tapAndSettle(tester, 'Serious');
+    expect(find.textContaining('The result changes your rating.'), findsOneWidget);
+    await tapAndSettle(tester, 'Any opening');
+    await tapAndSettle(tester, 'Paste a position');
+    await tester.enterText(find.byType(EditableText), '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1');
+    await tapAndSettle(tester, 'Use this position');
+    expect(find.textContaining('The game is not rated, because'), findsOneWidget);
+    await tapAndSettle(tester, 'With the coach');
+    await tapAndSettle(tester, 'Start the game');
+    await tapMove(tester, 'g1g6');
+    await settle(tester);
+    expect(find.text('Qg6 is a mistake here'), findsOneWidget);
+    expect(find.textContaining('This ends the game in a draw. Stalemate:'), findsOneWidget);
+    await tapAndSettle(tester, 'Play it anyway');
+    expect(find.text('A draw'), findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('two people share a board that turns', (tester) async {
     final app = TestApp();
     await app.pump(tester);

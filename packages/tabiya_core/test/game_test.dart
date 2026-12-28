@@ -85,6 +85,8 @@ void main() {
       '4k3/4R3/8/8/8/8/8/4K3 w - - 0 1',
       // Already checkmate.
       'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3',
+      // Already a draw by the fifty-move rule.
+      '4k3/8/8/8/8/8/4R3/4K3 w - - 100 90',
     ]) {
       expect(readFen(bad), isNull, reason: bad);
     }

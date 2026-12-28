@@ -45,7 +45,9 @@ extension GameStore on AppDatabase {
   Future<SavedGame> finishGame(int id, GameResult result, {String? opening, int? opponent}) =>
       transaction(() async {
         final game = await (select(games)..where((g) => g.id.equals(id))).getSingle();
-        final before = opponent == null ? null : await _rating().getSingle();
+        final before = opponent == null
+            ? null
+            : await _rating().getSingleOrNull() ?? const PlayerRating();
         final after = before?.after(opponent: opponent!, score: result.scoreFor(game.learner!));
         final saved = game.copyWith(
           ending: Value(result.ending),
@@ -53,6 +55,7 @@ extension GameStore on AppDatabase {
           opening: Value(opening),
           ratingBefore: Value(before?.value),
           ratingAfter: Value(after?.value),
+          ratedAs: Value(after?.games),
         );
         await update(games).replace(saved);
         return saved;
@@ -77,20 +80,15 @@ extension GameStore on AppDatabase {
           .watch();
 
   /// The learner's rating so far.
-  Stream<PlayerRating> watchRating() => _rating().watchSingle();
+  Stream<PlayerRating> watchRating() =>
+      _rating().watchSingleOrNull().map((rating) => rating ?? const PlayerRating());
 
   Selectable<PlayerRating> _rating() =>
-      customSelect(
-        'SELECT COUNT(*) AS played, '
-        '(SELECT rating_after FROM games WHERE rating_after IS NOT NULL ORDER BY id DESC LIMIT 1) '
-        'AS value FROM games WHERE rating_after IS NOT NULL',
-        readsFrom: {games},
-      ).map(
-        (row) => PlayerRating(
-          value: row.read<double?>('value') ?? PlayerRating.start,
-          games: row.read<int>('played'),
-        ),
-      );
+      (select(games)
+            ..where((g) => g.ratedAs.isNotNull())
+            ..orderBy([(g) => OrderingTerm.desc(g.ratedAs)])
+            ..limit(1))
+          .map((game) => PlayerRating(value: game.ratingAfter!, games: game.ratedAs!));
 
   /// The evaluations found so far, one per position, or null when the review never began.
   Future<List<PositionEval?>?> evals(int game) async {
@@ -129,6 +127,9 @@ extension GameStore on AppDatabase {
           ply: at,
           fen: position.fen,
           lastMove: Value(at == 0 ? null : played.moves[at - 1]),
+          lastTaken: Value(
+            at == 0 ? null : takenBy(played.positions[at - 1], played.moves[at - 1])?.$1,
+          ),
           played: move.uci,
           before: jsonEncode(evals[at].toJson()),
           after: jsonEncode(evals[at + 1].toJson()),
@@ -172,4 +173,9 @@ extension GameStore on AppDatabase {
       ),
     );
   });
+}
+
+extension Fairness on SavedGame {
+  /// A position of one's own choosing may be won already, so it says nothing about strength.
+  bool get isFromTheStart => startFen == null && givenMoves == 0;
 }

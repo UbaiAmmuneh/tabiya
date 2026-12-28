@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:dartchess/dartchess.dart' show Side;
+import 'package:dartchess/dartchess.dart' show Role, Side;
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:tabiya_core/tabiya_core.dart';
@@ -116,6 +116,10 @@ class Games extends Table {
   /// The learner's rating around a serious game.
   RealColumn get ratingBefore => real().nullable()();
   RealColumn get ratingAfter => real().nullable()();
+
+  /// 1 for the first rated game that ended, 2 for the second. Games may end in another order than
+  /// they began.
+  IntColumn get ratedAs => integer().nullable()();
 }
 
 /// What the engine found in a game.
@@ -140,6 +144,9 @@ class Mistakes extends Table {
 
   /// The opponent's move that led here, if there was one.
   TextColumn get lastMove => text().nullable()();
+
+  /// The piece that move took.
+  TextColumn get lastTaken => textEnum<Role>().nullable()();
   TextColumn get played => text()();
 
   /// `PositionEval`s before and after the mistake, as JSON.

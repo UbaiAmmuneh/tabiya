@@ -178,7 +178,7 @@ final beatenProvider = Provider<Map<int, Mastery>>((ref) {
   final beaten = <int, Mastery>{};
   for (final game in ref.watch(finishedGamesProvider).value ?? const <SavedGame>[]) {
     if (game.level == null || game.winner == null || game.winner != game.learner) continue;
-    if (beaten[game.level] == Mastery.solid) continue;
+    if (beaten[game.level] == Mastery.solid || !game.isFromTheStart) continue;
     // Drawn like a half and a fully remembered move on the opening map.
     beaten[game.level!] = game.withCoach ? Mastery.familiar : Mastery.solid;
   }

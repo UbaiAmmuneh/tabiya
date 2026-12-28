@@ -45,6 +45,9 @@ class GameReviewer extends ChangeNotifier {
   /// The engine could not go on. Calling [run] again picks up where it stopped.
   bool hasStopped = false;
   bool _running = false;
+
+  /// Asked for again while the last run was still letting go of the engine.
+  bool _again = false;
   bool _disposed = false;
   var _search = Cancellation();
 
@@ -55,8 +58,13 @@ class GameReviewer extends ChangeNotifier {
   int get done => _evals.nonNulls.length;
 
   Future<void> run() async {
-    if (_running || review != null || _disposed) return;
+    if (review != null || _disposed) return;
+    if (_running) {
+      _again = true;
+      return;
+    }
     _running = true;
+    _again = false;
     hasStopped = false;
     final search = _search = Cancellation();
     try {
@@ -79,12 +87,13 @@ class GameReviewer extends ChangeNotifier {
     } finally {
       _running = false;
       _tell();
+      if (_again) unawaited(run());
     }
   }
 
   Future<PositionEval> _look(int i, Cancellation search) async {
-    final over = game.positions[i];
-    if (over.isGameOver) return PositionEval.none;
+    // The engine does not know that a repetition has ended the game.
+    if (i == game.length && game.result != null) return PositionEval.none;
     final result = await _hub.analyse(
       startFen: game.startFen,
       moves: game.moves.sublist(0, i),
@@ -97,7 +106,7 @@ class GameReviewer extends ChangeNotifier {
 
   Future<void> _finish() async {
     final evals = _evals.nonNulls.toList();
-    final found = reviewGame(game, evals, bookMoves: _bookMoves());
+    final found = reviewGame(game, evals, bookMoves: _bookMoves(), givenMoves: saved.givenMoves);
     if (saved.learner case final side?) {
       final lessons = found.lessons(side);
       await _store.addMistakes(saved.id, game, evals, lessons, now: _now());
@@ -120,7 +129,10 @@ class GameReviewer extends ChangeNotifier {
   }
 
   /// Stops while the app is in the background.
-  void pause() => _search.cancel();
+  void pause() {
+    _again = false;
+    _search.cancel();
+  }
 
   void _tell() {
     if (!_disposed) notifyListeners();

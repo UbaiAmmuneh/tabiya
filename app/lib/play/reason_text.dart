@@ -17,6 +17,7 @@ String gainText(Strings strings, Gain gain, {Side? by}) {
     ),
     WinsPiece(:final piece, :final square) => strings.gainPiece(move, piece.name, square.name),
     WinsExchange(:final won, :final given) => strings.gainTrade(move, won.name, given.name),
+    TakesBack(:final won, :final lost) => strings.gainTakeBack(move, won.name, lost.name),
     Forks(targets: [final first, final second, ...]) when first == second => strings.gainForkSame(
       move,
       first.name,

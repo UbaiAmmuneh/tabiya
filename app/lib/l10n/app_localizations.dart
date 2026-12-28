@@ -1016,6 +1016,12 @@ abstract class Strings {
   /// **'The coach warns you before a bad mistake, gives hints and lets you take moves back. The game is not rated.'**
   String get coachExplained;
 
+  /// No description provided for @seriousUnrated.
+  ///
+  /// In en, this message translates to:
+  /// **'No help and no taking back. The game is not rated, because it does not start from the first move.'**
+  String get seriousUnrated;
+
   /// No description provided for @seriousExplained.
   ///
   /// In en, this message translates to:
@@ -1238,6 +1244,12 @@ abstract class Strings {
   /// **'There is something better than {move}'**
   String somethingBetter(String move);
 
+  /// No description provided for @wouldBeDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends the game in a draw.'**
+  String get wouldBeDraw;
+
   /// No description provided for @lookAgainExplained.
   ///
   /// In en, this message translates to:
@@ -1297,6 +1309,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{move} wins the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
   String gainPiece(String move, String piece, String square);
+
+  /// No description provided for @gainTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} takes a {won, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} back for the lost {lost, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}}.'**
+  String gainTakeBack(String move, String won, String lost);
 
   /// No description provided for @gainTrade.
   ///

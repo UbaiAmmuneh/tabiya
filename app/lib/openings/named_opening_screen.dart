@@ -126,8 +126,11 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
                     .push(MaterialPageRoute<void>(builder: (_) => CourseScreen(course: course))),
           ),
         ],
-        const SizedBox(height: 12),
-        QuietButton(label: strings.playFromHere, onPressed: _play),
+        // Some openings are named after the mate they end in.
+        if (!_position.isGameOver) ...[
+          const SizedBox(height: 12),
+          QuietButton(label: strings.playFromHere, onPressed: _play),
+        ],
         const SizedBox(height: 16),
         Text(strings.whatPeoplePlay, style: context.text.titleMedium),
         const SizedBox(height: 8),
