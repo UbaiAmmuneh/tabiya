@@ -22,11 +22,13 @@ show() { echo "$(date +%H:%M:%S) load1=$LOAD memfree=${FREE}% swapfree=${SWAPFRE
 # Load alone does not endanger the machine, and indexing can hold it high for an hour. So small jobs,
 # which run at low priority, may start at a higher load (LOADMAX) while 40% of the memory is free.
 # macOS also makes swap bit by bit, so little free swap says nothing while 45% of the memory is free.
-# Small jobs may start then. Big ones still wait.
+# Small jobs may start then. Big ones need 48% and 1000 MB of swap: over 14 builds and simulator runs that
+# started at 50 to 55%, the largest drop was 13 points and the lowest reading 39%. The stop gate is at 28%.
 LOADMAX=14; SWAPMATTERS=yes
 ok_to_start() {
   { [ "$LOAD" -lt 14 ] || { [ "$LOAD" -lt "$LOADMAX" ] && [ "$FREE" -ge 40 ]; }; } && [ "$DISK" -ge 20 ] &&
     { { [ "$FREE" -ge 35 ] && [ "$SWAPFREE" -ge 1500 ]; } || [ "$FREE" -ge 55 ] ||
+      { [ "$FREE" -ge 48 ] && [ "$SWAPFREE" -ge 1000 ]; } ||
       { [ "$FREE" -ge 45 ] && { [ "$SWAPMADE" = no ] || [ "$SWAPMATTERS" = no ]; }; }; }
 }
 # Stop gate: well before the machine is in trouble.
