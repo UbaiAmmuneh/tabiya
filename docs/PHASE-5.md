@@ -15,6 +15,18 @@ Goal: an app a stranger can install, use with any hand, eye or device, and trust
 | Automated tests | 214 core tests and 335 app tests, together with those of the other phases. |
 | On devices | Everything passed on the Android emulator and the iPhone simulator, on commit `d8b4b8c`: 12 journeys on each, both release apps, a clean install, and a game against the release app without a connection. After that only plans and sentences in four courses changed. |
 
+## On a real phone
+Measured on an iPhone 14 on 2026-12-29 with all 54 courses, with `tools/phone-probe.sh run app:60 150`.
+
+| Situation | Memory the phone counts against the app |
+|---|---|
+| The app is open | 130 MB |
+| Bots of every level play each other without a pause, and the coach looks on | About 300 MB, at most 406 MB |
+| The engines have just been closed, five times in a minute and once at the end | 302 to 305 MB, once 397 MB: no growth |
+
+Reading all courses takes 0.2 seconds there. The app was installed over the version of Phase 2, and everything the
+learner had was still there.
+
 ## What a learner can do now
 - See their progress: how well each opening is remembered, ratings over time, themes to work on, reviews to come.
 - Choose board colours, pieces, speed, sounds, and light or dark.
@@ -41,9 +53,7 @@ Making the source public, the Android key, the store accounts, uploading, inviti
 - **The mark on Android's launch screen lost the round ends of its line.** Android cuts it to a circle.
 
 ## Known limits
-- The engine's strength, heat and memory were measured on one real iPhone in Phase 2, with 8 courses. With 54 the
-  memory has not been measured on a real phone. Everything else was tried on
-  simulators. Real Android phones of several makers are the best use of the first testers.
+- Android was tried on the emulator only. Real Android phones of several makers are the best use of the first testers.
 - An iPhone includes the learner's data in its own backup, unless the owner decides otherwise. The texts in the
   app say so.
 - The app is in English only. Every text can be translated, and the screens already work from right to left.

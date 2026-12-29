@@ -6,7 +6,9 @@
 cd "$(dirname "$0")/../app" || exit 1
 D=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /physical/ && /connected/' | grep -oE '[0-9A-F]{8}-[0-9A-F]{16}' | head -1)
 [ -n "$D" ] || { echo "no iPhone is connected"; exit 1; }
-if [ "$1" != install ]; then ../../flutter-3.50.4/bin/flutter build ios --release || exit 1; fi
+if [ "$1" != install ]; then ../../flutter-3.50.4/bin/flutter build ios --release --no-codesign || exit 1
+  ../tools/sign-iphone.sh build/ios/iphoneos/Runner.app "$D" || exit 1
+fi
 [ "$1" = build ] && exit 0
 # The measuring app of phone-probe.sh is built in the same place.
 [ "$(plutil -extract CFBundleIdentifier raw build/ios/iphoneos/Runner.app/Info.plist)" = com.ubai.tabiya ] || { echo "not the real app"; exit 1; }

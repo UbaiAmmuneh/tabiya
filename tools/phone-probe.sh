@@ -1,7 +1,7 @@
 #!/bin/bash
 # Measures the connected iPhone with a separate app, "Tabiya test", and prints what it found.
 #   phone-probe.sh build              Builds and installs it. Run this one through guard.sh heavy.
-#   phone-probe.sh run <plan> <max s> For example: run speed 120, or run load:2:600 660
+#   phone-probe.sh run <plan> <max s> For example: run speed 120, run load:2:600 660, or run app:60 120
 #   phone-probe.sh remove             Takes it off the phone again.
 # The real app on the phone is never touched.
 cd "$(dirname "$0")/../app" || exit 1
@@ -14,7 +14,8 @@ fetch() { xcrun devicectl device copy from --device "$D" --domain-type appDataCo
 case "$1" in
 build)
   FLUTTER_XCODE_PRODUCT_BUNDLE_IDENTIFIER=$APP FLUTTER_XCODE_TABIYA_NAME="Tabiya test" \
-    ../../flutter-3.50.4/bin/flutter build ios --release -t tool/phone_probe.dart || exit 1
+    ../../flutter-3.50.4/bin/flutter build ios --release --no-codesign -t tool/phone_probe.dart || exit 1
+  ../tools/sign-iphone.sh build/ios/iphoneos/Runner.app "$D" || exit 1
   ID=$(plutil -extract CFBundleIdentifier raw build/ios/iphoneos/Runner.app/Info.plist)
   [ "$ID" = $APP ] || { echo "wrong app id $ID, not installed"; exit 1; }
   xcrun devicectl device install app --device "$D" build/ios/iphoneos/Runner.app 2>&1 | grep -E "bundleID|rror" ;;

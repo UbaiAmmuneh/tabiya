@@ -4,18 +4,21 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Size;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/engine/device.dart';
 import 'package:tabiya/engine/effort_keeper.dart';
 import 'package:tabiya/engine/engine_hub.dart';
 import 'package:tabiya/engine/plugin_transports.dart';
+import 'package:tabiya/main.dart' show TabiyaApp;
 import 'package:tabiya_core/tabiya_core.dart';
 
 /// Measures a real phone: how fast the engine is, how much of the processor it gets, and how warm the
 /// phone becomes. Installed as an app of its own by `tools/phone-probe.sh`, next to the real one.
 ///
-/// The file `plan.txt` says what to do: `speed`, `load:2:600` or `effort:300`.
+/// The file `plan.txt` says what to do: `speed`, `load:2:600`, `effort:300` or `app:60`.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const _Page());
@@ -36,6 +39,10 @@ Future<void> main() async {
   try {
     if (plan case ['effort', final seconds]) {
       await _effort(log, Duration(seconds: int.parse(seconds)));
+      return log({'done': true});
+    }
+    if (plan case ['app', final seconds]) {
+      await _app(log, Duration(seconds: int.parse(seconds)));
       return log({'done': true});
     }
     final engine = UciEngine(await StockfishTransport.start());
@@ -166,6 +173,66 @@ Future<void> _load(
       'device': '${device()}',
     });
   }
+}
+
+/// What the whole app needs: opened with all its courses, then while bots of every level play each other
+/// and the coach looks on, and each time the engines have been closed.
+Future<void> _app(void Function(Map<String, Object?>) log, Duration length) async {
+  log({'part': 'before the app', ..._memory()});
+  final container = ProviderContainer();
+  final opening = Stopwatch()..start();
+  runApp(UncontrolledProviderScope(container: container, child: const TabiyaApp()));
+  final courses = await container.read(bundledCoursesProvider.future);
+  final ready = opening.elapsedMilliseconds;
+  await Future<void>.delayed(const Duration(seconds: 4));
+  log({'part': 'open', 'courses': courses.length, 'read after ms': ready, ..._memory()});
+  final hub = container.read(engineHubProvider);
+  final watch = Stopwatch()..start();
+  for (var games = 0; watch.elapsed < length; games++) {
+    final players = [botLevels[(games * 7) % 20], botLevels[(games * 11 + 3) % 20]];
+    final played = <String>[];
+    while (played.length < 40 && watch.elapsed < length) {
+      played.add((await hub.botMove(players[played.length % 2], moves: played))!);
+      if (ChessGame(moves: played).result != null) break;
+      if (played.length % 5 == 0) {
+        await hub.analyse(
+          moves: played,
+          limit: const SearchLimit(nodes: _nodes),
+        );
+      }
+    }
+    log({'s': watch.elapsed.inSeconds, 'part': 'playing', ..._memory()});
+    if (games % 4 == 3) {
+      await hub.close();
+      log({'s': watch.elapsed.inSeconds, 'part': 'engines closed', ..._memory()});
+    }
+  }
+  await hub.close();
+  log({'part': 'engines closed', ..._memory()});
+  await keepScreenOn(isOn: false);
+}
+
+/// Megabytes in memory, and those the phone counts against the app when it runs short.
+Map<String, Object> _memory() => {
+  'MB': ProcessInfo.currentRss >> 20,
+  if (Platform.isIOS) 'counted': _counted() >> 20,
+};
+
+int _counted() {
+  final process = DynamicLibrary.process();
+  final room = process
+      .lookupFunction<Pointer<Uint64> Function(Size), Pointer<Uint64> Function(int)>('malloc')(512);
+  final failed = process
+      .lookupFunction<
+        Int32 Function(Int32, Int32, Pointer<Uint64>),
+        int Function(int, int, Pointer<Uint64>)
+      >('proc_pid_rusage')(pid, 0, room);
+  // `rusage_info_v0`: a name of 16 bytes, then seven numbers, then the footprint.
+  final counted = failed == 0 ? (room + 9).value : 0;
+  process.lookupFunction<Void Function(Pointer<Uint64>), void Function(Pointer<Uint64>)>('free')(
+    room,
+  );
+  return counted;
 }
 
 /// Processor time this app has used so far, on all cores together.
