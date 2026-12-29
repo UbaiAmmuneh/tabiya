@@ -11,9 +11,9 @@ Goal: an app a stranger can install, use with any hand, eye or device, and trust
 | Can progress be saved and brought back? | Yes. A copy goes where the learner says. It is checked before it replaces anything, and copies of older versions are upgraded. |
 | Does it keep its promise to work offline? | Yes: the Android app does not even have the permission to use the network, and the release check fails if that changes. |
 | How large is it? | 46.3 MB to download for Android and 30.1 MB for iPhone. The plan allowed 150 MB. |
-| Does the memory stay level? | Yes. In 75 seconds of playing without a pause it stayed at 340 to 368 MB on Android and 804 to 809 MB on the iPhone simulator, measured each time the engines had just closed. These are test builds, which need more than the release app. |
+| Does the memory stay level? | Yes. In 75 seconds of playing without a pause it stayed at 340 to 368 MB on Android and 804 to 809 MB on the iPhone simulator, measured each time the engines had just closed. These are test builds, which need more than the release app. The level on the simulator depends on the Mac: one and the same version showed 625 MB on one day and 809 MB on the next. |
 | Automated tests | 214 core tests and 335 app tests, together with those of the other phases. |
-| On devices | Everything passed on the Android emulator and the iPhone simulator, on commit `d8b4b8c`: 12 journeys on each, both release apps, a clean install, and a game against the release app without a connection. After that only sentences in four courses changed. |
+| On devices | Everything passed on the Android emulator and the iPhone simulator, on commit `d8b4b8c`: 12 journeys on each, both release apps, a clean install, and a game against the release app without a connection. After that only plans and sentences in four courses changed. |
 
 ## What a learner can do now
 - See their progress: how well each opening is remembered, ratings over time, themes to work on, reviews to come.
@@ -41,7 +41,8 @@ Making the source public, the Android key, the store accounts, uploading, inviti
 - **The mark on Android's launch screen lost the round ends of its line.** Android cuts it to a circle.
 
 ## Known limits
-- The engine's strength, heat and memory were measured on one real iPhone in Phase 2. Everything else was tried on
+- The engine's strength, heat and memory were measured on one real iPhone in Phase 2, with 8 courses. With 54 the
+  memory has not been measured on a real phone. Everything else was tried on
   simulators. Real Android phones of several makers are the best use of the first testers.
 - An iPhone includes the learner's data in its own backup, unless the owner decides otherwise. The texts in the
   app say so.

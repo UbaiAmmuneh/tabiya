@@ -6,12 +6,12 @@ Goal: every opening a player is likely to meet, and the tools to go beyond what 
 | Question | Result |
 |---|---|
 | Are all popular openings in it? | Yes: 54 courses with 675 lines and 3,334 positions to remember. The design said 52. A course teaches one move in a position, so two more openings had to be split in two. |
-| Is every move in them sound? | Every move, claim, wrong answer and plan is checked with the full Stockfish. A second command then plays every sensible reply against every plan. 83 replies are left without a word on purpose, see the limits. |
+| Is every move in them sound? | Every move, claim, wrong answer and plan is checked with the full Stockfish. A second command then plays every sensible reply against every plan. It still lists 82, see the limits. |
 | Did somebody else read them? | Yes. Every course was read against the board by two reviewers, one after the other, who had not written it. These readers were programs too. A strong human player has not read them yet. |
 | Can a learner go beyond them? | Yes: an analysis board, what people play at each rating, and lines of their own that are trained like taught ones. |
 | Does the app still start quickly with 54 courses? | Yes: 1.5 to 1.7 seconds until Today is complete, on the Android emulator, middle value of five starts, measured twice. The limit is 2. With 8 courses it was 1.7. Reading all files at once made up for the 46 more. |
 | Automated tests | 214 core tests and 335 app tests, together with those of the other phases. |
-| On devices | Everything passed on the Android emulator and the iPhone simulator, on commit `d8b4b8c`: 12 journeys on each, both release apps, a clean install, and a game against the release app without a connection. After that only sentences in four courses changed. |
+| On devices | Everything passed on the Android emulator and the iPhone simulator, on commit `d8b4b8c`: 12 journeys on each, both release apps, a clean install, and a game against the release app without a connection. After that only plans and sentences in four courses changed. |
 
 ## What a learner can do now
 - Choose among 54 openings, folded under their first moves, with a search that knows the names of more.
@@ -40,7 +40,8 @@ Goal: every opening a player is likely to meet, and the tools to go beyond what 
   or the queen. All are corrected, but a few more are probably left in the 54 courses. That is why a strong player
   should sample them before the app is public.
 - No model games. No collection was found that may certainly be passed on.
-- A plan names two or three exceptions at most, so that it can be remembered. `try_plans` still lists replies that a
-  plan does not survive and does not mention. Most of them attack a piece, and the app asks the learner to look
-  first at what the last move attacks. The others are rare, or leave the learner with an equal game.
+- A plan names two or three exceptions at most, so that it can be remembered. `try_plans` still lists 82 replies.
+  56 of them attack a piece, and the app asks the learner to look first at what the last move attacks. Of the other
+  26, the plan answers some in words the command does not recognise, and in most of the rest the piece it wants to
+  trade has moved away, which the learner sees. A few rare ones would cost the learner something.
 - Nobody checks the learner's own lines, except the coach, who warns about clear mistakes.
