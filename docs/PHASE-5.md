@@ -22,7 +22,7 @@ Measured on an iPhone 14 on 2026-12-29 with all 54 courses, with `tools/phone-pr
 |---|---|
 | The app is open | 130 MB |
 | Bots of every level play each other without a pause, and the coach looks on | About 300 MB, at most 406 MB |
-| The engines have just been closed, five times in a minute and once at the end | 302 to 305 MB, once 397 MB: no growth |
+| The engines have just been closed, five times in a minute and once at the end | 301 to 305 MB, once 397 MB: no growth |
 
 Reading all courses takes 0.2 seconds there. The app was installed over the version of Phase 2, and everything the
 learner had was still there.
