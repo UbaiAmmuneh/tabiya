@@ -1,0 +1,11 @@
+#!/bin/sh
+# Keeps the remote up to date: pushes the branch after every commit. Switch it on once per clone with
+#     git config core.hooksPath tools/hooks
+# A push that fails says so and does not undo the commit. The next one takes both along.
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+git remote get-url origin > /dev/null 2>&1 || exit 0
+if git -c core.sshCommand='ssh -o BatchMode=yes -o ConnectTimeout=10' push --quiet origin "$branch"; then
+  echo "pushed $branch"
+else
+  echo "NOT PUSHED: $branch is ahead of the remote. Try: git push origin $branch" >&2
+fi
