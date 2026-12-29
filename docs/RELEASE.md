@@ -7,8 +7,8 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    comes before the first tester. The source is at `github.com/UbaiAmmuneh/tabiya`, private until then: change it in
    the settings of the repository. Look through `git log` first. What becomes public too is the name on the commits
    and the number of the Apple developer team in the iOS project.
-2. Put its address into `sourceAddress` in `app/lib/settings/about_page.dart`. The release check asks for it
-   as long as it is missing.
+2. The About page names that address (`sourceAddress` in `app/lib/settings/about_page.dart`). The release check
+   reminds you as long as nobody else can open it.
 3. **Owner: a place for the privacy page.** `store/privacy.md` in the public repository is enough. Both stores
    ask for its address.
 4. **Owner: the Android key.** Make it, keep it out of the project, and keep a copy somewhere safe. Whoever

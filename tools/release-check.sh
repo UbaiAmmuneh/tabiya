@@ -8,7 +8,8 @@ FLUTTER=../../flutter-3.50.4/bin/flutter; SDK="${ANDROID_HOME:-$HOME/Library/And
 fail() { echo "FAIL: $1"; BAD=1; }
 # Not a mistake while the app stays on the owner's devices, but it has to be done before anyone else gets it.
 open() { echo "BEFORE THE STORE: $1"; }
-grep -q 'String? sourceAddress = null' lib/settings/about_page.dart && open "the About page has no address for the source"
+SOURCE=$(sed -n "s/^const sourceAddress = '\(.*\)';/\1/p" lib/settings/about_page.dart)
+[ "$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$SOURCE")" = 200 ] || open "the source at $SOURCE is not public"
 mb() { stat -f %z "$1" | awk '{printf "%.1f", $1/1000000}'; }
 size() { echo "SIZE $1: $2 MB (limit $LIMIT)"; awk "BEGIN{exit !($2 > $LIMIT)}" && fail "$1 is too big"; }
 case "$1" in
