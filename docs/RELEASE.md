@@ -46,12 +46,18 @@ What only the owner can do is marked **Owner**. Everything else is a command.
 5. Build what the stores take, in `app`:
 
        ../../flutter-3.50.4/bin/flutter build appbundle --release
-       ../../flutter-3.50.4/bin/flutter build ipa --release
+       ../../flutter-3.50.4/bin/flutter build ipa --release --no-codesign
 
 6. Make the pictures: `swift tools/make-store-pictures.swift`.
-7. **Owner: upload.** The `.aab` from `app/build/app/outputs/bundle/release` in the Play Console, the `.ipa` from
-   `app/build/ios/ipa` with Apple's Transporter app. The texts and pictures are in `store/apple` and
-   `store/play`, the answers to the questions in `store/answers.md`.
+7. **Owner: upload.** The `.aab` from `app/build/app/outputs/bundle/release` in the Play Console. For the App Store,
+   sign and check first, then upload:
+
+       tools/guard.sh light tools/store-iphone.sh export
+       tools/guard.sh light tools/store-iphone.sh upload
+
+   Both hide the locked keychain of the project Daytide from Xcode for at most 90 seconds, so the owner says yes
+   before each run. The texts and pictures are in `store/apple` and `store/play`, the answers to the questions in
+   `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29.
 8. **Owner: test, then publish.** Try the uploaded build itself first, through TestFlight and through Play's
    internal test.
 
