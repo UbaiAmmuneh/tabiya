@@ -9,7 +9,7 @@ Goal: someone who has never played can start here, and a club player still finds
 | Is every answer in them right? | Every position, move and claim is checked by a program, and by the full Stockfish where a best move is asked for. Each group was then read by an independent reviewer, and what they found was corrected. A strong human player has not read them yet. |
 | Do the puzzles work offline? | Yes: 99,586 puzzles, in six modes, by theme and by opening. |
 | Does the placement test find the right level? | In 12 puzzles it comes close enough to choose the first lessons, puzzles and opponent. On the emulator, a run with some mistakes ended at 858 points. |
-| Does the first run lead somewhere? | Yes, on the Android emulator: first questions, placement test, the puzzles of the day and an ending won against a perfect defence, in one journey. |
+| Does the first run lead somewhere? | Yes, on the Android emulator and the iPhone simulator: first questions, placement test, the puzzles of the day and an ending won against a perfect defence, in one journey. |
 | Automated tests | 214 core tests and 335 app tests, together with those of Phases 4 and 5. |
 
 ## What a learner can do now
