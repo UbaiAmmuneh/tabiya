@@ -105,10 +105,6 @@ class SoundChannel {
       let key = FlutterDartProject.lookupKey(forAsset: asset)
       guard let path = Bundle.main.path(forResource: key, ofType: nil) else { return }
       players[asset] = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
-#if targetEnvironment(simulator)
-      // Tests play whole games. Nobody at the computer wants to hear them.
-      players[asset]?.volume = 0
-#endif
     }
     players[asset]?.currentTime = 0
     players[asset]?.play()
