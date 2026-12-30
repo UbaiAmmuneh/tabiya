@@ -28,7 +28,7 @@ List<ReviewRun> planReviews(
   final lines = <(Chapter, List<String>)>[];
   final places = <String, List<int>>{};
   for (final course in courses) {
-    for (final chapter in course.chapters) {
+    for (final chapter in course.lines) {
       if (only != null && !only(chapter)) continue;
       final cards = [
         for (final move in chapter.learnerMoves)

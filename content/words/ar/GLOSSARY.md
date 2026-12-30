@@ -5,8 +5,9 @@ One choice per term. Use these and no others.
 ## Tone and grammar
 - Modern Standard Arabic, clear and friendly, short sentences. Digits 0-9. Arabic punctuation: ، ؛ ؟
 - The learner: general masculine singular. Sentences and advice use the imperative (طور، احم، ضع، خذ).
-  Buttons and menu items use the verbal noun (إغلاق، متابعة، حفظ). No vowel marks except where a word
-  would be misread (بيّت، طوّر، تثبّت).
+  Tabs, titles, menu items and tool buttons use the verbal noun (اللعب، إغلاق، حفظ); buttons that invite
+  the learner to act use the imperative (ابدأ، تابع، العب). Keep tanwin (ًا); other vowel marks only
+  where a word would be misread (بيّت، طوّر، تثبّت).
 - All six pieces are masculine, so verbs and adjectives about a piece are masculine.
 - A move (النقلة) is feminine: `{move} تكسب ...`.
 - Never use the apostrophe or straight quotes. Quotation marks, if needed: « »
@@ -59,6 +60,12 @@ One choice per term. Use these and no others.
 - engine المحرك / computer الحاسوب / device الجهاز / position الوضع / analysis التحليل
 - mistake خطأ / blunder خطأ فادح / inaccuracy نقلة غير دقيقة
 
+## Fixed frames
+- Develop and ... = طوّر قطعك و… / X does that. = X يفعل ذلك. / X would do that. = كان X سيفعل ذلك.
+- From c3 the knight looks at d5. = من c3 ينظر الحصان إلى d5. / win back = استعاد
+- Keep X out of (away from) d5 = أبعد X عن d5 / push past = تقدم متجاوزًا / setup = التشكيلة
+- أمام is used both for "pin to" (ثبّت الحصان أمام الملك) and "guard against" (احرس e5 أمام الحصان).
+
 ## Quiz answers that begin with "It ..."
 Write ل + verbal noun. All about equally short. Never a finite verb.
 - It attacks the pawn on e4. = للهجوم على البيدق على e4.
@@ -72,7 +79,8 @@ Write ل + verbal noun. All about equally short. Never a finite verb.
 - It makes room for ... = لإفساح المجال لـ... / It develops ... = لتطوير ...
 - It gives check. = لإعطاء كش. / It gives you a passed pawn on d4. = لمنحك بيدقًا حرًا على d4.
 - It is checkmate. = لأنها كش مات.
-Other "It ..." sentences (explanations, not answers) are written freely.
+An "It ..." line that says why a move is wrong (third field of %wrong or NotPlan) is a plain statement:
+إنها تضعف جناح ملكك. Never ل there, or the fault reads as the aim.
 
 ## Names of openings (course titles)
 - Accelerated Dragon التنين المتسارع / Sicilian Dragon التنين الصقلي / Open Sicilian الصقلي المفتوح
@@ -99,3 +107,10 @@ Other "It ..." sentences (explanations, not answers) are written freely.
 - 1. e4: traps Black will try = 1. e4: فخاخ قد يجربها الأسود (the same for 1. d4)
 - Also: Exchange Variation تفريعة التبادل / Moscow Variation تفريعة موسكو / Panov Attack هجوم بانوف
 - Grand Prix الجائزة الكبرى / Maroczy Bind قيد ماروتسي / Englund Gambit جامبيت إنغلوند
+- Chapter words: Main line الخط الرئيسي / Advance تفريعة التقدم / Classical التفريعة الكلاسيكية
+- Closed المغلق / Open المفتوح / Accepted المقبول / Declined المرفوض / Gambit جامبيت / Attack هجوم
+- Two Knights دفاع الحصانين / Giuoco Piano الجوكو بيانو / Stonewall الجدار الحجري / Fianchetto الفيانكيتو
+- Four Pawns البيادق الأربعة / Fantasy Variation تفريعة الخيال / Yugoslav Attack الهجوم اليوغوسلافي
+- English Attack الهجوم الإنجليزي / Sozin هجوم سوزين / Torre توري / Tarrasch تاراش / Meran ميران
+- Berlin برلين / Marshall مارشال / Steinitz شتاينتز / Chigorin تشيغورين / Stafford ستافورد
+- Bishop's Opening افتتاح الفيل / Fried Liver هجوم الكبد المقلي / Elephant Gambit جامبيت الفيلة

@@ -1,0 +1,89 @@
+# Hindi (hi) glossary for Tabiya
+One choice per term. Follow it in every file.
+
+## Voice and spelling
+- Address: आप, with the करें / देखें imperative (buttons too: शुरू करें). Short, plain, spoken Hindi.
+- Never give the learner a gender (no करते/करती हैं, गए/गई about आप). Use: आपने ... खेली, आपकी जीत, आपके पास ..., कैसलिंग हो सकती है.
+- Sentences end with । (questions ?). Titles have no full stop. Digits 0-9. Quotes: “ ”. No ZWJ/ZWNJ.
+- Nukta only on ज़ and फ़ (वज़ीर, सफ़ेद, फ़ाइल, तरफ़, ज़्यादा). Write खतरा, कब्ज़ा, खाना.
+- Moves, squares, move numbers, K Q R B N never change. A move is चाल (feminine): "Qg5 अच्छी है".
+- White / Black: सफ़ेद / काला, masculine singular (सफ़ेद खेलता है, काले का प्यादा, काले ने). "You have Black": आपके मोहरे काले हैं.
+
+## Pieces and board (all pieces are masculine)
+- king राजा, queen वज़ीर (also for "she"), rook हाथी, bishop ऊँट, knight घोड़ा, pawn प्यादा, piece मोहरा
+- "the knight on c6": c6 का घोड़ा. "the e-pawn": e-प्यादा. "the c-file": c-फ़ाइल. "a5-pawn": a5 का प्यादा
+- square खाना (the square d4: d4 खाना); light / dark squares हल्के / गहरे खाने; file फ़ाइल (fem.); rank, row रैंक (fem.)
+- diagonal डायगोनल (masc.); long diagonal लंबा डायगोनल; edge किनारा; board बिसात
+- centre सेंटर (सेंटर का प्यादा); side pawn किनारे का प्यादा; kingside राजा की तरफ़; queenside वज़ीर की तरफ़
+- castling कैसलिंग, कैसल करना (कैसल करें); short / long: छोटी / लंबी कैसलिंग
+
+## Rules
+- check चेक (चेक देना); checkmate चेकमेट; mate मात (3 चालों में मात); stalemate स्टेलमेट
+- draw ड्रॉ; capture, take मारना (घोड़े से मारें); en passant ऑन पासां; promotion प्रमोशन; resign हार मानना; legal move नियम के अनुसार चाल
+
+## Tactics and strategy
+- pin पिन (पिन करना); fork फ़ोर्क; skewer स्क्यूअर; discovered attack डिस्कवर्ड अटैक; discovered check डिस्कवर्ड चेक
+- double check डबल चेक; back-rank mate आखिरी रैंक की मात; open file खुली फ़ाइल; half-open file आधी खुली फ़ाइल
+- passed / isolated / backward / doubled pawn: पास्ड / अकेला / पिछड़ा / डबल प्यादा; pawn chain प्यादों की ज़ंजीर
+- bishop pair ऊँटों की जोड़ी; outpost चौकी; space जगह; tempo टेम्पो; development डेवलपमेंट
+- "Develop." कोई मोहरा बाहर लाएँ। "Develop and ...": मोहरा बाहर लाएँ और ...
+- exchange (rook for bishop/knight) एक्सचेंज; to trade अदला-बदली करना (बदलना); a trade अदला-बदली
+- sacrifice बलिदान; gambit गैम्बिट; trap जाल; threat धमकी; defender रक्षक; blunder भारी गलती; mistake गलती
+- inaccuracy चूक; material मोहरे; setup जमावट; block the check चेक रोकने के लिए बीच में मोहरा रखना
+
+## Verbs (keep them apart)
+- attacks X पर हमला करना; protects (a piece) की रक्षा करना; guards (a square) कवर करना; looks at पर नज़र रखना
+- aims at पर निशाना साधना; supports सहारा देना; takes control of पर कब्ज़ा करना; chase खदेड़ना; push आगे बढ़ाना
+- take back (recapture) वापस मारना; take back (undo a move) चाल वापस लेना
+- "X does that.": यह काम X करता है। "It would.": ... वहाँ से वह ऐसा करता। "It did.": ... से वह ऐसा करता था।
+- "stands in between": बीच में है. "is still in the way": अभी रास्ते में है. "stands in its way": रास्ता रोकता है
+- "Not yet.": अभी नहीं। "Nothing stands there.": वहाँ कोई मोहरा नहीं है। "opens the way for": का रास्ता खोलना
+- "let the bishop out": ऊँट को बाहर आने देना. "make room for": के लिए जगह बनाना. "win the pawn back": प्यादा वापस जीतना
+
+## Training words
+- move चाल; opening ओपनिंग (fem.); middlegame मिडिलगेम; endgame एंडगेम (masc.); ending (lesson) एंडिंग
+- line (opening) लाइन (fem.); bishop's line डायगोनल; open lines खुले रास्ते; variation वेरिएशन
+- review (of learned moves) दोहराना, दोहराई; game review बाज़ी की जाँच; quiz क्विज़; streak सिलसिला; coach कोच
+- lesson पाठ; course कोर्स; puzzle पहेली; exercise अभ्यास; practise अभ्यास करना; game बाज़ी; position पोज़िशन; rating रेटिंग
+- level स्तर; computer कंप्यूटर; engine इंजन; clock घड़ी; hint इशारा
+
+## Quiz answers that begin with "It ..."
+The subject is the move: always यह, feminine verb, one short clause, same shape for siblings.
+- यह e4 के प्यादे पर हमला करती है। / यह c5 के प्यादे की रक्षा करती है। / यह d4 खाने को कवर करती है।
+- यह f8 के ऊँट का रास्ता खोलती है। / यह g7 के ऊँट के लिए जगह बनाती है। / यह c8 के ऊँट को बाहर आने देती है।
+- यह f3 के घोड़े को पिन करती है। / यह राजा को चेक देती है। / यह आपको d4 पर पास्ड प्यादा देती है।
+- "It is checkmate.": यह चेकमेट है। "She attacks ...": वज़ीर ... पर हमला करता है।
+
+## Openings (course titles)
+| English | हिन्दी |
+|---|---|
+| Accelerated Dragon / Alapin Sicilian | एक्सेलरेटेड ड्रैगन / सिसिलियन अलापिन |
+| Meeting the English and Réti / the London and similar | इंग्लिश और रेटी का जवाब / लंदन और उस जैसी ओपनिंग का जवाब |
+| Albin Countergambit / Alekhine's Defence | आल्बिन काउंटर गैम्बिट / अलेखिन डिफ़ेंस |
+| Benko Gambit / Modern Benoni / Budapest Gambit | बेंको गैम्बिट / मॉडर्न बेनोनी / बुडापेस्ट गैम्बिट |
+| Caro-Kann Defence / Catalan Opening | कारो-कान डिफ़ेंस / कैटलन ओपनिंग |
+| Closed Sicilian and Grand Prix / Colle-Zukertort System | क्लोज़्ड सिसिलियन और ग्रां प्री / कोले-ज़ुकरटॉर्ट सिस्टम |
+| Dutch Defence / Meeting the other defences | डच डिफ़ेंस / बाकी डिफ़ेंस का जवाब |
+| English Opening / Evans Gambit / Four Knights Game | इंग्लिश ओपनिंग / इवान्स गैम्बिट / फ़ोर नाइट्स गेम |
+| French / Grünfeld Defence / Italian Game | फ़्रेंच डिफ़ेंस / ग्रुनफ़ेल्ड डिफ़ेंस / इटैलियन गेम |
+| Jobava London / London System | जोबावा लंदन / लंदन सिस्टम |
+| King's Gambit / King's Indian Attack / King's Indian Defence | किंग्स गैम्बिट / किंग्स इंडियन अटैक / किंग्स इंडियन डिफ़ेंस |
+| Nimzo-Indian / Queen's Indian Defence | निम्ज़ो-इंडियन डिफ़ेंस / क्वीन्स इंडियन डिफ़ेंस |
+| 1...e5: Open Games / Open Sicilian | 1...e5: ओपन गेम्स / ओपन सिसिलियन |
+| Petrov / Philidor Defence / Pirc and Modern | पेट्रोव डिफ़ेंस / फ़िलिडोर डिफ़ेंस / पिर्क और मॉडर्न |
+| Queen's Gambit (Accepted / Declined) | क्वीन्स गैम्बिट (एक्सेप्टेड / डिक्लाइंड) |
+| Réti Opening / Rossolimo and Moscow / Ruy Lopez | रेटी ओपनिंग / रोसोलिमो और मॉस्को / रुय लोपेज़ |
+| Scandinavian Defence / Scotch Game | स्कैंडिनेवियन डिफ़ेंस / स्कॉच गेम |
+| Semi-Slav / Slav Defence | सेमी-स्लाव डिफ़ेंस / स्लाव डिफ़ेंस |
+| Sicilian Dragon / Kan / Najdorf | सिसिलियन ड्रैगन / सिसिलियन कान / सिसिलियन नायडॉर्फ़ |
+| Sicilian Sveshnikov / Taimanov | सिसिलियन स्वेशनिकोव / सिसिलियन ताइमानोव |
+| Smith-Morra Gambit / Traps White will try | स्मिथ-मोरा गैम्बिट / सफ़ेद के आज़माए जाने वाले जाल |
+| 1. d4 / 1. e4: traps Black will try | 1. d4: काले के आज़माए जाने वाले जाल / 1. e4: काले के आज़माए जाने वाले जाल |
+| Trompowsky Attack / Vienna Game | ट्रॉम्पोव्स्की अटैक / वियना गेम |
+Also: Advance Variation एडवांस वेरिएशन; Exchange Variation एक्सचेंज वेरिएशन; Moscow Variation मॉस्को वेरिएशन; Morra Gambit मोरा गैम्बिट.
+
+## Other gambits (name + गैम्बिट)
+- Alien एलियन; Martian मार्शियन; Danish डेनिश; Göring गोरिंग; Scotch स्कॉच; Halloween हैलोवीन; Cochrane कॉकरेन
+- Blackmar-Diemer ब्लैकमार-डीमर; Wing विंग; Milner-Barry मिलनर-बैरी; Tennison टेनिसन; Stafford स्टैफ़र्ड
+- Latvian लैट्वियन; Elephant एलिफ़ेंट; Traxler ट्रैक्सलर; Rousseau रूसो; Schliemann श्लीमान; Icelandic आइसलैंडिक
+- Portuguese पोर्तुगीज़; Englund एंगलंड; Fajarowicz फ़ायारोविच; From's Gambit फ्रॉम गैम्बिट

@@ -13,7 +13,7 @@ class TaughtMoves {
       for (final move in course.cards.values) {
         (_moves['${move.mover.name}|${move.keyBefore}'] ??= []).add((course, move));
       }
-      for (final chapter in course.chapters) {
+      for (final chapter in course.lines) {
         if (chapter.unsound || course.isOwn) continue;
         _sound.addAll(chapter.learnerMoves.map((move) => move.card));
       }

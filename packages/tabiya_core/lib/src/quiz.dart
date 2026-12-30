@@ -203,7 +203,7 @@ class QuizMaker {
   }) {
     final pool = <QuizKind, List<Question>>{};
     for (final course in courses) {
-      for (final chapter in course.chapters.where((c) => chapters.contains(c.id))) {
+      for (final chapter in course.lines.where((c) => chapters.contains(c.id))) {
         for (final question in questions(course, chapter)) {
           if (kinds != null && !kinds.contains(question.kind)) continue;
           (pool[question.kind] ??= []).add(question);
@@ -284,6 +284,8 @@ class QuizMaker {
       if (_why(course, chapter, move) case final question?) yield question;
       yield* _verdicts(course, chapter, move);
     }
+    // An answer to another move has no name, plan or structure of its own.
+    if (chapter.from > 0) return;
     for (final move in chapter.moves.skip(chapter.startAt)) {
       if (move.threat != null) yield ThreatQuestion(course: course, chapter: chapter, move: move);
     }

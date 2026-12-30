@@ -49,14 +49,15 @@ class LineTrainer {
     this.passes = const [Help.shown, Help.piece, Help.none],
     TaughtMoves? taught,
   }) : _taught = taught ?? TaughtMoves.none,
-       assert(passes.isNotEmpty);
+       assert(passes.isNotEmpty),
+       _index = chapter.from;
 
   final Chapter chapter;
   final List<Help> passes;
   final TaughtMoves _taught;
 
   int _pass = 0;
-  int _index = 0;
+  int _index;
   int _wrongTries = 0;
   bool _usedHint = false;
   final Map<String, int> _errors = {};
@@ -69,7 +70,8 @@ class LineTrainer {
   /// How far through the whole session the learner is, from 0 to 1.
   double get progress {
     if (isFinished) return 1;
-    return (_pass * chapter.moves.length + _index) / (passes.length * chapter.moves.length);
+    final length = chapter.moves.length - chapter.from;
+    return (_pass * length + _index - chapter.from) / (passes.length * length);
   }
 
   CourseMove? get current =>
@@ -153,7 +155,7 @@ class LineTrainer {
     _usedHint = false;
     if (_index >= chapter.moves.length) {
       _pass++;
-      _index = 0;
+      _index = chapter.from;
     }
   }
 }

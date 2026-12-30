@@ -550,12 +550,17 @@ class _Finder {
           played: Move.parse(uci)!,
           best: draft.gain.isEmpty ? draft.line : draft.gain,
           reply: line.moves,
+          replyScore: line.score,
           justLost: takenBy(draft.spot.position, draft.uci),
         );
         // A course may teach the move here for reasons of its own.
         final isTaught = taught.at(draft.spot.side, draft.key).any((t) => t.$2.uci == uci);
         if (reason == null || reason.isMissed || isTaught) continue;
-        found.add((games.shares(draft.key, least: 40)[uci] ?? 0, Slip(uci, line.moves)));
+        final mate = line.score.mateIn ?? 0;
+        found.add((
+          games.shares(draft.key, least: 40)[uci] ?? 0,
+          Slip(uci, line.moves, mate: mate > 0 ? mate : null),
+        ));
       }
       found.sort((a, b) => b.$1.compareTo(a.$1));
       draft.slips.addAll(found.take(2).map((f) => f.$2));

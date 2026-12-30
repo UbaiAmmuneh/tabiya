@@ -138,6 +138,7 @@ class Chapter {
     this.risky = false,
     this.unsound = false,
     this.startAt = 0,
+    this.from = 0,
   });
 
   final String id;
@@ -181,7 +182,11 @@ class Chapter {
   /// The ply where this chapter's new material begins. Earlier moves are replayed for context.
   final int startAt;
 
-  Iterable<CourseMove> get learnerMoves => moves.where((m) => m.mover == side);
+  /// The ply where a lesson or review begins. What comes before is only there to show how the position
+  /// arose, and is asked in the line it belongs to.
+  final int from;
+
+  Iterable<CourseMove> get learnerMoves => moves.where((m) => m.mover == side && m.ply >= from);
 
   /// The learner's moves that no earlier chapter taught.
   Iterable<CourseMove> get newMoves => learnerMoves.where((m) => m.ply >= startAt);
@@ -204,6 +209,7 @@ class Chapter {
     structure: structure,
     moves: moves,
     startAt: startAt,
+    from: from,
   );
 }
 
@@ -214,6 +220,7 @@ class Course {
     required this.side,
     required this.summary,
     required this.chapters,
+    this.replies = const [],
     this.order = 0,
   });
 
@@ -225,6 +232,22 @@ class Course {
   final Side side;
   final String summary;
   final List<Chapter> chapters;
+
+  /// Answers to other moves of the opponent that the learner has learned, each as a line of its own. They
+  /// are reviewed like chapters, but nobody has to know them to know the opening.
+  final List<Chapter> replies;
+
+  Iterable<Chapter> get lines => chapters.followedBy(replies);
+
+  Course withReplies(List<Chapter> replies) => Course(
+    id: id,
+    title: title,
+    side: side,
+    summary: summary,
+    chapters: chapters,
+    replies: replies,
+    order: order,
+  );
 
   /// The id of the course that holds the learner's own lines.
   static String ownId(Side side) => 'own-${side.name}';
@@ -238,7 +261,7 @@ class Course {
   /// position supplies its card.
   Map<String, CourseMove> get cards {
     final result = <String, CourseMove>{};
-    for (final chapter in chapters) {
+    for (final chapter in lines) {
       for (final move in chapter.learnerMoves) {
         result.putIfAbsent(move.card, () => move);
       }
