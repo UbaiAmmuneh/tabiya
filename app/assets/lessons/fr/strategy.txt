@@ -1,0 +1,1162 @@
+group: strategy | La stratégie | Trouve un bon plan quand il n’y a rien à prendre.
+
+# strategy-activity | Des pièces actives
+goal: Compare ce que font les pièces, et améliore celle qui en fait le moins.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: Les deux camps ont une tour et cinq pions, mais les tours ne se valent pas. La tour noire attaque deux pions. La tour blanche est dans le coin et en protège un. Une pièce qui fait beaucoup est dite active, une pièce qui fait peu est passive.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Touche toutes les cases où la tour noire peut aller.
+squares: moves d2
+done: Douze cases, et deux d’entre elles sont des prises. La tour blanche n’en a que cinq.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Il n’y a rien à gagner tout de suite ici. Quelle pièce blanche en fait le moins ?
+right: Le cavalier en b1 | not attacks:b1-d5
+wrong: La tour en d1 | not attacks:d1-d6 | Elle vise le long de la colonne d et attaque le fou en d6.
+wrong: Le fou en b3 | not attacks:b3-f7 | Il attaque le pion en f7, juste à côté du roi noir.
+done: Le cavalier est encore là où il a commencé. Quand tu ne sais pas quoi jouer, cherche ta pièce la moins active.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Maintenant, rapproche ce cavalier du centre.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | Au bord, un cavalier voit peu de cases, et en a3 le fou noir peut le prendre.
+done: D’ici, le cavalier aide à contrôler e4 et pourra aller plus loin la prochaine fois. Un coup calme, et toute une pièce a rejoint le jeu.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: La dernière phase d’une partie, avec peu de pièces, est la finale. Amène ton roi vers le milieu.
+claim: moves:king
+claim: controls:e5
+done: Au début d’une partie, le roi se cache. En finale, il reste peu de chose pour l’attaquer, alors fais-en une pièce active.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: Ton cavalier pourrait sauter en g5 et attaquer h7 avec le fou. Que se passe-t-il ?
+right: Les Noirs donnent mat en h2 | loses:Ng5
+wrong: Les Blancs gagnent un pion en h7 | not loses:Ng5 | Le cavalier contrôlait h2. Maintenant, la dame prend là, et le fou en c7 la protège.
+done: Une case active ne vaut rien si la pièce avait une tâche plus importante. Avant de déplacer une pièce, demande-toi ce qu’elle contrôle.
+
+# strategy-centre | Le centre
+goal: Utilise deux pions centraux pour prendre de l’espace et gagner du temps.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: Les Blancs ont des pions en d4 et e4, côte à côte au centre. Ils enlèvent quatre cases aux pièces noires, et les pièces blanches peuvent bouger librement derrière eux.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Voici seulement les deux pions. Touche toutes les cases qu’ils attaquent.
+squares: attacked white
+done: Quatre cases alignées. Un cavalier ou un fou qui se pose sur l’une d’elles peut être pris par un pion.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: Le cavalier noir est au centre. Pousse un pion pour qu’il attaque le cavalier.
+claim: moves:pawn
+claim: attacks:d5
+done: Le cavalier doit encore bouger, et tu as deux pions au centre. Améliorer ta position avec une menace s’appelle gagner un temps.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: Les Noirs viennent de mettre le fou en d6. Laisse ton centre répondre.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | Un bon coup de développement, mais il rate l’occasion. Les Noirs reculent avec ...Be7, et la fourchette a disparu.
+done: Le pion attaque deux pièces à la fois, et les Noirs ne peuvent en sauver qu’une. Le pion en d4 et le cavalier le protègent.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: La dame noire et le cavalier attaquent ton pion en d4. Touche toutes les pièces blanches qui le défendent.
+squares: attackers d4 white
+done: Le cavalier et la dame, donc deux contre deux. Un large centre n’est fort que tant que tes pièces peuvent le soutenir.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Ici, les Blancs ont poussé le pion e tôt. Qu’est-ce que cela a changé pour le cavalier en d5 ?
+right: Aucun pion blanc ne peut plus le chasser | outpost:d5=black
+wrong: Un pion blanc peut encore le chasser | not outpost:d5=black | Le pion c a disparu, et le pion e est déjà passé.
+done: En e4, le pion contrôlait d5. En e5, il ne le fait plus, et les pions ne reculent jamais. Garde les deux côte à côte jusqu’à ce qu’une poussée gagne quelque chose.
+
+# strategy-development | De l’avance en développement
+goal: Remarque quand tu as plus de pièces sorties, et ouvre le jeu à temps.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Tu as les Noirs. Tu as sorti un cavalier et un fou, et tu as roqué. Les Blancs n’ont joué que des pions. On dit que les Noirs ont de l’avance en développement.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Touche chaque cavalier et chaque fou blanc qui est encore sur sa case de départ.
+squares: square b1 c1 f1 g1
+done: Tous les quatre. Si le combat commence maintenant, les Noirs ont plus de pièces en place que les Blancs.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Ouvre le centre tant que tu es en avance. Attaque le pion en e4 avec un pion.
+claim: moves:pawn
+claim: attacks:e4
+done: Si des pions s’échangent maintenant, des lignes s’ouvrent au milieu. Cela aide le camp dont les pièces sont en place, et le roi blanc est encore là.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Les Blancs ont un pion d’avance mais n’ont sorti que la dame. Le roi blanc est-il à l’abri ?
+right: Non, il n’y a aucun pion sur sa colonne | open:e
+wrong: Oui, un pion sur sa colonne le protège | not open:e | Regarde le long de la colonne e. Aucun pion n’y est, et la dame noire vise le long d’elle.
+done: Une telle colonne sans pions fonctionne comme une route. La dame noire y est déjà, avec un seul fou entre les deux.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Le fou en e6 est entre ta dame et le roi blanc. Profites-en.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | Sûr dans la plupart des parties, mais ici Ba3 attaque ta dame, avec la tour derrière elle sur la même diagonale.
+done: Le fou s’est écarté avec un échec de la dame, puis a pris la dame blanche. Être en avance te donne ce genre d’occasions quand les lignes sont ouvertes.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: L’avance en développement ne dure pas. À chaque coup calme, l’autre camp rattrape, alors sers-t’en vite. Et si c’est toi qui es en retard, fais l’inverse : garde le centre fermé et sors d’abord tes pièces.
+
+# strategy-king-safety | Les pions devant le roi
+goal: Garde l’abri de pions de ton roi, et profite des trous dans l’autre.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: Après le roque, trois pions sont devant le roi. Tant qu’ils n’ont pas bougé, ils contrôlent les cases juste devant eux, donc les pièces ennemies ont du mal à s’y installer.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: Le pion g a avancé d’un pas. Touche les deux cases qu’il contrôlait.
+squares: square f6 h6
+done: Aucun pion noir ne contrôle plus f6 ni h6, et le pion ne peut pas reculer. De telles cases s’appellent des trous.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: Ton fou est déjà dans un trou. Amène une deuxième pièce.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Presque, mais d’ici la dame ne menace pas encore mat, et les Noirs ont le temps de chasser le fou avec ...Nd7.
+done: Maintenant vient Qg7#, et les Noirs ne peuvent que le retarder. Avec le pion encore en g7, aucune des deux pièces n’aurait pu s’installer là sans risque.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: Le pion en g2 pourrait aller en g4 et attaquer le fou. Est-ce une bonne idée ?
+right: Non, cela ouvre ton propre roi | loses:g4
+wrong: Oui, le fou doit se retirer | not loses:g4 | Le fou prend en g4. Si le pion h reprend, la dame noire prend aussi, avec échec.
+done: Chaque coup de pion devant ton roi abandonne le contrôle d’une case, et le pion ne peut pas reculer. N’en joue un que pour une bonne raison.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: Un pas du pion h a souvent une telle raison. Il donne de l’air au roi contre un mat du couloir. Et une fois les dames échangées, un roi découvert est bien moins en danger. Il peut alors même sortir et aider.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Les colonnes ouvertes
+goal: Mets une tour sur une colonne sans pions, et sers-t’en pour entrer dans le camp ennemi.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: Aucun pion n’est sur la colonne c, ni blanc ni noir. Une telle colonne est dite ouverte. Les tours ont besoin de colonnes ouvertes, car derrière leurs propres pions elles peuvent à peine bouger.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Quelle colonne est ouverte ici ?
+right: La colonne d | open:d
+wrong: La colonne e | open:e | Les pions en e4 et e5 sont tous deux dessus.
+wrong: La colonne c | open:c | Il y a un pion blanc en c2 et un noir en c7.
+done: Seule la colonne d n’a aucun pion. Cherche une telle colonne dès que des pions ont été échangés.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Mets une tour sur la colonne ouverte.
+claim: moves:rook
+claim: lands:d1
+done: Les Noirs veulent la même colonne, donc il importe de savoir qui arrive en premier. La tour en d1 attaque maintenant toutes les cases jusqu’en d8.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: Les deux camps veulent la colonne c, et ta tour est attaquée. Mets l’autre tour derrière elle.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | Cela protège aussi la tour, mais de côté. En c1, la deuxième tour travaille aussi le long de la colonne c.
+done: Deux tours sur une colonne sont dites doublées. Si les Noirs échangent en c2, ta deuxième tour reprend et tu tiens toujours la colonne.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: La colonne ouverte est une porte d’entrée. Sers-t’en avant que la tour noire arrive en c8.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Utile en finale, mais les Noirs répondent ...Rc8 et partagent la colonne.
+done: La tour attaque le fou et le pion en f7. Les Noirs peuvent se défendre, mais désormais la tour noire doit s’occuper du fou.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Ici, la colonne e est ouverte. Touche les cases de cette colonne, de e5 à e8, que les Noirs contrôlent.
+squares: square e5 e6 e7 e8
+done: Toutes les quatre, donc la tour n’a aucune entrée. Une colonne ouverte ne t’aide que si ta tour peut y atteindre une bonne case.
+
+# strategy-seventh | La septième rangée
+goal: Amène une tour sur la rangée d’où les pions ennemis sont partis.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: Tu as les Noirs. Ta tour est sur la rangée d’où les pions blancs sont partis. Vue de ton côté, c’est la septième, donc on dit que la tour est sur la septième rangée. La tour blanche sur la rangée de tes pions serait dans le même cas.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Touche chaque pion blanc que ta tour attaque.
+squares: square a2 f2
+done: Deux à la fois, de côté, là où les pions ne peuvent pas se protéger l’un l’autre. La tour et le roi blancs doivent rester et les protéger.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: La colonne d est ouverte. Amène ta tour sur la septième rangée.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | Un échec, mais la tour blanche prend tout simplement la tienne.
+done: La tour attaque a2 et f2. Cela ne gagne pas encore de pion, mais désormais les Blancs doivent s’occuper des deux.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: La tour blanche t’a laissé la colonne c. Sers-t’en.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | Pas mauvais en soi, mais les Blancs ont le temps de jouer Ne1. De là, le cavalier contrôle c2, et ta tour ne peut pas entrer.
+done: La tour attaque b2 et f2, et ton cavalier peut sauter en e4 pour attaquer f2 de nouveau. Les Blancs ne peuvent pas tout protéger.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Ici, le roi blanc est en d1. Ta tour doit-elle aller en c2 ?
+right: Non, le roi la prendrait | loses:Rc2
+wrong: Oui, elle attaque b2 et f2 | not loses:Rc2 | Depuis d1, le roi contrôle c2, et rien n’y protège ta tour.
+done: Un roi tout proche enlève une grande partie de la force de la tour sur cette rangée. Elle marche le mieux quand le roi est enfermé de l’autre côté de l’échiquier.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: Les Blancs doivent contrôler f2 contre ta tour, et tu as un pion sur la colonne a. Gagne la partie.
+goal: win
+done: La tour sur la septième a tenu les Blancs occupés, et le pion a pu avancer. C’est pourquoi le premier qui arrive là est souvent mieux placé.
+
+# strategy-half-open | Les colonnes semi-ouvertes
+goal: Attaque un pion le long d’une colonne où tu n’as pas de pion.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: Tu as les Noirs. Sur la colonne c, tu n’as pas de pion, mais les Blancs en ont un. Pour toi, cette colonne est semi-ouverte. Depuis c8, ta tour viserait tout droit le pion en c3, donc ce pion est ta cible.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Les Blancs ont aussi une colonne semi-ouverte. Laquelle ?
+right: La colonne b | half-open:b=white
+wrong: La colonne a | half-open:a=white | Les deux camps y ont encore un pion.
+wrong: La colonne e | half-open:e=white | Le propre pion des Blancs en e3 gêne.
+done: Les Blancs n’ont pas de pion b, et le tien est en b7. Cherche les colonnes semi-ouvertes des deux camps.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Maintenant, attaque le pion en c3 avec une de tes pièces.
+claim: attacks:c3
+wrong: b5 | Il contrôle c4 une fois de plus, mais n’attaque rien. Les Blancs ont le temps de défendre c3.
+done: Aucun pion blanc ne peut protéger c3, car le pion b a disparu. Une pièce blanche doit donc rester près et le protéger.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: Les Blancs défendent une fois. Attaque une deuxième fois.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | Les Blancs ont le temps de jouer le cavalier en d2. De là, il contrôle e4, et ton cavalier ne peut pas se joindre à l’attaque.
+done: Deux attaquants contre un défenseur. C’est le plan habituel sur une colonne semi-ouverte : d’abord la tour, puis une pièce de plus que ce que l’autre camp peut amener.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: Regarde ton pion en d5. Il contrôle c4, donc le pion blanc ne peut pas avancer sans être pris. C’est ce qui rend c3 faible. Si un pion peut avancer sans risque ou être échangé, la pression sur la colonne donne peu.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | Des avant-postes pour un cavalier
+goal: Trouve une case où aucun pion ne peut chasser ton cavalier, et amène-le là.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: Regarde d5. Ton pion en e4 la contrôle. Le pion c noir a disparu et le pion e est passé, donc aucun pion ne peut plus l’attaquer. Une case comme celle-ci, près du camp ennemi, s’appelle un avant-poste.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: Touche toutes les cases qu’un cavalier en d5 attaque.
+squares: attacks d5
+done: Huit cases, et quatre d’entre elles sont loin dans la moitié noire. Depuis c3, il n’atteindrait que deux cases de cette moitié.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Mets ton cavalier sur l’avant-poste.
+claim: moves:knight
+claim: lands:d5
+done: Un pion le protège, et aucun pion ne peut le chasser. Le fou noir ne peut même pas atteindre d5, car il se déplace sur les cases noires.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Le pion en e4 contrôle aussi f5. f5 est-elle aussi un avant-poste ?
+right: Non, un pion noir peut l’attaquer | not outpost:f5=white
+wrong: Oui, aucun pion noir ne peut l’attaquer | outpost:f5=white | Regarde g7. Ce pion peut aller en g6 et attaquer un cavalier en f5.
+done: Regarde toujours les colonnes des deux côtés de la case. Si un pion ennemi peut encore y monter, le cavalier devra peut-être partir.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Le cavalier noir contrôle d5, et un pion attaque ton fou. Que faire ?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | Le fou est à l’abri pour un moment, mais le cavalier en f6 contrôle toujours d5.
+done: Échange la pièce qui contrôle la case. Quand le fou noir reprend, seules la dame et les tours peuvent encore contrôler d5, et ton cavalier y va ensuite.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: Parfois, un cavalier est échangé sur l’avant-poste. Reprends de façon que la case reste à toi.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Maintenant, ton propre pion bloque la case et la colonne d, et le pion faible en d6 est à l’abri derrière lui.
+done: Reprends avec une pièce si tu peux. Une pièce garde la case utile, un pion la remplit.
+
+# strategy-bishop | Bons et mauvais fous
+goal: Distingue un fou libre d’un fou enfermé par ses propres pions.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Compare les fous. Celui des Blancs est sur une case noire, et les pions blancs en c3 et e3 aussi, en plein sur son chemin. Les pions noirs sont tous sur des cases blanches, donc le fou noir bouge librement. On dit que le premier est mauvais et le second bon.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Touche tous les pions blancs sur des cases noires, la couleur du fou blanc.
+squares: square b2 c3 d4 e3 f4 h2
+done: Six sur huit. Chacun d’eux enlève une case au fou.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Si tu pouvais encore choisir, sur quelle couleur mettrais-tu tes pions ici ?
+right: Sur les cases blanches | dark:d2
+wrong: Sur les cases noires | light:d2 | Ton fou a besoin des cases noires pour lui. Des pions là le bloquent, comme maintenant.
+done: Alors le fou peut circuler entre eux, et ensemble ils contrôlent des cases des deux couleurs. C’est une bonne règle quand il te reste un fou.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Les pions ne peuvent pas reculer, mais le fou peut bouger. Trouve le chemin qui mène dehors vers h4.
+claim: moves:bishop
+claim: controls:h4
+done: Depuis e1, il peut sortir devant ses propres pions. Un mauvais fou hors de ses pions n’est plus si mauvais. Un autre remède est de l’échanger.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Maintenant, tu as les Noirs. Les deux fous se déplacent sur les cases blanches, mais seul le tien est libre. Sers-t’en.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | Il attaque c4, mais le pion en b3 protège celui-là. Vise b3 lui-même.
+done: Le roi et le fou attaquent b3, et seul le roi le défend. Le fou blanc ne peut pas aider, car ses propres pions en c4 et e4 l’en empêchent.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: La couleur des pions n’est pas tout. Ce fou noir a aussi des pions sur sa propre couleur, mais il est devant eux et voit loin dans le camp blanc. Demande-toi toujours ce que le fou peut vraiment atteindre.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | La paire de fous
+goal: Sache quand deux fous sont plus forts que deux cavaliers, ou qu’un fou et un cavalier.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Les Blancs ont les deux fous, les Noirs ont deux cavaliers. Un fou ne voit que les cases blanches, l’autre que les noires, donc ensemble ils peuvent tout atteindre. C’est ce qu’on appelle la paire de fous. Sur un échiquier ouvert, c’est un petit avantage qui dure.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: Les Blancs ont la paire de fous ici aussi. Est-ce que cela aide beaucoup ?
+right: Non, des pions gênent les fous | not attacks:e2-b5
+wrong: Oui, deux fous aident toujours | attacks:e2-b5 | Regarde le fou en e2. Ses propres pions en c4 et f3 l’arrêtent des deux côtés.
+done: Les fous ont besoin de lignes ouvertes. Quand les pions sont bloqués comme ceci, les cavaliers sont au moins aussi bons, car ils peuvent sauter par-dessus.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: Tu as la paire de fous, donc tu veux des lignes ouvertes. Échange une paire de pions.
+claim: captures:d5
+done: Ton pion en e4 a disparu, et le fou en d3 vise maintenant jusqu’en h7. Avec la paire de fous, cherche les échanges de pions au centre.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: Le fou en f1 peut maintenant utiliser une longue ligne ouverte. Gagne le cavalier.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | Il attaque le cavalier, mais le cavalier est libre de partir, par exemple en f2 ou e5.
+done: Le cavalier ne pouvait pas bouger, car le roi était derrière lui. Un fou frappe d’un bout à l’autre de l’échiquier, et avec deux fous chaque ligne compte.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Ne donne donc pas un fou contre un cavalier sans raison. De bonnes raisons sont un pion, une structure de pions abîmée ou l’échange d’un défenseur important. Et quand l’autre camp a la paire, essaie d’échanger l’un des deux.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: Tu as la paire de fous, des lignes ouvertes et un pion de plus. Gagne la partie.
+goal: win
+done: Deux fous peuvent attaquer des pions des deux côtés de l’échiquier, et les cavaliers sont trop lents pour être partout.
+
+# strategy-knight-or-bishop | Cavalier ou fou ?
+goal: Regarde les pions, et décide lequel des deux tu veux.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: Un cavalier et un fou valent à peu près autant, mais cela dépend de la position. Le fou est rapide et peut surveiller les deux côtés d’un échiquier ouvert à la fois. Le cavalier est lent, mais il peut sauter par-dessus les pions et atteindre des cases des deux couleurs.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: Tu as le fou. Touche toutes les cases où le cavalier blanc pourrait sauter.
+squares: moves a4
+done: Seulement trois, et ton fou les contrôle toutes. Sur un échiquier ouvert, un fou peut enfermer un cavalier qui se trouve au bord.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Ici, tu as le cavalier, et les pions du centre sont bloqués. Que vaut le fou blanc ?
+right: Ses propres pions lui barrent la route | not attacks:d3-h7
+wrong: Il voit loin à travers l’échiquier | attacks:d3-h7 | Les pions blancs en c4 et e4 sont juste devant lui.
+done: Les pions du centre se bloquent les uns les autres, donc le fou manque de cases. Dans de telles positions fermées, le cavalier est souvent la meilleure pièce.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Aucun pion blanc ne peut chasser un cavalier de f4. Amène le tien là. Les Blancs ne jouent pas pendant ce temps.
+piece: e8
+stars: f4
+moves: 3
+done: Un bon chemin est f6, h5, f4, où aucun pion blanc ne peut le prendre. Le fou blanc ne peut pas non plus attaquer f4, car c’est une case noire. Dans une position bloquée, on a souvent le temps pour une telle promenade.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: Le pion faible des Blancs est en h4, une case noire. Le fou blanc ne voit que les cases blanches. Que joues-tu ?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | De là, le cavalier n’attaque aucun pion blanc. Rapproche-le de h4.
+done: Le fou ne peut pas contrôler h4. S’il prend ton cavalier, reprends avec le roi, qui va ensuite chercher le pion. Un cavalier change la couleur qu’il attaque à chaque coup, un fou jamais.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Maintenant, tu as le fou, des pions des deux côtés et un pion de plus. Gagne la partie.
+goal: win
+done: Avec des pions des deux côtés, le fou aide à deux endroits à la fois. Avant d’échanger l’un contre l’autre, regarde les pions : ouvert pour le fou, bloqué pour le cavalier.
+
+# strategy-isolated | Les pions isolés
+goal: Trouve les pions sans voisins, et sache jouer contre eux.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: Regarde le pion noir en d5. Les Noirs n’ont aucun pion sur la colonne c ni sur la colonne e, donc aucun pion ne peut le protéger. Il est isolé. Des pièces doivent le protéger à la place, et cela les occupe.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Touche chaque pion isolé sur cet échiquier.
+squares: square a3 c4
+done: Les Blancs n’ont ni pion b ni pion d, donc a3 et c4 sont seuls. Le pion en e4 a un voisin en f3, et tous les pions noirs en ont un aussi.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Arrête d’abord le pion. Mets ton cavalier sur la case juste devant lui.
+claim: moves:knight
+claim: lands:d4
+done: Le pion ne peut plus bouger, et aucun pion noir ne peut chasser le cavalier. D’abord, arrête un pion isolé, puis attaque-le.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: Un pion isolé a aussi un bon côté. Qu’est-ce que les Noirs obtiennent ici ?
+right: Une colonne e semi-ouverte pour une tour | half-open:e=black
+wrong: Un pion à côté de lui pour le soutenir | not isolated:d5 | Il n’y a aucun pion noir sur la colonne c ni sur la colonne e.
+done: Avec beaucoup de pièces sur l’échiquier, des lignes ouvertes et des cases libres peuvent compenser le pion faible. Ne t’attends donc pas à le gagner tout de suite.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Maintenant, tu as les Noirs, et il reste peu de pièces. Le pion blanc en d4 est isolé. Comment le gagner ?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | Il ne se passe rien. Le roi blanc a le temps de se rapprocher de d4.
+done: Les fous partent, et ton roi prend ensuite d4. Aucun pion blanc ne peut le protéger. Moins il y a de pièces, plus un pion isolé devient faible.
+
+# strategy-backward | Les pions arriérés
+goal: Repère un pion resté en arrière, et mets-le sous pression.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: Tu as les Noirs. Les pions blancs en c4 et e4 sont partis devant, et le pion en d3 est resté en arrière. Ils ne peuvent plus le protéger, et tes pions l’empêchent d’avancer. Un tel pion est dit arriéré.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Pourquoi le pion en c4 n’est-il pas arriéré ?
+right: Des pions blancs peuvent le protéger | not backward:c4
+wrong: Aucun pion noir ne peut l’arrêter | passed:c4 | Regarde c5. Ton pion là est en plein sur son chemin.
+done: Le pion en d3 le protège déjà, et celui en b2 peut venir en b3. Le pion en d3, lui, n’a pas une telle aide.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Le pion en d3 aimerait aller en d4. Touche tout ce qui, chez toi, contrôle d4.
+squares: attackers d4 black
+done: Deux pions, le cavalier et la tour en d8. Les Blancs ne peuvent pas pousser le pion sans le perdre, donc il reste une cible.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Monte la tour le long de la colonne d sur une case sûre, pour que l’autre tour puisse venir en d8 derrière elle.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Vient ensuite la deuxième tour. Les pièces blanches doivent rester près de d3 pour le défendre, et les tiennes peuvent choisir une autre cible à tout moment.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: Les Blancs ont bien défendu d3. Alors sers-toi de la case devant lui.
+claim: moves:knight
+claim: lands:d4
+done: En d4, aucun pion blanc ne peut chasser le cavalier, et le pion derrière lui est coincé. La case devant un pion arriéré vaut souvent plus que le pion.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: Cette fois, le pion arriéré est le tien, en d6. Débarrasse-toi du problème.
+claim: moves:pawn
+claim: lands:d5
+done: Le meilleur remède est de pousser le pion dès que c’est sans risque. Compte d’abord ce qui contrôle d5 : ici, tu en as assez, et le pion faible est échangé.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: De nouveau, le pion blanc en d3 est arriéré. Ta tour en d8 peut-elle l’attaquer ?
+right: Non, ton propre pion gêne | not half-open:d=black
+wrong: Oui, tout droit le long de la colonne d | half-open:d=black | Ton propre pion en d6 est sur cette colonne.
+done: Un pion arriéré n’est une faiblesse que si tu peux l’atteindre. Sans colonne semi-ouverte, les Blancs peuvent très bien vivre avec.
+
+# strategy-doubled | Les pions doublés
+goal: Vois quand deux pions sur une colonne sont faibles, et ce que tu obtiens en échange.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: Les Blancs ont pris un cavalier en c6, et les Noirs ont repris avec le pion d. Maintenant, deux pions noirs sont sur la colonne c. On les dit doublés. Des pions doublés ne peuvent pas se protéger l’un l’autre, et celui de devant bloque celui de derrière.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Touche chaque pion doublé sur cet échiquier.
+squares: square c3 c4 f6 f7
+done: Ceux des Blancs sont plus faibles ici. Ils n’ont aucun voisin sur la colonne b ni sur la colonne d, alors que les pions noirs de la colonne f en ont un en e6.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: Les pions c blancs sont doublés, car le pion b a pris un fou en c3. Qu’est-ce que les Blancs ont obtenu en échange ?
+right: Une colonne b semi-ouverte pour une tour | half-open:b=white
+wrong: Un pion c que rien ne peut arrêter | passed:c3 | Les Noirs ont encore des pions en b7, c7 et d6 qui peuvent l’arrêter.
+done: Les Blancs ont aussi les deux fous, et le pion en c3 contrôle d4. Avec des pièces sur l’échiquier, cela peut valoir autant que les dégâts.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: Tes pions c sont doublés. Débarrasse-toi de l’un d’eux.
+claim: captures:d5
+done: Un pion doublé est échangé contre un pion noir sain, et l’autre peut maintenant aller lui-même en c4. Cherche un tel échange quand tu as des pions doublés.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Les pions c noirs sont doublés, et aucun pion noir ne peut les protéger. Attaque celui de derrière.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | Le fou contrôle d4 depuis là, mais il n’attaque rien. Les Noirs ont le temps d’amener le roi vers les pions c.
+done: Le pion en c7 ne pouvait pas avancer, car l’autre pion c lui barrait la route. En finale, les pions doublés sont souvent des cibles faciles.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Les deux camps ont six pions, mais deux de ceux des Noirs sont doublés. Gagne la partie.
+goal: win
+done: Tes trois pions à gauche peuvent tenir les quatre pions noirs, à cause de la paire doublée. De l’autre côté, tu avais donc en réalité un pion de plus.
+
+# strategy-passed | Les pions passés
+goal: Reconnais un pion qu’aucun pion ennemi ne peut arrêter, et aide-le à avancer.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: Regarde d5. Les Noirs n’ont aucun pion devant lui sur la colonne d, et aucun sur la colonne c ou la colonne e qui puisse le prendre en route. C’est un pion passé. Les Noirs ont besoin d’une pièce pour l’arrêter. Celui-ci est en plus protégé par un pion, ce qui le rend encore plus fort.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Touche chaque pion passé, blanc et noir.
+squares: square c5 e5
+done: Le pion blanc en e5 et le pion noir en c5. Pour chacun, regarde sa propre colonne et les colonnes des deux côtés.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: Ton pion passé a une tour derrière lui. Utilise bien ton coup.
+line: c5
+from: GHk3b
+wrong: g3 | Il donne de l’air à ton roi, mais les Noirs ont le temps d’amener le roi ou la tour devant le pion.
+done: Le pion avance, et à chaque pas la tour derrière lui gagne de la place. C’est pourquoi la place des tours est derrière les pions passés.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: Que fait la tour en b1 pour le pion passé en b4 ?
+right: Elle protège le pion par derrière | attacks:b1-b4
+wrong: Elle contrôle la dernière case, b8 | attacks:b1-b8 | Le pion fait obstacle. Depuis b1, la tour ne voit que jusqu’en b4.
+done: Si le pion avance, la tour le protège toujours. Une tour devant son propre pion devrait s’écarter à la fin.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: Les Noirs attaquent ton pion en f5. Tu pourrais prendre en g6. Y a-t-il mieux ?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | Les Noirs reprennent avec le pion h, et tu n’as pas de pion passé.
+done: Maintenant le pion est passé, et le roi noir est trop loin. Un pion qui dépasse les autres peut valoir plus qu’une prise.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: Un pion passé peut aussi avancer trop tôt. Si celui-ci va en d6 maintenant, le roi noir va en d7 et le gagne bientôt. Pousse un pion passé quand tes pièces peuvent le soutenir, ou quand le roi et les pièces ennemis sont trop loin.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | Une majorité de pions
+goal: Transforme trois pions contre deux en un pion passé.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Compte les pions de chaque côté de l’échiquier. À gauche, les Blancs en ont trois contre deux, à droite, les Noirs en ont quatre contre trois. C’est ce qu’on appelle une majorité de pions. Si une majorité avance correctement, elle peut créer un pion passé.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Un des trois pions blancs à gauche doit ouvrir la marche. Lequel ?
+right: Le pion c | half-open:c=black
+wrong: Le pion b | half-open:b=black | Les Noirs ont un pion en b7, juste devant lui.
+wrong: Le pion a | half-open:a=black | Les Noirs ont un pion en a7, juste devant lui.
+done: Les Noirs n’ont aucun pion sur la colonne c. Le pion qui a une colonne libre devant lui avance d’abord, et les autres l’aident.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: Le pion c est parti devant, et le roi noir est loin. Comment créer un pion passé le plus vite ?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | Cela gagne encore, mais plus lentement. Le pion a était nécessaire pour reprendre en b5.
+wrong: c6 | Trop tôt. Les Noirs prennent avec le pion b, et ta majorité a disparu.
+done: Si les Noirs prennent, ton pion a reprend, puis c6 suit. Si les Noirs prennent là aussi, ne reprends pas. Pousse le pion b en b6, et il passe, car le roi noir est trop loin.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: À gauche, les Noirs ont quatre pions contre trois. Pourquoi est-il difficile d’y créer un pion passé ?
+right: Deux d’entre eux sont doublés | doubled:c6
+wrong: Un d’entre eux est isolé | isolated:b7 | Le pion en b7 a des voisins des deux côtés.
+done: Le deuxième pion d’une paire doublée ajoute peu. Regarde donc quels pions peuvent vraiment avancer, pas seulement combien il y en a.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Une majorité compte surtout en finale, avant tout du côté où le roi ennemi n’est pas. Avec les dames sur l’échiquier, ne te presse pas. Des pions qui filent devant laissent des trous derrière eux, et une attaque sur ton roi peut arriver d’abord.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Trois contre deux à gauche, et le même nombre à droite. Gagne la partie.
+goal: win
+done: Dans de telles finales, le pion passé occupe le roi ennemi d’un côté, et ton propre roi est libre d’aller de l’autre.
+
+# strategy-chain | Attaquer une chaîne de pions
+goal: Trouve le pion qui fait tenir une chaîne, et attaque celui-là.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: Tu as les Noirs dans la Défense française. Les pions blancs en d4 et e5 sont sur une diagonale, et l’un protège l’autre. C’est une chaîne de pions. Le pion de devant enlève la case f6 à ton cavalier.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Quel pion fait tenir la chaîne ?
+right: Celui en d4, car il contrôle e5 | attacks:d4-e5
+wrong: Celui en e5, car il contrôle d4 | attacks:e5-d4 | Les pions ne contrôlent que les cases devant eux, jamais celles derrière.
+done: Le pion du fond est la base de la chaîne. Si la base tombe, le pion de devant perd son soutien.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Attaque la base avec un pion.
+claim: moves:pawn
+claim: attacks:d4
+done: C’est l’idée principale de la Défense française. Les Blancs protègent en général d4 avec le pion c, puis tes pièces se joignent à l’attaque.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: Ta dame et un cavalier attaquent déjà d4. Amène l’autre cavalier.
+claim: moves:knight
+claim: attacks:d4
+done: Trois pièces attaquent maintenant la base, et les Blancs doivent garder assez de défenseurs autour. C’est pourquoi ce cavalier est d’abord allé en e7.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Un autre ordre de coups. Tu attaques d4 deux fois, et seul le cavalier le protège. Peux-tu le prendre maintenant ?
+right: Non, cela coûterait la dame | loses:Nxd4
+wrong: Oui, cela gagne un pion sans risque | not loses:Nxd4 | Après les échanges en d4, le fou blanc donne échec en b5, et la dame blanche prend la tienne.
+done: Joue d’abord le fou en d7. Alors il n’y a pas d’échec en b5, et la menace sur d4 est réelle. Compter les attaquants ne suffit pas, cherche aussi les échecs.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Ici, la chaîne va de c3 à e5. Attaque sa base.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | Cela attaque d4, mais le pion en c3 protège celui-là.
+done: Seule la tour blanche contrôle c3. Si elle prend en b3, ton pion c reprend et court vers b1. Sinon, tu prends en c3, et d4 devient faible aussi.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Ici, les deux camps ont une chaîne. Celle des Blancs va de e4 à d5, donc tu l’attaques avec ...f5. La tienne va de c7 à e5, et les Blancs joueront c5. Mais regarde d’abord ton propre roi. Une attaque avec ...f5 ouvre aussi des lignes près de lui.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | Le pion dame isolé
+goal: Joue pour l’activité quand tu l’as, et pour les échanges quand tu l’as contre toi.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: Le pion blanc en d4 n’a pas de voisins, donc il est isolé. Un tel pion au milieu apparaît dans beaucoup d’ouvertures, et il a deux côtés. Il donne de la place et des lignes ouvertes aux pièces blanches, mais aucun autre pion ne peut le protéger.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: D’abord le bon côté. Touche les deux cases de la moitié noire que ce pion contrôle.
+squares: attacks d4
+done: Ces cases sont de bonnes places pour tes pièces. Un cavalier en e5 est le plus courant, une fois le pion en d4 bien protégé.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Tu as aussi une colonne semi-ouverte. Mets une tour dessus.
+claim: moves:rook
+claim: lands:e1
+done: Depuis e1, la tour soutient un cavalier en e5. Et si le pion noir quitte un jour e6, elle voit en plein dans la position noire.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: Ta dame et ton fou visent h7, et une tour est sur la colonne e. Sers-toi du pion pour ouvrir des lignes.
+claim: moves:pawn
+claim: lands:d5
+done: Cette poussée est l’idée principale avec un pion dame isolé. Si les Noirs prennent, la colonne e est ouverte et le pion faible a disparu. Ensuite, ton autre fou va en g5, contre le cavalier qui contrôle h7.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Maintenant, la plupart des pièces sont échangées. Qu’est-ce que le pion en d4 ici ?
+right: Une faiblesse, aucun pion ne le protège | isolated:d4
+wrong: Une force, c’est un pion passé | passed:d4 | Le pion noir en e6 contrôle d5, donc il n’est pas passé.
+done: Avec si peu de pièces, les Blancs peuvent à peine attaquer et doivent surveiller le pion. Garde donc des pièces sur l’échiquier tant que tu en as un.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Maintenant, les Noirs ont le pion isolé, en d5. Quelle case tes pièces doivent-elles tenir ?
+right: d4, juste devant le pion | outpost:d4=white
+wrong: c5, sur la colonne voisine | outpost:c5=white | Les Noirs peuvent jouer le pion de b7 en b6 et chasser ta pièce.
+done: Une pièce en d4 arrête le pion, et aucun pion noir ne peut l’y attaquer. Contre un pion isolé, arrête-le d’abord, puis échange des pièces, puis attaque-le.
+
+# strategy-weak-squares | Les cases faibles
+goal: Vois quelles cases aucun pion ne peut plus contrôler, et mets tes pièces là.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: Regarde e5. Les pions noirs en d5 et f5 sont à sa hauteur, et les pions ne reculent jamais, donc ils ne pourront plus jamais la contrôler. Cela en fait une case faible.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Touche chaque pion noir qui est sur une case blanche.
+squares: square c6 d5 e6 f5 h7
+done: Cinq sur huit, dont les quatre du centre. Ils ne contrôlent que des cases blanches, donc les noires sont laissées aux pièces, avant tout au fou en d6.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Ce fou est le meilleur gardien des cases noires. Propose un échange, sur une case que ton pion protège.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: Si les Noirs prennent en f4, ton pion g reprend et contrôle aussi e5. Échanger le gardien rend une case faible encore plus faible.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: Les fous des cases noires ont été échangés. Maintenant, sers-toi de la case faible.
+claim: moves:knight
+claim: lands:e5
+done: Aucun pion ne peut chasser le cavalier, et le dernier fou noir se déplace sur les cases blanches. Pour s’en débarrasser, les Noirs doivent échanger leur propre cavalier.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Tes propres coups de pion laissent aussi des cases faibles. Quelles sont les deux qui perdent un gardien si tu joues g4 ?
+right: f3 et h3 | attacks:g2-f3,h3
+wrong: f4 et h4 | attacks:g2-f4,h4 | Le pion en g2 ne contrôle pas celles-là. Il ne contrôle qu’à un pas devant, à gauche et à droite.
+done: Un pion en g2 contrôle f3 et h3, près de ton roi. Avant chaque coup de pion, demande-toi ce qu’il cesse de contrôler.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: Le pion g noir est en g6, donc f6 et h6 sont faibles. Ta dame est déjà en h6. Qu’est-ce qui vient ensuite ?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | Il n’y a pas de temps pour cela. Les Noirs peuvent ramener une pièce pour défendre le roi.
+done: Si le cavalier prend le fou, ton pion e reprend, et Qg7 est toujours mat. Les cases faibles près d’un roi sont les plus dangereuses.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: Une case faible ne compte que si une pièce peut l’utiliser. Ici, les Noirs ont des trous en f6 et h6, mais les Blancs n’ont plus de pièce pour y aller. Demande-toi donc d’abord laquelle de tes pièces peut atteindre la case, et qui peut encore la contrôler.
+
+# strategy-blockade | Le blocus
+goal: Arrête un pion passé avec une pièce qui se tient juste devant lui.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Tu as les Noirs. Le pion blanc en d5 est passé, donc aucun pion noir ne peut l’arrêter. Une pièce le peut. Elle doit se mettre juste devant le pion, en d6. C’est ce qu’on appelle un blocus.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Mets en place le blocus avec ton cavalier.
+claim: moves:knight
+claim: lands:d6
+done: Le pion est arrêté, et il t’aide même. Il est devant ton cavalier comme un bouclier, donc la tour blanche ne peut pas attaquer le cavalier le long de la colonne d.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Le cavalier bloque le pion. Touche toutes les cases où il peut encore sauter.
+squares: moves d6
+done: Six cases. Un cavalier saute par-dessus le pion, donc il reste actif tout en faisant son travail.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Quelle pièce serait la plus mauvaise pour ce travail ?
+right: La dame, car elle vaut tellement | value:queen=9
+wrong: Le cavalier, car il y est coincé | not attacks:d6-b5 | Il saute par-dessus le pion. Tu viens de toucher six cases pour lui.
+done: Toute pièce plus petite peut chasser une dame, et alors le pion avance. De bons bloqueurs sont un cavalier, un fou et, en finale, le roi.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: Le pion e donne échec, et le pion f veut suivre. Quelle est la place de ton roi ?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | Ensuite f5 suit, et les pions blancs avancent côte à côte.
+wrong: Kd7 | Ensuite f5 suit, et les pions blancs avancent côte à côte.
+done: Ton roi est devant le pion passé, et f5 est aussi sous contrôle. Il faut arrêter deux pions côte à côte avant qu’ils avancent.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: Ta tour tient le pion en d7. Peut-elle aller sur une autre colonne maintenant ?
+right: Non, le pion serait promu | loses:Rb8
+wrong: Oui, le pion peut attendre | not loses:Rb8 | Après ...Rb8, le pion est promu avec échec, et la tour blanche donne mat en d8 après l’échange.
+done: Un bloqueur n’est pas libre de partir. Amène le roi avec ...Kf8 et ...Ke7, et le pion tombe.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Un blocus ne tient que tant que le bloqueur ne peut pas être chassé. Ici, les Blancs peuvent l’attaquer avec le cavalier, alors garde-le protégé. Et arrêter le pion n’est que la première moitié. La seconde est de l’attaquer et de le gagner.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | L’attaque de minorité
+goal: Attaque trois pions avec deux, et laisse à l’autre camp un pion faible.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: À gauche, les Blancs ont deux pions et les Noirs en ont trois. Les Blancs peuvent pourtant attaquer là, avec le pion b. Il va en b4 et b5 pour être échangé, et ce qui reste en c6 est un pion faible. C’est ce qu’on appelle une attaque de minorité.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: Voici ce que les Blancs espèrent après les échanges. Qu’est-ce qui ne va pas avec le pion en c6 ?
+right: Aucun pion ne peut le protéger | backward:c6
+wrong: C’est un pion doublé | doubled:c6 | C’est le seul pion noir sur la colonne c.
+done: Le pion a et le pion b ont disparu, et d5 est déjà en avant. Tes pièces peuvent attaquer c6 longtemps le long de la colonne c.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Commence l’attaque avec le pion b.
+claim: moves:pawn
+claim: lands:b4
+done: La tour en b1 est là pour ça. Si les Noirs arrêtent le pion b avec ...a6, tu joues d’abord a4, puis b5.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Tout est en place. Attaque c6.
+claim: moves:pawn
+claim: attacks:c6
+done: Si le pion c prend un jour en b5, le pion en d5 perd son soutien. Si les Noirs le laissent, tu prends toi-même en c6, et le pion faible est là.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Plus tard dans une telle partie. La case c5 est faible aussi. Envoie ton cavalier là d’où il pourra ensuite sauter en c5.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: En c5, le cavalier arrêterait le pion, et aucun pion noir ne pourrait le chasser. Un pion faible a souvent une case faible devant lui.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: Le pion en c6 semble contrôler d5. Le fait-il vraiment ?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | Un bon plan en général, mais ici tu peux gagner un pion tout de suite.
+done: Si le pion c prend ton cavalier, ta tour prend en c8 avec échec. La pression sur un pion faible rend de telles occasions possibles.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: Ce plan convient quand les Noirs ont des pions en b7, c6 et d5 et que tu n’as pas de pion c. Il est lent. Pendant ce temps, les Noirs utilisent la colonne e semi-ouverte et attaquent à droite, alors arrête-toi pour défendre ton roi quand il le faut.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | Plus d’espace, moins d’espace
+goal: Sache quoi faire quand tes pièces ont peu de place, et quand elles en ont beaucoup.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Tu as les Noirs. Les pions blancs sont en c4 et e4, les tiens en d6 et e7. Les pièces blanches ont plus de place derrière leurs pions. On dit que les Blancs ont plus d’espace, et que ta position est un peu à l’étroit.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Touche les cases de ta moitié que les pions en c4 et e4 contrôlent.
+squares: square b5 d5 f5
+done: Trois cases, et d5 est contrôlée deux fois. Il t’est donc difficile de jouer ...d5 et de libérer ton jeu.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Tes pièces se gênent les unes les autres. Échanges-en une paire.
+claim: captures:d4
+done: Les Blancs reprennent, et ton fou peut aller en d7 et c6. Avec moins d’espace, cherche les échanges. Avec plus d’espace, évite-les.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Une autre issue est un coup de pion contre le centre. Attaque e4.
+claim: moves:pawn
+claim: attacks:e4
+done: Ta tour en f8 se met au travail, et tes pions reprennent un peu d’espace. Avec peu de place, ne te contente pas d’attendre. Cherche le coup de pion qui ouvre la position pour toi.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: L’espace a son prix. Quelle case les pions blancs ont-ils laissée pour toi ?
+right: d4, aucun pion blanc ne la contrôle | outpost:d4=black
+wrong: f4, aucun pion blanc ne la contrôle | outpost:f4=black | Le pion g blanc peut encore aller en g3 et la contrôler.
+done: Le pion c et le pion e ont dépassé d4. Plus tu prends d’espace, plus tu as de cases derrière tes pions à contrôler avec des pièces.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Ici, tu as plus d’espace à gauche, et le fou en b3 n’a pas de place. Sers-toi de tes pions.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | Un bon coup de développement, mais les Blancs ont le temps de faire de la place au fou.
+done: Le fou n’a plus de case sûre. C’est un vieux piège d’ouverture, appelé le piège de l’arche de Noé. Des pions qui prennent de l’espace peuvent aussi enfermer une pièce.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Donc avec moins d’espace, échange des pièces ou frappe le centre avec un pion. Avec plus d’espace, garde les pièces et ne te presse pas. Mais ne pousse pas les pions plus loin que tes pièces ne peuvent les protéger, sinon ils deviennent des cibles.
+
+# strategy-trades | Quels échanges t’aident
+goal: Avant chaque échange, demande-toi qui sera plus content après.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: Tu as un cavalier de plus. Si les tours s’échangent, les Noirs n’ont plus de pièce pour le combattre, donc le cavalier compte encore plus. Quand tu as l’avantage, échange des pièces. Mais garde des pions, car un cavalier seul ne peut pas donner mat.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Maintenant, c’est toi qui as un cavalier de moins. Que voudrais-tu échanger ?
+right: Les pions, pour qu’il en reste peu | ahead:white=-3
+wrong: Les tours, pour que ce soit simple | ahead:white=0 | La partie n’est pas égale, tu as un cavalier de moins. Sans les tours, cela compte encore plus.
+done: Si tous les pions disparaissent, un cavalier seul ne peut pas gagner. Le camp qui est en retard échange donc les pions et garde les pièces.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: Les pions sont à égalité, et les fous peuvent être échangés. Regarde les rois avant de décider.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | Le fou noir reste, et il peut contrôler les cases par où ton roi veut entrer.
+done: Ton roi va ensuite en f5, et de là en g6 ou e5. Le roi noir ne peut pas défendre des deux côtés. Un échange est bon si ce qui reste est bon pour toi.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Tour contre tour, et les Noirs ont un pion de plus. Dois-tu échanger ?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | Cela attaque e6, mais les tours restent, et la tour noire peut arrêter ton pion.
+done: Pour reprendre, le roi noir a dû aller en d4. De là, il arrive trop tard, car ton propre roi aide le pion g. Compte les pas avant d’échanger.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: Ton fou est enfermé derrière c3 et d4. Celui des Noirs est libre. Propose de les échanger.
+claim: moves:bishop
+claim: attacks:e7
+done: Les points sont les mêmes, mais tu donnes ta plus mauvaise pièce et tu en obtiens une meilleure. Échange ce qui fait peu, et garde ce qui fait beaucoup.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: D’autres règles de ce genre. Si tu attaques le roi, garde les dames. Si ton roi est en danger, échange-les. Si tu as peu d’espace, échange. Et ne prends pas seulement parce que tu peux, regarde d’abord quelle pièce reprend.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: De nouveau, tu as un cavalier de plus. Échange les tours si tu en as l’occasion, et gagne la partie.
+goal: win
+done: Avec une pièce de plus, tu peux attaquer un pion avec une pièce de plus que les Noirs n’en ont pour le défendre. Moins de pièces rendent cela plus facile.
+
+# strategy-prophylaxis | Que veut l’autre camp ?
+goal: Demande-toi ce que ton adversaire prévoit, et empêche-le à temps.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: Les Blancs viennent de pousser un pion en h4. Avant de penser à ton propre coup, demande-toi ce que les Blancs feraient ensuite si tu ne faisais rien. Ici, c’est h5, contre ton fou. Empêcher un plan avant qu’il se réalise s’appelle la prophylaxie.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Est-ce un danger ? Touche toutes les cases où ton fou en g6 peut aller maintenant.
+squares: moves g6
+done: Cinq cases, et les Blancs peuvent prendre le fou sur chacune d’elles. Après h5, il serait vraiment en difficulté.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Avance le pion h d’un pas, pour que le fou obtienne la case h7.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | Un coup normal, mais les Blancs jouent h5, et le fou n’a aucune bonne case.
+done: Si h5 arrive maintenant, ton fou va en h7 et est à l’abri. Un petit coup, et le plan blanc a perdu son intérêt.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: Un cavalier en c5 serait bon pour toi, mais les Blancs pourraient le chasser avec b4. Sers-toi de ton pion a pour rendre cela plus difficile.
+claim: moves:pawn
+claim: lands:a5
+done: Maintenant, un pion blanc en b4 peut être pris. Les Blancs doivent se préparer plus longtemps, et ton cavalier peut aller en a6 puis en c5.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: Le pion en a2 est faible. Ta tour peut-elle aller en a3 et l’attaquer tout de suite ?
+right: Non, les Blancs donnent mat en d8 | loses:Ra3
+wrong: Oui, les Blancs n’ont aucune menace | not loses:Ra3 | Demande-toi ce que veulent les Blancs. La tour vient en d8, et ton roi n’a pas d’issue.
+done: Donne d’abord une case à ton roi, par exemple avec ...g6, puis va chercher le pion. Un bon plan peut attendre un coup.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: Les Blancs aimeraient jouer b4 et arrêter tes pions à gauche. Que joues-tu ?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | Les Blancs jouent b4, et tes pions à gauche sont bloqués.
+done: Ensuite vient ...a4, et tu obtiens un pion passé loin du roi blanc. Les meilleurs coups de ce genre arrêtent un plan et aident le tien.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: N’en fais pas trop. Si le plan blanc est lent ou ne fait pas de mal, continue le tien. Si tu peux gagner quelque chose de force, fais-le d’abord. La question coûte quelques secondes, et tu peux la poser avant chaque coup.
+
+# strategy-plan | Des pions à un plan
+goal: Lis les pions, choisis une cible et amène-lui tes pièces.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Rien ne peut être gagné tout de suite ici, donc il te faut un plan. Commence par les pions, car ils changent lentement. Pose-toi trois questions. Quels pions sont faibles ? Quelles colonnes sont ouvertes pour mes tours ? Quelles cases mes pièces peuvent-elles utiliser ?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Première question. Touche les deux pions noirs sans voisin.
+squares: square a7 c6
+done: Les deux sont isolés. Celui en c6 est sur une colonne où tu as une tour et aucun pion, donc c’est la meilleure cible.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Ensuite, une case pour ton cavalier. Où aucun pion noir ne peut-il l’attaquer ?
+right: En c5, devant le pion faible | outpost:c5=white
+wrong: En e5, au milieu de l’échiquier | outpost:e5=white | Les Noirs peuvent jouer le pion de f7 en f6 et le chasser.
+done: Ton pion en d4 contrôle c5. Ce pion est isolé aussi, donc les Noirs ont également une cible. Peu de plans sont sans prix à payer.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Amène le cavalier sur une case où rien ne l’attaque et d’où il peut aller en c5.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | Contrôlée par ton pion f, mais les Noirs peuvent l’y échanger avec ...Nxe4. Tu veux garder ce cavalier pour c5.
+done: Le cavalier a aussi quitté la colonne c, donc ta tour vise maintenant c6. Un coup qui sert le plan deux fois.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Troisième étape. Monte la tour de c1 le long de la colonne sur une case sûre, pour que l’autre puisse se mettre derrière elle.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Ensuite, l’autre tour vient en c1. Les Noirs peuvent encore se défendre, mais doivent garder des pièces près de c6. Alors tu peux chercher une deuxième cible.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: D’autres pions, un autre plan. Le centre est bloqué, et tu as plus de place à gauche. Prépare c5.
+claim: moves:pawn
+claim: controls:c5
+done: Le but est c5, contre le pion en d6. Cela peut prendre quelques coups de plus. Quand le centre est bloqué, joue du côté où tes pions sont les plus avancés.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: Les Noirs ont aussi un plan ici. Le cavalier en f6 va s’écarter, puis le pion f attaque e4. Vérifie donc avant chaque coup si quelque chose est attaqué ou va l’être. Un plan te dit quoi faire quand rien n’est urgent. Il ne remplace pas le fait de regarder.

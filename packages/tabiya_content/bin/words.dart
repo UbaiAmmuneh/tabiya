@@ -121,9 +121,11 @@ int _check(String language, List<String> names) {
     final (said, found) = _read(language, name, sentences[name]!);
     issues.addAll(found);
     count += said.length;
-    // The same in both languages is right for a name, but not for many lines.
+    // The same in both languages is right for a name or a row of moves, but not for many lines.
     final same = said.entries
-        .where((e) => e.key == e.value && e.key.split(' ').length > 3)
+        .where(
+          (e) => e.key == e.value && RegExp('[a-z]{2}.*[a-z]{2}').hasMatch(withoutMoves(e.key)),
+        )
         .toList();
     if (same.length > 2) {
       issues.add('$language/$name: ${same.length} lines are still English, "${same.first.key}"');
@@ -181,7 +183,7 @@ int _build(List<String> chosen) {
 String _bonesOf(Course course) => [
   '${course.id} ${course.side} ${course.order}',
   for (final c in course.chapters) ...[
-    '${c.id} ${c.tier} ${c.kind} ${c.risky} ${c.startAt} ${c.planMoves} '
+    '${c.id} ${c.tier} ${c.kind} ${c.risky} ${c.unsound} ${c.startAt} ${c.planMoves} '
         '${c.wrongPlans.map((p) => p.uci)}',
     for (final m in c.moves)
       '${m.uci} ${m.claims} ${m.why == null} ${m.more == null} ${m.rightReason == null} '

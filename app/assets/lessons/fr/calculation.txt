@@ -1,0 +1,387 @@
+group: calculation | Le calcul | Vois ce qui se passe ensuite, avant de toucher une pièce.
+
+# calculation-candidates | Rassemble tes candidats
+goal: Trouve deux ou trois coups qui méritent un examen avant d’en calculer un seul.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: Un candidat est un coup qui mérite un examen de plus près. Ne suis pas le premier bon coup que tu vois. Rassembles-en deux ou trois, et seulement alors regarde plus loin. Ici, ton cavalier est entre ta dame et le roi noir, donc tout coup de cavalier donne échec.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: Le cavalier peut aller sur six cases, toujours avec échec. Regarde chacune. Laquelle mène au mat ?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | Après 1. Nd8+ Kh8, l’échec est fini. Après 2. Qxa8 Qc7+ 3. f4 Rxd8, le cavalier a disparu, et les Blancs ont une tour et un fou de moins.
+wrong: Nh8+ | Après 1. Nh8+ Kxh8, le cavalier a disparu, et rien n’a été gagné.
+done: Ce n’est que depuis h6 que le cavalier donne échec avec la dame. Le roi doit aller en h8, et là sa propre tour lui prend la dernière case libre.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: Les Noirs jouent et ont trois candidats. Suis chaque variante. Laquelle gagne quelque chose ?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | Les deux dames ont disparu, et les deux camps ont encore une tour. Rien n’est gagné.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | Les deux camps ont pris une tour. Rien n’est gagné.
+done: La tour en e7 était attaquée. Elle part avec un échec, et le coup suivant prend une tour pour rien. Qui s’arrête à la première prise ne voit jamais cela.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: Les quatre tours sont attaquées. Rassemble les prises, regarde la réponse à chacune, puis choisis.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | Après 1. Kxe4 Rxg2, chaque camp a une tour, et les Noirs ont bien plus de pions.
+done: Une prise est venue avec échec, donc les Noirs n’ont pas eu le temps de prendre en g2. À la fin, tu as une tour de plus.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Les coups forçants d’abord
+goal: Regarde les échecs, les prises et les menaces avant toute autre chose.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: Un coup forçant laisse peu de réponses à ton adversaire. Les échecs forcent le plus, puis les prises, puis les menaces. Moins il y a de réponses, plus tu peux voir loin. Commence donc par eux, dans cet ordre, même quand un coup semble absurde.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: Les Blancs n’ont qu’un seul échec ici, et il semble absurde. Suis-le jusqu’au bout.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | Après 1. Qxe4 Qxe4, tu as perdu ta dame contre une tour.
+done: Les Noirs n’ont qu’une réponse à chaque fois : 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. Avec si peu de réponses, tu peux voir jusqu’au mat.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: Tu as les Noirs, et ta dame est attaquée. Ne la sauve pas encore. Regarde d’abord tous les échecs.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | Après 1...Qxe4 2. Rxe4, les dames ont disparu, et la partie est égale. Il y avait mieux.
+wrong: Rf1+ | Après 1...Rf1+ 2. Rxf1, tu as perdu une tour, et après 2...Qxe4 3. Rf8#, les Blancs donnent même mat.
+done: Chaque coup était un échec, et les Blancs n’ont jamais eu de choix qui les aide. La dame valait moins que la dernière rangée ouverte.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: Cette fois, les échecs ne mènent nulle part. Trouve un coup qui menace mat tout de suite.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | Le roi prend tout simplement la dame.
+wrong: Bh4 | Cela prépare seulement Bf6, et les Noirs ont le temps de l’empêcher : 1. Bh4 f6.
+done: La menace était mat en g7. Les Noirs ont pris le fou, mais maintenant un pion est en f6 et menace de nouveau le même mat. Une menace de mat peut forcer autant qu’un échec.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: Les Blancs peuvent donner un échec en g8. Un échec vaut-il toujours la peine ?
+right: Non, il peut aider l’autre camp | attacks:g6-h7
+wrong: Oui, il gagne toujours quelque chose | not attacks:g6-h7 | Après 1. Rg8+ Kh7, le roi attaque ta tour, et tu n’as rien gagné.
+done: Les coups forçants viennent d’abord quand tu cherches, pas toujours quand tu joues. Après 1. Rg8+ Kh7, la tour doit fuir.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | Voir les coups qui ne sont pas joués
+goal: Suis une variante dans ta tête alors que l’échiquier ne bouge pas.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: Quand tu déplaces une pièce dans ta tête, deux choses changent : la nouvelle case est occupée, et l’ancienne est vide. Beaucoup d’erreurs viennent d’une pièce que tu vois encore sur son ancienne case. Entraîne-toi avec des variantes courtes, et dis-toi chaque nouvelle case.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Réfléchis : 1. Rxd8+ Kb7 2. gxf3 Kc7. Maintenant, une pièce blanche est attaquée. Touche sa case.
+squares: square d8
+done: La tour blanche est allée en d8, et le roi noir a marché jusqu’en c7, juste à côté. La tour sur l’échiquier est encore en d1, mais dans ta tête elle a bougé.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Réfléchis : 1. Ng5+ hxg5 2. Rh3+ Bh5. Maintenant, la tour donne mat. Touche la case où elle va.
+squares: square h5
+done: Le cavalier avait quitté f3, donc la tour pouvait passer en h3. Le pion avait quitté h6, donc la colonne h était ouverte. Le cavalier en e7 contrôle g6 et g8, donc le roi n’a nulle part où aller.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: Les Blancs aimeraient prendre le cavalier. Que répondent les Noirs à 1. cxb5 ?
+right: La tour en c6 prend en c1 | loses:cxb5
+wrong: Rien, un cavalier est gagné | not loses:cxb5 | Le pion a quitté c4, donc la colonne c est ouverte. Après 1. cxb5 Rxc1, les Blancs ont perdu une tour contre un cavalier.
+done: Dans ta tête, le pion c4 doit disparaître de c4. Alors tu vois que les deux tours se font face.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: La même position. Comment gagner le cavalier sans perdre la tour ?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | Le cavalier n’est plus attaqué, et il sera ravi de sauter en d4.
+done: D’abord, la tour quitte la colonne c avec un échec, puis le pion prend. Maintenant, le pion attaque même la tour noire.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: Les Noirs envisagent 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5. Qu’est-ce qui décide alors la partie ?
+right: Le pion g blanc est promu | loses:Kxb4
+wrong: Les deux pions noirs gagnent | not loses:Kxb4 | Le pion g n’a besoin que de deux pas de plus. Les pions noirs n’ont même pas démarré.
+done: Le fou en b3 était la seule pièce qui pouvait arrêter le pion g. Au bout de la variante, il a disparu. Au bout d’une variante, regarde toujours tout l’échiquier une fois de plus.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | Cherche la meilleure réponse
+goal: Demande-toi ce que ton adversaire jouera vraiment, pas ce que tu espères.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: Il est facile de voir la réponse que tu espères. Mais ton adversaire cherche celle que tu n’aimes pas. Après chaque idée, retourne donc l’échiquier dans ta tête et cherche les échecs, les prises et les menaces avec les yeux de l’autre camp.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Tu as les Noirs et tu pourrais prendre un pion avec 1...Rxh4. Quelle est la meilleure réponse des Blancs ?
+right: La tour va en d8 | loses:Rxh4
+wrong: Le pion va en e6 | not loses:Rxh4 | Ça te plairait bien. Mais après 1...Rxh4 2. Rd8#, c’est mat tout de suite.
+done: Le roi blanc contrôle f7, g7 et h7. Donc tout échec sur la dernière rangée peut être mat.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Alors que joues-tu à la place ? Trouve le coup qui empêche le mat et qui tient toujours.
+line: Kf8
+wrong: Rf8 | Après 1...Rf8 2. e6, ta tour est liée à la dernière rangée, et le pion avance.
+wrong: Rg4+ | Après 1...Rg4+ 2. Kxh5, le roi a pris un pion et attaque ta tour.
+done: Maintenant, un échec en d8 ne fait pas de mal : après 1...Kf8 2. Rd8+ Ke7, ton roi attaque la tour. Et le pion en h4 est toujours faible.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Les Noirs aimeraient prendre en d3. Où la tour blanche donne-t-elle alors mat ? Touche la case.
+squares: square a8
+done: Le roi blanc contrôle b5 et b6, ton propre pion est en b4, et la tour contrôlerait toute la colonne a. Les Blancs menacent donc ce mat tout de suite, quoi que les Noirs prennent.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Tu as les Noirs. Empêche le mat.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | Après 1...Rxd3 2. Ra8#, c’est mat. Le pion ne comptait pas.
+wrong: Rb1 | Après 1...Rb1 2. Ra8#, c’est mat. La tour devait faire quelque chose contre la menace.
+done: L’échec éloigne le roi blanc de c5, et ton roi peut de nouveau respirer. L’amener tout de suite en a6 tient aussi.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: La dame et la tour attaquent toutes deux le pion en b5. Les Noirs peuvent-ils le prendre avec la dame ?
+right: Non, un échec en c8 suit | loses:Qxb5
+wrong: Oui, la tour protège la dame | not loses:Qxb5 | Après 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5, la tour a dû partir, et la dame est perdue.
+done: La tour en b8 avait deux tâches, la dernière rangée et la dame. La meilleure réponse s’attaque à l’une d’elles.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | Le seul coup
+goal: Sauve-toi en rayant les coups qui échouent.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: Un défenseur a un avantage : il y a peu de coups à vérifier. Quand tu es en échec, compte tes coups légaux : prends la pièce, fais obstacle, ou déplace le roi. Ensuite, raye ce qui échoue. Ce qui reste doit être joué, même si cela semble étrange.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: Tu as les Noirs. Il y a trois coups légaux : un coup de pion et deux coups de roi. Rayes-en deux.
+line: e5
+wrong: Ke6 | Après 1...Ke6 2. Bc4+, l’autre fou échappe à ta tour avec un échec.
+wrong: Kf7 | Après 1...Kf7 2. Bc4+, l’autre fou échappe à ta tour avec un échec.
+done: Le pion attaque un fou, ta tour attaque l’autre, et les Blancs ne peuvent pas sauver les deux. Le pion f ne peut pas prendre en e5, car le fou en h6 le cloue sur le roi.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: Tu menaces mat en g2, mais tu es en échec. Là encore, il y a trois réponses. Laquelle est la bonne ?
+line: Rc7
+wrong: Kd7 | Après 1...Kd7 2. Qb5+, les Blancs obtiennent un échec de plus et, avec lui, le temps d’empêcher le mat.
+wrong: Ke8 | Après 1...Ke8 2. Qb5+ Bc6 3. Qf1, la dame contrôle g2, et ton attaque est finie.
+done: La tour bloque l’échec et ton roi la protège. Les Blancs n’ont plus de bon échec et doivent faire quelque chose contre le mat.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: Les deux camps ont un pion, et les Noirs sont en échec. Qui obtient la promotion en premier après 1...Ka8 2. Kc7 ?
+right: Les Blancs, avec des échecs en route | loses:Ka8
+wrong: Les Noirs, le pion g est plus rapide | not loses:Ka8 | Après 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+, les Blancs ont une dame, et ton pion est en g3.
+done: Cette réponse est donc rayée. Il en reste deux autres.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Maintenant, trouve le seul coup qui ne perd pas.
+line: Kb8
+wrong: Ka6 | Après 1...Ka6 2. b7, rien n’arrête le pion, et le tien est bien trop lent.
+wrong: Ka8 | Après 1...Ka8 2. Kc7, le pion va en b7 avec échec et est promu.
+done: Le roi se met devant le pion et l’arrête. Le roi blanc doit maintenant courir après ton pion g, et il arrive trop tard. Le seul coup gagne même.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: Tu as les Blancs. Ne touche pas au pion g avant de savoir ce que les Noirs menacent. Trouve ensuite une défense.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | Après 1. Rxg6 Rc1#, c’est mat.
+wrong: Rg1 | Après 1. Rg1 Rc1#, c’est mat tout de même.
+done: La menace était mat en c1. Maintenant, le roi peut s’écarter. Quand tu n’es pas en échec, demande-toi d’abord ce qui est menacé.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Réponds à une menace par une plus grande
+goal: Utilise un coup intermédiaire avant de reprendre ou de fuir.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: Les quatre tours sont attaquées. Si les Noirs en prennent une, les Blancs en prennent une aussi. Mais les Noirs ont un coup intermédiaire : 1...Rb1+ 2. Kh2 Rxa7. Il fallait répondre à l’échec, et les Blancs n’ont pas eu le temps de prendre. D’abord l’échec, puis la prise.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: Tu as les Noirs. Les Blancs attaquent ta tour, et la tour blanche en b4 n’est pas protégée. Que faire en premier ?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | Après 1...Qxb4 2. Qxd8+, les tours sont échangées, et les Blancs ont deux pions de plus.
+done: La tour attaquée s’est écartée avec échec. Ce n’est qu’après cela que la dame a pris.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: La tour noire en d1 n’est pas protégée. Les Blancs doivent-ils la prendre tout de suite ?
+right: Non, un échec de cavalier répond | loses:Kxd1
+wrong: Oui, une tour est une tour | not loses:Kxd1 | Après 1. Kxd1 Nc3+, le cavalier fait une fourchette au roi et à la tour, et ta tour est perdue aussi.
+done: Les Noirs ont donné la tour à cause de cette fourchette. Elle ne marche que tant que ta propre tour est en b5.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: Alors que joues-tu avant de prendre la tour ?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | Après 1. Rb1 Rxb1, la tour est perdue.
+done: La tour a quitté la case de la fourchette avec un échec, et la tour noire n’a pas pu s’enfuir entre-temps.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: Tu as les Noirs. Ta tour est attaquée, et celle des Blancs en c4 aussi. Cherche quelque chose de plus grand.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | Après 1...Nxc4 2. Kxb3, les Blancs ont pris ta tour aussi, et maintenant le roi attaque ton cavalier.
+done: L’échec est venu d’abord, puis la prise était mat. Avant de reprendre, cherche un échec intermédiaire.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: Tu as les Blancs. Les deux cavaliers sont attaqués. Gagnes-en un sans perdre l’autre.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | Après 1. Kxf2 Kxd4, les deux cavaliers ont disparu, et le pion de plus des Noirs décide.
+done: Le cavalier est allé sur une case protégée et a donné échec en chemin. Le coup intermédiaire le plus fort est un échec, car il faut y répondre tout de suite.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | Deux variantes, un choix
+goal: Suis deux bons coups jusqu’au bout et compare ce qui reste sur l’échiquier.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: Souvent, deux coups semblent bons. Ne compare pas les coups, compare les positions au bout des deux variantes : qui a plus de pièces, quel roi est le plus à l’abri, quel pion avance ? Suis chaque variante jusqu’à ce que plus rien ne soit attaqué, puis décide.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: Le pion peut prendre le cavalier ou passer à côté. Compare ce qui reste à la fin.
+line: a7 Nd6+ Ka6
+wrong: axb7 | Après 1. axb7 Kxb7, il ne reste que les deux rois. C’est nulle.
+done: Ton roi empêche le roi noir d’aller en b7, donc rien n’arrête le pion. Le coup qui prend quelque chose était le moins bon.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: Les Blancs peuvent donner la tour ou la dame. Suis les deux variantes. Laquelle est la bonne ?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | Le roi noir sort par g5, et les Blancs n’ont plus de dame.
+done: Les deux mêmes coups dans un autre ordre. Dans une variante, le roi est enfermé, dans l’autre il s’échappe.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: Tu as les Noirs. Échanger les tours en f6, ou mettre la tienne à l’abri ? Compare les deux variantes.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | Après 1...Ra4 2. Rxf7+, le pion a disparu, et il ne reste qu’une nulle.
+done: Au bout de cette variante, les Blancs doivent jouer, et le roi doit lâcher le pion f6. Tu le prends, et ton propre pion est promu.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: Tu as les Noirs. Après 1...Rxc6 2. Rxc6 Kxc6 3. Kh5, il ne reste que des pions. Est-ce bon pour toi ?
+right: Non, le pion h est perdu | loses:Rxc6
+wrong: Oui, c’est une nulle facile | not loses:Rxc6 | Les Blancs prennent ensuite en h6, et ton roi est trop loin pour arrêter le pion blanc.
+done: L’échange de tours avant celui-ci était bon, et celui-ci est mauvais. Avec les tours sur l’échiquier, les Noirs tiennent la nulle. Seul le bout de la variante te dit lequel est lequel.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: Ton fou est attaqué, et celui des Noirs en b3 aussi. Compare la prise immédiate avec un coup plus calme.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | Après 1. Rxb3 gxf6, les deux camps ont pris un fou. Rien n’est gagné.
+wrong: Bxg7 | Après 1. Bxg7 Kxg7 2. Rxb3, les deux camps ont perdu un fou, et les pions sont à égalité.
+done: Le fou s’est mis à l’abri et a attaqué la tour en même temps. Les Noirs ne pouvaient pas sauver la tour et le fou en un seul coup.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | Le dernier regard
+goal: Pose-toi trois questions avant chaque coup, et la plupart des gaffes disparaissent.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: Tu as trouvé ton coup. Avant de le jouer, pose-toi trois questions. La nouvelle case est-elle sûre ? Que contrôlait ou bloquait la pièce sur son ancienne case ? Quels échecs, prises et menaces mon adversaire a-t-il maintenant ?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Les Blancs veulent prendre en a3 avec le pion b2. Touche les cases que ce pion contrôle maintenant.
+squares: attacks b2
+done: Il contrôle a3 et c3. S’il prend en a3, plus personne ne contrôle c3.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Alors, les Blancs peuvent-ils prendre en a3 sans risque ?
+right: Non, une fourchette gagne la dame | loses:bxa3
+wrong: Oui, le pion en a3 est gratuit | not loses:bxa3 | Après 1. bxa3 Nc3+ 2. Kb2 Nxe4, la dame est perdue.
+done: La deuxième question trouve l’erreur : le pion avait une tâche en b2. Un pion qui prend laisse toujours quelque chose derrière lui.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: Tu as les Blancs. Le pion en a3 semble gratuit. Pose-toi les trois questions, puis joue le meilleur coup.
+line: Nb4+
+wrong: Nxa3 | Après 1. Nxa3 Ra1+ 2. Nb1 Rxb1#, c’est mat.
+wrong: Rxa3+ | Après 1. Rxa3+ Rxa3 2. Nxa3, il ne reste que le cavalier, et c’est nulle.
+done: La troisième question montre l’échec en a1. Et pendant que tu cherches les échecs, tu vois le tien : le cavalier fait une fourchette au roi et à la tour.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: Les Blancs peuvent-ils prendre le pion en b5 ?
+right: Non, un coup de pion ouvre la rangée | loses:Rxb5
+wrong: Oui, le pion d5 bloque la tour | not loses:Rxb5 | Après 1. Rxb5 d4+, le pion donne échec, et la tour noire attaque maintenant la tienne.
+done: Une pièce qui fait obstacle peut bouger, et avec un échec elle bouge gratuitement. Regarde à travers ces pièces quand tu poses la troisième question.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: Tu as les Noirs. Qu’est-ce qui ne va pas avec 1...hxg5 ?
+right: Il ouvre la colonne h | loses:hxg5
+wrong: Rien, il gagne un pion | not loses:hxg5 | Après 1...hxg5 2. Rh1+ Rh2 3. Rxh2#, c’est mat.
+done: Le pion h6 bloquait la colonne devant ton roi. Trois petites questions prennent dix secondes, et elles sauvent beaucoup de parties.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

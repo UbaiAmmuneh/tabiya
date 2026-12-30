@@ -64,7 +64,7 @@ class StringsAr extends Strings {
 
   @override
   String tierAndBranch(String tier, String move) {
-    return '$tier، يتفرع بعد $move';
+    return '⁨$tier⁩، يتفرع بعد ⁨$move⁩';
   }
 
   @override
@@ -100,22 +100,22 @@ class StringsAr extends Strings {
 
   @override
   String goodButNotThisLine(String move) {
-    return '$move نقلة جيدة، لكنها ليست من هذا الخط';
+    return '⁨$move⁩ نقلة جيدة، لكنها ليست من هذا الخط';
   }
 
   @override
   String findThisLinesMove(String reason) {
-    return '$reason اعثر على النقلة التي يلعبها هذا الخط.';
+    return '⁨$reason⁩ اعثر على النقلة التي يلعبها هذا الخط.';
   }
 
   @override
   String isAMistake(String move) {
-    return '$move خطأ هنا';
+    return '⁨$move⁩ خطأ هنا';
   }
 
   @override
   String theMoveIs(String move) {
-    return 'النقلة هي $move';
+    return 'النقلة هي ⁨$move⁩';
   }
 
   @override
@@ -126,7 +126,7 @@ class StringsAr extends Strings {
 
   @override
   String playMove(String move) {
-    return 'العب $move';
+    return 'العب ⁨$move⁩';
   }
 
   @override
@@ -134,7 +134,7 @@ class StringsAr extends Strings {
 
   @override
   String rightMove(String move) {
-    return 'صحيح: $move';
+    return 'صحيح: ⁨$move⁩';
   }
 
   @override
@@ -145,17 +145,17 @@ class StringsAr extends Strings {
 
   @override
   String whitePlayed(String move) {
-    return 'لعب الأبيض $move.';
+    return 'لعب الأبيض ⁨$move⁩.';
   }
 
   @override
   String blackPlayed(String move) {
-    return 'لعب الأسود $move.';
+    return 'لعب الأسود ⁨$move⁩.';
   }
 
   @override
   String yourLastMove(String move, String reason) {
-    return 'نقلتك الأخيرة $move: $reason';
+    return 'نقلتك الأخيرة ⁨$move⁩: ⁨$reason⁩';
   }
 
   @override
@@ -260,7 +260,7 @@ class StringsAr extends Strings {
 
   @override
   String courseAndLine(String course, String line) {
-    return '$course: $line';
+    return '⁨$course⁩: ⁨$line⁩';
   }
 
   @override
@@ -375,7 +375,7 @@ class StringsAr extends Strings {
 
   @override
   String taughtIn(String course) {
-    return 'تعلمه في $course';
+    return 'تعلمه في ⁨$course⁩';
   }
 
   @override
@@ -408,12 +408,12 @@ class StringsAr extends Strings {
   @override
   String threatens(String side, String move, String text) {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'الأبيض', 'other': 'الأسود'});
-    return '$_temp0 يهدد بالنقلة $move. $text';
+    return '$_temp0 يهدد بالنقلة ⁨$move⁩. ⁨$text⁩';
   }
 
   @override
   String allows(String move, String reply) {
-    return '$move تسمح بالرد $reply.';
+    return '⁨$move⁩ تسمح بالرد ⁨$reply⁩.';
   }
 
   @override
@@ -428,7 +428,7 @@ class StringsAr extends Strings {
       one: '، وهو كش مات.',
       zero: ' وبالمات.',
     );
-    return '$move تسمح بالرد $reply$_temp0';
+    return '⁨$move⁩ تسمح بالرد ⁨$reply⁩$_temp0';
   }
 
   @override
@@ -436,7 +436,7 @@ class StringsAr extends Strings {
 
   @override
   String lookAgain(String move) {
-    return 'لننظر إلى $move من جديد';
+    return 'لننظر إلى ⁨$move⁩ من جديد';
   }
 
   @override
@@ -473,7 +473,7 @@ class StringsAr extends Strings {
 
   @override
   String askWhy(String move) {
-    return 'لماذا $move؟';
+    return 'لماذا ⁨$move⁩؟';
   }
 
   @override
@@ -498,12 +498,12 @@ class StringsAr extends Strings {
 
   @override
   String askHomeHow(String square, String line) {
-    return 'كانت بدايته على $square. انقر على مربعه في $line.';
+    return 'كانت بدايته على ⁨$square⁩. انقر على مربعه في ⁨$line⁩.';
   }
 
   @override
   String askVerdict(String move) {
-    return 'هل $move نقلة جيدة هنا؟';
+    return 'هل ⁨$move⁩ نقلة جيدة هنا؟';
   }
 
   @override
@@ -523,37 +523,37 @@ class StringsAr extends Strings {
 
   @override
   String theAnswerIs(String answer) {
-    return 'الجواب هو $answer.';
+    return 'الجواب هو ⁨$answer⁩.';
   }
 
   @override
   String isThreatened(String move, String text) {
-    return 'التهديد هو $move. $text';
+    return 'التهديد هو ⁨$move⁩. ⁨$text⁩';
   }
 
   @override
   String goodMoveIndeed(String move, String reason) {
-    return '$move نقلة جيدة. $reason';
+    return '⁨$move⁩ نقلة جيدة. ⁨$reason⁩';
   }
 
   @override
   String badMoveIndeed(String move, String reason) {
-    return '$move خطأ هنا. $reason';
+    return '⁨$move⁩ خطأ هنا. ⁨$reason⁩';
   }
 
   @override
   String comesFirst(String move, String reason) {
-    return '$move أولًا. $reason';
+    return '⁨$move⁩ أولًا. ⁨$reason⁩';
   }
 
   @override
   String goesTo(String square, String reason) {
-    return 'مكانه $square. $reason';
+    return 'مكانه ⁨$square⁩. ⁨$reason⁩';
   }
 
   @override
   String alsoGood(String move) {
-    return '$move جيدة أيضًا، لكن خطك يلعب نقلة أخرى.';
+    return '⁨$move⁩ جيدة أيضًا، لكن خطك يلعب نقلة أخرى.';
   }
 
   @override
@@ -888,7 +888,7 @@ class StringsAr extends Strings {
 
   @override
   String coachLooking(String move) {
-    return 'المدرب ينظر في $move';
+    return 'المدرب ينظر في ⁨$move⁩';
   }
 
   @override
@@ -911,7 +911,7 @@ class StringsAr extends Strings {
 
   @override
   String somethingBetter(String move) {
-    return 'توجد نقلة أفضل من $move';
+    return 'توجد نقلة أفضل من ⁨$move⁩';
   }
 
   @override
@@ -922,7 +922,7 @@ class StringsAr extends Strings {
 
   @override
   String strongAnswer(String reply) {
-    return 'الرد القوي هو $reply.';
+    return 'الرد القوي هو ⁨$reply⁩.';
   }
 
   @override
@@ -933,19 +933,19 @@ class StringsAr extends Strings {
 
   @override
   String ownLinePlays(String move) {
-    return 'خطك يلعب $move هنا';
+    return 'خطك يلعب ⁨$move⁩ هنا';
   }
 
   @override
   String coursePlays(String course, String move) {
-    return 'دورة $course تلعب $move هنا';
+    return 'دورة ⁨$course⁩ تلعب ⁨$move⁩ هنا';
   }
 
   @override
   String moveBy(String side, String move) {
     String _temp0 = intl.Intl.selectLogic(side, {
-      'white': 'نقلة الأبيض $move',
-      'other': 'نقلة الأسود $move',
+      'white': 'نقلة الأبيض ⁨$move⁩',
+      'other': 'نقلة الأسود ⁨$move⁩',
     });
     return '$_temp0';
   }
@@ -965,7 +965,7 @@ class StringsAr extends Strings {
       one: 'كش مات.',
       zero: 'تفرض المات.',
     );
-    return '$move $_temp0';
+    return '⁨$move⁩ $_temp0';
   }
 
   @override
@@ -978,7 +978,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تأخذ $_temp0 على $square دون مقابل.';
+    return '⁨$move⁩ تأخذ $_temp0 على ⁨$square⁩ دون مقابل.';
   }
 
   @override
@@ -991,7 +991,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تكسب $_temp0 على $square.';
+    return '⁨$move⁩ تكسب $_temp0 على ⁨$square⁩.';
   }
 
   @override
@@ -1012,7 +1012,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تسترد $_temp0 عوضًا عن $_temp1 المفقود.';
+    return '⁨$move⁩ تسترد $_temp0 عوضًا عن $_temp1 المفقود.';
   }
 
   @override
@@ -1033,7 +1033,7 @@ class StringsAr extends Strings {
       'queen': 'وزير',
       'other': 'ملك',
     });
-    return '$move تكسب $_temp0 مقابل $_temp1.';
+    return '⁨$move⁩ تكسب $_temp0 مقابل $_temp1.';
   }
 
   @override
@@ -1062,7 +1062,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تهاجم $_temp0 و$_temp1 معًا، وتكسب $_temp2.';
+    return '⁨$move⁩ تهاجم $_temp0 و$_temp1 معًا، وتكسب $_temp2.';
   }
 
   @override
@@ -1073,7 +1073,7 @@ class StringsAr extends Strings {
       'rook': 'رخين',
       'other': 'وزيرين',
     });
-    return '$move تهاجم $_temp0 معًا، وتكسب أحدهما.';
+    return '⁨$move⁩ تهاجم $_temp0 معًا، وتكسب أحدهما.';
   }
 
   @override
@@ -1094,7 +1094,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تثبّت $_temp0 أمام $_temp1، وتكسبه.';
+    return '⁨$move⁩ تثبّت $_temp0 أمام $_temp1، وتكسبه.';
   }
 
   @override
@@ -1115,7 +1115,7 @@ class StringsAr extends Strings {
       'queen': 'الوزير',
       'other': 'الملك',
     });
-    return '$move تهاجم $_temp0. وحين يبتعد، يضيع $_temp1 الذي خلفه.';
+    return '⁨$move⁩ تهاجم $_temp0. وحين يبتعد، يضيع $_temp1 الذي خلفه.';
   }
 
   @override
@@ -1284,7 +1284,7 @@ class StringsAr extends Strings {
 
   @override
   String betterWas(String move) {
-    return 'كانت $move أفضل.';
+    return 'كانت ⁨$move⁩ أفضل.';
   }
 
   @override
@@ -1292,12 +1292,12 @@ class StringsAr extends Strings {
 
   @override
   String leftOwnLine(String move, String expected) {
-    return 'خرجت عن خطك بالنقلة $move. خطك يلعب $expected.';
+    return 'خرجت عن خطك بالنقلة ⁨$move⁩. خطك يلعب ⁨$expected⁩.';
   }
 
   @override
   String leftOpening(String course, String move, String expected) {
-    return 'خرجت من $course بالنقلة $move. الخط يلعب $expected.';
+    return 'خرجت من ⁨$course⁩ بالنقلة ⁨$move⁩. الخط يلعب ⁨$expected⁩.';
   }
 
   @override
@@ -1323,7 +1323,7 @@ class StringsAr extends Strings {
 
   @override
   String findBetter(String move) {
-    return 'لعبت $move هنا. اعثر على نقلة أفضل.';
+    return 'لعبت ⁨$move⁩ هنا. اعثر على نقلة أفضل.';
   }
 
   @override
@@ -1331,12 +1331,12 @@ class StringsAr extends Strings {
 
   @override
   String goodToo(String move, String best) {
-    return '$move جيدة أيضًا. والأفضل كانت $best.';
+    return '⁨$move⁩ جيدة أيضًا. والأفضل كانت ⁨$best⁩.';
   }
 
   @override
   String notBetter(String move) {
-    return '$move ليست الجواب';
+    return '⁨$move⁩ ليست الجواب';
   }
 
   @override
@@ -1395,7 +1395,7 @@ class StringsAr extends Strings {
       one: 'نقلة واحدة',
       zero: 'دون نقلات',
     );
-    return '$_temp0، $date';
+    return '$_temp0، ⁨$date⁩';
   }
 
   @override
@@ -1407,7 +1407,7 @@ class StringsAr extends Strings {
   @override
   String clockLeft(String side, String time) {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'الأبيض', 'other': 'الأسود'});
-    return 'بقي لدى $_temp0 $time';
+    return 'بقي لدى $_temp0 ⁨$time⁩';
   }
 
   @override
@@ -1495,7 +1495,7 @@ class StringsAr extends Strings {
 
   @override
   String nextLessonIs(String title) {
-    return 'الدرس التالي: $title';
+    return 'الدرس التالي: ⁨$title⁩';
   }
 
   @override
@@ -1522,17 +1522,17 @@ class StringsAr extends Strings {
 
   @override
   String notWhatIsAsked(String move) {
-    return '$move مسموحة، لكنها ليست ما يطلبه الدرس.';
+    return '⁨$move⁩ مسموحة، لكنها ليست ما يطلبه الدرس.';
   }
 
   @override
   String notTheBestMove(String move) {
-    return 'ليست $move. ابحث عن نقلة أقوى.';
+    return 'ليست ⁨$move⁩. ابحث عن نقلة أقوى.';
   }
 
   @override
   String alsoGoodInLesson(String move, String expected) {
-    return '$move جيدة أيضًا. وكان الدرس يقصد $expected.';
+    return '⁨$move⁩ جيدة أيضًا. وكان الدرس يقصد ⁨$expected⁩.';
   }
 
   @override
@@ -1602,17 +1602,17 @@ class StringsAr extends Strings {
 
   @override
   String winSlips(String move) {
-    return '$move تضيع الفوز';
+    return '⁨$move⁩ تضيع الفوز';
   }
 
   @override
   String drawSlips(String move) {
-    return '$move تخسر';
+    return '⁨$move⁩ تخسر';
   }
 
   @override
   String slipAnswer(String reply) {
-    return '$reply هو الرد. تم التراجع عن نقلتك، فجرب نقلة أخرى.';
+    return '⁨$reply⁩ هو الرد. تم التراجع عن نقلتك، فجرب نقلة أخرى.';
   }
 
   @override
@@ -1770,7 +1770,7 @@ class StringsAr extends Strings {
 
   @override
   String timeLeft(String time) {
-    return 'الوقت المتبقي: $time';
+    return 'الوقت المتبقي: ⁨$time⁩';
   }
 
   @override
@@ -1980,7 +1980,7 @@ class StringsAr extends Strings {
 
   @override
   String puzzleAnswerWas(String move) {
-    return 'كان الجواب $move. يعود اللغز غدًا.';
+    return 'كان الجواب ⁨$move⁩. يعود اللغز غدًا.';
   }
 
   @override
@@ -1988,7 +1988,7 @@ class StringsAr extends Strings {
 
   @override
   String puzzleThemesWere(String themes) {
-    return 'المواضيع: $themes.';
+    return 'المواضيع: ⁨$themes⁩.';
   }
 
   @override
@@ -2007,7 +2007,7 @@ class StringsAr extends Strings {
 
   @override
   String playItAgain(String move) {
-    return 'نقلتك $move لم تفحص ولا تحتسب. العبها من جديد، أو جرب نقلة أخرى.';
+    return 'نقلتك ⁨$move⁩ لم تفحص ولا تحتسب. العبها من جديد، أو جرب نقلة أخرى.';
   }
 
   @override
@@ -2193,7 +2193,7 @@ class StringsAr extends Strings {
 
   @override
   String editMove(String move) {
-    return 'التعليق على $move';
+    return 'التعليق على ⁨$move⁩';
   }
 
   @override
@@ -2363,7 +2363,7 @@ class StringsAr extends Strings {
 
   @override
   String inYourOpening(String course) {
-    return 'في دورتك: $course';
+    return 'في دورتك: ⁨$course⁩';
   }
 
   @override
@@ -2472,7 +2472,7 @@ class StringsAr extends Strings {
 
   @override
   String gameOfPlayers(String white, String black) {
-    return '$white ضد $black';
+    return '⁨$white⁩ ضد ⁨$black⁩';
   }
 
   @override
@@ -2563,7 +2563,7 @@ class StringsAr extends Strings {
 
   @override
   String lineAfter(String title, String move) {
-    return '$title، $move';
+    return '⁨$title⁩، ⁨$move⁩';
   }
 
   @override
@@ -2590,12 +2590,12 @@ class StringsAr extends Strings {
 
   @override
   String branchesAfter(String move) {
-    return 'يتفرع بعد $move';
+    return 'يتفرع بعد ⁨$move⁩';
   }
 
   @override
   String lineOptions(String title) {
-    return '$title، خيارات';
+    return '⁨$title⁩، خيارات';
   }
 
   @override
@@ -2622,7 +2622,7 @@ class StringsAr extends Strings {
 
   @override
   String coverageWhose(String players) {
-    return 'محسوبة من مباريات $players.';
+    return 'محسوبة من مباريات ⁨$players⁩.';
   }
 
   @override
@@ -2786,17 +2786,17 @@ class StringsAr extends Strings {
 
   @override
   String squareEmpty(String square) {
-    return '$square، فارغ';
+    return '⁨$square⁩، فارغ';
   }
 
   @override
   String squareWith(String square, String piece) {
-    return '$square، $piece';
+    return '⁨$square⁩، ⁨$piece⁩';
   }
 
   @override
   String spokenMove(String piece, String from, String to) {
-    return '$piece من $from إلى $to';
+    return '⁨$piece⁩ من ⁨$from⁩ إلى ⁨$to⁩';
   }
 
   @override
@@ -2838,12 +2838,12 @@ class StringsAr extends Strings {
 
   @override
   String squareMarked(String square) {
-    return '$square، محدد';
+    return '⁨$square⁩، محدد';
   }
 
   @override
   String squareStar(String square) {
-    return '$square، عليه نجمة';
+    return '⁨$square⁩، عليه نجمة';
   }
 
   @override
@@ -2851,7 +2851,7 @@ class StringsAr extends Strings {
 
   @override
   String settingsLearningNow(String goal, String minutes) {
-    return '$goal، $minutes يوميًا';
+    return '⁨$goal⁩، ⁨$minutes⁩ يوميًا';
   }
 
   @override
@@ -2996,7 +2996,7 @@ class StringsAr extends Strings {
 
   @override
   String versionNumber(String version) {
-    return 'الإصدار $version';
+    return 'الإصدار ⁨$version⁩';
   }
 
   @override
@@ -3022,7 +3022,7 @@ class StringsAr extends Strings {
 
   @override
   String memorySpoken(String opening, int solid, int familiar, int learning, int unseen) {
-    return '$opening: نقلات متقنة $solid، مألوفة $familiar، جديدة $learning، لم تتعلم بعد $unseen';
+    return '⁨$opening⁩: نقلات متقنة $solid، مألوفة $familiar، جديدة $learning، لم تتعلم بعد $unseen';
   }
 
   @override
@@ -3060,7 +3060,7 @@ class StringsAr extends Strings {
       one: 'نقلة واحدة',
       zero: 'لا نقلات',
     );
-    return '$day: $_temp0';
+    return '⁨$day⁩: $_temp0';
   }
 
   @override
@@ -3071,12 +3071,12 @@ class StringsAr extends Strings {
 
   @override
   String ratingFrom(int before, String date) {
-    return '$before في $date';
+    return '$before في ⁨$date⁩';
   }
 
   @override
   String ratingSpoken(String name, int before, String date, int now) {
-    return '$name: من $before في $date إلى $now';
+    return '⁨$name⁩: من $before في ⁨$date⁩ إلى $now';
   }
 
   @override
@@ -3101,12 +3101,12 @@ class StringsAr extends Strings {
 
   @override
   String milestoneGroup(String group) {
-    return 'كل دروس $group';
+    return 'كل دروس ⁨$group⁩';
   }
 
   @override
   String milestoneOpening(String opening) {
-    return '$opening بالكامل';
+    return '⁨$opening⁩ بالكامل';
   }
 
   @override
@@ -3142,7 +3142,7 @@ class StringsAr extends Strings {
 
   @override
   String remindersNow(String on, String time) {
-    String _temp0 = intl.Intl.selectLogic(on, {'true': 'حوالي $time', 'other': 'متوقفة'});
+    String _temp0 = intl.Intl.selectLogic(on, {'true': 'حوالي ⁨$time⁩', 'other': 'متوقفة'});
     return '$_temp0';
   }
 
@@ -3291,7 +3291,7 @@ class StringsAr extends Strings {
 
   @override
   String copyLastUsed(String date) {
-    return 'آخر تدريب: $date.';
+    return 'آخر تدريب: ⁨$date⁩.';
   }
 
   @override
@@ -3302,7 +3302,7 @@ class StringsAr extends Strings {
 
   @override
   String sourceAt(String address) {
-    return 'الشيفرة المصدرية لهذا الإصدار على $address';
+    return 'الشيفرة المصدرية لهذا الإصدار على ⁨$address⁩';
   }
 
   @override

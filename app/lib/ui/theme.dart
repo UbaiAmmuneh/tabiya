@@ -95,6 +95,9 @@ class LineStyle {
     'vienna-game': LineStyle('Vn', _violet),
     'four-knights': LineStyle('4k', _teal),
     'evans-gambit': LineStyle('Ev', _orange, onColor: _ink),
+    'danish-goring': LineStyle('Dg', _blue),
+    'scotch-gambit': LineStyle('Sg', _yellow, onColor: _ink),
+    'halloween-cochrane': LineStyle('Ha', _brown),
     'kings-gambit': LineStyle('Kg', _pink),
     'queens-gambit': LineStyle('Qg', _green),
     'london-system': LineStyle('Lo', _violet),
@@ -102,6 +105,7 @@ class LineStyle {
     'jobava-london': LineStyle('Jo', _orange, onColor: _ink),
     'colle-zukertort': LineStyle('Cz', _brown),
     'trompowsky': LineStyle('Tr', _red),
+    'blackmar-diemer': LineStyle('Bd', _olive),
     'english-opening': LineStyle('Eo', _teal),
     'reti-opening': LineStyle('Re', _pink),
     'kings-indian-attack': LineStyle('Ka', _blue),
@@ -110,8 +114,13 @@ class LineStyle {
     'rossolimo-moscow': LineStyle('Rm', _violet),
     'closed-sicilian': LineStyle('Cs', _yellow, onColor: _ink),
     'smith-morra': LineStyle('Sm', _pink),
+    'wing-and-tennison': LineStyle('Wt', _orange, onColor: _ink),
+    'caro-kann-gambits': LineStyle('Cg', _teal),
     'e4-other-defences': LineStyle('Od', _olive),
     'open-games-black': LineStyle('E5', _yellow, onColor: _ink),
+    'stafford-gambit': LineStyle('Sf', _violet),
+    'latvian-elephant': LineStyle('Le', _green),
+    'traxler-rousseau': LineStyle('Tx', _red),
     'caro-kann': LineStyle('Ck', _teal),
     'french-defence': LineStyle('Fr', _blue),
     'sicilian-najdorf': LineStyle('Na', _orange, onColor: _ink),
@@ -121,6 +130,7 @@ class LineStyle {
     'sicilian-taimanov': LineStyle('Tv', _violet),
     'sicilian-kan': LineStyle('Kn', _teal),
     'scandinavian-defence': LineStyle('Sd', _brown),
+    'scandinavian-gambits': LineStyle('Sb', _orange, onColor: _ink),
     'petrov-defence': LineStyle('Pe', _olive),
     'philidor-defence': LineStyle('Ph', _yellow, onColor: _ink),
     'pirc-modern': LineStyle('Pm', _blue),
@@ -138,8 +148,10 @@ class LineStyle {
     'dutch-defence': LineStyle('Du', _orange, onColor: _ink),
     'budapest-gambit': LineStyle('Bu', _blue),
     'albin-countergambit': LineStyle('Ac', _pink),
+    'englund-gambit': LineStyle('Eg', _brown),
     'against-london': LineStyle('Vl', _violet),
     'against-english-reti': LineStyle('Ve', _green),
+    'from-gambit': LineStyle('Fg', _red),
     'survival-black': LineStyle('Tb', _red),
     'survival-white': LineStyle('Tw', _blue),
     'survival-white-d4': LineStyle('Td', _green),
@@ -246,6 +258,11 @@ extension ThemeShortcuts on BuildContext {
 
   /// How days and numbers are written: as the phone does it in the app's language. English without a
   /// country is British here, like the texts.
+  /// Moves run from left to right in every language. Between words that run the other way, their numbers and
+  /// signs would change sides without this.
+  String moves(String text) =>
+      Directionality.of(this) == TextDirection.rtl ? '\u2066$text\u2069' : text;
+
   String get dateLanguage {
     final language = Localizations.localeOf(this);
     final phone = PlatformDispatcher.instance.locales

@@ -1,0 +1,254 @@
+group: vision | La vision de l’échiquier | Des exercices courts pour voir sans effort les cases, les lignes et les sauts.
+
+# vision-names | Les noms des cases
+goal: Trouve n’importe quelle case tout de suite, du côté des Blancs comme du côté des Noirs.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Quand tu connais les cases par leur nom, tu peux suivre une partie sans compter. Commence par quelques repères : les quatre coins, a1, h1, a8 et h8, et les quatre cases du centre, d4, e4, d5 et e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Touche c3, f3, c6 et f6.
+squares: square c3 f3 c6 f6
+done: Chacune touche un coin du centre. Les cavaliers y vont souvent dès leur premier coup.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Touche toutes les cases de la cinquième rangée.
+squares: rank 5
+done: De a5 à h5. La moitié blanche de l’échiquier s’arrête juste en dessous, avec la quatrième rangée.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Pars de e4. Monte de deux cases et va d’une case à droite. Où es-tu ?
+right: En f6 | dark:f6
+wrong: En f5 | dark:f5 | Cela ne fait qu’une case vers le haut et une à droite.
+wrong: En e6 | dark:e6 | Cela fait deux cases vers le haut, mais il manque le pas à droite.
+done: Monter change le chiffre, et aller à droite change la lettre. C’est aussi ainsi que saute un cavalier.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Amène la tour sur les trois étoiles. Dis le nom de chaque case avant d’y aller.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. Chaque coup a changé la lettre ou le chiffre, jamais les deux.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Maintenant, tu as les Noirs, et l’échiquier est retourné. Amène la tour en f5.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Ça, c’est la colonne c, à un pas vers les Blancs. C’est la lettre qui doit changer, pas le chiffre.
+done: Les noms restent les mêmes, mais d’ici la colonne h est à gauche et la première rangée est en haut.
+
+# vision-colours | Blanche ou noire
+goal: Connais la couleur d’une case sans la regarder.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Les coins a1 et h8 sont des cases noires, h1 et a8 des cases blanches. De là, tu peux trouver le reste : un pas vers le haut, le bas ou le côté change la couleur, et un pas en diagonale la garde.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Touche toutes les cases blanches de la première rangée.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Les cases blanches et noires alternent, c’est donc une case sur deux, à partir de b1.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Voici une astuce quand il n’y a pas d’échiquier sous les yeux. Change la lettre en chiffre, de a qui vaut 1 à h qui vaut 8, et ajoute la rangée. Une somme paire donne une case noire, une somme impaire une case blanche. Pour c5, cela fait 3 plus 5, donc 8 : noire.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Quitte l’échiquier des yeux et calcule. De quelle couleur est g4 ?
+right: Blanche | light:g4
+wrong: Noire | dark:g4 | La colonne g porte le numéro 7, et 7 plus 4 font 11. Une somme impaire donne une case blanche.
+done: 7 plus 4 font 11, une somme impaire, donc g4 est blanche.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Ce cavalier est sur une case noire. Et les cases où il peut sauter ?
+right: Elles sont toutes blanches | light:g6
+wrong: Elles sont toutes noires | dark:g6 | Essaies-en une : g6 est une case blanche.
+wrong: Il y en a des deux sortes | dark:c4 | Essaie c4 et g6. Les deux sont blanches, et les six autres aussi.
+done: Un cavalier change de couleur à chaque saut. Un fou, jamais.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Laquelle de ces cases ce fou peut-il atteindre un jour ?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 plus 4 est pair, donc h4 est noire. Ce fou est parti d’une case blanche.
+wrong: a3 | light:a3 | 1 plus 3 est pair, donc a3 est noire. Ce fou est parti d’une case blanche.
+done: b1 est blanche, donc le fou reste sur les cases blanches pendant toute la partie.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Maintenant, vas-y. En combien de coups au minimum ?
+piece: b1
+stars: h5
+moves: 2
+done: Sur un échiquier vide, il faut au plus deux coups à un fou pour atteindre une case de sa couleur.
+
+# vision-diagonals | Voir les diagonales
+goal: Suis une diagonale d’un bord à l’autre de l’échiquier.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Les colonnes et les rangées sont faciles à voir, les diagonales moins. Les deux plus longues vont d’un coin à l’autre : de a1 à h8 sur les cases noires, et de h1 à a8 sur les blanches. On oublie facilement une pièce lointaine sur une telle ligne.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Touche toutes les cases que ce fou attaque.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: Une courte diagonale vers a3 et une longue vers h6. Suis les deux jusqu’au bord.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Une pièce noire attaque le pion en g2. Touche-la.
+squares: attackers g2 black
+expect: b7
+done: Le fou en b7 voit à travers tout l’échiquier. La dame en d6 a aussi une longue diagonale, mais elle finit en h2.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: Où la diagonale de ce fou rejoint-elle la colonne a ?
+right: En a6 | attacks:f1-a6
+wrong: En a5 | attacks:f1-a5 | Va pas à pas : e2, d3, c4, b5, puis a6.
+wrong: En a7 | attacks:f1-a7 | Va pas à pas : e2, d3, c4, b5, puis a6.
+done: Cinq colonnes à gauche et cinq rangées vers le haut. Sur une diagonale, les deux nombres sont toujours égaux.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: Deux fous, quatre diagonales. Touche les deux cases que les deux fous attaquent ensemble.
+squares: square b2 h6
+expect: b2 h6
+done: L’une est près du fou blanc, l’autre près du noir. Suis chaque diagonale jusqu’au bout, les courtes aussi.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: Le pion bloque le chemin court. Amène le fou sur l’étoile en aussi peu de coups que possible.
+piece: c1
+stars: a3
+moves: 3
+done: Pars sur la longue diagonale, traverse et reviens. Quand une diagonale est fermée, cherche celle qui la croise.
+
+# vision-knight-routes | Les routes du cavalier
+goal: Vois combien de sauts il faut à un cavalier, et par où il passe.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Un cavalier est maladroit de près. Il ne contrôle aucune des cases qui le touchent, et certaines cases proches prennent plus de temps que d’autres, lointaines. Cette leçon te montre lesquelles.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: L’étoile est juste à côté du cavalier. En combien de coups au minimum ?
+piece: d4
+stars: d5
+moves: 3
+done: Trois sauts pour avancer d’un seul pas. Deux, c’est impossible, car après deux sauts un cavalier retrouve sa première couleur.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Maintenant, l’étoile est à deux pas en diagonale. En combien de coups au minimum ?
+piece: d4
+stars: f6
+moves: 4
+done: Quatre sauts, plus que pour la plupart des cases. Un roi à deux pas en diagonale est à l’abri du cavalier pour un moment.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Le cavalier veut aller en f4 en deux coups. Touche les deux cases où il peut s’arrêter en route.
+squares: square e2 h3
+expect: e2 h3
+done: Pense à l’envers : quelles cases contrôle un cavalier en f4, et lesquelles peut-il atteindre depuis g1 ?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Amène le cavalier sur les trois étoiles en aussi peu de coups que possible.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: De b1 à c3, d5 puis f6, un saut à chaque fois. Voilà un cavalier en route vers le roi adverse.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: D’une seule case, un cavalier attaquerait à la fois le roi et la tour. Touche-la.
+squares: square c7
+expect: c7
+done: Le cavalier en d5 peut y aller tout de suite. Cherche d’abord la case, puis le chemin pour y aller.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Le cavalier veut aller de b1 à b8. Peut-il le faire en un nombre pair de coups ?
+right: Non, toujours un nombre impair | dark:b8
+wrong: Oui, par exemple quatre | light:b8 | b1 est blanche et b8 est noire. Après quatre sauts, le cavalier est de nouveau sur une case blanche.
+done: La couleur change à chaque saut, donc passer d’une case blanche à une noire demande un nombre impair. Le chemin le plus rapide en prend cinq.
+
+# vision-without-board | Sans l’échiquier
+goal: Imagine des pièces qu’on te décrit seulement, et réponds à des questions sur elles.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Pour prévoir, il faut voir les pièces sur des cases où elles ne sont pas encore. Cela se travaille. Désormais, les pièces sont seulement décrites. Imagine-les sur l’échiquier vide, puis réponds.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine un cavalier en f3. Touche toutes les cases où il peut sauter.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Huit cases, comme un cercle autour de f3. Dans une vraie partie, un cavalier se trouve souvent là.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine un fou blanc en g2 et un pion noir en c6. Touche toutes les cases où le fou peut aller.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: Il peut prendre en c6, mais il ne peut pas aller au-delà du pion. On oublie facilement les trois petits pas vers f1, h1 et h3.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Seuls les rois sont montrés. Les Blancs ont un fou en d3, les Noirs un pion en g6. Le fou attaque-t-il h7 ?
+right: Non, le pion fait obstacle | light:g6
+wrong: Oui, la diagonale est ouverte | dark:g6 | La diagonale passe par e4, f5 et g6. Le pion est en plein dessus.
+done: d3, e4, f5, g6, h7 : suis la ligne dans ta tête et arrête-toi à la première pièce.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Nouvelle position : les Noirs ont des pions en f7, g7 et h6, et une tour blanche donne échec en a8. Où le roi peut-il aller ?
+squares: square h7
+expect: h7
+done: La tour contrôle f8 et h8, et les pions bloquent f7 et g7. Le pion en h6 a laissé une issue.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine une tour en e1 et un fou en b2, tous les deux blancs. Touche toutes les cases que les deux attaquent.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5 est facile à trouver. a1 et c1 sont sur la première rangée, où la tour regarde aussi.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Une partie commence par 1. e4 e5 2. Nf3. Touche la case où un pion noir est maintenant attaqué.
+squares: square e5
+expect: e5
+done: Le pion est allé en e5, et le cavalier en f3 l’attaque. Suis ainsi les coups d’une partie, un peu plus loin à chaque fois.

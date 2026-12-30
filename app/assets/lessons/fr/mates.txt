@@ -1,0 +1,846 @@
+group: mates | Les schémas de mat | Comment les pièces coopèrent pour piéger un roi, une image après l’autre.
+
+# mates-back-rank | Le mat du couloir
+goal: Mate un roi enfermé par ses propres pions, même quand la dernière rangée est gardée.
+
+## say
+fen: 3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: La dernière rangée est celle d’où part un roi. Ce roi se cache derrière trois pions, et ils ne lui laissent aucune sortie quand une tour ou une dame donne échec de côté. Demande-toi donc toujours qui garde la dernière rangée.
+fact: mate
+fact: attacks:d8-f8
+draw: Rd8g8 Yf7 Yg7 Yh7
+
+## tap
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: Les Blancs voudraient arriver en e8. Touche chaque pièce noire qui contrôle cette case.
+squares: attackers e8 black
+expect: d8
+done: Seulement la tour. La dame en b6 n’atteint pas e8. Les Blancs ont deux pièces sur la colonne e.
+
+## find
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: Les Blancs jouent. Mat en deux coups.
+line: Qe8+ Rxe8 Rxe8#
+from: cvJTN
+claim: Rxe8# mate
+wrong: Qe7 | Les Noirs répondent ...Rf8, et la dernière rangée tient.
+wrong: Rd1 | Les tours sont échangées, et une dame seule ne passe pas.
+done: Deux attaquants contre un défenseur. La dame passe la première et est perdue, mais la tour derrière elle donne mat.
+
+## choose
+fen: 8/4R2p/6p1/kP6/8/8/5PPP/2r3K1 w - - 0 1
+ask: Maintenant, les Blancs sont en échec sur la dernière rangée. Est-ce mat ?
+right: Non, la tour peut aller en e1 | legal:Re1
+wrong: Oui, le roi ne peut pas bouger | mate | Le roi ne le peut pas, mais une autre pièce peut encore s’interposer.
+done: Une pièce interposée n’aide que si elle est protégée. Ici, rien ne protège e1, les Noirs prennent donc la tour, et c’est mat.
+
+## find
+fen: 6k1/5p2/6pp/8/2r1R3/5P2/6PP/7K b - - 0 38
+ask: Les Noirs jouent. Mat en deux coups.
+line: Rc1+ Re1 Rxe1#
+from: EoWwi
+claim: Rxe1# mate
+wrong: Rxe4 | Le pion en f3 reprend. C’est un échange égal, et l’occasion est passée.
+done: Cherche un échec avant d’échanger. La tour blanche ne pouvait que retarder le mat d’un coup.
+
+## puzzles
+theme: backRankMate
+rating: 500-800
+count: 5
+
+# mates-helper | La dame et son aide
+goal: Donne mat avec la dame juste à côté du roi, protégée par une autre pièce.
+
+## say
+fen: 5rk1/5pQp/5P2/8/8/8/6PP/6K1 b - - 0 1
+text: Une dame peut donner mat juste à côté du roi si une aide la protège. Ici, l’aide est le pion en f6, le roi ne peut donc pas prendre. La dame couvre h8, et des pièces noires occupent les autres cases.
+fact: mate
+fact: defended:g7
+fact: attacks:g7-h8
+draw: Gf6g7 Rg7g8
+
+## choose
+fen: 5rk1/5ppp/8/6Q1/8/8/6PP/6K1 w - - 0 1
+ask: Le pion en f6 a disparu. La dame peut-elle prendre en g7 maintenant ?
+right: Non, le roi la prend | loses:Qxg7+
+wrong: Oui, c’est encore mat | not loses:Qxg7+ | Rien ne protège g7, le roi prend donc la dame.
+done: La dame à côté du roi a besoin d’une aide. Cherche d’abord l’aide, puis la case.
+
+## tap
+fen: r4rk1/pp3ppp/7B/8/8/8/1Q3PPP/6K1 w - - 0 1
+ask: Touche les deux pièces blanches qui attaquent g7.
+squares: attackers g7 white
+expect: b2 h6
+done: La dame va en g7, et le fou la protège là. Une aide peut être loin ou tout près.
+
+## find
+fen: 4q1k1/1b3pp1/2p5/1p3NQ1/8/7P/6P1/6K1 w - - 2 43
+ask: Les Blancs jouent. Mat en un coup.
+line: Qxg7#
+from: mGRrE
+claim: mate
+wrong: Nh6+ | Le roi va en h7, et ton cavalier ne protège plus g7.
+wrong: Ne7+ | La dame noire prend le cavalier.
+done: Cette fois, l’aide est le cavalier en f5.
+
+## find
+fen: 8/6pk/p1q3rp/5Q2/7P/8/5PP1/4R1K1 b - - 0 34
+ask: Les Noirs jouent. Mat en un coup.
+line: Qxg2#
+from: C6nOG
+claim: mate
+claim: attacks:f2
+done: La tour en g6 est l’aide. Elle abrite son propre roi et ne pouvait pas partir, mais elle protège quand même la dame.
+
+## find
+fen: 6k1/p1p3pp/1p1q4/8/6P1/4RbP1/2Q2P1K/8 b - - 0 27
+ask: Les Noirs jouent. Trouve l’aide, puis mate en deux coups.
+line: Qh6+ Kg1 Qh1#
+from: 7h7B4
+claim: Qh1# mate
+wrong: Qxg3+ | Le pion en f2 prend la dame. Le fou ne protège pas g3.
+done: Le fou en f3 couvre g2 et protège h1. Le premier échec ne fait qu’amener le roi au bon endroit.
+
+## puzzles
+theme: mateIn1
+rating: 600-800
+count: 5
+
+# mates-opera | Le mat de l’opéra
+goal: Mate un roi au centre avec une tour et un fou.
+
+## say
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+text: La tour donne échec juste à côté du roi. Le fou fait deux travaux : il protège la tour et il couvre e7. La tour elle-même couvre d7. On appelle cela le mat de l’opéra.
+fact: mate
+fact: attacks:g5-d8,e7
+fact: attacks:d8-e8,d7
+draw: Rd8e8 Gg5d8 Ge7 Gd7
+
+## tap
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+ask: Touche les deux pièces noires qui barrent la route à leur propre roi.
+squares: square f7 f8
+expect: f7 f8
+done: Un roi qui n’a pas roqué se trouve souvent entre ses propres pièces. C’est pourquoi ce mat arrive plutôt tôt.
+
+## choose
+fen: 3Rkb1r/5ppp/p7/4p3/8/8/PP3PPP/2K5 b - - 0 1
+ask: La même position sans le fou. Est-ce encore mat ?
+right: Non, le roi prend la tour | legal:Kxd8
+wrong: Oui, le roi est encore enfermé | mate | Rien ne protège la tour maintenant, le roi peut donc la prendre.
+done: La tour et le fou doivent travailler ensemble. Un seul des deux ne suffit pas ici.
+
+## find
+fen: 2kr1b1r/ppp1pp2/7p/6p1/2P1N1b1/P3P1B1/2R2PPP/4KB1R b K - 0 15
+ask: Les Noirs jouent. Mat en un coup.
+line: Rd1#
+from: Cxjet
+claim: mate
+wrong: Bg7 | Les Blancs répondent Be2. Le fou contrôle alors d1 et bloque ton propre fou.
+wrong: Bf5 | Maintenant, ton fou attaque le cavalier, mais ne vise plus d1.
+done: Le fou en g4 protège la tour et couvre e2. Des pièces blanches occupent f1 et f2.
+
+## find
+fen: 2r1kb1r/5ppp/p1q5/4pPB1/B7/2p5/1P4PP/2KR4 w k - 0 23
+ask: Les Blancs jouent. Mat en deux coups.
+line: Bxc6+ Rxc6 Rd8#
+from: uBNOQ
+claim: Rd8# mate
+wrong: Rd8+ | La tour en c8 contrôle cette case et prend.
+done: La tour a dû quitter la huitième rangée pour reprendre. Maintenant, seul le roi touche d8, et le fou protège la tour là.
+
+## find
+fen: 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+ask: Paul Morphy a eu cette position à l’opéra à Paris en 1858. Les Blancs jouent. Mat en deux coups.
+line: Qb8+ Nxb8 Rd8#
+claim: Rd8# mate
+wrong: Qxe6+ | Le pion reprend. Les dames ont disparu, et l’attaque aussi.
+done: La dame attire le cavalier hors de la colonne d, et la tour va en d8. Cette partie a donné son nom au schéma.
+
+## puzzles
+theme: operaMate
+rating: 500-800
+count: 4
+
+# mates-smothered | Le mat à l’étouffée
+goal: Mate un roi avec un seul cavalier quand ses propres pièces ne lui laissent pas d’air.
+
+## say
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: Le cavalier donne échec, et le roi ne peut pas bouger du tout. Rien ne peut s’interposer, car un cavalier saute, et aucune pièce noire ne peut le prendre. C’est le mat à l’étouffée.
+fact: mate
+fact: attacks:f7-h8
+fact: not attacked:f7=black
+draw: Rf7h8
+
+## tap
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+ask: Touche chaque case à côté du roi noir.
+squares: attacks h8
+expect: g8 g7 h7
+done: Une tour et deux pions, tous noirs. Le roi manque d’air à cause de ses propres pièces.
+
+## find
+fen: 8/p4ppk/7p/8/8/3n1P2/P3N1PP/6RK b - - 0 32
+ask: Les Noirs jouent. Mat en un coup.
+line: Nf2#
+from: s0Ojk
+claim: mate
+wrong: Nf4 | Le cavalier blanc prend le tien.
+wrong: Nb4 | Tu cours après un pion et tu oublies le roi dans le coin.
+done: La tour en g1 et les pions en g2 et h2 enferment le roi, et un cavalier est tout ce qu’il te faut.
+
+## find
+fen: 3N3k/p5pp/8/8/2b5/4q3/P5PP/5R1K w - - 0 25
+ask: Les Blancs jouent. Une case à côté du roi est encore libre. Mat en deux coups.
+line: Rf8+ Bg8 Nf7#
+from: rTdfy
+claim: Nf7# mate
+wrong: Nf7+ | Le roi va en g8, la case encore libre. Le fou pourrait même prendre le cavalier.
+done: L’échec a forcé les Noirs à remplir la dernière case libre avec un fou. Il ne peut pas prendre en f7, car il abrite le roi de la tour.
+
+## say
+fen: 5rk1/6pp/7N/8/2Q5/8/5PPP/6K1 b - - 0 1
+text: La dame et le cavalier donnent échec en même temps. C’est un échec double. Les Noirs ne peuvent pas parer les deux d’un coup, le roi doit donc partir : prendre le cavalier avec le pion n’est même pas légal.
+fact: check
+fact: attacks:c4-g8
+fact: attacks:h6-g8
+fact: legal:Kh8
+fact: not legal:gxh6
+draw: Rc4g8 Rh6g8
+
+## find
+fen: 5rk1/p4Npp/4Qp2/2q1p3/8/7P/5PPK/8 w - - 4 45
+ask: Les Blancs jouent. Commence par un échec double et laisse les Noirs remplir la dernière case. Mat en trois coups.
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+from: ACPsa
+claim: Nf7# mate
+wrong: Nxe5+ | Cela gagne un pion, mais seule la dame donne échec. Un échec double ne laisse aucun choix aux Noirs.
+done: Donner une pièce exprès s’appelle un sacrifice. La dame arrive en g8, la tour doit la prendre, et le roi est emmuré.
+
+## puzzles
+theme: smotheredMate
+rating: 600-1000
+count: 4
+
+# mates-anastasia | Le mat d’Anastasie
+goal: Mate un roi au bord de l’échiquier avec une tour et un cavalier.
+
+## say
+fen: 5r2/4Nppk/8/7R/8/8/5PPP/6K1 b - - 0 1
+text: On appelle cela le mat d’Anastasie. La tour donne échec le long de la colonne h. Le cavalier en e7 couvre g8 et g6, et le pion noir en g7 bouche la dernière sortie.
+fact: mate
+fact: attacks:e7-g8,g6
+fact: attacks:h5-h7,h6
+draw: Rh5h7 Ge7g8 Ge7g6 Yg7
+
+## tap
+fen: 5r2/4Nppk/8/2R5/8/8/5PPP/6K1 b - - 0 1
+ask: Ici, la tour n’est pas encore sur la colonne h. Touche chaque case où le roi noir peut aller.
+squares: moves h7
+expect: h8 h6
+done: Les deux sont sur la colonne h. Un échec de tour là les enlève ensemble.
+
+## find
+fen: r7/pp2N1pk/1b6/8/4n3/5R2/PPP5/1K6 w - - 6 26
+ask: Les Blancs jouent. Mat en un coup.
+line: Rh3#
+from: OSAL2
+claim: mate
+wrong: Rg3 | Le cavalier en e4 prend la tour.
+wrong: Rf7 | La tour attaque g7, mais le roi n’est pas en échec et les Noirs ont un coup.
+done: Le cavalier avait déjà fait son travail. Seule la colonne h manquait.
+
+## find
+fen: 8/pp4Q1/1k6/7P/3n1r2/8/PP4P1/6K1 b - - 0 35
+ask: Les Noirs jouent. Mat en deux coups.
+line: Ne2+ Kh2 Rh4#
+from: WvoDu
+claim: Rh4# mate
+wrong: Nf3+ | Le pion en g2 prend le cavalier.
+wrong: Rf1+ | Le roi prend la tour, car rien ne la protège.
+done: Le cavalier en e2 couvre g1 et g3, et le pion blanc bouche g2. La même image, vue de l’autre côté.
+
+## find
+fen: 5rk1/5ppp/2N5/3R3Q/8/5P2/qr3PKP/8 w - - 2 29
+ask: Les Blancs jouent. La colonne h est fermée. Ouvre-la et mate en trois coups.
+line: Ne7+ Kh8 Qxh7+ Kxh7 Rh5#
+from: ZUa1R
+claim: Rh5# mate
+wrong: Qxh7+ | Le roi prend, et sur l’échec de la tour, il s’enfuit en g6 et attaque la tour. Le cavalier doit d’abord couvrir g6 et g8.
+wrong: Qxf7+ | La tour prend ta dame, et il n’y a aucun mat derrière.
+done: D’abord, le cavalier enlève g8 et g6. Ensuite, la dame se sacrifie pour ouvrir la colonne à la tour.
+
+## puzzles
+theme: anastasiaMate
+rating: 600-1000
+count: 4
+
+# mates-arabian | Le mat des Arabes
+goal: Piège un roi dans le coin avec une tour et un cavalier.
+
+## say
+fen: 7k/pp5R/5N2/8/8/8/5PPP/6K1 b - - 0 1
+text: La tour et le cavalier piègent un roi dans le coin. Le cavalier en f6 fait deux travaux : il protège la tour en h7 et il couvre g8. La tour couvre g7. On appelle cela le mat des Arabes.
+fact: mate
+fact: attacks:f6-h7,g8
+fact: attacks:h7-h8,g7
+draw: Rh7h8 Gf6h7 Gf6g8
+
+## do
+fen: 7k/1R6/p7/1p6/4N3/8/5PPP/6K1 w - - 0 1
+ask: Amène le cavalier sur la case d’où il protège h7 et couvre g8.
+claim: moves:knight
+claim: controls:h7,g8
+claim: threatens:Rh7#
+wrong: Ng5 | Depuis g5, le cavalier protège h7, mais le roi peut aller en g8.
+done: Maintenant, la tour menace mat en h7. Avec un roi noir en h8, un cavalier blanc en f6 est toujours dangereux.
+
+## find
+fen: 7k/2R5/5N2/1p5p/2b4K/8/6rP/8 w - - 0 48
+ask: Les Blancs jouent. Mat en un coup.
+line: Rh7#
+from: pFoje
+claim: mate
+wrong: Rc8+ | Le roi s’enfuit en g7, juste à côté de ton cavalier.
+done: La tour va à côté du roi, car le cavalier la protège là.
+
+## find
+fen: 8/1p1N1p1k/7p/pr6/8/8/7r/2K3R1 w - - 8 53
+ask: Les Blancs jouent. Mat en deux coups.
+line: Nf6+ Kh8 Rg8#
+from: xUNzC
+claim: Rg8# mate
+wrong: Nf8+ | Le roi va en h8. Depuis f8, le cavalier ne protège pas g8, la tour n’a donc aucun soutien là.
+wrong: Rg7+ | Le roi prend la tour.
+done: Les deux mêmes pièces, mais la tour est en g8 cette fois. Le cavalier en f6 la protège et couvre h7.
+
+## find
+fen: 8/5k2/5p2/5B2/4PN2/4rn1P/6R1/7K b - - 6 55
+ask: Les Noirs jouent. Ton cavalier est déjà en place. Mat en deux coups.
+line: Re1+ Rg1 Rxg1#
+from: yYE4v
+claim: Rxg1# mate
+wrong: Rxe4 | Tu gagnes un pion, et les Blancs gagnent la tour : le fou reprend.
+done: Les Blancs ont dû interposer la tour, et la tienne la prend. Le cavalier en f3 protège g1 et couvre h2.
+
+## puzzles
+theme: arabianMate
+rating: 600-1000
+count: 4
+
+# mates-hook | Le mat du crochet
+goal: Construis une chaîne pion, cavalier et tour qui finit par un mat.
+
+## say
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+text: Le pion, le cavalier et la tour forment une chaîne : le pion en g5 protège le cavalier, et le cavalier protège la tour. La tour peut donc donner mat juste à côté du roi. C’est le mat du crochet.
+fact: mate
+fact: attacks:g5-f6,h6
+fact: attacks:f6-g8,h7
+draw: Gg5f6 Gf6g8 Rg8g7
+
+## choose
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+ask: Quelle pièce blanche empêche le roi d’aller en h7 ?
+right: Le cavalier | attacks:f6-h7
+wrong: La tour | attacks:g8-h7 | La tour vise le long de sa rangée et de sa colonne, pas en diagonale.
+wrong: Le pion | attacks:g5-h7 | Le pion couvre f6 et h6.
+done: Chaque maillon de la chaîne a un deuxième travail. Le pion couvre h6, le cavalier h7, et la tour f8 et h8.
+
+## find
+fen: 8/p7/2R5/4pk2/4Nb2/1r3P2/8/4K3 w - - 0 43
+ask: Les Blancs jouent. La chaîne marche aussi au milieu de l’échiquier. Mat en un coup.
+line: Rf6#
+from: hNliR
+claim: mate
+wrong: Ng3+ | Le fou prend le cavalier.
+wrong: Nd6+ | Le cavalier quitte le pion qui le protège, et le roi s’en va.
+done: Le pion en f3 protège le cavalier, et le cavalier protège la tour. Le pion et le fou noirs bouchent e5 et f4.
+
+## find
+fen: 5r1k/1b6/5Np1/6P1/4PR2/p5K1/1q6/8 w - - 0 43
+ask: Les Blancs jouent. Mat en deux coups.
+line: Rh4+ Kg7 Rh7#
+from: f2UFV
+claim: Rh7# mate
+wrong: e5 | La dame noire prend le pion, et ta tour ne peut pas partir : elle abrite ton roi.
+done: Le pion en g5 couvre h6, et le cavalier couvre g8. La tour et le pion noirs sont en f8 et g6.
+
+## find
+fen: 8/5k2/3R4/5p2/5B1p/7P/6P1/3r1n1K b - - 3 47
+ask: Les Noirs jouent. Mat en deux coups.
+line: Ng3+ Kh2 Rh1#
+from: bNIEV
+claim: Rh1# mate
+wrong: Rxd6 | Le fou reprend, et il ne reste de ton attaque qu’un échange.
+wrong: Ne3+ | Les Blancs prennent ta tour en d1, et ton cavalier reprend. Ce n’est qu’un échange, et le mat a disparu.
+done: Le pion en h4 protège le cavalier, et le cavalier protège la tour en h1. Les pions blancs bouchent g2 et h3.
+
+## puzzles
+theme: hookMate
+rating: 600-1000
+count: 4
+
+# mates-boden | Le mat de Boden
+goal: Utilise deux fous croisés pour mater un roi qui a fait le grand roque.
+
+## say
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+text: Les diagonales de deux fous se croisent devant un roi qui a fait le grand roque. Un fou donne échec depuis a6, l’autre couvre c7 et b8. Des pièces noires occupent d7 et d8. C’est le mat de Boden.
+fact: mate
+fact: attacks:a6-c8,b7
+fact: attacks:f4-c7,b8
+draw: Ra6c8 Gf4b8 Yd7 Yd8
+
+## tap
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+ask: Touche les trois cases à côté du roi noir que les fous blancs attaquent.
+squares: square b7 b8 c7
+expect: b7 b8 c7
+done: Le fou en a6 couvre b7, celui en f4 couvre b8 et c7. Quand le pion a quitté b7, un roi de ce côté doit faire attention.
+
+## find
+fen: 2r5/1p1k1p2/p2bpp1p/5b2/2P5/4P3/P2N1PPP/2KR3R b - - 2 20
+ask: Les Noirs jouent. Mat en un coup.
+line: Ba3#
+from: 5vMeo
+claim: mate
+wrong: Rxc4+ | Le cavalier prend la tour.
+done: Le fou en f5 couvre b1 et c2, celui en a3 couvre b2. La tour et le cavalier blancs sont en d1 et d2.
+
+## find
+fen: 2kr3r/pp1n4/2q2bp1/P7/5B2/5Q1P/1PP2P2/R4BK1 w - - 0 26
+ask: Les Blancs jouent. Un pion barre la route à ton fou en f1. Mat en deux coups.
+line: Qxc6+ bxc6 Ba6#
+from: 3t8c4
+claim: Ba6# mate
+wrong: Ba6 | Les Noirs prennent ta dame en f3. Le pion en b7 protège toujours son roi.
+done: Le pion en b7 a dû prendre la dame, et cela a ouvert la diagonale de a6 à c8.
+
+## find
+fen: 2r4r/pp2bpkp/8/1B3b2/8/2P5/PP1N1P1P/2KR3R b - - 0 18
+ask: Les Noirs jouent. Mat en deux coups.
+line: Rxc3+ bxc3 Ba3#
+from: 5LPRw
+claim: Ba3# mate
+wrong: Ba3 | Le pion en b2 prend le fou. Attire d’abord ce pion ailleurs.
+done: La même idée avec une tour au lieu d’une dame. Le sacrifice attire le pion b loin de son roi.
+
+## puzzles
+theme: bodenMate
+rating: 700-1100
+count: 4
+
+# mates-epaulette | Le mat des épaulettes
+goal: Mate un roi qui a ses propres tours des deux côtés.
+
+## say
+fen: 3rkr2/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+text: Une épaulette est un ornement sur l’épaule d’un uniforme. Ce roi en porte deux : ses propres tours. La dame couvre les trois cases devant. Elle n’a pas besoin d’aide, car le roi ne peut pas l’atteindre.
+fact: mate
+fact: attacks:e6-d7,e7,f7
+draw: Re6e8 Ge6d7 Ge6f7 Yd8 Yf8
+
+## choose
+fen: 3rk3/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+ask: Une des tours a disparu. Est-ce encore mat ?
+right: Non, le roi va en f8 | legal:Kf8
+wrong: Oui, la dame suffit | mate | Regarde f8. La dame ne la couvre pas, et aucune tour n’y est plus.
+done: C’étaient ses propres tours qui piégeaient le roi. La dame en e6 ne couvre ni d8 ni f8.
+
+## find
+fen: 2rkr3/8/p6Q/q7/3P2Pp/2P1P3/3n1P2/2R2RK1 w - - 3 29
+ask: Les Blancs jouent. Mat en un coup.
+line: Qd6#
+from: 5wTJN
+claim: mate
+wrong: Qf6+ | Depuis f6, la dame ne couvre pas c7 et d7, le roi s’en va donc.
+wrong: Qg5+ | La dame noire prend la tienne.
+done: La dame doit être droit devant le roi, avec une case entre les deux.
+
+## find
+fen: 5r1k/ppp3pp/3pB3/8/2P1Qq1P/5P2/PP2P3/5RKR b - - 0 23
+ask: Les Noirs jouent. Mat en un coup.
+line: Qg3#
+from: g1tCv
+claim: mate
+wrong: Qg4+ | Le pion en f3 prend la dame.
+wrong: Qxe4 | Le pion en f3 reprend. C’est un échange, et le roi blanc est de nouveau en sécurité.
+done: Les tours blanches sont en f1 et h1, juste à côté du roi, et la dame couvre f2, g2 et h2.
+
+## find
+fen: 7r/p4b1k/q5r1/1p2B1Qp/2pP4/2P5/4BKPP/8 w - - 12 31
+ask: Les Blancs jouent. Un roi au bord peut aussi porter des épaulettes. Mat en deux coups.
+line: Qxh5+ Rh6 Qxf7#
+from: d2fNW
+claim: Qxf7# mate
+wrong: Qxg6+ | Les Noirs reprennent, et tu as donné une dame pour une tour.
+done: Les tours sont maintenant en h8 et h6, au-dessus et au-dessous du roi. La dame couvre g6, g7 et g8.
+
+## puzzles
+theme: epauletteMate
+rating: 700-1100
+count: 4
+
+# mates-dovetail | La queue d’aronde et la queue d’hirondelle
+goal: Sache quelles deux cases une dame à côté du roi laisse libres.
+
+## say
+fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
+text: La dame touche le roi par un coin, protégée par le pion en g2. À côté du roi, seules d4 et e5 sont hors de sa portée, et des pièces noires les occupent. C’est le mat en queue d’aronde. Il n’a même pas besoin du bord de l’échiquier.
+fact: mate
+fact: defended:f3
+fact: not attacks:f3-d4
+fact: not attacks:f3-e5
+draw: Gg2f3 Rf3e4 Yd4 Ye5
+
+## tap
+fen: 8/8/8/3k4/2Q5/1P6/8/6K1 b - - 0 1
+ask: Ici, rien ne barre la route au roi. Touche chaque case où il peut aller.
+squares: moves d5
+expect: d6 e5
+done: La dame est sous le roi et à gauche. Elle n’atteint pas la case au-dessus du roi ni celle à droite. Avec des pièces noires sur les deux, ce serait mat.
+
+## find
+fen: 6q1/5k2/5p2/8/4PK2/5Q2/6P1/8 b - - 4 51
+ask: Les Noirs jouent. Mat en un coup.
+line: Qg5#
+from: J9NTN
+claim: mate
+wrong: Qg4+ | La dame blanche ou le roi prend la tienne. Rien ne protège g4.
+wrong: Qb8+ | Le roi s’échappe en g4.
+done: Le pion en f6 protège la dame. La dame et le pion blancs occupent les deux cases qui restent.
+
+## say
+fen: 8/5r1p/6k1/6Q1/6K1/7P/8/8 b - - 0 1
+text: Maintenant, la dame est droit devant le roi. Les deux cases qu’elle n’atteint pas sont celles en diagonale derrière le roi, f7 et h7. Les deux sont bouchées, c’est donc aussi mat : la queue d’hirondelle.
+fact: mate
+fact: defended:g5
+fact: not attacks:g5-f7
+fact: not attacks:g5-h7
+draw: Gg4g5 Rg5g6 Yf7 Yh7
+
+## find
+fen: 8/8/6pk/8/2P5/4bP1P/1P2Q1K1/1q6 b - - 9 54
+ask: Les Noirs jouent. Mat en un coup.
+line: Qg1#
+from: Vufgn
+claim: mate
+wrong: Qxb2 | La dame blanche prend la tienne.
+wrong: Qh1+ | Le roi prend la dame, car rien ne la protège là.
+done: Le fou en e3 protège la dame. Les pions blancs en f3 et h3 forment la queue.
+
+## find
+fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
+ask: Les Blancs jouent. Queue d’aronde ou queue d’hirondelle ? Mat en deux coups.
+line: Qg8+ Kf5 Qg4#
+from: exHVn
+claim: Qg4# mate
+wrong: Qxd4 | Le fou en e5 prend la dame.
+wrong: Qd3+ | La tour en e3 prend la dame.
+done: Une queue d’aronde : la dame touche le roi par un coin, et le fou et le pion noirs sont en e5 et f6.
+
+## puzzles
+theme: dovetailMate
+rating: 800-1200
+count: 4
+
+# mates-pillsbury | Le mat de Pillsbury et de Morphy
+goal: Mate avec une tour sur la colonne g et un fou sur une diagonale d’un coin à l’autre.
+
+## say
+fen: 5rk1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: Le pion g des Noirs a disparu, et cela ouvre deux lignes à la fois. La tour donne échec sur la colonne g. Le fou couvre g7 et h8, et des pièces noires bouchent le reste. C’est le mat de Pillsbury.
+fact: mate
+fact: attacks:g4-g8
+fact: attacks:f6-g7,h8
+draw: Rg4g8 Gf6h8 Yf8 Yf7 Yh7
+
+## say
+fen: 5r1k/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: Les mêmes pièces, mais maintenant le roi est dans le coin. Cette fois, le fou donne échec, et la tour couvre g7 et g8. C’est le mat de Morphy. Qui donne l’échec dépend de l’endroit où est le roi.
+fact: mate
+fact: attacks:f6-h8
+fact: attacks:g4-g7,g8
+draw: Rf6h8 Gg4g8 Yh7
+
+## tap
+fen: 6k1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+ask: La tour en f8 manque ici. Touche chaque case où le roi noir peut aller.
+squares: moves g8
+expect: f8
+done: Le roi s’échappe par f8. Regarde donc cette case avant de compter sur ce mat.
+
+## find
+fen: r4rk1/p4p1p/1ppn1B2/8/6b1/6R1/P4PPP/5RK1 w - - 3 24
+ask: Les Blancs jouent. Mat en un coup.
+line: Rxg4#
+from: wZtyp
+claim: mate
+wrong: Be7 | Le fou attaque deux pièces, mais il ne couvre plus g7 et h8.
+done: Le fou noir était la seule chose entre la tour et le roi.
+
+## find
+fen: r2k4/6r1/pR6/3p4/3P2b1/P1P5/P2B3P/4R2K b - - 0 35
+ask: Les Noirs jouent. Mat en un coup.
+line: Bf3#
+from: mJb6t
+claim: mate
+wrong: Bh3 | Le fou couvre g2, mais le roi n’est pas en échec, et les Blancs ont un coup.
+done: La tour couvre g1 et g2, le fou donne échec, et le pion blanc bouche h2. C’est le mat de Morphy.
+
+## find
+fen: 2r3k1/4Bp1p/2p5/2R4p/p7/6K1/r5P1/8 w - - 0 32
+ask: Les Blancs jouent. Mat en deux coups.
+line: Rg5+ Kh8 Bf6#
+from: xCFQW
+claim: Bf6# mate
+wrong: Bf6 | Le roi n’est pas encore en échec, les Noirs donnent donc d’abord échec avec ...h4+.
+done: La tour prend la colonne g et repousse le roi dans le coin, et là, le fou donne mat.
+
+## puzzles
+theme: pillsburysMate
+rating: 800-1100
+count: 3
+
+## puzzles
+theme: morphysMate
+rating: 900-1200
+count: 3
+
+# mates-two-bishops | Deux fous côte à côte
+goal: Mate un roi dans le coin avec deux fous sur des diagonales voisines.
+
+## say
+fen: 7k/7p/8/8/2BB4/8/5PPP/6K1 b - - 0 1
+text: Dans le mat de Boden, les deux diagonales se croisent. Ici, elles courent côte à côte. Un fou donne échec depuis d4 et couvre g7, l’autre couvre g8. Le pion noir bouche h7.
+fact: mate
+fact: attacks:d4-h8,g7
+fact: attacks:c4-g8
+draw: Rd4h8 Gc4g8 Yh7
+
+## tap
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Un fou n’est pas encore en place. Touche chaque case où le roi noir peut aller.
+squares: moves h8
+expect: g7
+done: Seulement g7. Un fou sur la diagonale de a1 à h8 la couvrirait et donnerait échec en même temps.
+
+## choose
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Quel fou peut donner échec à un roi en h8 ?
+right: Celui des cases noires | dark:h8
+wrong: Celui des cases blanches | light:h8 | h8 est une case noire, ce fou ne peut donc jamais l’attaquer.
+done: Le fou des cases noires donne échec. L’autre contrôle g8, qui est une case blanche.
+
+## find
+fen: 7k/4B2p/3pB1p1/3P4/2n5/1r4bP/6P1/6K1 w - - 8 48
+ask: Les Blancs jouent. Mat en un coup.
+line: Bf6#
+from: PewnQ
+claim: mate
+wrong: Bxd6 | Maintenant, les Noirs donnent mat les premiers, avec la tour en b1.
+done: Le fou en e6 couvrait déjà g8, et le pion en h7 a fait le reste.
+
+## find
+fen: 7k/4B3/4p1b1/1N6/3b4/8/7P/7K b - - 2 41
+ask: Les Noirs jouent. Mat en un coup.
+line: Be4#
+from: t4gbC
+claim: mate
+wrong: Bd3 | Tu attaques le cavalier, mais il prend simplement ton autre fou en d4.
+done: Le cavalier attaque toujours d4, mais les Blancs sont en échec depuis e4 et doivent d’abord y répondre. Rien ne peut empêcher l’échec.
+
+## find
+fen: 7k/4b2p/3B2p1/3B1p2/7P/8/1r4P1/3K4 w - - 0 48
+ask: Les Blancs jouent. Mat en deux coups.
+line: Be5+ Bf6 Bxf6#
+from: f0W4T
+claim: Bxf6# mate
+wrong: Bxe7 | Tu gagnes un fou, mais le roi s’échappe en g7.
+done: Les Noirs ne pouvaient qu’interposer le fou. L’autre fou blanc a gardé g8 couvert tout le temps.
+
+## puzzles
+theme: doubleBishopMate
+rating: 800-1200
+count: 4
+
+# mates-blind-swine | Deux tours sur la septième
+goal: Mate avec deux tours placées côte à côte devant le roi.
+
+## say
+fen: 5rk1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+text: Deux tours sur la septième rangée se protègent l’une l’autre. Ensemble, elles couvrent f7 et h8, et la tour noire bouche f8. Les joueurs les appellent des cochons, car elles mangent tout ce qui est sur la rangée. Le mat s’appelle le mat des cochons aveugles.
+fact: mate
+fact: defended:g7
+fact: defended:h7
+fact: attacks:g7-g8,f7
+fact: attacks:h7-h8
+draw: Rg7g8 Gg7f7 Gh7h8 Yf8
+
+## tap
+fen: 6k1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+ask: La tour en f8 manque ici. Touche chaque case où le roi noir peut aller.
+squares: moves g8
+expect: f8
+done: En f8, le roi est sorti du filet. Ce mat a donc besoin d’une pièce noire sur cette case, ou d’une blanche qui la couvre.
+
+## find
+fen: 2krr3/pR3R2/8/4p3/8/6p1/P4PK1/8 w - - 2 39
+ask: Les Blancs jouent. Cela marche aussi de l’autre côté de l’échiquier. Mat en un coup.
+line: Rfc7#
+from: sEv9f
+claim: mate
+wrong: Rbc7+ | Le roi va en b8. La tour en b7 doit rester et couvrir cette case.
+done: Les tours se protègent en b7 et c7, et la tour noire bouche d8.
+
+## find
+fen: r4rk1/1R1R3p/p7/8/8/8/5PPP/6K1 w - - 0 1
+ask: Les Blancs jouent. Donne échec à chaque coup. Mat en trois coups.
+line: Rg7+ Kh8 Rxh7+ Kg8 Rbg7#
+claim: Rbg7# mate
+wrong: Rxh7 | Ce n’est pas un échec, les Noirs ont donc le temps de jouer ...Rf6, et le roi peut aller en f8.
+done: Une tour donne deux échecs et élimine le pion. Puis la deuxième tour prend sa place en g7.
+
+## find
+fen: 8/p5kp/2p3p1/8/8/1N6/P3rr2/1RKR4 b - - 25 41
+ask: Les Noirs jouent. La deuxième rangée est la septième des Noirs, vue de l’autre côté. Mat en un coup.
+line: Rc2#
+from: vSHso
+claim: mate
+wrong: Rxa2 | Tu gagnes un pion, mais le roi n’est pas en échec, et les Blancs ont un coup.
+done: La tour en f2 protège celle en c2. Les tours blanches sont des deux côtés de leur roi.
+
+## find
+fen: 3Q4/5Pkp/6p1/8/7P/6P1/rr3n2/5RK1 b - - 0 34
+ask: Les Noirs jouent. Les Blancs menacent de promouvoir en f8, chaque coup doit donc être un échec. Mat en deux coups.
+line: Nh3+ Kh1 Rh2#
+from: 07uNx
+claim: Rh2# mate
+wrong: Kxf7 | Les Blancs répondent Qd7+. La dame contrôle maintenant aussi h3, ton échec de cavalier là ne marche donc plus.
+done: Sur cette rangée, les tours n’ont besoin que d’un peu d’aide. Ici, le cavalier couvre g1, et les tours font le reste.
+
+## puzzles
+theme: blindSwineMate
+rating: 900-1300
+count: 4
+
+# mates-greek-gift | Le cadeau grec
+goal: Sache quand un fou peut se sacrifier en h7, et quand non.
+
+## say
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+text: Donner le fou en h7 est si courant que cela porte un nom, le cadeau grec. Les Blancs ont besoin d’un fou qui attaque h7, d’un cavalier qui peut sauter en g5 et d’une dame qui peut suivre en h5. Seul le roi défend h7 ici.
+fact: attacks:d3-h7
+fact: attacks:f3-g5
+fact: attacks:g8-h7
+draw: Rd3h7 Gf3g5 Gd1h5
+
+## choose
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Un cavalier noir en f6 contrôlerait à la fois h7 et h5. Quelle pièce blanche empêche les cavaliers d’y aller ?
+right: Le pion en e5 | attacks:e5-f6
+wrong: Le cavalier en f3 | attacks:f3-f6 | Il couvre g5 et h4, entre autres, mais pas f6.
+wrong: Le fou en c1 | attacks:c1-f6 | Sa diagonale passe par f4 et g5 jusqu’en h6.
+done: Le pion en e5 fait donc partie de l’attaque, même s’il ne bouge jamais. Le fou en c1 aide aussi : il protégera le cavalier en g5 de la dame noire.
+
+## find
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Les Blancs jouent. Joue les trois coups dans le bon ordre.
+line: Bxh7+ Kxh7 Ng5+ Kg8 Qh5
+claim: captures:h7
+claim: Ng5+ check
+wrong: Ng5 | Sans échec, les Noirs ont le temps de jouer ...g6, et rien ne se passe en h7.
+done: La dame menace mat en h7. Le mieux pour les Noirs est de donner la dame contre le cavalier en g5.
+
+## find
+fen: r1bqr1k1/pp3pp1/1bn1p3/3pP1NQ/3P4/8/PP3PPP/R1B2RK1 w - - 3 15
+ask: Les Noirs ont plutôt fait de la place au roi en f8. Donne échec à chaque coup. Mat en cinq coups.
+line: Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#
+claim: Qxf7+ captures:f7
+claim: Qxg7# mate
+wrong: Qh7+ | Le roi fuit par f8 jusqu’en e7. Le pion en f7 l’abrite encore là.
+done: La dame a d’abord pris en f7, pour qu’aucun pion n’abrite le roi du dernier échec le long de la rangée.
+
+## find
+fen: r1bq1r2/pp3pp1/1bn1p1k1/3pP1N1/3P4/8/PP3PPP/R1BQ1RK1 w - - 2 14
+ask: Ici, le roi est allé en g6 après l’échec du cavalier. Le coup le plus fort est joué par un pion. Lequel ?
+line: h4
+wrong: Qg4 | Bon aussi pour les Blancs, mais les Noirs répondent ...f5 et peuvent continuer à se battre. Un coup de pion est bien plus fort.
+wrong: Qd3+ | Bon aussi pour les Blancs, mais les Noirs répondent ...f5 et le roi a de la place. Un coup de pion est bien plus fort.
+done: La menace est de continuer vers h5 avec échec. Quand tu calcules un cadeau grec, regarde bien ce coup de roi : c’est souvent la meilleure défense.
+
+## choose
+fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Pas de pion en e5 cette fois, et un cavalier en f6. Est-ce une bonne idée de prendre en h7 ?
+right: Non, le cavalier reprend | loses:Bxh7+
+wrong: Oui, le roi est attiré dehors | not loses:Bxh7+ | Le roi n’a pas besoin de bouger. Le cavalier en f6 prend le fou.
+done: Un défenseur de plus, et le cadeau n’est qu’un fou perdu. Vérifie d’abord f6, puis g5 et h5.
+
+## puzzles
+theme: kingsideAttack
+rating: 1100-1400
+count: 4
+
+# mates-mate-in-two | Mat en deux coups
+goal: Cherche d’abord un échec, puis un coup tranquille qui ne laisse aucune réponse.
+
+## say
+fen: k7/6R1/1K6/P6p/8/6pr/8/8 b - - 0 1
+text: Le roi blanc vient d’aller en b6. C’est un coup tranquille : pas d’échec et pas de prise. Mais la tour menace maintenant mat en g8, et les Noirs n’y peuvent rien. Beaucoup de mats en deux commencent par un échec, mais certains commencent ainsi.
+fact: attacks:b6-a7,b7
+fact: attacks:g7-g8
+draw: Gg7g8 Gb6a7 Gb6b7
+
+## find
+fen: 8/8/5Q2/6pk/8/6PP/4p1K1/4q3 w - - 0 51
+ask: Les Blancs jouent. Commence par un échec. Mat en deux coups.
+line: g4+ Kh4 Qh6#
+from: ctv0b
+claim: Qh6# mate
+wrong: Qf3+ | Les Noirs interposent le pion en g4.
+wrong: Qxg5+ | Le roi prend la dame.
+done: Les Blancs avaient sept échecs. Le modeste, avec le pion, envoie le roi en h4, et là il est piégé.
+
+## tap
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Une nouvelle position. Touche chaque case où le roi noir pourrait aller maintenant.
+squares: moves h4
+expect: g3
+done: Seulement g3. Le fou en c1 couvre g5, et les pions couvrent g4 et h3.
+
+## find
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Les Blancs jouent. Un échec ne marche pas ici. Mat en deux coups.
+line: Kh2 Bf1 g3#
+from: 02kCY
+claim: g3# mate
+wrong: g3+ | Le roi prend en g3 ou en h3. Rien ne protège encore ces pions.
+wrong: Bg5+ | Le roi prend le fou.
+done: Le roi a enlevé g3 et protégé le pion qui y va. Les Noirs ne pouvaient que bouger le fou, et cela n’a servi à rien.
+
+## find
+fen: 8/8/2k5/K1p5/2P3r1/1PR3P1/8/8 b - - 8 44
+ask: Les Noirs jouent. Trouve le coup tranquille. Mat en deux coups.
+line: Rg8 b4 Ra8#
+from: 5X0vr
+claim: Ra8# mate
+wrong: Rg7 | Presque. Mais les Blancs jouent Ka6, et une tour en a7 serait prise.
+wrong: Rxg3 | La tour blanche prend la tienne.
+done: Le roi noir couvre b5 et b6. Depuis g8, la tour atteint la colonne a sur une case que le roi blanc ne peut pas attaquer.
+
+## find
+fen: 4r1k1/1p3pB1/5Pp1/8/2n1b3/R7/5KPP/8 w - - 1 39
+ask: Les Blancs jouent. Les Noirs ont beaucoup de réponses, mais aucune n’aide. Mat en deux coups.
+line: Rh3 g5 Rh8#
+from: CuCf9
+claim: Rh8# mate
+wrong: Ra8 | La tour noire prend la tienne.
+done: Le fou en g7 couvrait déjà f8 et protégeait h8. Demande-toi ce qui manque pour le mat, puis amène exactement cela.
+
+## puzzles
+theme: mateIn2
+rating: 1200-1500
+count: 5

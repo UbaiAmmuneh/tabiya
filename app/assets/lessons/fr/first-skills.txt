@@ -1,0 +1,363 @@
+group: first-skills | Premiers réflexes | Vois ce qui est attaqué, échange bien et gagne avec une dame ou deux tours.
+
+# first-skills-attacked | Attaqué et protégé
+goal: Repère d’un coup d’œil les pièces que l’on peut prendre sans rien payer.
+
+## say
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+text: La tour attaque le cavalier, et aucune pièce noire ne le protège. Les Blancs peuvent le prendre sans rien perdre. Les joueurs disent qu’une telle pièce est en prise.
+fact: loose:d5
+draw: Rd1d5
+
+## say
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+text: Maintenant, un pion protège le cavalier. Si la tour prend, le pion reprend, et les Blancs ont donné une tour pour un cavalier.
+fact: defended:d5
+draw: Rd1d5 Gc6d5
+
+## tap
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Les Blancs jouent. Touche chaque pièce noire en prise.
+squares: loose black
+expect: d5 h4
+done: Le fou et la tour sont attaqués et n’ont aucun défenseur. Le pion en b7 protège le cavalier.
+
+## tap
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Regarde maintenant ton propre camp, avec les Blancs. Touche ce qui est en prise.
+squares: loose white
+expect: b4
+done: Le fou attaque b4, et personne ne protège ce pion. Le cavalier a le pion en e3 derrière lui.
+
+## choose
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+ask: La tour doit-elle prendre le cavalier ?
+right: Non, un pion reprend | defended:d5
+wrong: Oui, le cavalier est en prise | loose:d5 | Regarde c6. Ce pion prend en diagonale, juste sur d5.
+done: Attaqué ne veut pas dire en prise. Cherche toujours le défenseur.
+
+# first-skills-free | Prends ce qui est offert
+goal: Avant chaque prise, demande-toi si l’adversaire peut reprendre.
+
+## say
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+text: Les Blancs peuvent prendre deux pièces ici. Avant de prendre, pose-toi une question : peuvent-ils reprendre ?
+fact: defended:c6
+fact: loose:d5
+draw: Yc1c6 Yb3d5
+
+## find
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+ask: Les Blancs jouent. Prends la pièce qui est offerte.
+line: Bxd5
+claim: captures:d5
+wrong: Rxc6 | Le pion en b7 reprend. Tu gagnes un cavalier et tu perds une tour.
+done: Rien ne protégeait la tour. Tu as gagné cinq pions de valeur sans rien payer.
+
+## find
+fen: 3qk3/8/8/8/3N3B/2P5/8/4K3 b - - 0 1
+ask: Maintenant, tu as les Noirs. Prends la pièce qui est offerte.
+line: Qxh4+
+claim: captures:h4
+wrong: Qxd4 | Le pion en c3 prend ta dame. Un cavalier ne vaut pas cela.
+done: Le fou attaquait ta dame, mais tu as joué en premier, et personne ne le protégeait.
+
+## choose
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Deux pièces noires sont en prise. Laquelle vaut le plus ?
+right: La tour en h4 | value:rook=5
+wrong: Le fou en d5 | value:bishop=5 | Un fou vaut environ trois pions, une tour environ cinq.
+done: Quand tu as le choix, regarde d’abord la pièce qui vaut le plus.
+
+## puzzles
+theme: hangingPiece
+rating: 400-700
+count: 4
+
+# first-skills-save | Sauve ta pièce
+goal: Connais quatre réponses quand une de tes pièces est attaquée.
+
+## say
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+text: La tour noire attaque ton cavalier. Il y a quatre réponses à chercher : déplacer la pièce, la protéger, mettre quelque chose entre les deux, ou prendre l’attaquant. Elles ne sont pas toutes possibles à chaque fois.
+fact: loose:d4
+draw: Rd8d4
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Protège le cavalier avec un pion.
+claim: defends:d4
+claim: moves:pawn
+done: Si la tour prend maintenant, ton pion reprend, et les Noirs perdent une tour pour un cavalier.
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: La même position. Cette fois, déplace le cavalier sur une case qui n’est pas attaquée.
+claim: moves:knight
+claim: safe
+done: S’éloigner marche si la nouvelle case est sûre et si rien de plus précieux n’était derrière la pièce. Vérifie les deux avant de lâcher la pièce.
+
+## do
+fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Maintenant, tu as aussi un fou. Débarrasse-toi de l’attaquant.
+claim: captures:d8
+done: La meilleure défense de toutes. La tour était en prise, et ton cavalier est de nouveau en sécurité.
+
+## choose
+fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
+ask: Un pion attaque ton cavalier, et ton propre pion le protège. Est-ce suffisant ?
+right: Non, je perds un cavalier pour un pion | value:pawn=1
+wrong: Oui, je peux reprendre le pion | value:pawn=3 | Tu obtiendrais un pion pour un cavalier qui en vaut trois. Déplace le cavalier.
+done: Quand l’attaquant vaut moins que ta pièce, la protéger ne sert à rien.
+
+# first-skills-trades | Bons et mauvais échanges
+goal: Compte ce que tu donnes et ce que tu reçois.
+
+## say
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+text: Échanger veut dire que les deux camps prennent quelque chose. Compare les valeurs : un pion 1, un cavalier ou un fou 3, une tour 5, une dame 9.
+fact: value:pawn=1
+fact: value:knight=3
+fact: value:bishop=3
+fact: value:rook=5
+fact: value:queen=9
+draw: Yb4e1
+
+## find
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+ask: Les Noirs jouent. Fais un bon échange.
+line: Bxe1
+claim: captures:e1
+done: L’autre tour reprend, mais tu as donné trois et reçu cinq. Gagner une tour contre un fou ou un cavalier s’appelle gagner la qualité.
+
+## choose
+ask: Tu peux donner une tour et obtenir un cavalier et un pion. Est-ce un bon échange ?
+right: Non, tu donnes 5 et reçois 4 | value:rook=5
+wrong: Oui, deux pièces contre une | value:rook=3 | Le nombre de pièces ne compte pas. Additionne leurs valeurs.
+done: 3 et 1 font 4, un peu moins que 5. Les chiffres sont un guide, pas une loi, mais un bon guide.
+
+## choose
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+ask: Les deux camps ont trois pions et un cavalier. Qui est devant ?
+right: Les Blancs, d’une tour | ahead:white=5
+wrong: Personne, c’est égal | ahead:white=0 | Recompte : les Blancs ont une tour en d2, et les Noirs n’en ont aucune.
+done: Le camp qui est devant aime échanger. Avec moins de pièces sur l’échiquier, une tour de plus pèse davantage.
+
+## say
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+text: Retiens donc deux choses. Échange quand tu reçois plus que tu ne donnes. Et quand tu es devant, un échange égal est bon pour toi aussi.
+fact: ahead:white=5
+
+# first-skills-count | Compte avant de prendre
+goal: Sache qui gagne quand plusieurs pièces se disputent une case.
+
+## say
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+text: Souvent, plusieurs pièces attaquent la même case, et plusieurs la protègent. Alors compte. Si tu as plus d’attaquants qu’il n’y a de défenseurs, la prise marche d’habitude.
+fact: attacks:d4-e5
+fact: attacks:f3-e5
+fact: attacks:d6-e5
+draw: Gd4e5 Gf3e5 Rd6e5
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Touche chaque pièce blanche qui attaque le pion en e5.
+squares: attackers e5 white
+done: Deux attaquants : un pion et un cavalier.
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Touche maintenant chaque pièce noire qui le protège.
+squares: attackers e5 black
+done: Un seul défenseur, le pion en d6. Deux contre un, les Blancs peuvent donc gagner un pion.
+
+## find
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Les Blancs jouent. Gagne le pion.
+line: dxe5
+margin: 60
+claim: captures:e5
+wrong: Nxe5 | Le pion en d6 reprend, et un cavalier vaut plus que deux pions.
+done: Commence par la pièce qui vaut le moins. Tu perds alors le moins possible si l’adversaire reprend.
+
+## choose
+fen: 4r1k1/p1p2pp1/2np3p/4p3/8/2PP1N1P/PP3PP1/4R1K1 w - - 0 1
+ask: Ta tour et ton cavalier attaquent e5. Le cavalier peut-il prendre le pion ?
+right: Non, trop de pièces le protègent | loses:Nxe5
+wrong: Oui, deux pièces l’attaquent | not loses:Nxe5 | Un pion, un cavalier et une tour le protègent. Tu perdrais un cavalier pour un pion.
+done: Trois défenseurs contre deux attaquants. Et l’un d’eux est un pion, toujours content de prendre un cavalier.
+
+# first-skills-opening | Les dix premiers coups
+goal: Commence chaque partie avec un plan, même sans connaître d’ouverture.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Trois choses comptent au début : mettre un pion au centre, sortir tes cavaliers et tes fous, et roquer. Le centre, ce sont les quatre cases du milieu.
+draw: Ge4 Gd4 Ge5 Gd5
+
+## do
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Prends le centre avec le pion devant ton roi. Avance-le de deux cases.
+claim: lands:e4
+done: Le pion tient une case centrale, et la dame et un fou peuvent maintenant sortir.
+
+## do
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+ask: Les Noirs ont fait de même. Sors un cavalier qui attaque le pion en e5.
+claim: moves:knight
+claim: attacks:e5
+done: Un coup qui sort une pièce et attaque quelque chose en vaut deux. Sortir les pièces, c’est les développer.
+
+## do
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+ask: Les Noirs se défendent. Sors le fou et vise le pion en f7.
+claim: moves:bishop
+claim: attacks:f7
+done: Avant que les rois aient roqué, f7 et f2 sont faibles, car seul le roi les protège.
+
+## do
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+ask: Plus rien n’est entre ton roi et ta tour. Mets le roi à l’abri.
+claim: castles
+done: Quatre bons coups. Ne joue pas deux fois la même pièce sans raison, et garde la dame à la maison pour l’instant.
+
+## say
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+text: Attends avec la dame. Chaque pièce plus faible peut la chasser, et à chaque fois tu perds un coup pendant que l’adversaire sort quelque chose de nouveau.
+
+# first-skills-four-moves | Le coup du berger
+goal: Déjoue le piège le plus courant contre les débutants.
+
+## say
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+text: La dame et le fou visent tous deux f7. Si les Noirs ne le voient pas, les Blancs jouent Qxf7# et la partie est finie en quatre coups.
+fact: attacks:h5-f7
+fact: attacks:c4-f7
+draw: Rh5f7 Rc4f7
+
+## tap
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Touche la seule pièce noire qui protège f7.
+squares: attackers f7 black
+done: Seulement le roi. Et il ne peut pas prendre une dame en f7, car le fou contrôle cette case.
+
+## find
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Les Noirs jouent. Empêche le mat.
+line: g6
+also: Qe7 Qf6 Nh6
+wrong: Nf6 | Il attaque la dame, mais les Blancs s’en moquent : 4. Qxf7# est mat.
+wrong: d6 | f7 n’est toujours protégée que par le roi, 4. Qxf7# est donc mat.
+done: Le coup de pion en g6 est le plus simple : il bloque la dame et l’attaque. Protéger f7 une deuxième fois marche aussi. Attention : depuis f3, la dame viserait de nouveau f7.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+ask: Maintenant, tu as les Blancs, et ce sont les Noirs qui ont attaqué ta dame. Termine la partie.
+line: Qxf7#
+claim: mate
+done: Connais le piège, mais ne compte pas dessus. Contre quelqu’un qui le voit, la dame est sortie trop tôt.
+
+# first-skills-two-rooks | Le mat avec deux tours
+goal: Repousse le roi vers le bord, une rangée après l’autre.
+
+## say
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+text: La tour en h4 contrôle toute la quatrième rangée, le roi ne peut donc pas descendre. L’autre tour lui enlèvera la rangée suivante. Ainsi, le roi est repoussé pas à pas vers le haut de l’échiquier.
+fact: attacks:h4-e4,d4,c4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+ask: Repousse le roi. Donne échec avec la tour qui ne contrôle pas la quatrième rangée.
+claim: check
+claim: lands:g5
+wrong: Rd1+ | C’est aussi un échec, mais il pousse seulement le roi sur le côté, pas vers le haut.
+wrong: Rh5+ | Cette tour doit rester sur la quatrième rangée, sinon le roi redescend.
+done: Le roi doit monter. La prochaine fois, c’est l’autre tour qui donne échec.
+
+## find
+fen: 8/2k5/7R/6R1/8/8/8/K7 w - - 0 1
+ask: Le roi est presque au bord. Mat en deux coups.
+line: Rg7+ Kd8 Rh8#
+claim: Rh8# mate
+done: Une tour ferme la septième rangée, l’autre donne mat sur la huitième.
+
+## say
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
+text: Si le roi s’approche d’une tour, il peut l’attaquer. Déplace alors cette tour de l’autre côté de l’échiquier, sur la même rangée, et continue.
+draw: Gh6a6
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+ask: Maintenant, joue-le jusqu’au bout. Mate le roi seul.
+goal: win
+done: Deux tours n’ont pas besoin de l’aide de leur roi. Tu gagneras beaucoup de parties ainsi.
+
+# first-skills-queen | Le mat avec une dame
+goal: Gagne avec le roi et la dame contre un roi seul, sans pat.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: La dame seule ne peut pas donner mat, ton roi doit donc venir aider. D’abord, la dame réduit la place du roi noir. Ensuite, ton roi approche.
+draw: Gd4d8 Gd4h4
+
+## tap
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+ask: Touche chaque case où le roi noir peut encore aller.
+squares: moves e6
+done: La dame enlève déjà la plus grande partie de l’échiquier.
+
+## find
+fen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1
+ask: Ton roi est arrivé. Donne mat en un coup.
+line: Qa8#
+claim: mate
+wrong: Qe6 | Maintenant, les Noirs n’ont aucun coup et ne sont pas en échec. C’est le pat, seulement une nulle.
+wrong: Qc6 | Maintenant, les Noirs n’ont aucun coup et ne sont pas en échec. C’est le pat, seulement une nulle.
+done: Ton roi contrôle les cases devant, et la dame prend toute la dernière rangée.
+
+## say
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+text: Le danger, c’est le pat. Quand le roi est au bord, ne lui enlève pas sa dernière case, sauf si tu donnes échec.
+fact: stalemate
+
+## play
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+ask: Maintenant, joue-le jusqu’au bout. Mate le roi seul.
+goal: win
+done: C’est la finale dont tu auras le plus besoin. Un pion qui devient une dame gagne la partie ainsi.
+
+# first-skills-look | Regarde avant de jouer
+goal: Prends l’habitude de trois questions qui sauvent plus de parties que n’importe quelle ouverture.
+
+## say
+fen: 3r2k1/5ppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1
+text: Avant chaque coup, demande-toi : qu’a fait le dernier coup de mon adversaire ? Que peut-il mettre en échec, prendre ou attaquer ensuite ? La case où je vais est-elle sûre ?
+
+## find
+fen: 6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w - - 0 1
+ask: Regarde d’abord le roi noir. Les Blancs jouent.
+line: Rb8#
+claim: mate
+done: Une dernière rangée oubliée. La même chose peut t’arriver, regarde donc aussi ton propre roi.
+
+## choose
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: La tour noire attaque la tienne. Que se passe-t-il si tu la mets en a2 ?
+right: Les Noirs matent en d1 | loses:Ra2
+wrong: Rien, tout est sûr | not loses:Ra2 | Les trois pions enferment ton roi, une tour en d1 est donc mat.
+done: Une case peut être sûre pour la tour et faire quand même perdre la partie. Dans un moment calme, avance le pion h d’une case, pour que le roi respire.
+
+## find
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Alors, que joues-tu ?
+line: Rxd8#
+claim: captures:d8
+claim: mate
+done: La tour noire était en prise, et la prendre donnait aussi mat. Regarde toujours les prises avant de reculer.
+
+## puzzles
+theme: mateIn1
+rating: 400-600
+count: 5

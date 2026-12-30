@@ -1,0 +1,1162 @@
+group: strategy | Strategie | Finde einen guten Plan, wenn es nichts zu schlagen gibt.
+
+# strategy-activity | Aktive Figuren
+goal: Vergleiche, was die Figuren tun, und verbessere die, die am wenigsten tut.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: Beide Seiten haben einen Turm und fünf Bauern, aber die Türme sind nicht gleich gut. Der schwarze Turm greift zwei Bauern an. Der weiße Turm steht in der Ecke und bewacht einen. Eine Figur, die viel tut, heißt aktiv, eine Figur, die wenig tut, passiv.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Tippe auf jedes Feld, auf das der schwarze Turm ziehen kann.
+squares: moves d2
+done: Zwölf Felder, und zwei davon sind Schlagzüge. Der weiße Turm hat nur fünf.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Hier ist nichts sofort zu gewinnen. Welche weiße Figur tut am wenigsten?
+right: Der Springer auf b1 | not attacks:b1-d5
+wrong: Der Turm auf d1 | not attacks:d1-d6 | Er blickt die d-Linie hinauf und greift den Läufer auf d6 an.
+wrong: Der Läufer auf b3 | not attacks:b3-f7 | Er greift den Bauern auf f7 an, direkt neben dem schwarzen König.
+done: Der Springer steht noch dort, wo er angefangen hat. Weißt du nicht, was du spielen sollst, suche deine am wenigsten aktive Figur.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Bring jetzt diesen Springer näher ans Zentrum.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | Am Rand sieht ein Springer wenige Felder, und auf a3 kann ihn der schwarze Läufer schlagen.
+done: Von hier aus hilft der Springer, e4 zu bewachen, und kann beim nächsten Mal weiter. Ein ruhiger Zug, und eine ganze Figur ist dabei.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: Der letzte Teil einer Partie, mit wenigen Figuren, ist das Endspiel. Bring deinen König nach oben zur Mitte.
+claim: moves:king
+claim: controls:e5
+done: Zu Beginn einer Partie versteckt sich der König. Im Endspiel bleibt wenig, das ihn angreifen kann, also mach ihn zu einer aktiven Figur.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: Dein Springer könnte nach g5 springen und zusammen mit dem Läufer h7 angreifen. Was passiert?
+right: Schwarz setzt auf h2 matt | loses:Ng5
+wrong: Weiß gewinnt einen Bauern auf h7 | not loses:Ng5 | Der Springer bewachte h2. Jetzt schlägt die Dame dort, und der Läufer auf c7 deckt sie.
+done: Ein aktives Feld ist nichts wert, wenn die Figur eine wichtigere Aufgabe hatte. Frag vor jedem Zug mit einer Figur, was sie bewacht.
+
+# strategy-centre | Das Zentrum
+goal: Nutze zwei Zentrumsbauern, um Raum zu holen und Zeit zu gewinnen.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: Weiß hat Bauern auf d4 und e4, nebeneinander im Zentrum. Sie nehmen den schwarzen Figuren vier Felder, und die weißen Figuren können sich dahinter frei bewegen.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Hier sind nur die zwei Bauern. Tippe auf jedes Feld, das sie angreifen.
+squares: attacked white
+done: Vier Felder in einer Reihe. Ein Springer oder Läufer, der auf einem davon landet, kann von einem Bauern geschlagen werden.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: Der schwarze Springer steht im Zentrum. Stoße einen Bauern so vor, dass er den Springer angreift.
+claim: moves:pawn
+claim: attacks:d5
+done: Der Springer muss wieder ziehen, und du hast zwei Bauern im Zentrum. Deine Stellung mit einer Drohung zu verbessern, heißt Zeit gewinnen.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: Schwarz hat gerade den Läufer nach d6 gestellt. Lass dein Zentrum antworten.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | Ein guter Entwicklungszug, aber er verpasst die Chance. Schwarz zieht mit ...Be7 zurück, und die Gabel ist weg.
+done: Der Bauer greift zwei Figuren auf einmal an, und Schwarz kann nur eine davon retten. Der Bauer auf d4 und der Springer decken ihn.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: Die schwarze Dame und der Springer greifen deinen Bauern auf d4 an. Tippe auf jede weiße Figur, die ihn verteidigt.
+squares: attackers d4 white
+done: Der Springer und die Dame, also zwei gegen zwei. Ein breites Zentrum ist nur stark, solange deine Figuren es stützen können.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Hier hat Weiß den e-Bauern früh vorgestoßen. Was hat das für den Springer auf d5 geändert?
+right: Kein weißer Bauer kann ihn mehr vertreiben | outpost:d5=black
+wrong: Ein weißer Bauer kann ihn noch vertreiben | not outpost:d5=black | Der c-Bauer ist weg, und der e-Bauer ist schon vorbeigezogen.
+done: Auf e4 bewachte der Bauer d5. Auf e5 tut er das nicht, und Bauern gehen nie zurück. Halte die zwei nebeneinander, bis ein Vorstoß etwas gewinnt.
+
+# strategy-development | Entwicklungsvorsprung
+goal: Merke, wann du mehr Figuren draußen hast, und öffne rechtzeitig die Partie.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Du hast Schwarz. Du hast einen Springer und einen Läufer herausgebracht und hast rochiert. Weiß hat nur Bauern gezogen. Man sagt, Schwarz ist in der Entwicklung voraus.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Tippe auf jeden weißen Springer und Läufer, der noch auf seinem ersten Feld steht.
+squares: square b1 c1 f1 g1
+done: Alle vier. Geht jetzt der Kampf los, hat Schwarz mehr Figuren bereit als Weiß.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Öffne das Zentrum, solange du voraus bist. Greife den Bauern auf e4 mit einem Bauern an.
+claim: moves:pawn
+claim: attacks:e4
+done: Werden jetzt Bauern getauscht, öffnen sich Linien in der Mitte. Das hilft der Seite, deren Figuren bereit sind, und der weiße König steht noch dort.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Weiß hat einen Bauern mehr, aber nur die Dame herausgebracht. Ist der weiße König sicher?
+right: Nein, auf seiner Linie steht kein Bauer | open:e
+wrong: Ja, ein Bauer auf seiner Linie schützt ihn | not open:e | Schaue die e-Linie hinauf und hinunter. Dort steht kein Bauer, und die schwarze Dame blickt sie entlang.
+done: So eine Linie ohne Bauern wirkt wie eine Straße. Die schwarze Dame steht schon darauf, mit nur einem Läufer dazwischen.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Der Läufer auf e6 steht zwischen deiner Dame und dem weißen König. Nutze das.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | In den meisten Partien sicher, aber hier greift Ba3 deine Dame an, mit dem Turm dahinter auf derselben Diagonale.
+done: Der Läufer ging mit Schach der Dame zur Seite und schlug dann die weiße Dame. Vorsprung gibt dir solche Chancen, wenn Linien offen sind.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Ein Entwicklungsvorsprung hält nicht an. Mit jedem ruhigen Zug holt die andere Seite auf, also nutze ihn bald. Und liegst du zurück, mach das Gegenteil: Halte das Zentrum geschlossen und bring zuerst deine Figuren heraus.
+
+# strategy-king-safety | Die Bauern vor dem König
+goal: Behalte die Bauerndeckung deines Königs und nutze die Löcher beim anderen.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: Nach der Rochade stehen drei Bauern vor dem König. Solange sie nicht gezogen haben, bewachen sie die Felder direkt vor sich, sodass sich gegnerische Figuren dort schwer festsetzen.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: Der g-Bauer ist ein Feld gezogen. Tippe auf die zwei Felder, die er früher bewacht hat.
+squares: square f6 h6
+done: Kein schwarzer Bauer bewacht jetzt f6 oder h6, und der Bauer kann nicht zurück. Solche Felder heißen Löcher.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: Dein Läufer sitzt schon in einem Loch. Bring eine zweite Figur.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Knapp, aber von hier aus droht die Dame noch nicht Matt, und Schwarz bekommt Zeit, den Läufer mit ...Nd7 zu vertreiben.
+done: Jetzt kommt als Nächstes Qg7#, und Schwarz kann es nur hinauszögern. Mit dem Bauern noch auf g7 hätte keine der beiden Figuren dort sicher stehen können.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: Der Bauer auf g2 könnte nach g4 gehen und den Läufer angreifen. Ist das eine gute Idee?
+right: Nein, er öffnet deinen eigenen König | loses:g4
+wrong: Ja, der Läufer muss zurückweichen | not loses:g4 | Der Läufer schlägt auf g4. Schlägt der h-Bauer zurück, schlägt auch die schwarze Dame, mit Schach.
+done: Jeder Bauernzug vor deinem König gibt die Bewachung eines Feldes auf, und der Bauer kann nicht zurück. Mach ihn nur aus gutem Grund.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: Ein Schritt mit dem h-Bauern hat oft so einen Grund. Er gibt dem König Luft gegen ein Grundreihenmatt. Und sind die Damen getauscht, ist ein offener König viel weniger in Gefahr. Dann darf er sogar herauskommen und helfen.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Offene Linien
+goal: Stell einen Turm auf eine Linie ohne Bauern und dringe damit ins gegnerische Lager ein.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: Auf der c-Linie steht kein Bauer, weder ein weißer noch ein schwarzer. So eine Linie heißt offen. Türme brauchen offene Linien, denn hinter den eigenen Bauern können sie kaum ziehen.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Welche Linie ist hier offen?
+right: Die d-Linie | open:d
+wrong: Die e-Linie | open:e | Die Bauern auf e4 und e5 stehen beide darauf.
+wrong: Die c-Linie | open:c | Es gibt einen weißen Bauern auf c2 und einen schwarzen auf c7.
+done: Nur die d-Linie hat gar keine Bauern. Suche so eine Linie, wann immer Bauern getauscht wurden.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Stell einen Turm auf die offene Linie.
+claim: moves:rook
+claim: lands:d1
+done: Schwarz will dieselbe Linie, also kommt es darauf an, wer zuerst da ist. Der Turm auf d1 greift jetzt jedes Feld bis d8 an.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: Beide Seiten wollen die c-Linie, und dein Turm ist angegriffen. Stell den anderen Turm dahinter.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | Das deckt den Turm auch, aber von der Seite. Auf c1 wirkt der zweite Turm zudem die c-Linie entlang.
+done: Zwei Türme auf einer Linie heißen verdoppelt. Tauscht Schwarz auf c2, schlägt dein zweiter Turm zurück, und du hältst die Linie weiter.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: Die offene Linie ist ein Weg hinein. Nutze ihn, bevor der schwarze Turm auf c8 ankommt.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Im Endspiel nützlich, aber Schwarz antwortet mit ...Rc8 und teilt sich die Linie.
+done: Der Turm greift den Läufer und den Bauern auf f7 an. Schwarz kann verteidigen, aber von jetzt an muss der schwarze Turm auf den Läufer aufpassen.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Hier ist die e-Linie offen. Tippe auf die Felder darauf, von e5 bis e8, die Schwarz bewacht.
+squares: square e5 e6 e7 e8
+done: Alle vier, also hat der Turm keinen Weg hinein. Eine offene Linie hilft dir nur, wenn dein Turm darauf ein gutes Feld erreicht.
+
+# strategy-seventh | Die siebte Reihe
+goal: Bring einen Turm auf die Reihe, auf der die gegnerischen Bauern begonnen haben.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: Du hast Schwarz. Dein Turm steht auf der Reihe, auf der die weißen Bauern begonnen haben. Von deiner Seite aus ist es die siebte, deshalb sagt man, der Turm steht auf der siebten Reihe. Für den weißen Turm auf der Reihe deiner Bauern wäre es genauso.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Tippe auf jeden weißen Bauern, den dein Turm angreift.
+squares: square a2 f2
+done: Zwei auf einmal, von der Seite, wo sich Bauern nicht gegenseitig decken können. Der weiße Turm und König müssen bleiben und sie bewachen.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: Die d-Linie ist offen. Bring deinen Turm auf die siebte Reihe.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | Ein Schach, aber der weiße Turm schlägt deinen einfach.
+done: Der Turm greift a2 und f2 an. Das gewinnt noch keinen Bauern, aber von jetzt an muss Weiß auf beide aufpassen.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: Der weiße Turm hat dir die c-Linie überlassen. Nutze sie.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | An sich nicht schlecht, aber Weiß bekommt Zeit für Ne1. Von dort bewacht der Springer c2, und dein Turm kommt nicht hinein.
+done: Der Turm greift b2 und f2 an, und dein Springer kann nach e4 springen, um f2 noch einmal anzugreifen. Weiß kann nicht alles bewachen.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Hier steht der weiße König auf d1. Soll dein Turm nach c2 gehen?
+right: Nein, der König würde ihn schlagen | loses:Rc2
+wrong: Ja, er greift b2 und f2 an | not loses:Rc2 | Von d1 aus bewacht der König c2, und nichts deckt dort deinen Turm.
+done: Ein König in der Nähe nimmt dem Turm auf dieser Reihe viel Kraft. Am besten wirkt er, wenn der König auf der anderen Seite des Bretts eingesperrt ist.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: Weiß muss f2 gegen deinen Turm bewachen, und du hast einen Bauern auf der a-Linie. Gewinne die Partie.
+goal: win
+done: Der Turm auf der siebten Reihe hat Weiß beschäftigt, und der Bauer konnte weitergehen. Darum steht oft besser, wer zuerst dort ist.
+
+# strategy-half-open | Halboffene Linien
+goal: Greife einen Bauern entlang einer Linie an, auf der du keinen eigenen Bauern hast.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: Du hast Schwarz. Auf der c-Linie hast du keinen Bauern, aber Weiß hat einen. Für dich ist diese Linie halboffen. Von c8 aus würde dein Turm genau auf den Bauern auf c3 blicken, also ist dieser Bauer dein Ziel.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Weiß hat auch eine halboffene Linie. Welche?
+right: Die b-Linie | half-open:b=white
+wrong: Die a-Linie | half-open:a=white | Beide Seiten haben dort noch einen Bauern.
+wrong: Die e-Linie | half-open:e=white | Der eigene weiße Bauer auf e3 steht im Weg.
+done: Weiß hat keinen b-Bauern, und deiner steht auf b7. Suche die halboffenen Linien beider Seiten.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Greife jetzt den Bauern auf c3 mit einer deiner Figuren an.
+claim: attacks:c3
+wrong: b5 | Er bewacht c4 noch einmal, greift aber nichts an. Weiß bekommt Zeit, c3 zu verteidigen.
+done: Kein weißer Bauer kann c3 decken, weil der b-Bauer weg ist. Also muss eine weiße Figur in der Nähe bleiben und ihn bewachen.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: Weiß verteidigt einmal. Greife ein zweites Mal an.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | Weiß bekommt Zeit, den Springer nach d2 zu spielen. Von dort bewacht er e4, und dein Springer kann nicht mitmachen.
+done: Zwei Angreifer gegen einen Verteidiger. Das ist der übliche Plan auf einer halboffenen Linie: erst der Turm, dann eine Figur mehr, als die andere Seite bringen kann.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: Schau auf deinen Bauern auf d5. Er bewacht c4, also kann der weiße Bauer nicht vorgehen, ohne geschlagen zu werden. Das macht c3 schwach. Kann ein Bauer sicher weiterziehen oder getauscht werden, bringt der Druck auf der Linie wenig.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | Vorposten für einen Springer
+goal: Finde ein Feld, auf dem kein Bauer deinen Springer vertreiben kann, und bring ihn dorthin.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: Schaue auf d5. Dein Bauer auf e4 bewacht es. Der schwarze c-Bauer ist weg und der e-Bauer ist vorbeigezogen, also kann kein Bauer es mehr angreifen. So ein Feld, nah am gegnerischen Lager, heißt Vorposten.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: Tippe auf jedes Feld, das ein Springer auf d5 angreift.
+squares: attacks d5
+done: Acht Felder, und vier davon liegen tief in der schwarzen Hälfte. Von c3 aus würde er in dieser Hälfte nur zwei Felder erreichen.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Stell deinen Springer auf den Vorposten.
+claim: moves:knight
+claim: lands:d5
+done: Ein Bauer deckt ihn, und kein Bauer kann ihn vertreiben. Der schwarze Läufer kann d5 nicht einmal erreichen, weil er auf dunklen Feldern zieht.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Der Bauer auf e4 bewacht auch f5. Ist f5 ebenfalls ein Vorposten?
+right: Nein, ein schwarzer Bauer kann es angreifen | not outpost:f5=white
+wrong: Ja, kein schwarzer Bauer kann es angreifen | outpost:f5=white | Schaue auf g7. Dieser Bauer kann nach g6 gehen und einen Springer auf f5 angreifen.
+done: Schaue immer auf die Linien zu beiden Seiten des Feldes. Kann dort noch ein gegnerischer Bauer vorkommen, muss der Springer vielleicht weg.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Der schwarze Springer bewacht d5, und ein Bauer greift deinen Läufer an. Was nun?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | Der Läufer ist für einen Moment sicher, aber der Springer auf f6 bewacht weiter d5.
+done: Tausche die Figur, die das Feld bewacht. Schlägt der schwarze Läufer zurück, können nur noch Dame und Türme d5 bewachen, und dein Springer geht als Nächstes dorthin.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: Manchmal wird ein Springer auf dem Vorposten abgetauscht. Schlage so zurück, dass das Feld dir bleibt.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Jetzt versperrt dein eigener Bauer das Feld und die d-Linie, und der schwache Bauer auf d6 ist dahinter sicher.
+done: Schlage möglichst mit einer Figur zurück. Eine Figur nutzt das Feld weiter, ein Bauer verstopft es.
+
+# strategy-bishop | Gute und schlechte Läufer
+goal: Unterscheide einen freien Läufer von einem, den die eigenen Bauern einsperren.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Vergleiche die Läufer. Der weiße steht auf einem dunklen Feld, genau wie die weißen Bauern auf c3 und e3, direkt in seinem Weg. Die schwarzen Bauern stehen alle auf hellen Feldern, so zieht der schwarze Läufer frei. Man nennt den ersten schlecht und den zweiten gut.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Tippe auf alle weißen Bauern auf dunklen Feldern, der Farbe des weißen Läufers.
+squares: square b2 c3 d4 e3 f4 h2
+done: Sechs von acht. Jeder von ihnen nimmt dem Läufer ein Feld.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Wenn du noch wählen könntest, auf welche Farbe würdest du deine Bauern hier stellen?
+right: Auf helle Felder | dark:d2
+wrong: Auf dunkle Felder | light:d2 | Dein Läufer braucht die dunklen Felder für sich. Bauern dort versperren ihn, so wie jetzt.
+done: Dann kann der Läufer zwischen ihnen ziehen, und zusammen bewachen sie Felder beider Farben. Das ist eine gute Regel, wenn du noch einen Läufer hast.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Die Bauern können nicht zurück, aber der Läufer kann ziehen. Finde den Weg, der nach h4 hinausführt.
+claim: moves:bishop
+claim: controls:h4
+done: Von e1 aus kann er vor die eigenen Bauern treten. Ein schlechter Läufer außerhalb der Bauern ist nicht mehr so schlecht. Ein anderes Mittel ist, ihn zu tauschen.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Jetzt hast du Schwarz. Beide Läufer ziehen auf hellen Feldern, aber nur deiner ist frei. Nutze ihn.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | Er greift c4 an, aber der Bauer auf b3 deckt diesen. Geh direkt auf b3 los.
+done: König und Läufer greifen b3 an, und nur der König verteidigt es. Der weiße Läufer kann nicht helfen, weil die eigenen Bauern auf c4 und e4 ihn aussperren.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: Die Farbe der Bauern ist nicht alles. Auch dieser schwarze Läufer hat Bauern auf seiner Farbe, aber er steht vor ihnen und blickt weit ins weiße Lager. Frag immer, was der Läufer wirklich erreichen kann.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | Das Läuferpaar
+goal: Erkenne, wann das Läuferpaar stärker ist als zwei Springer oder als Läufer und Springer.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Weiß hat beide Läufer, Schwarz hat zwei Springer. Ein Läufer sieht nur helle Felder, der andere nur dunkle, so erreichen sie zusammen alles. Das heißt Läuferpaar. Auf offenem Brett ist es ein kleiner, dauerhafter Vorteil.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: Auch hier hat Weiß das Läuferpaar. Hilft es viel?
+right: Nein, Bauern stehen im Weg | not attacks:e2-b5
+wrong: Ja, zwei Läufer helfen immer | attacks:e2-b5 | Schaue auf den Läufer auf e2. Die eigenen Bauern auf c4 und f3 stoppen ihn auf beiden Seiten.
+done: Läufer brauchen offene Linien. Sind die Bauern so verkeilt, sind Springer mindestens so gut, weil sie darüberspringen können.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: Du hast das Läuferpaar, also willst du offene Linien. Tausche ein Bauernpaar.
+claim: captures:d5
+done: Dein Bauer auf e4 ist weg, und der Läufer auf d3 blickt jetzt bis nach h7. Suche mit zwei Läufern nach Bauerntauschen im Zentrum.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: Der Läufer auf f1 kann jetzt eine lange offene Linie nutzen. Gewinne den Springer.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | Er greift den Springer an, aber der Springer kann weg, zum Beispiel nach f2 oder e5.
+done: Der Springer konnte nicht ziehen, weil der König dahinterstand. Ein Läufer schlägt von einer Seite des Bretts zur anderen, und mit zweien zählt jede Linie.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Gib also keinen Läufer ohne Grund für einen Springer. Gute Gründe sind ein Bauer, eine beschädigte Bauernstellung oder der Abtausch eines wichtigen Verteidigers. Und hat die andere Seite das Paar, versuche, einen der beiden zu tauschen.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: Du hast das Läuferpaar, offene Linien und einen Bauern mehr. Gewinne die Partie.
+goal: win
+done: Zwei Läufer können Bauern auf beiden Seiten des Bretts angreifen, und die Springer sind zu langsam, um überall zu sein.
+
+# strategy-knight-or-bishop | Springer oder Läufer?
+goal: Schau auf die Bauern und entscheide, welchen der beiden du willst.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: Springer und Läufer sind etwa gleich viel wert, aber es hängt von der Stellung ab. Der Läufer ist schnell und kann auf offenem Brett beide Seiten zugleich im Blick haben. Der Springer ist langsam, aber er kann über Bauern springen und Felder beider Farben erreichen.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: Du hast den Läufer. Tippe auf jedes Feld, auf das der weiße Springer springen könnte.
+squares: moves a4
+done: Nur drei, und dein Läufer bewacht sie alle. Auf offenem Brett kann ein Läufer einen Springer am Rand einsperren.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Hier hast du den Springer, und die Bauern im Zentrum sind verkeilt. Wie gut ist der weiße Läufer?
+right: Die eigenen Bauern versperren ihm den Weg | not attacks:d3-h7
+wrong: Er blickt weit über das Brett | attacks:d3-h7 | Die weißen Bauern auf c4 und e4 stehen direkt davor.
+done: Die Bauern im Zentrum blockieren sich, so fehlen dem Läufer die Felder. In solchen geschlossenen Stellungen ist der Springer oft die bessere Figur.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Kein weißer Bauer kann einen Springer von f4 vertreiben. Bring deinen dorthin. Weiß zieht inzwischen nicht.
+piece: e8
+stars: f4
+moves: 3
+done: Ein guter Weg ist f6, h5, f4, wo ihn kein weißer Bauer schlagen kann. Auch der weiße Läufer kann f4 nicht angreifen, denn das ist ein dunkles Feld. In einer verkeilten Stellung ist oft Zeit für so einen Marsch.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: Der schwache weiße Bauer steht auf h4, einem dunklen Feld. Der weiße Läufer sieht nur helle. Was spielst du?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | Von dort greift der Springer keinen weißen Bauern an. Bring ihn näher an h4.
+done: Der Läufer kann h4 nicht bewachen. Schlägt er deinen Springer, schlage mit dem König zurück, der dann auf den Bauern losgeht. Ein Springer wechselt mit jedem Zug die Farbe, die er angreift, ein Läufer nie.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Jetzt hast du den Läufer, Bauern auf beiden Seiten und einen Bauern mehr. Gewinne die Partie.
+goal: win
+done: Mit Bauern auf beiden Seiten hilft der Läufer an zwei Orten zugleich. Bevor du den einen gegen den anderen tauschst, schau auf die Bauern: offen für den Läufer, verkeilt für den Springer.
+
+# strategy-isolated | Isolierte Bauern
+goal: Finde Bauern ohne Nachbarn und lerne, gegen sie zu spielen.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: Schaue auf den schwarzen Bauern auf d5. Schwarz hat keinen Bauern auf der c-Linie oder e-Linie, also kann ihn kein Bauer decken. Er ist isoliert. Stattdessen müssen Figuren ihn bewachen, und das hält sie beschäftigt.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Tippe auf jeden isolierten Bauern auf diesem Brett.
+squares: square a3 c4
+done: Weiß hat keinen b-Bauern und keinen d-Bauern, so sind a3 und c4 allein. Der Bauer auf e4 hat einen Nachbarn auf f3, und auch alle schwarzen Bauern haben einen.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Halte den Bauern zuerst auf. Stell deinen Springer auf das Feld direkt davor.
+claim: moves:knight
+claim: lands:d4
+done: Der Bauer kann jetzt nicht ziehen, und kein schwarzer Bauer kann den Springer vertreiben. Erst den isolierten Bauern stoppen, dann angreifen.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: Ein isolierter Bauer hat auch eine gute Seite. Was bekommt Schwarz hier?
+right: Eine halboffene e-Linie für einen Turm | half-open:e=black
+wrong: Einen Bauern daneben als Stütze | not isolated:d5 | Es gibt keinen schwarzen Bauern auf der c-Linie oder der e-Linie.
+done: Mit vielen Figuren auf dem Brett können offene Linien und freie Felder den schwachen Bauern aufwiegen. Erwarte also nicht, ihn sofort zu gewinnen.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Jetzt hast du Schwarz, und wenige Figuren sind übrig. Der weiße Bauer auf d4 ist isoliert. Wie gewinnst du ihn?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | Es passiert nichts. Der weiße König bekommt Zeit, näher an d4 zu kommen.
+done: Die Läufer verschwinden, und dein König schlägt als Nächstes d4. Kein weißer Bauer kann ihn decken. Je weniger Figuren, desto schwächer wird ein isolierter Bauer.
+
+# strategy-backward | Rückständige Bauern
+goal: Erkenne einen zurückgebliebenen Bauern und mach Druck auf ihn.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: Du hast Schwarz. Die weißen Bauern auf c4 und e4 sind vorausgegangen, und der Bauer auf d3 ist zurückgeblieben. Sie können ihn nicht mehr decken, und deine Bauern hindern ihn daran, vorzurücken. So ein Bauer heißt rückständig.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Warum ist der Bauer auf c4 nicht rückständig?
+right: Weiße Bauern können ihn decken | not backward:c4
+wrong: Kein schwarzer Bauer kann ihn stoppen | passed:c4 | Schaue auf c5. Dein Bauer dort steht ihm genau im Weg.
+done: Der Bauer auf d3 deckt ihn schon, und der auf b2 kann nach b3 kommen. Der Bauer auf d3 selbst hat keinen solchen Helfer.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Der Bauer auf d3 möchte nach d4. Tippe auf alles von dir, was d4 bewacht.
+squares: attackers d4 black
+done: Zwei Bauern, der Springer und der Turm auf d8. Weiß kann den Bauern nicht vorstoßen, ohne ihn zu verlieren, so bleibt er ein Ziel.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Zieh den Turm die d-Linie hinauf auf ein sicheres Feld, damit der andere Turm nach d8 dahinter kommen kann.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Als Nächstes kommt der zweite Turm. Die weißen Figuren müssen nahe bei d3 bleiben, um es zu verteidigen, und deine können jederzeit ein anderes Ziel wählen.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: Weiß hat d3 gut verteidigt. Dann nutze das Feld davor.
+claim: moves:knight
+claim: lands:d4
+done: Auf d4 kann kein weißer Bauer den Springer vertreiben, und der Bauer dahinter steckt fest. Das Feld vor einem rückständigen Bauern ist oft mehr wert als der Bauer.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: Diesmal gehört der rückständige Bauer dir, auf d6. Werde das Problem los.
+claim: moves:pawn
+claim: lands:d5
+done: Das beste Mittel ist, den Bauern vorzustoßen, sobald es sicher ist. Zähle zuerst die Wächter von d5: Hier hast du genug, und der schwache Bauer wird getauscht.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: Wieder ist der weiße Bauer auf d3 rückständig. Kann dein Turm auf d8 ihn angreifen?
+right: Nein, dein eigener Bauer steht im Weg | not half-open:d=black
+wrong: Ja, die d-Linie gerade hinunter | half-open:d=black | Dein eigener Bauer auf d6 steht auf dieser Linie.
+done: Ein rückständiger Bauer ist nur eine Schwäche, wenn du an ihn herankommst. Ohne halboffene Linie kann Weiß gut mit ihm leben.
+
+# strategy-doubled | Doppelbauern
+goal: Sieh, wann zwei Bauern auf einer Linie schwach sind und was du dafür bekommst.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: Weiß hat einen Springer auf c6 geschlagen, und Schwarz hat mit dem d-Bauern zurückgeschlagen. Jetzt stehen zwei schwarze Bauern auf der c-Linie. Sie heißen Doppelbauern. Doppelbauern können sich nicht gegenseitig decken, und der vordere versperrt den hinteren.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Tippe auf jeden Doppelbauern auf diesem Brett.
+squares: square c3 c4 f6 f7
+done: Die weißen sind hier schwächer. Sie haben keinen Nachbarn auf der b-Linie oder d-Linie, während die schwarzen Bauern auf der f-Linie einen auf e6 haben.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: Die weißen c-Bauern sind verdoppelt, weil der b-Bauer einen Läufer auf c3 geschlagen hat. Was hat Weiß dafür bekommen?
+right: Eine halboffene b-Linie für einen Turm | half-open:b=white
+wrong: Einen c-Bauern, den nichts aufhalten kann | passed:c3 | Schwarz hat noch Bauern auf b7, c7 und d6, die ihn aufhalten können.
+done: Weiß hat außerdem beide Läufer, und der Bauer auf c3 bewacht d4. Mit Figuren auf dem Brett kann das so viel wert sein wie der Schaden.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: Deine c-Bauern sind verdoppelt. Werde einen davon los.
+claim: captures:d5
+done: Ein Doppelbauer wird gegen einen gesunden schwarzen getauscht, und der andere kann jetzt selbst nach c4. Suche so einen Abtausch, wenn du Doppelbauern hast.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Die schwarzen c-Bauern sind verdoppelt, und kein schwarzer Bauer kann sie decken. Greife den hinteren an.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | Der Läufer bewacht von dort d4, greift aber nichts an. Schwarz bekommt Zeit, den König zu den c-Bauern zu bringen.
+done: Der Bauer auf c7 konnte nicht vorgehen, weil der andere c-Bauer im Weg stand. Im Endspiel sind Doppelbauern oft leichte Ziele.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Beide Seiten haben sechs Bauern, aber zwei der schwarzen sind verdoppelt. Gewinne die Partie.
+goal: win
+done: Deine drei Bauern links können wegen des Doppelbauern die vier schwarzen aufhalten. Auf der anderen Seite hattest du also wirklich einen Bauern mehr.
+
+# strategy-passed | Freibauern
+goal: Erkenne einen Bauern, den kein gegnerischer Bauer aufhalten kann, und hilf ihm vorwärts.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: Schaue auf d5. Schwarz hat auf der d-Linie keinen Bauern davor, und auf der c-Linie oder e-Linie keinen, der ihn unterwegs schlagen könnte. Er ist ein Freibauer. Schwarz braucht eine Figur, um ihn zu stoppen. Dieser ist auch von einem Bauern gedeckt, was ihn noch stärker macht.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Tippe auf jeden Freibauern, weiß und schwarz.
+squares: square c5 e5
+done: Der weiße Bauer auf e5 und der schwarze auf c5. Schaue bei jedem auf die eigene Linie und auf die Linien zu beiden Seiten.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: Dein Freibauer hat einen Turm hinter sich. Nutze deinen Zug gut.
+line: c5
+from: GHk3b
+wrong: g3 | Er gibt deinem König Luft, aber Schwarz bekommt Zeit, den König oder den Turm vor den Bauern zu bringen.
+done: Der Bauer läuft, und mit jedem Schritt bekommt der Turm dahinter mehr Platz. Darum gehören Türme hinter Freibauern.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: Was tut der Turm auf b1 für den Freibauern auf b4?
+right: Er deckt den Bauern von hinten | attacks:b1-b4
+wrong: Er bewacht das letzte Feld, b8 | attacks:b1-b8 | Der Bauer steht dazwischen. Von b1 aus sieht der Turm nur bis b4.
+done: Zieht der Bauer weiter, deckt ihn der Turm noch immer. Ein Turm vor dem eigenen Bauern müsste am Ende zur Seite gehen.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: Schwarz greift deinen Bauern auf f5 an. Du könntest auf g6 schlagen. Gibt es etwas Besseres?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | Schwarz schlägt mit dem h-Bauern zurück, und du hast keinen Freibauern.
+done: Jetzt ist der Bauer frei, und der schwarze König ist zu weit weg. Ein Bauer, der an den anderen vorbeikommt, kann mehr wert sein als ein Schlagzug.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: Ein Freibauer kann auch zu früh laufen. Geht dieser jetzt nach d6, tritt der schwarze König nach d7 und gewinnt ihn bald. Stoße einen Freibauern vor, wenn deine Figuren ihn stützen können oder wenn der gegnerische König und die Figuren zu weit weg sind.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | Eine Bauernmehrheit
+goal: Mach aus drei Bauern gegen zwei einen Freibauern.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Zähle die Bauern auf jeder Seite des Bretts. Links hat Weiß drei gegen zwei, rechts hat Schwarz vier gegen drei. Das heißt Bauernmehrheit. Rückt eine Mehrheit richtig vor, kann sie einen Freibauern schaffen.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Einer der drei weißen Bauern links sollte vorangehen. Welcher?
+right: Der c-Bauer | half-open:c=black
+wrong: Der b-Bauer | half-open:b=black | Schwarz hat einen Bauern auf b7, direkt davor.
+wrong: Der a-Bauer | half-open:a=black | Schwarz hat einen Bauern auf a7, direkt davor.
+done: Schwarz hat keinen Bauern auf der c-Linie. Der Bauer mit freier Linie vor sich geht zuerst, und die anderen helfen ihm.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: Der c-Bauer ist vorangegangen, und der schwarze König ist weit weg. Wie schaffst du am schnellsten einen Freibauern?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | Er gewinnt noch, aber langsamer. Der a-Bauer wurde gebraucht, um auf b5 zurückzuschlagen.
+wrong: c6 | Zu früh. Schwarz schlägt mit dem b-Bauern, und deine Mehrheit ist weg.
+done: Schlägt Schwarz, schlägt dein a-Bauer zurück, und dann folgt c6. Schlägt Schwarz auch dort, schlage nicht zurück. Stoße den b-Bauern weiter nach b6, und er läuft durch, weil der schwarze König zu weit weg ist.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Links hat Schwarz vier Bauern gegen drei. Warum ist es dort schwer, einen Freibauern zu schaffen?
+right: Zwei davon sind verdoppelt | doubled:c6
+wrong: Einer davon ist isoliert | isolated:b7 | Der Bauer auf b7 hat Nachbarn auf beiden Seiten.
+done: Der zweite Bauer eines Doppelbauern bringt wenig. Schau also, welche Bauern wirklich vorgehen können, nicht nur, wie viele es sind.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Eine Mehrheit zählt am meisten im Endspiel, vor allem auf der Seite, wo der gegnerische König nicht ist. Mit Damen auf dem Brett keine Eile. Vorauslaufende Bauern lassen Löcher zurück, und ein Angriff auf deinen König kann zuerst kommen.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Drei gegen zwei links und gleich viele rechts. Gewinne die Partie.
+goal: win
+done: In solchen Endspielen hält der Freibauer den gegnerischen König auf einer Seite beschäftigt, und dein eigener König kann frei auf die andere gehen.
+
+# strategy-chain | Eine Bauernkette angreifen
+goal: Finde den Bauern, der eine Kette zusammenhält, und greife diesen an.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: Du hast Schwarz in der Französischen Verteidigung. Die weißen Bauern auf d4 und e5 stehen auf einer Diagonale, und einer deckt den anderen. Das ist eine Bauernkette. Der vordere Bauer nimmt deinem Springer das Feld f6.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Welcher Bauer hält die Kette zusammen?
+right: Der auf d4, weil er e5 bewacht | attacks:d4-e5
+wrong: Der auf e5, weil er d4 bewacht | attacks:e5-d4 | Bauern bewachen nur die Felder vor sich, nie die dahinter.
+done: Der hinterste Bauer ist die Basis der Kette. Fällt die Basis, verliert der Bauer davor seine Stütze.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Greife die Basis mit einem Bauern an.
+claim: moves:pawn
+claim: attacks:d4
+done: Das ist die Hauptidee der Französischen Verteidigung. Weiß deckt d4 meist mit dem c-Bauern, und dann greifen deine Figuren mit ein.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: Deine Dame und ein Springer greifen d4 schon an. Bring den anderen Springer.
+claim: moves:knight
+claim: attacks:d4
+done: Drei Figuren greifen jetzt die Basis an, und Weiß muss genug Wächter in der Nähe halten. Darum ging dieser Springer zuerst nach e7.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Eine andere Zugfolge. Du greifst d4 zweimal an, und nur der Springer bewacht es. Kannst du es jetzt schlagen?
+right: Nein, das würde die Dame kosten | loses:Nxd4
+wrong: Ja, das gewinnt sicher einen Bauern | not loses:Nxd4 | Nach den Abtauschen auf d4 gibt der weiße Läufer auf b5 Schach, und die weiße Dame schlägt deine.
+done: Spiele zuerst den Läufer nach d7. Dann gibt es kein Schach auf b5, und die Drohung gegen d4 ist echt. Angreifer zählen reicht nicht, achte auch auf Schachs.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Hier läuft die Kette von c3 nach e5. Geh auf ihre Basis los.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | Das greift d4 an, aber der Bauer auf c3 deckt diesen.
+done: Nur der weiße Turm bewacht c3. Schlägt er auf b3, schlägt dein c-Bauer zurück und läuft nach b1. Tut er das nicht, schlägst du auf c3, und dann ist auch d4 schwach.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Hier haben beide Seiten eine Kette. Die weiße läuft von e4 nach d5, also greifst du sie mit ...f5 an. Deine läuft von c7 nach e5, und Weiß wird c5 spielen. Aber schau zuerst auf deinen eigenen König. Ein Angriff mit ...f5 öffnet auch Linien in seiner Nähe.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | Der isolierte Damenbauer
+goal: Spiele mit ihm auf Aktivität und gegen ihn auf Abtausch.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: Der weiße Bauer auf d4 hat keine Nachbarn, also ist er isoliert. So ein Bauer in der Mitte kommt in vielen Eröffnungen vor und hat zwei Seiten. Er gibt den weißen Figuren Raum und offene Linien, aber kein anderer Bauer kann ihn decken.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Zuerst die gute Seite. Tippe auf die zwei Felder in der schwarzen Hälfte, die dieser Bauer bewacht.
+squares: attacks d4
+done: Diese Felder sind gute Plätze für deine Figuren. Am häufigsten steht ein Springer auf e5, sobald der Bauer auf d4 gut gedeckt ist.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Du hast auch eine halboffene Linie. Stell einen Turm darauf.
+claim: moves:rook
+claim: lands:e1
+done: Von e1 aus stützt der Turm einen Springer auf e5. Und verlässt der schwarze Bauer je e6, blickt er direkt in die schwarze Stellung.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: Deine Dame und dein Läufer blicken auf h7, und ein Turm steht auf der e-Linie. Nutze den Bauern, um Linien zu öffnen.
+claim: moves:pawn
+claim: lands:d5
+done: Dieser Vorstoß ist die Hauptidee mit einem isolierten Damenbauern. Schlägt Schwarz, ist die e-Linie offen und der schwache Bauer weg. Als Nächstes geht dein anderer Läufer nach g5, gegen den Springer, der h7 bewacht.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Jetzt sind die meisten Figuren getauscht. Was ist der Bauer auf d4 hier?
+right: Eine Schwäche, kein Bauer kann ihn bewachen | isolated:d4
+wrong: Eine Stärke, er ist ein Freibauer | passed:d4 | Der schwarze Bauer auf e6 bewacht d5, also ist er nicht frei.
+done: Mit so wenigen Figuren kann Weiß kaum angreifen und muss auf den Bauern aufpassen. Behalte also Figuren auf dem Brett, solange du einen hast.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Jetzt hat Schwarz den isolierten Bauern, auf d5. Welches Feld sollten deine Figuren halten?
+right: d4, direkt vor dem Bauern | outpost:d4=white
+wrong: c5, auf der Linie daneben | outpost:c5=white | Schwarz kann den Bauern von b7 nach b6 spielen und deine Figur vertreiben.
+done: Eine Figur auf d4 stoppt den Bauern, und kein schwarzer Bauer kann sie dort angreifen. Gegen einen isolierten Bauern gilt: erst stoppen, dann Figuren tauschen, dann angreifen.
+
+# strategy-weak-squares | Schwache Felder
+goal: Sieh, welche Felder kein Bauer mehr bewachen kann, und stell deine Figuren dorthin.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: Schaue auf e5. Die schwarzen Bauern auf d5 und f5 stehen auf gleicher Höhe, und Bauern ziehen nie zurück, also können sie es nie wieder bewachen. Das macht es zu einem schwachen Feld.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Tippe auf jeden schwarzen Bauern, der auf einem hellen Feld steht.
+squares: square c6 d5 e6 f5 h7
+done: Fünf von acht, mit allen vieren im Zentrum. Sie bewachen nur helle Felder, so bleiben die dunklen den Figuren überlassen, vor allem dem Läufer auf d6.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Dieser Läufer ist der beste Wächter der dunklen Felder. Biete einen Abtausch an, auf einem Feld, das dein Bauer deckt.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: Schlägt Schwarz auf f4, schlägt dein g-Bauer zurück und bewacht auch e5. Den Wächter zu tauschen, macht ein schwaches Feld noch schwächer.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: Die dunkelfeldrigen Läufer sind getauscht. Nutze jetzt das schwache Feld.
+claim: moves:knight
+claim: lands:e5
+done: Kein Bauer kann den Springer vertreiben, und der letzte schwarze Läufer zieht auf hellen Feldern. Um ihn loszuwerden, muss Schwarz den eigenen Springer tauschen.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Auch deine eigenen Bauernzüge lassen schwache Felder zurück. Welche zwei verlieren einen Wächter, wenn du g4 spielst?
+right: f3 und h3 | attacks:g2-f3,h3
+wrong: f4 und h4 | attacks:g2-f4,h4 | Der Bauer auf g2 bewacht diese nicht. Er bewacht nur einen Schritt voraus, nach links und rechts.
+done: Ein Bauer auf g2 bewacht f3 und h3, nahe bei deinem König. Frag vor jedem Bauernzug, was er nicht mehr bewacht.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: Der schwarze g-Bauer steht auf g6, also sind f6 und h6 schwach. Deine Dame steht schon auf h6. Was kommt als Nächstes?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | Dafür ist keine Zeit. Schwarz kann eine Figur zurückbringen, um den König zu verteidigen.
+done: Schlägt der Springer den Läufer, schlägt dein e-Bauer zurück, und Qg7 ist immer noch Matt. Schwache Felder neben einem König sind die gefährlichsten.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: Ein schwaches Feld zählt nur, wenn eine Figur es nutzen kann. Hier hat Schwarz Löcher auf f6 und h6, aber Weiß hat keine Figur mehr, die dorthin kann. Frag also zuerst, welche deiner Figuren das Feld erreichen und wer es noch bewachen kann.
+
+# strategy-blockade | Die Blockade
+goal: Stoppe einen Freibauern mit einer Figur, die direkt davor steht.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Du hast Schwarz. Der weiße Bauer auf d5 ist frei, also kann ihn kein schwarzer Bauer stoppen. Eine Figur kann es. Sie muss direkt vor dem Bauern stehen, auf d6. Das heißt Blockade.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Errichte die Blockade mit deinem Springer.
+claim: moves:knight
+claim: lands:d6
+done: Der Bauer ist gestoppt, und er hilft dir sogar. Er steht wie ein Schild vor deinem Springer, so kann der weiße Turm den Springer nicht die d-Linie entlang angreifen.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Der Springer blockiert den Bauern. Tippe auf jedes Feld, auf das er noch springen kann.
+squares: moves d6
+done: Sechs Felder. Ein Springer springt am Bauern vorbei, so bleibt er aktiv, während er seine Aufgabe erfüllt.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Welche Figur wäre dafür die schlechteste?
+right: Die Dame, weil sie so viel wert ist | value:queen=9
+wrong: Der Springer, weil er dort feststeckt | not attacks:d6-b5 | Er springt am Bauern vorbei. Du hast gerade sechs Felder dafür angetippt.
+done: Jede kleinere Figur kann eine Dame vertreiben, und dann läuft der Bauer. Gute Blockierer sind Springer, Läufer und im Endspiel der König.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: Der e-Bauer gibt Schach, und der f-Bauer will folgen. Wohin gehört dein König?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | Dann folgt f5, und die weißen Bauern gehen Seite an Seite weiter.
+wrong: Kd7 | Dann folgt f5, und die weißen Bauern gehen Seite an Seite weiter.
+done: Dein König steht vor dem Freibauern, und f5 ist auch unter Kontrolle. Zwei Bauern nebeneinander muss man stoppen, bevor sie weiterziehen.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: Dein Turm hält den Bauern auf d7. Kann er jetzt auf eine andere Linie gehen?
+right: Nein, der Bauer würde umwandeln | loses:Rb8
+wrong: Ja, der Bauer kann warten | not loses:Rb8 | Nach ...Rb8 wandelt der Bauer mit Schach um, und der weiße Turm setzt nach dem Abtausch auf d8 matt.
+done: Ein Blockierer darf nicht frei weggehen. Bring den König mit ...Kf8 und ...Ke7, und der Bauer fällt.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Eine Blockade hält nur, solange der Blockierer nicht vertrieben werden kann. Hier kann Weiß ihn mit dem Springer angreifen, also halte ihn gedeckt. Und den Bauern zu stoppen, ist nur die erste Hälfte. Die zweite ist, ihn anzugreifen und zu gewinnen.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | Der Minderheitsangriff
+goal: Greife drei Bauern mit zweien an und lass der anderen Seite einen schwachen.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: Links hat Weiß zwei Bauern und Schwarz drei. Trotzdem kann Weiß dort angreifen, mit dem b-Bauern. Er geht nach b4 und b5, um getauscht zu werden, und auf c6 bleibt ein schwacher Bauer. Das heißt Minderheitsangriff.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: Darauf hofft Weiß nach den Abtauschen. Was ist falsch am Bauern auf c6?
+right: Kein Bauer kann ihn decken | backward:c6
+wrong: Er ist ein Doppelbauer | doubled:c6 | Er ist der einzige schwarze Bauer auf der c-Linie.
+done: Der a-Bauer und der b-Bauer sind weg, und d5 ist schon voraus. Deine Figuren können c6 lange über die c-Linie angreifen.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Beginne den Angriff mit dem b-Bauern.
+claim: moves:pawn
+claim: lands:b4
+done: Dafür steht der Turm auf b1. Stoppt Schwarz den b-Bauern mit ...a6, spielst du zuerst a4 und dann b5.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Alles ist bereit. Greife c6 an.
+claim: moves:pawn
+claim: attacks:c6
+done: Schlägt der c-Bauer je auf b5, verliert der Bauer auf d5 seine Stütze. Lässt Schwarz ihn stehen, schlägst du selbst auf c6, und der schwache Bauer ist da.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Später in so einer Partie. Das Feld c5 ist auch schwach. Schicke deinen Springer dorthin, von wo er als Nächstes nach c5 springen kann.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: Auf c5 würde der Springer den Bauern stoppen, und kein schwarzer Bauer könnte ihn vertreiben. Ein schwacher Bauer hat oft ein schwaches Feld vor sich.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: Der Bauer auf c6 scheint d5 zu bewachen. Tut er das wirklich?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | Ein guter Plan im Allgemeinen, aber hier kannst du sofort einen Bauern gewinnen.
+done: Schlägt der c-Bauer deinen Springer, schlägt dein Turm mit Schach auf c8. Druck auf einen schwachen Bauern macht solche Chancen möglich.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: Der Plan passt, wenn Schwarz Bauern auf b7, c6 und d5 hat und du keinen c-Bauern. Er ist langsam. Schwarz nutzt inzwischen die halboffene e-Linie und greift rechts an, also halte an, um deinen König zu verteidigen, wenn es nötig ist.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | Mehr Raum, weniger Raum
+goal: Wisse, was zu tun ist, wenn deine Figuren wenig Platz haben, und wenn sie viel haben.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Du hast Schwarz. Die weißen Bauern stehen auf c4 und e4, deine auf d6 und e7. Die weißen Figuren haben mehr Platz hinter ihren Bauern. Man sagt, Weiß hat mehr Raum, und deine Stellung ist etwas eingeengt.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Tippe auf die Felder in deiner Hälfte, die die Bauern auf c4 und e4 bewachen.
+squares: square b5 d5 f5
+done: Drei Felder, und d5 ist zweimal bewacht. Das macht es dir schwer, ...d5 zu spielen und dein Spiel zu befreien.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Deine Figuren stehen sich im Weg. Tausche ein Paar davon.
+claim: captures:d4
+done: Weiß schlägt zurück, und dein Läufer kann nach d7 und c6. Mit weniger Raum suche Abtausche. Mit mehr Raum vermeide sie.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Ein anderer Ausweg ist ein Bauernzug gegen das Zentrum. Greife e4 an.
+claim: moves:pawn
+claim: attacks:e4
+done: Dein Turm auf f8 bekommt Arbeit, und deine Bauern holen etwas Raum zurück. Mit wenig Platz warte nicht nur ab. Suche den Bauernzug, der die Stellung für dich öffnet.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Raum hat seinen Preis. Welches Feld haben die weißen Bauern für dich zurückgelassen?
+right: d4, kein weißer Bauer kann es bewachen | outpost:d4=black
+wrong: f4, kein weißer Bauer kann es bewachen | outpost:f4=black | Der weiße g-Bauer kann noch nach g3 gehen und es bewachen.
+done: Der c-Bauer und der e-Bauer sind an d4 vorbeigezogen. Je mehr Raum du nimmst, desto mehr Felder hinter deinen Bauern musst du mit Figuren bewachen.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Hier hast du links mehr Raum, und der Läufer auf b3 hat keinen Platz. Nutze deine Bauern.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | Ein guter Entwicklungszug, aber Weiß bekommt Zeit, für den Läufer Platz zu machen.
+done: Der Läufer hat kein sicheres Feld mehr. Das ist eine alte Eröffnungsfalle, die Arche-Noah-Falle. Bauern, die Raum holen, können auch eine Figur einsperren.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Mit weniger Raum tausche also Figuren oder schlage mit einem Bauern im Zentrum zu. Mit mehr Raum behalte die Figuren und habe keine Eile. Aber stoße Bauern nicht weiter vor, als deine Figuren sie decken können, sonst werden sie zu Zielen.
+
+# strategy-trades | Welcher Abtausch dir hilft
+goal: Entscheide vor jedem Abtausch, wer danach zufriedener ist.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: Du hast einen Springer mehr. Werden die Türme getauscht, hat Schwarz keine Figur mehr gegen ihn, also zählt der Springer noch mehr. Bist du vorne, tausche Figuren. Aber behalte einige Bauern, denn ein Springer allein kann nicht matt setzen.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Jetzt hast du einen Springer weniger. Was möchtest du tauschen?
+right: Bauern, damit wenige übrig sind | ahead:white=-3
+wrong: Türme, damit es einfach wird | ahead:white=0 | Es steht nicht gleich, du hast einen Springer weniger. Ohne Türme zählt das noch mehr.
+done: Verschwinden alle Bauern, kann ein einzelner Springer nicht gewinnen. Wer hinten liegt, tauscht also Bauern und behält die Figuren.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: Die Bauern sind gleich, und die Läufer können getauscht werden. Schau auf die Könige, bevor du entscheidest.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | Der schwarze Läufer bleibt, und er kann die Felder bewachen, auf denen dein König eindringen will.
+done: Dein König geht als Nächstes nach f5 und von dort nach g6 oder e5. Der schwarze König kann nicht auf beiden Seiten verteidigen. Ein Abtausch ist gut, wenn das Übrige gut für dich ist.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Turm gegen Turm, und Schwarz hat einen Bauern mehr. Solltest du tauschen?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | Er greift e6 an, aber die Türme bleiben, und der schwarze Turm kann deinen Bauern stoppen.
+done: Um zurückzuschlagen, musste der schwarze König nach d4. Von dort kommt er zu spät, weil dein eigener König dem g-Bauern hilft. Zähle die Schritte, bevor du tauschst.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: Dein Läufer ist hinter c3 und d4 eingesperrt. Der schwarze ist frei. Biete an, sie zu tauschen.
+claim: moves:bishop
+claim: attacks:e7
+done: Die Punkte sind gleich, aber du gibst deine schlechteste Figur und bekommst eine bessere. Tausche, was wenig tut, und behalte, was viel tut.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: Mehr Regeln dieser Art. Greifst du den König an, behalte die Damen. Ist dein König in Gefahr, tausche sie. Hast du wenig Raum, tausche. Und schlage nicht nur, weil du kannst, schau zuerst, welche Figur zurückschlägt.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: Wieder hast du einen Springer mehr. Tausche die Türme, wenn du die Chance bekommst, und gewinne die Partie.
+goal: win
+done: Mit einer Mehrfigur kannst du einen Bauern mit einer Figur mehr angreifen, als Schwarz zum Verteidigen hat. Weniger Figuren machen das leichter.
+
+# strategy-prophylaxis | Was will die andere Seite?
+goal: Frag, was dein Gegner plant, und verhindere es rechtzeitig.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: Weiß hat gerade einen Bauern nach h4 gezogen. Bevor du an deinen eigenen Zug denkst, frag, was Weiß als Nächstes täte, wenn du nichts tätest. Hier ist es h5, gegen deinen Läufer. Einen Plan zu verhindern, bevor er passiert, heißt Prophylaxe.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Ist das eine Gefahr? Tippe auf jedes Feld, auf das dein Läufer auf g6 jetzt ziehen kann.
+squares: moves g6
+done: Fünf Felder, und Weiß kann den Läufer auf jedem davon schlagen. Nach h5 wäre er wirklich in Schwierigkeiten.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Zieh den h-Bauern ein Feld, damit der Läufer das Feld h7 bekommt.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | Ein normaler Zug, aber Weiß spielt h5, und der Läufer hat kein gutes Feld.
+done: Kommt jetzt h5, geht dein Läufer nach h7 und ist sicher. Ein kleiner Zug, und der weiße Plan hat seinen Sinn verloren.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: Ein Springer auf c5 wäre gut für dich, aber Weiß könnte ihn mit b4 vertreiben. Nutze deinen a-Bauern, um das schwerer zu machen.
+claim: moves:pawn
+claim: lands:a5
+done: Jetzt kann ein weißer Bauer auf b4 geschlagen werden. Weiß muss länger vorbereiten, und dein Springer kann nach a6 und dann nach c5.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: Der Bauer auf a2 ist schwach. Kann dein Turm nach a3 gehen und ihn sofort angreifen?
+right: Nein, Weiß setzt auf d8 matt | loses:Ra3
+wrong: Ja, Weiß hat keine Drohung | not loses:Ra3 | Frag, was Weiß will. Der Turm kommt nach d8, und dein König hat keinen Ausweg.
+done: Gib deinem König zuerst ein Feld, zum Beispiel mit ...g6, und geh dann auf den Bauern los. Ein guter Plan kann einen Zug warten.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: Weiß möchte b4 spielen und deine Bauern links stoppen. Was spielst du?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | Weiß spielt b4, und deine Bauern links stecken fest.
+done: Als Nächstes kommt ...a4, und du bekommst einen Freibauern weit weg vom weißen König. Die besten Züge dieser Art verhindern einen Plan und helfen deinem eigenen.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: Übertreib es nicht. Ist der weiße Plan langsam oder harmlos, mach mit deinem weiter. Kannst du zwangsweise etwas gewinnen, tu das zuerst. Die Frage kostet ein paar Sekunden, und du kannst sie vor jedem Zug stellen.
+
+# strategy-plan | Von den Bauern zum Plan
+goal: Lies die Bauern, wähle ein Ziel und bring deine Figuren dorthin.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Hier ist nichts sofort zu gewinnen, also brauchst du einen Plan. Beginne mit den Bauern, weil sie sich langsam ändern. Frag drei Dinge. Welche Bauern sind schwach? Welche Linien sind für meine Türme offen? Welche Felder können meine Figuren nutzen?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Erste Frage. Tippe auf die zwei schwarzen Bauern ohne Nachbarn.
+squares: square a7 c6
+done: Beide sind isoliert. Der auf c6 steht auf einer Linie, auf der du einen Turm und keinen Bauern hast, also ist er das bessere Ziel.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Als Nächstes ein Feld für deinen Springer. Wo kann ihn kein schwarzer Bauer angreifen?
+right: Auf c5, vor dem schwachen Bauern | outpost:c5=white
+wrong: Auf e5, in der Mitte des Bretts | outpost:e5=white | Schwarz kann den Bauern von f7 nach f6 spielen und ihn vertreiben.
+done: Dein Bauer auf d4 bewacht c5. Dieser Bauer ist auch isoliert, also hat Schwarz ebenfalls ein Ziel. Wenige Pläne kommen ohne Preis.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Bring den Springer auf ein Feld, wo ihn nichts angreift und von wo er nach c5 gehen kann.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | Von deinem f-Bauern bewacht, aber Schwarz kann ihn dort mit ...Nxe4 tauschen. Du willst diesen Springer für c5 behalten.
+done: Der Springer hat auch die c-Linie verlassen, so blickt dein Turm jetzt auf c6. Ein Zug, der dem Plan doppelt dient.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Dritter Schritt. Zieh den Turm von c1 die Linie hinauf auf ein sicheres Feld, damit der andere dahinter stehen kann.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Als Nächstes kommt der andere Turm nach c1. Schwarz kann noch verteidigen, muss aber Figuren in der Nähe von c6 halten. Dann kannst du nach einem zweiten Ziel suchen.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: Andere Bauern, anderer Plan. Das Zentrum ist verkeilt, und du hast links mehr Platz. Bereite c5 vor.
+claim: moves:pawn
+claim: controls:c5
+done: Das Ziel ist c5, gegen den Bauern auf d6. Es kann noch ein paar Züge dauern. Ist das Zentrum verkeilt, spiele auf der Seite, wo deine Bauern weiter vorne sind.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: Schwarz hat hier auch einen Plan. Der Springer auf f6 zieht weg, und dann greift der f-Bauer e4 an. Prüfe also vor jedem Zug, ob etwas angegriffen ist oder gleich angegriffen wird. Ein Plan sagt dir, was zu tun ist, wenn nichts Dringendes passiert. Er ersetzt das Hinschauen nicht.

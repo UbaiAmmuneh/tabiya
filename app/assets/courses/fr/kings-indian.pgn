@@ -1,0 +1,292 @@
+[CourseId "kings-indian"]
+[Course "Défense est-indienne"]
+[Side "black"]
+[Order "760"]
+[Summary "Laisse les Blancs bâtir un grand centre, roque derrière ton fou en g7, puis attaque ce centre avec ...e5 ou ...c5. Les Blancs ont plus d’espace, et toi, du jeu contre le roi ou le centre."]
+[ChapterId "kid-classical-starter"]
+[Chapter "Classique : les Blancs ferment le centre"]
+[Tier "starter"]
+[Idea "Les Blancs prennent le centre avec trois pions. Roque d’abord, puis attaque d4 avec ...e5. Quand les Blancs ferment le centre, ton attaque se fait sur l’aile roi."]
+[Plan "Amène le cavalier de f6 en d7 et pousse le pion f."]
+[PlanMoves "Nd7 f5"]
+[NotPlan1 "g5 | Lance ton attaque sur l’aile roi avec le pion g. | Le fou blanc en c1 prend le pion."]
+[NotPlan2 "Nfxd5 | Prends en d5 et ouvre le centre tout de suite. | Les Blancs reprennent, et tu as donné un cavalier contre un pion."]
+[Structure "Les pions blancs en c4, d5 et e4 contre tes pions en d6 et e5"]
+
+1. d4 Nf6 { Développe et contrôle e4. || Si le pion e va en e4 maintenant, ton cavalier le prend. [%cal Gf6e4] [%claim develops controls:e4] [%right controls:e4 | Il contrôle la case e4.] [%wrong attacks:d4 | Il attaque le pion en d4. | Depuis f6, le cavalier vise d5 et e4.] [%wrong can-castle:king | Tu peux roquer au prochain coup. | Le fou en f8 n’est pas encore sorti.] }
+2. c4 g6 { Fais de la place au fou en g7. || Depuis g7, le fou vise le centre et aide à protéger ton roi. Si 2. e3 arrive, joue quand même 2...g6, puis ...Bg7, ...d6 et roque. Si 2. Nc3 arrive, empêche e4 avec 2...d5. [%cal Gf8g7] [%claim opens:f8] [%right opens:f8 | Il libère le fou en f8.] [%wrong controls:e5 | Il contrôle la case e5. | Depuis g6, le pion vise f5 et h5.] [%wrong can-castle:king | Tu peux roquer au prochain coup. | Le fou en f8 gêne encore.] }
+3. Nc3 Bg7 { Développe et prépare le roque. || Le fou vise d4. Pour l’instant, ton propre cavalier en f6 lui barre la route. [%cal Gg7d4] [%claim develops can-castle:king] [%right can-castle:king | Tu peux roquer au prochain coup.] [%wrong attacks:d4 | Il attaque le pion en d4. | Ton propre cavalier en f6 fait obstacle.] [%wrong pins:c3-a1 | Il cloue le cavalier en c3. | Ton cavalier en f6 et le pion blanc en d4 font obstacle.] }
+4. e4 d6 { Arrête le pion e blanc. En e5, il chasserait ton cavalier. || Le fou en c8 peut sortir maintenant aussi. [%claim controls:e5 opens:c8] [%right controls:e5 | Il contrôle la case e5.] [%wrong attacks:e4 | Il attaque le pion en e4. | Le cavalier en f6 s’en charge. Le pion vise c5 et e5.] [%wrong controls:d5 | Il contrôle la case d5. | Le cavalier en f6 s’en charge. Le pion vise c5 et e5.] }
+5. Nf3 O-O { Le roi à l’abri. Vient ensuite ton attaque au centre. [%claim castles] }
+6. Be2 e5 { Attaque d4 avec un pion. || Les Blancs ne peuvent pas gagner le pion en e5 : 7. dxe5 dxe5 8. Qxd8 Rxd8 9. Nxe5 Nxe4 le regagne. Si 7. Be3 arrive, joue 7...exd4 8. Nxd4 Re8. Un chapitre plus loin montre la suite. [%cal Ge5d4] [%claim attacks:d4] [%right attacks:d4 | Il attaque le pion en d4.] [%wrong opens:g7 | Il ouvre la grande diagonale à ton fou. | Maintenant, deux de tes propres pièces barrent la route au fou.] [%wrong passed:e5 | Il crée un pion passé en e5. | Le pion blanc en e4 est juste devant lui.] }
+7. O-O Nc6 { Attaque encore d4 et force les Blancs à décider. [%cal Gc6d4] [%claim develops attacks:d4] [%right attacks:d4 | Il attaque le pion en d4.] [%wrong attacks:e4 | Il attaque le pion en e4. | Le cavalier en f6 s’en charge. Celui-ci vise d4 et e5.] [%wrong defends:d6 | Il protège le pion en d6. | La dame et le pion c s’en chargent. Le cavalier vise d4 et e5.] }
+8. d5 { [%threat dxc6 | Les Blancs prennent ton cavalier.] } Ne7 { Recule vers l’aile roi. C’est là que tu vas attaquer. || En d4, tu perdrais un pion : 8...Nd4 9. Nxd4 exd4 10. Qxd4. [%claim escapes] [%right escapes | Il met le cavalier hors de danger.] [%wrong attacks:e4 | Il attaque le pion en e4. | Le cavalier en f6 s’en charge. Celui-ci vise d5 et f5.] [%wrong controls:d4 | Il contrôle la case d4. | Depuis c6, il le faisait. Depuis e7, il vise d5 et f5.] } *
+
+[ChapterId "kid-d5-starter"]
+[Chapter "7. d5 : une maison pour ton cavalier en c5"]
+[Tier "starter"]
+[Idea "Les Blancs ferment le centre alors que ton cavalier est encore en b8. Amène-le en c5, et utilise le pion a pour l’y maintenir."]
+[Plan "Mets le cavalier en c5 et attaque le pion blanc en e4."]
+[PlanMoves "Nc5"]
+[NotPlan1 "Nb4 | Mets le cavalier en b4, loin dans le camp blanc. | Les Blancs jouent a3 et le font reculer."]
+[NotPlan2 "b5 | Ouvre tout de suite l’aile dame avec le pion b. | Le pion c blanc le prend et attaque ton cavalier en a6."]
+[Structure "Les pions blancs en c4, d5 et e4 contre tes pions en d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. } 6. Be2 e5 { Attaque d4. }
+7. d5 a5 { Arrête le pion b blanc. Ton cavalier veut vivre en c5. || En c5, le cavalier attaquera e4. Un pion blanc en b4 le chasserait. [%cal Ga5b4,Gb8a6,Ga6c5] [%claim controls:b4] [%right controls:b4 | Il contrôle la case b4.] [%wrong controls:c5 | Il contrôle la case c5. | Le pion en d6 s’en charge. Le pion a vise b4.] [%wrong develops | Il met une nouvelle pièce en jeu. | C’est un coup de pion. Le cavalier en b8 vient ensuite.] }
+8. O-O Na6 { Développe en route vers c5. [%claim develops controls:c5] [%right controls:c5 | Il se prépare à aller en c5.] [%wrong attacks:c4 | Il attaque le pion en c4. | Depuis a6, le cavalier vise b4 et c5.] [%wrong defends:a5 | Il protège le pion en a5. | Il barre même la route à la tour qui le protégeait.] } *
+
+[ChapterId "kid-samisch-starter"]
+[Chapter "5. f3 : ferme le centre et pousse ...f5"]
+[Tier "starter"]
+[Idea "Les Blancs protègent e4 avec le pion f, et leur propre cavalier perd donc la case f3. Profite du temps pour attaquer le centre."]
+[Plan "Pousse le pion f et attaque le pion blanc en e4. || Si 8. g4 arrive, plonge d’abord avec 8...Nf4."]
+[PlanMoves "f5"]
+[NotPlan1 "f6 | Protège le pion en e5 une fois de plus. | Le pion enferme ton fou, et il devra de toute façon aller en f5 plus tard."]
+[NotPlan2 "Nf4 | Mets le cavalier en f4 avant que le pion f bouge. | Les Blancs jouent g3 et le font reculer."]
+[Structure "Les pions blancs en c4, d5 et e4, tenus par le pion en f3"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. }
+5. f3 O-O { Le roi à l’abri. [%claim castles] }
+6. Be3 e5 { Attaque d4 avec le pion e. || Si 7. Nge2 arrive, prends avec 7...exd4 8. Nxd4 et joue 8...c6. Si les Blancs prennent et échangent les dames, tu es bien : 7. dxe5 dxe5 8. Qxd8 Rxd8. [%claim attacks:d4] }
+7. d5 Nh5 { Dégage la voie pour le pion f. || Le pion blanc en f3 coupe sa propre dame et son propre fou, qui ne peuvent donc pas attaquer ce cavalier. [%cal Gf7f5] [%claim opens:d8 controls:f4] [%right opens:d8 | Il dégage la voie pour le pion f.] [%wrong attacks:e4 | Il attaque le pion en e4. | Depuis f6, il le faisait. Depuis h5, le cavalier vise f4 et g3.] [%wrong escapes | Il met le cavalier hors de danger. | Rien n’attaquait le cavalier en f6.] } *
+
+[ChapterId "kid-four-pawns-starter"]
+[Chapter "5. f4 : quatre pions blancs"]
+[Tier "starter"]
+[Idea "Les Blancs prennent encore plus d’espace. Roque, puis frappe avec ...c5 et ...e6 avant que le grand centre se mette en marche."]
+[Plan "Prends en d5 et mets la tour en e8."]
+[PlanMoves "exd5 Re8"]
+[NotPlan1 "Nxe4 | Prends le pion en e4 avec ton cavalier. | Les Blancs prennent le cavalier."]
+[NotPlan2 "Nh5 | Attaque le pion en f4 avec ton cavalier. | Les Blancs échangent en e6, et ton cavalier est loin du centre."]
+[Structure "Les pions blancs en c4, d5, e4 et f4 face aux tiens en c5, d6 et e6"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. }
+5. f4 O-O { Le roi à l’abri. Le roi blanc est encore au milieu. || Si 6. e5 arrive, recule avec 6...Nfd7 et réponds à 7. Nf3 par 7...c5. [%claim castles] }
+6. Nf3 c5 { Attaque d4 avec le pion c. En e5, le pion f prendrait ton pion e. || Si 7. dxc5 arrive, joue 7...Qa5 et reprends le pion avec la dame. [%cal Gc5d4] [%claim attacks:d4] [%right attacks:d4 | Il attaque le pion en d4.] [%wrong controls:e5 | Il contrôle la case e5. | Le pion en d6 s’en charge. Le pion c vise b4 et d4.] [%wrong attacks:c4 | Il attaque le pion en c4. | Les deux pions se bloquent l’un l’autre.] }
+7. d5 e6 { Attaque d5. Un échange là libère la colonne e pour ta tour. || Si 8. dxe6 arrive, reprends avec le pion f : 8...fxe6. [%cal Ge6d5] [%claim attacks:d5] [%right attacks:d5 | Il attaque le pion en d5.] [%wrong opens:c8 | Il libère le fou en c8. | Le pion en e6 barre maintenant la route à ce fou.] [%wrong controls:e5 | Il contrôle la case e5. | Le pion en d6 s’en charge. Le pion e vise d5 et f5.] } *
+
+[ChapterId "kid-g3-starter"]
+[Chapter "Fianchetto : les Blancs jouent g3"]
+[Tier "starter"]
+[Idea "Les Blancs mettent le fou en g2 et roquent tôt. Ta mise en place reste la même, mais le cavalier va en d7 pour soutenir ...e5."]
+[Plan "Mets la tour en e8 et avance le pion e. || Si 8. e4 arrive, prends d’abord en d4. Si 8. dxe5 arrive, reprends avec 8...dxe5."]
+[PlanMoves "Re8 e4"]
+[NotPlan1 "d5 | Ouvre le centre en poussant le pion d. | Les Blancs prennent en e5 et attaquent ton cavalier en f6."]
+[NotPlan2 "c5 | Attaque d4 avec le pion c aussi. | Les Blancs prennent en e5 et obtiennent la case d5 pour un cavalier."]
+[Structure "Les pions blancs en c4 et d4 face aux tiens en d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. }
+2. Nf3 g6 { La même mise en place marche ici. Fais de la place au fou. [%claim opens:f8] }
+3. g3 Bg7 { Développe et prépare le roque. [%claim develops can-castle:king] }
+4. Bg2 O-O { Le roi à l’abri. [%claim castles] }
+5. O-O d6 { Contrôle e5, où le cavalier blanc aimerait aller. [%claim controls:e5 opens:c8] }
+6. c4 Nbd7 { Soutiens la poussée ...e5. [%cal Gd7e5] [%claim develops controls:e5] [%right controls:e5 | Il contrôle la case e5.] [%wrong opens:c8 | Il libère le fou en c8. | En d7, le cavalier barre la route à ce fou.] [%wrong attacks:d4 | Il attaque le pion en d4. | Depuis d7, le cavalier vise c5 et e5.] }
+7. Nc3 e5 { Attaque d4. [%cal Ge5d4] [%claim attacks:d4] [%right attacks:d4 | Il attaque le pion en d4.] [%wrong passed:e5 | Il crée un pion passé en e5. | Le pion blanc en e2 peut l’arrêter, et d4 l’attaque.] [%wrong opens:f8 | Il ouvre la voie à la tour en f8. | La tour en f8 vise toujours e8 et son propre pion en f7.] } *
+
+[ChapterId "kid-bg5-starter"]
+[Chapter "3. Nf3 et 5. Bg5 : une mise en place tranquille"]
+[Tier "starter"]
+[Idea "Les Blancs développent sans e4. Rien ne change pour toi : roque, soutiens ...e5 avec le cavalier en d7 et pousse."]
+[Plan "Interroge le fou avec ...h6, puis mets la tour en e8."]
+[PlanMoves "h6 Re8"]
+[NotPlan1 "e4 | Chasse tout de suite le cavalier de f3 avec le pion e. | L’autre cavalier blanc prend le pion, parce que ton cavalier en f6 est cloué."]
+[NotPlan2 "d5 | Ouvre le centre tout de suite en poussant le pion d en d5. | Les Blancs prennent en e5 et attaquent ton cavalier cloué."]
+[Structure "Les pions blancs en c4, d4 et e3 face aux tiens en d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nf3 Bg7 { Développe une pièce. }
+4. Nc3 d6 { Contrôle e5 contre le cavalier et les pions blancs. [%claim controls:e5 opens:c8] }
+5. Bg5 O-O { Le roi à l’abri. Le pion en e7 évite à ton cavalier d’être cloué. || Si 6. e4 arrive, joue 6...h6 7. Bh4 g5 8. Bg3 Nh5 et échange ton cavalier contre ce fou. [%claim castles] }
+6. e3 Nbd7 { Soutiens ...e5. [%claim develops controls:e5] }
+7. Be2 e5 { Attaque d4. || Maintenant, le fou en g5 cloue bel et bien ton cavalier sur la dame. Le pion en h7 va l’interroger. [%cal Ge5d4] [%claim attacks:d4] [%right attacks:d4 | Il attaque le pion en d4.] [%wrong attacks:g5 | Il attaque le fou en g5. | Depuis e5, le pion vise d4 et f4.] [%wrong defends:d6 | Il protège le pion en d6. | Un pion ne protège jamais la case à côté de lui ni celle derrière lui.] } *
+
+[ChapterId "kid-bf4-starter"]
+[Chapter "Londres : 2. Bf4"]
+[Tier "starter"]
+[Idea "Les Blancs gardent le pion c à la maison et bâtissent un petit centre solide. Ta mise en place marche toujours, et ...e5 vient avec une attaque sur le fou."]
+[Plan "Prends le fou, ou pousse jusqu’en e4 s’il recule en h2 ou g3. || Si 8. dxe5 arrive, reprends avec 8...dxe5. Si 8. Bg5 arrive, interroge-le avec 8...h6, car le clouage fait de ...e4 une erreur."]
+[PlanMoves "exf4"]
+[NotPlan1 "d5 | Pousse aussi le pion d, pour que les deux pions soient côte à côte. | Les Blancs prennent ton pion en e5."]
+[NotPlan2 "h6 | Empêche les pièces blanches d’aller en g5. | Les Blancs prennent en e5, et l’occasion de gagner une pièce est passée."]
+[Structure "Les pions blancs en d4 et e3 face aux tiens en d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. }
+2. Bf4 g6 { Fais de la place au fou. [%claim opens:f8] }
+3. e3 Bg7 { Développe et prépare le roque. [%claim develops can-castle:king] }
+4. Nf3 d6 { Contrôle e5. Le fou et le cavalier blancs visent tous les deux cette case. [%claim controls:e5] }
+5. Bd3 O-O { Le roi à l’abri. [%claim castles] }
+6. O-O Nbd7 { Soutiens ...e5. || Si les Blancs mettent le fou en e2 au lieu de d3, ...e5 ne fait que perdre un pion. Joue alors d’abord ...b6 et ...Bb7. [%claim develops controls:e5] }
+7. h3 e5 { Attaque le fou et d4 avec un seul pion. || Si les Blancs reculent avec 8. Bh2, alors 8...e4 attaque le fou en d3 et le cavalier en f3. Si 8. dxe5 dxe5 9. Nxe5 arrive, joue 9...Nd5. Il attaque le fou en f4 et ouvre la voie au tien en g7. [%cal Ge5d4,Ge5f4] [%claim forks:d4,f4] [%right forks:d4,f4 | Il attaque le fou et le pion en d4.] [%wrong passed:e5 | Il crée un pion passé fort en e5. | Les pions blancs en d4 et e3 peuvent l’arrêter.] [%wrong defends:d6 | Il protège le pion en d6. | Le pion c s’en charge. Un pion ne protège jamais la case derrière lui.] } *
+
+[ChapterId "kid-be3"]
+[Chapter "7. Be3 : ouvre le centre"]
+[Tier "club"]
+[Idea "Les Blancs protègent d4 avec le fou et n’ont pas encore roqué. Prends en d4, mets la tour en e8 et riposte avec ...c6 et ...d5."]
+[Plan "Amène le cavalier en c6 et attaque le cavalier blanc. || Si 12. cxd5 arrive, reprends avec 12...Nxd5."]
+[PlanMoves "Nc6"]
+[NotPlan1 "Rxe3 | Prends le fou en e3 avec la tour qui le vise. | La dame blanche reprend, et tu as donné une tour contre un fou."]
+[NotPlan2 "Bf5 | Développe le fou en f5 et vise b1. | Le cavalier blanc le prend et casse les pions devant ton roi."]
+[Structure "Ton pion en d5 face aux pions blancs en c4 et f3, avec une colonne e ouverte"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. } 6. Be2 e5 { Attaque d4. }
+7. Be3 exd4 { Ouvre le centre. Le roi blanc est encore au milieu. [%claim captures:d4] [%right captures:d4 | Il prend le pion en d4.] [%wrong attacks:f3 | Il attaque le cavalier en f3. | Depuis d4, le pion vise c3 et e3.] [%wrong opens:g7 | Il ouvre la grande diagonale à ton fou. | Ton cavalier en f6 est encore devant le fou.] }
+8. Nxd4 Re8 { Regarde le long de la colonne e semi-ouverte et attaque e4. || Les Blancs doivent protéger e4, et cela coûte du temps. Si 9. Qc2 arrive au lieu de 9. f3, continue aussi avec 9...c6. [%cal Ge8e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:e3 | Il attaque le fou en e3. | Le pion blanc en e4 fait obstacle.] [%wrong attacks:d4 | Il attaque le cavalier en d4. | La tour regarde le long de la colonne e, pas vers d4.] }
+9. f3 c6 { Prépare ...d5. || Si 10. O-O ou 10. Bf2 arrive, pousse quand même 10...d5. [%cal Gd6d5] [%claim controls:d5] [%right controls:d5 | Il contrôle la case d5.] [%wrong defends:d6 | Il protège le pion en d6. | Depuis c7, il le faisait. Maintenant, seule la dame le fait.] [%wrong attacks:d4 | Il attaque le cavalier en d4. | Depuis c6, le pion vise b5 et d5.] }
+10. Qd2 d5 { Attaque c4 et e4 avec un seul pion. [%cal Gd5c4,Gd5e4] [%claim forks:c4,e4] [%right forks:c4,e4 | Il attaque deux pions à la fois.] [%wrong passed:d5 | Il te donne un pion passé. | Les pions blancs en c4 et e4 peuvent le prendre.] [%wrong attacks:d4 | Il attaque le cavalier en d4. | Depuis d5, le pion vise c4 et e4.] }
+11. exd5 cxd5 { Reprends et attaque encore c4. || Maintenant, c6 est libre pour ton cavalier, et ta tour vise le fou en e3. [%cal Gb8c6,Ge8e3] [%claim captures:d5 attacks:c4] [%right attacks:c4 | Il attaque le pion en c4.] [%wrong attacks:e3 | Il attaque le fou en e3. | La tour s’en charge. Depuis d5, le pion vise c4 et e4.] [%wrong passed:d5 | Il te donne un pion passé en d5. | Le pion blanc en c4 peut le prendre.] } *
+
+[ChapterId "kid-exchange"]
+[Chapter "7. dxe5 : échange des dames"]
+[Tier "club"]
+[Idea "Les Blancs échangent les pions et les dames et espèrent une partie tranquille. Ta tour sort avec le dernier échange, et le pion en e5 est plus en sécurité qu’il n’en a l’air."]
+[Plan "Prends en d5 et développe le cavalier."]
+[PlanMoves "cxd5 Nd7"]
+[NotPlan1 "f5 | Attaque le pion blanc en e4 avec le pion f. | Les Blancs poussent en d6 et ont un pion passé fort."]
+[NotPlan2 "Na6 | Développe le cavalier en a6. | Le fou blanc le prend, et ensuite les Blancs prennent aussi ton pion en c6."]
+[Structure "Les pions blancs en d5 et e4 face aux tiens en c6 et e5, avec une colonne d ouverte"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. } 6. Be2 e5 { Attaque d4. }
+7. dxe5 dxe5 { Reprends avec le pion. [%claim captures:e5] }
+8. Qxd8 Rxd8 { Reprends. Ta tour est maintenant sur la colonne d ouverte. || Si 9. Nxe5 arrive, 9...Nxe4 regagne le pion : 10. Nxe4 Bxe5. [%claim captures:d8] [%right captures:d8 | Il prend la dame en d8.] [%wrong check | Il donne échec au roi en e1. | La tour regarde le long de la colonne d. Le roi est à côté.] [%wrong defends:e5 | Il protège le pion en e5. | Depuis d8, la tour regarde le long de la colonne d.] }
+9. Bg5 Re8 { Sors du clouage et protège e5. || Avec ta tour en d8, le cavalier était cloué, et les Blancs voulaient l’attaquer avec Nd5. [%cal Ge8e5] [%claim defends:e5] [%right defends:e5 | Il protège le pion en e5.] [%wrong defends:f6 | Il protège le cavalier en f6. | Le fou en g7 s’en charge. La tour vise e5.] [%wrong attacks:e4 | Il attaque le pion en e4. | Ton propre pion en e5 fait obstacle.] }
+10. Nd5 { [%threat Bxf6 | Les Blancs prennent le cavalier. Si tu reprends, le cavalier en d5 prend en f6 avec échec et attaque ta tour.] } Nxd5 { Échange le cavalier qui attaquait c7 et f6. [%claim captures:d5] [%right captures:d5 | Il prend le cavalier qui attaquait c7.] [%wrong attacks:g5 | Il attaque le fou en g5. | Depuis d5, le cavalier vise c3, e3 et f4.] [%wrong attacks:c4 | Il attaque le pion en c4. | Depuis d5, le cavalier vise b4, c3, e3 et f4.] }
+11. cxd5 c6 { Attaque d5 tout de suite. [%cal Gc6d5] [%claim attacks:d5] [%right attacks:d5 | Il attaque le pion en d5.] [%wrong opens:c8 | Il ouvre la voie au fou en c8. | Le pion d est déjà parti, donc ce fou pouvait bouger avant.] [%wrong passed:c6 | Il crée un pion passé en c6. | Les pions blancs en b2 et d5 peuvent l’arrêter.] } *
+
+[ChapterId "kid-bd3"]
+[Chapter "5. Nf3 et 6. Bd3 : saute en d4"]
+[Tier "club"]
+[Idea "Le fou blanc en d3 protège e4, mais il est entre la dame et d4. Cela fait de d4 une bonne case pour ton cavalier."]
+[Plan "Protège d4 avec ...c5 et mets le cavalier en e5. || Si 12. Bf4 arrive, protège tout de suite d6 avec 12...Qe7."]
+[PlanMoves "c5 Ne5"]
+[NotPlan1 "Re5 | Mets la tour en e5, plus près du roi blanc. | La tour enferme ton fou, et les Blancs prennent en d4."]
+[NotPlan2 "f5 | Attaque le pion blanc en e4 avec le pion f. | Les Blancs le prennent. Si tu reprends, le fou blanc en d3 prend le pion suivant."]
+[Structure "Ton pion en d4 face aux pions blancs en c4, d5 et e4"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. }
+6. Bd3 e5 { Attaque d4. || Si 7. d5 arrive, joue 7...a5 et amène l’autre cavalier en c5. [%claim attacks:d4] }
+7. O-O Nc6 { Attaque encore d4. Le fou en d3 coupe la dame blanche. [%cal Gc6d4] [%claim develops attacks:d4] }
+8. d5 { [%threat dxc6 | Les Blancs prennent ton cavalier.] } Nd4 { Saute dedans. La dame blanche ne peut pas prendre en d4. || Le même saut marche quand le cavalier roi blanc va en e2 au lieu de f3. [%cal Gd4f3] [%claim attacks:f3] [%right attacks:f3 | Il attaque le cavalier en f3.] [%wrong check | Il donne échec au roi en g1. | Depuis d4, le cavalier vise c2, e2 et f3.] [%wrong safe | Les Blancs ne peuvent pas prendre le cavalier en d4. | Le cavalier en f3 le peut. Alors ton pion e reprend.] }
+9. Nxd4 exd4 { Reprends et attaque l’autre cavalier. [%cal Gd4c3] [%claim captures:d4 attacks:c3] [%right attacks:c3 | Il attaque le cavalier en c3.] [%wrong attacks:d3 | Il attaque le fou en d3. | Depuis d4, le pion vise c3 et e3.] [%wrong opens:g7 | Il ouvre la diagonale à ton fou. | Ton cavalier en f6 est encore devant le fou.] }
+10. Ne2 Re8 { Mets la tour sur la colonne e semi-ouverte et attaque e4. || Si les Blancs prennent en d4 avec 11. Nxd4, tu prends en e4 avec 11...Nxe4. [%cal Ge8e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong defends:d4 | Il protège le pion en d4. | Le fou le fera dès que le cavalier quittera f6.] [%wrong attacks:e2 | Il attaque le cavalier en e2. | Le pion blanc en e4 fait obstacle.] }
+11. f3 Nd7 { Écarte-toi, pour que le fou protège d4. || Depuis d7, le cavalier peut aller en e5 ou c5. [%cal Gg7d4] [%claim opens:g7 controls:c5] [%right opens:g7 | Il permet au fou de protéger d4.] [%wrong defends:d4 | Il protège d4 avec le cavalier. | Depuis d7, le cavalier vise c5 et e5. Le fou protège d4.] [%wrong attacks:e4 | Il attaque le pion en e4. | Depuis f6, il le faisait. Depuis d7, il vise c5 et e5.] } *
+
+[ChapterId "kid-h3"]
+[Chapter "5. h3 : la même maison en c5"]
+[Tier "club"]
+[Idea "Le pion blanc en h3 tient tes pièces loin de g4. Il coûte aussi un coup, et ton cavalier trouve quand même sa maison en c5."]
+[Plan "Interroge le fou avec ...h6, puis avance le pion a."]
+[PlanMoves "h6 a4"]
+[NotPlan1 "Ncxe4 | Prends le pion en e4 avec le cavalier en c5. | Les Blancs prennent le cavalier, et ton autre cavalier est cloué sur la dame."]
+[NotPlan2 "Nd3+ | Saute en d3 avec échec. | Le fou blanc en e2 prend le cavalier."]
+[Structure "Les pions blancs en c4, d5 et e4 face aux tiens en a5, d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. }
+5. h3 O-O { Le roi à l’abri. [%claim castles] }
+6. Nf3 e5 { Attaque d4. || Si 6. Be3 arrive, joue quand même 6...e5, et réponds à 7. d5 par 7...a5. [%claim attacks:d4] }
+7. d5 a5 { Arrête le pion b blanc. [%claim controls:b4] }
+8. Bg5 Na6 { En route vers c5. [%claim develops controls:c5] }
+9. Be2 Nc5 { Attaque e4 avec un deuxième cavalier. || Le pion b blanc ne peut pas chasser le cavalier : ton pion en a5 prendrait en b4. [%cal Gc5e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:d5 | Il attaque le pion en d5. | Depuis c5, le cavalier vise d3, e4 et b3.] [%wrong pins:c3-e1 | Il cloue le cavalier en c3. | Seuls un fou, une tour ou une dame peuvent clouer une pièce.] }
+10. Nd2 Bd7 { Développe et contrôle a4. || Maintenant, le pion a peut aller en a4 et retirer b3 aux pions et aux pièces blanches. [%cal Gd7a4] [%claim develops controls:a4] [%right controls:a4 | Il contrôle la case a4.] [%wrong pins:h3-g2 | Il cloue le pion en h3. | Ce pion peut encore bouger. Rien de précieux n’est derrière lui.] [%wrong defends:f6 | Il protège le cavalier en f6. | La dame et l’autre fou s’en chargent.] } *
+
+[ChapterId "kid-averbakh"]
+[Chapter "5. Be2 et 6. Bg5 : interroge d’abord le fou"]
+[Tier "club"]
+[Idea "Le fou blanc en g5 attend ...e5, parce qu’alors le cavalier en f6 est cloué. Interroge le fou avec ...h6 et pousse le pion e ensuite."]
+[Plan "Prends le fou en e3 avec ton cavalier. || Si 11. Bg5 arrive, réponds d’abord 11...f6."]
+[PlanMoves "Nxe3"]
+[NotPlan1 "f5 | Attaque e4 avec le pion f. | Le fou blanc va en g5 et attaque ta dame."]
+[NotPlan2 "Bh6 | Mets le fou en h6 et attaque encore e3. | Le fou blanc le prend, et la dame en d2 protège ce fou."]
+[Structure "Les pions blancs en c4, d5 et e4 face aux tiens en a5, d6 et e5"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. }
+5. Be2 O-O { Le roi à l’abri. || Si 6. Be3 arrive, joue 6...e5 et réponds à 7. d5 par 7...a5. [%claim castles] }
+6. Bg5 h6 { Interroge le fou. || Tout de suite, 6...e5 te coûte une tour contre un cavalier : 7. dxe5 dxe5 8. Qxd8 Rxd8 9. Nd5 Nxd5 10. Bxd8. [%cal Gh6g5] [%claim attacks:g5] [%right attacks:g5 | Il attaque le fou en g5.] [%wrong defends:g6 | Il protège le pion en g6. | Le pion f s’en charge. Le pion h vise g5.] [%wrong escapes | Il met un pion à l’abri. | Rien n’attaquait le pion en h7.] }
+7. Be3 e5 { Maintenant, le cavalier en f6 est libre, et le pion peut avancer. || Si 7. Bh4 arrive, joue 7...c5. [%claim attacks:d4] }
+8. d5 a5 { Arrête le pion b blanc. [%claim controls:b4] }
+9. Qd2 { [%threat Bxh6 | Les Blancs prennent un pion à côté de ton roi.] } h5 { Sauve le pion et contrôle g4 pour ton cavalier. || Si 10. f3 ou 10. h3 arrive, continue avec 10...Na6, en route vers c5. [%cal Gh5g4] [%claim controls:g4] [%right controls:g4 | Il contrôle la case g4.] [%wrong attacks:e2 | Il attaque le fou en e2. | Depuis h5, le pion vise g4.] [%wrong opens:h8 | Il ouvre la colonne h à une tour. | Il n’y a pas de tour en h8, et le pion est toujours sur cette colonne.] }
+10. Nf3 Ng4 { Attaque le fou. Les Blancs en ont besoin sur les cases noires. [%cal Gg4e3] [%claim attacks:e3] [%right attacks:e3 | Il attaque le fou en e3.] [%wrong attacks:d2 | Il attaque la dame en d2. | Depuis g4, le cavalier vise e3, f2 et h2.] [%wrong attacks:e4 | Il attaque le pion en e4. | Depuis f6, il le faisait. Depuis g4, il vise e3 et f2.] } *
+
+[ChapterId "kid-samisch-nge2"]
+[Chapter "5. f3 et 7. Nge2 : ouvre le centre"]
+[Tier "club"]
+[Idea "Les Blancs gardent le centre ouvert et laissent le roi au milieu. Échange en d4 et riposte avec ...c6 et ...d5."]
+[Plan "Amène le cavalier en c6 et la tour en e8."]
+[PlanMoves "Nc6 Re8"]
+[NotPlan1 "Nh5 | Rapproche le cavalier de f6 de l’aile roi blanche. | Les Blancs prennent ton pion en d5."]
+[NotPlan2 "Qb6 | Attaque b2 avec la dame. | Les Blancs prennent ton pion en d5."]
+[Structure "Ton pion en d5 face aux pions blancs en c4 et f3, avec une colonne e ouverte"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. f3 O-O { Le roi à l’abri. } 6. Be3 e5 { Attaque d4. }
+7. Nge2 exd4 { Ouvre le centre. Le roi blanc est encore au milieu. [%claim captures:d4] [%right captures:d4 | Il prend le pion en d4.] [%wrong attacks:e2 | Il attaque le cavalier en e2. | Depuis d4, le pion vise c3 et e3.] [%wrong controls:d5 | Il contrôle la case d5. | Le cavalier en f6 s’en charge. Le pion vise c3 et e3.] }
+8. Nxd4 c6 { Prépare ...d5. [%cal Gd6d5] [%claim controls:d5] [%right controls:d5 | Il contrôle la case d5.] [%wrong defends:d6 | Il protège le pion en d6. | Depuis c7, il le faisait. Maintenant, seule la dame le fait.] [%wrong attacks:c4 | Il attaque le pion en c4. | Depuis c6, le pion vise b5 et d5.] }
+9. Qd2 d5 { Attaque c4 et e4 avec un seul pion. [%cal Gd5c4,Gd5e4] [%claim forks:c4,e4] [%right forks:c4,e4 | Il attaque deux pions à la fois.] [%wrong passed:d5 | Il te donne un pion passé. | Les pions blancs en c4 et e4 peuvent le prendre.] [%wrong attacks:d4 | Il attaque le cavalier en d4. | Depuis d5, le pion vise c4 et e4.] }
+10. exd5 cxd5 { Reprends et attaque encore c4. || Si 11. cxd5 arrive, reprends avec 11...Nxd5. [%claim captures:d5 attacks:c4] [%right attacks:c4 | Il attaque le pion en c4.] [%wrong attacks:e3 | Il attaque le fou en e3. | Depuis d5, le pion vise c4 et e4.] [%wrong opens:c8 | Il libère le fou en c8. | Ce fou pouvait déjà bouger avant.] } *
+
+[ChapterId "kid-ne1"]
+[Chapter "9. Ne1 : la course"]
+[Tier "advanced"]
+[Idea "Les Blancs attaquent sur l’aile dame et toi sur l’aile roi. Ta cible est le roi, alors pousse sans crainte les pions devant le tien."]
+[Plan "Pousse le pion h en h5 et prépare ...g4."]
+[PlanMoves "h5 g4"]
+[NotPlan1 "a5 | Attaque le pion blanc en b4 avec le pion a. | Tu perds du temps du côté où les Blancs sont plus forts. Les Blancs continuent avec b5."]
+[NotPlan2 "Bh6 | Soutiens le pion en g5 avec le fou. | Les Blancs poussent en c6 et ouvrent l’aile dame les premiers."]
+[Structure "Tes pions en e5, f4 et g5 face aux pions blancs en d5, e4 et f3"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. } 6. Be2 e5 { Attaque d4. } 7. O-O Nc6 { Attaque d4 à nouveau. } 8. d5 Ne7 { Recule vers l’aile roi. }
+9. Ne1 Nd7 { Dégage la voie pour le pion f et contrôle c5. || Le cavalier blanc va en d3 pour aider la poussée c5. [%cal Gf7f5] [%claim controls:c5] [%right controls:c5 | Il contrôle la case c5.] [%wrong attacks:d5 | Il attaque le pion en d5. | Depuis f6, il le faisait. Depuis d7, il vise c5 et f6.] [%wrong opens:c8 | Il libère le fou en c8. | Le cavalier en d7 barre maintenant la route à ce fou.] }
+10. Be3 f5 { Attaque e4 et lance l’attaque. [%cal Gf5e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:e3 | Il attaque le fou en e3. | Depuis f5, le pion vise e4 et g4. Il va ensuite en f4.] [%wrong defends:e5 | Il protège le pion en e5. | Le pion d, le cavalier et le fou s’en chargent.] }
+11. f3 f4 { Attaque le fou et prends de l’espace devant le roi blanc. [%cal Gf4e3] [%claim attacks:e3] [%right attacks:e3 | Il attaque le fou en e3.] [%wrong attacks:f3 | Il attaque le pion en f3. | Les deux pions se bloquent l’un l’autre.] [%wrong passed:f4 | Il crée un pion passé en f4. | Les pions blancs en f3 et g2 l’arrêtent.] }
+12. Bf2 g5 { Protège encore f4 et prépare ...g4. || La poussée ...g4 ouvre des lignes devant le roi blanc. [%cal Gg5g4] [%claim defends:f4] [%right defends:f4 | Il protège le pion en f4.] [%wrong attacks:f3 | Il attaque le pion en f3. | Depuis g4, il le fera. En g5, le pion vise f4 et h4.] [%wrong attacks:f2 | Il attaque le fou en f2. | Depuis g5, le pion vise f4 et h4.] }
+13. b4 Nf6 { Ramène le cavalier pour aider ...g4. [%claim controls:g4 attacks:e4] [%right controls:g4 | Il contrôle la case g4.] [%wrong defends:g5 | Il protège le pion en g5. | Rien ne le fait, et rien ne l’attaque. Le cavalier vise g4 et h5.] [%wrong controls:c5 | Il contrôle la case c5. | Depuis d7, il le faisait. Depuis f6, il vise d5 et g4.] }
+14. c5 Ng6 { Fais aussi venir l’autre cavalier. Il contrôle h4 et f4. [%claim controls:h4 defends:f4] [%right controls:h4 | Il contrôle la case h4.] [%wrong attacks:e4 | Il attaque le pion en e4. | Le cavalier en f6 s’en charge. Celui-ci vise f4 et h4.] [%wrong defends:d6 | Il protège le pion en d6. | La dame et le pion c s’en chargent.] } *
+
+[ChapterId "kid-bayonet"]
+[Chapter "9. b4 : le cavalier en h5"]
+[Tier "advanced"]
+[Idea "Les Blancs commencent tout de suite sur l’aile dame. Ton cavalier va en h5, d’où il vise f4, et le pion f suit."]
+[Plan "Interroge le cavalier en g5 avec ...h6. || Si 13. dxc6 arrive, reprends d’abord avec 13...bxc6."]
+[PlanMoves "h6"]
+[NotPlan1 "b5 | Arrête l’aile dame blanche avec le pion b. | Les Blancs prennent en c6, et b5 est alors attaquée aussi."]
+[NotPlan2 "f4 | Prends de l’espace sur l’aile roi. | Il relâche la pression sur e4, et les Blancs continuent avec b5."]
+[Structure "Les pions blancs en b4, c4, d5 et e4 face aux tiens en c6, d6, e5 et f5"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. Nf3 O-O { Le roi à l’abri. } 6. Be2 e5 { Attaque d4. } 7. O-O Nc6 { Attaque d4 à nouveau. } 8. d5 Ne7 { Recule vers l’aile roi. }
+9. b4 Nh5 { Vise f4 et dégage la voie pour le pion f. [%cal Gh5f4,Gf7f5] [%claim controls:f4] [%right controls:f4 | Il vise la case f4.] [%wrong attacks:e4 | Il attaque le pion en e4. | Depuis f6, il le faisait. Depuis h5, il vise f4 et g3.] [%wrong escapes | Il met le cavalier hors de danger. | Rien n’attaquait le cavalier en f6.] }
+10. Re1 f5 { Attaque e4. [%cal Gf5e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong defends:h5 | Il protège le cavalier en h5. | Le pion g s’en charge. Le pion f vise e4 et g4.] [%wrong controls:f4 | Il contrôle la case f4. | Le cavalier et le pion e s’en chargent. Le pion f vise e4.] }
+11. Ng5 Nf6 { Recule et attaque de nouveau e4. Le fou blanc en e2 visait ton cavalier. [%cal Gf6e4] [%claim attacks:e4 escapes] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:g5 | Il attaque le cavalier en g5. | Depuis f6, le cavalier vise e4, d5 et g4.] [%wrong controls:e6 | Il contrôle la case e6. | Le fou en c8 s’en charge. Le cavalier blanc vise e6 aussi.] }
+12. Bf3 c6 { Attaque aussi d5. Les Blancs doivent protéger leurs deux pions centraux. [%cal Gc6d5] [%claim attacks:d5] [%right attacks:d5 | Il attaque le pion en d5.] [%wrong defends:d6 | Il protège le pion en d6. | Depuis c7, il le faisait. Depuis c6, il vise b5 et d5.] [%wrong attacks:b4 | Il attaque le pion en b4. | Depuis c6, le pion vise b5 et d5.] } *
+
+[ChapterId "kid-four-pawns-main"]
+[Chapter "5. f4 : quand les Blancs poussent e5"]
+[Tier "advanced"]
+[Idea "Les pions blancs foncent avant que le roi soit à l’abri. Dégage la colonne e pour ta tour, laisse le pion venir en e5 et gagne-le."]
+[Plan "Prends en f3 avec échec. || Si 14. Nxe5 arrive, reprends avec 14...Bxe5."]
+[PlanMoves "Nxf3+"]
+[NotPlan1 "h6 | Interroge le fou en g5. | Les Blancs prennent d’abord en e5, puis sauvent le fou."]
+[NotPlan2 "a6 | Retire b5 aux pièces blanches. | Les Blancs poussent d6 et amènent un cavalier en d5."]
+[Structure "Le pion passé blanc en d5 face à tes pions de l’aile dame"]
+
+1. d4 Nf6 { Contrôle e4. } 2. c4 g6 { Fais de la place au fou. } 3. Nc3 Bg7 { Développe une pièce. } 4. e4 d6 { Empêche e5. } 5. f4 O-O { Le roi à l’abri. } 6. Nf3 c5 { Attaque d4. } 7. d5 e6 { Attaque d5. }
+8. Be2 exd5 { Dégage la colonne e pour ta tour. [%claim captures:d5] [%right captures:d5 | Il prend le pion en d5.] [%wrong attacks:c3 | Il attaque le cavalier en c3. | Depuis d5, le pion vise c4 et e4.] [%wrong passed:d5 | Il te donne un puissant pion passé en d5. | Les Blancs le reprennent tout de suite.] }
+9. cxd5 Re8 { Attaque e4 par la colonne semi-ouverte. [%cal Ge8e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:e2 | Il attaque le fou en e2. | Le pion blanc en e4 fait obstacle.] [%wrong defends:d6 | Il protège le pion en d6. | La dame s’en charge. La tour vise la colonne e.] }
+10. e5 { [%threat exf6 | Les Blancs prennent ton cavalier.] } dxe5 { Prends le pion. [%claim captures:e5] }
+11. fxe5 { [%threat exf6 | Les Blancs prennent ton cavalier.] } Ng4 { Sors de là et attaque e5 avec le cavalier, le fou et la tour. || Si 12. e6 arrive, joue 12...fxe6 13. O-O exd5. [%cal Gg4e5] [%claim escapes attacks:e5] [%right attacks:e5 | Il attaque le pion en e5.] [%wrong attacks:f3 | Il attaque le cavalier en f3. | Depuis g4, le cavalier vise e3, e5, f2 et h2.] [%wrong attacks:d5 | Il attaque le pion en d5. | Depuis f6, il le faisait. Depuis g4, il vise e5.] }
+12. Bg5 { [%threat Bxd8 | Les Blancs prennent ta dame.] } Qb6 { Écarte-toi et attaque b2. [%cal Gb6b2] [%claim escapes attacks:b2] [%right attacks:b2 | Il attaque le pion en b2.] [%wrong attacks:d5 | Il attaque le pion en d5. | Depuis b6, la dame vise b2 et la sixième rangée.] [%wrong defends:e8 | Il protège la tour en e8. | Depuis d8, elle le faisait. Rien n’attaque cette tour.] }
+13. O-O Nxe5 { Prends le pion. [%claim captures:e5] [%right captures:e5 | Il prend le pion en e5.] [%wrong check | Il donne échec au roi blanc. | Depuis e5, le cavalier vise f3, d3 et c4.] [%wrong safe | Les Blancs ne peuvent pas prendre le cavalier en e5. | Le cavalier en f3 le peut. Alors ton fou ou ta tour reprend.] } *
+
+[ChapterId "kid-g3-main"]
+[Chapter "Fianchetto : 8. e4 et le centre ouvert"]
+[Tier "advanced"]
+[Idea "Les Blancs prennent plus d’espace avec des pions en c4 et e4. Prends en d4, mets la tour en e8 et dirige tout contre e4."]
+[Plan "Pousse le pion a en a4 et mets la dame en a5."]
+[PlanMoves "a4 Qa5"]
+[NotPlan1 "Na6 | Fais passer le cavalier de c5 sur la case b4. | Les Blancs jouent Bf4 et attaquent ton pion en d6."]
+[NotPlan2 "b5 | Attaque c4 tout de suite en poussant le pion b. | Le cavalier blanc prend en c6 et attaque ta dame."]
+[Structure "Les pions blancs en c4 et e4 face à tes pions en a5 et d6"]
+
+1. d4 Nf6 { Contrôle e4. } 2. Nf3 g6 { Fais de la place au fou. } 3. g3 Bg7 { Développe une pièce. } 4. Bg2 O-O { Le roi à l’abri. } 5. O-O d6 { Contrôle e5. } 6. c4 Nbd7 { Soutiens ...e5. } 7. Nc3 e5 { Attaque d4. }
+8. e4 exd4 { Prends, et ton cavalier et ta tour obtiennent de bonnes cases en c5 et e8. [%claim captures:d4] [%right captures:d4 | Il prend le pion en d4.] [%wrong attacks:f3 | Il attaque le cavalier en f3. | Depuis d4, le pion vise c3 et e3.] [%wrong controls:d5 | Il contrôle la case d5. | Le cavalier en f6 s’en charge. Le pion vise c3 et e3.] }
+9. Nxd4 Nc5 { Attaque e4 avec un deuxième cavalier. [%cal Gc5e4] [%claim attacks:e4 opens:c8] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong attacks:d4 | Il attaque le cavalier en d4. | Depuis c5, le cavalier vise b3, d3 et e4.] [%wrong defends:d6 | Il protège le pion en d6. | La dame et le pion c s’en chargent.] }
+10. h3 Re8 { Attaque e4 une troisième fois. [%cal Ge8e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque le pion en e4.] [%wrong defends:c5 | Il protège le cavalier en c5. | Le pion d s’en charge.] [%wrong check | Il donne échec par la colonne e. | Le roi blanc est en g1.] }
+11. Re1 a5 { Arrête le pion b blanc, pour que le cavalier puisse rester en c5. [%cal Ga5b4] [%claim controls:b4] [%right controls:b4 | Il contrôle la case b4.] [%wrong defends:c5 | Il protège le cavalier en c5. | Le pion d s’en charge. Le pion a vise b4.] [%wrong controls:b5 | Il contrôle la case b5. | Depuis a5, le pion vise b4.] }
+12. Qc2 c6 { Contrôle b5 et d5 contre les cavaliers blancs. [%claim controls:b5 controls:d5] [%right controls:b5 | Il contrôle la case b5.] [%wrong defends:d6 | Il protège le pion en d6. | Depuis c7, il le faisait. Maintenant, seule la dame le fait.] [%wrong attacks:d5 | Il attaque une pièce en d5. | Il n’y a rien là. Le pion ne fait que contrôler cette case.] } *

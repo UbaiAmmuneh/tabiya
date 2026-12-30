@@ -1,0 +1,905 @@
+group: endgames | Finales | Gagne ce qui est gagné, et sauve ce qui peut l’être, quand il reste peu de pièces.
+
+# endgames-rook-mate | Mat avec une tour
+goal: Gagne avec roi et tour contre un roi seul.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: La tour est un mur. Depuis h4, elle contrôle toute la quatrième rangée, donc le roi noir ne peut pas descendre. Mais un échec en h5 laisserait le roi descendre au-delà d’elle. Une tour ne peut pas mater seule. Ton roi doit venir l’aider.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Les rois sont maintenant face à face. Repousse le roi noir d’une rangée avec un échec.
+claim: lands:h5
+wrong: Re4+ | La tour y est en sécurité, mais le roi noir va en d5 ou f5 et reste sur la même rangée.
+done: Ton roi contrôle d4, e4 et f4, donc le roi noir ne peut pas avancer. Il doit retourner sur la sixième rangée, et le mur monte.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: Les rois ne sont pas encore face à face. Fais un coup d’attente avec la tour : descends la colonne b.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | Cela mate aussi : 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. Mais ici, entraîne-toi au coup d’attente et garde la tour sur la colonne b.
+done: Les Noirs doivent se placer face à ton roi : 1. Rb1 Ka6 2. Ra1# est mat, tout comme 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1#. Un échec marche quand les rois sont face à face.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: Le roi noir attaque ta tour. Garde le mur sur la troisième rangée, mais va là où le roi ne peut pas t’atteindre.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | La tour y est en sécurité, mais le mur a disparu, et le roi noir peut descendre.
+done: Le mur tient toujours. Plus la tour est loin, plus le roi met de temps à l’attaquer de nouveau.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: Le roi est dans le coin. Mate en deux coups.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Maintenant, les Noirs ne sont pas en échec et n’ont aucun coup. C’est pat, seulement une nulle.
+done: Les Noirs n’avaient qu’un coup, et il menait à la case face à ton roi. Puis l’échec sur la dernière rangée était mat.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: Roi et tour contre roi. Réduis son espace, rapproche ton roi et mate.
+goal: win
+done: Le mur, le roi, l’échec. Quand le moment de l’échec n’est pas venu, un coup de tour tranquille passe le tour aux Noirs.
+
+# endgames-bishops-mate | Mat avec deux fous
+goal: Chasse le roi seul dans un coin avec deux fous et ton roi.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Deux fous côte à côte contrôlent des diagonales voisines. Le roi noir ne peut pas traverser un tel mur. Un fou seul lui laisserait toutes les cases de l’autre couleur.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Touche toutes les cases où le roi noir pourrait aller.
+squares: moves e6
+done: Quatre cases, et aucune ne permet de sortir. Mais les fous ne peuvent pas faire le reste seuls, alors le roi blanc monte.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: Voilà ce que tu vises. Le roi est dans un coin. Un fou donne échec, l’autre contrôle b8, et ton roi contrôle a7 et b7. Tous les coins conviennent, car tu as un fou pour chaque couleur.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: Le fou en c5 contrôle déjà f8. Mate en deux coups.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Maintenant, personne ne contrôle f8, et le roi noir s’échappe par là.
+done: D’abord un fou chasse le roi dans le coin, puis l’autre mate.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: Le roi est déjà dans le coin. À quoi mène le coup tranquille Bc4 ?
+right: C’est nulle tout de suite | loses:Bc4
+wrong: C’est échec et mat | mate | Le fou en c4 contrôle g8, mais personne n’attaque le roi en h8.
+wrong: Les Noirs sont perdus, le mat suit | not loses:Bc4 | Les Noirs ne peuvent plus du tout bouger, et ils ne sont pas en échec. C’est pat.
+done: g7, h7 et g8 sont toutes contrôlées, et h8 n’est pas attaquée. Dans le coin, laisse toujours une case au roi ou donne échec.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Roi et deux fous contre roi. Garde le mur, amène ton roi et chasse le roi noir dans un coin.
+goal: win
+done: D’abord le mur, puis le roi, puis le coin. Avec un fou pour chaque couleur, aucune case n’est hors d’atteinte.
+
+# endgames-square | Le carré du pion
+goal: Vois d’un coup d’œil si un roi peut rattraper un pion seul.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: Ce pion court seul, et c’est aux Noirs de jouer. Trace un carré depuis le pion jusqu’à la dernière rangée, et aussi loin sur le côté : b4, b8, f8, f4. Un roi qui peut entrer maintenant dans le carré rattrape le pion. Ici, il le peut, en f4.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: Ce pion a trois pas à faire. Touche les quatre coins de son carré, tracé vers la droite.
+squares: square c5 c8 f8 f5
+done: Trois rangées vers le haut, donc trois colonnes sur le côté. Quand le pion avance, le carré rétrécit.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: Tu as les Noirs. Rattrape le pion.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Encore dehors. Après 2. b6 Kd5 3. b7 Kc6 4. b8=Q, le roi a un coup de retard.
+wrong: Kf5 | Encore dehors. Après 2. b6 Ke6 3. b7 Kd7 4. b8=Q, le roi a un coup de retard.
+done: Le carré est b5, b8, e8, e5. Après 1...Ke5 2. b6 Kd6 3. b7 Kc7, le roi arrive à temps.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: Tu as les Blancs. Le pion est encore sur sa case de départ. Gagne la course.
+line: b4
+claim: lands:b4
+wrong: b3 | Après 1. b3 Kg5, le roi noir est dans le carré et rattrape le pion.
+done: Un pion sur la deuxième rangée peut avancer de deux cases d’un coup. Trace donc son carré à partir de la troisième rangée : b3, b8, g8, g3. Le roi en h5 est dehors.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Regarde aussi le chemin. Le roi en d5 est dans le carré a5, a8, d8, d5. Mais son propre pion en c6 le gêne. Après 1. a6 Kd6 2. a7 Kc7 3. a8=Q, il arrive trop tard.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: Ton pion va tomber, et le pion noir s’enfuit. Une idée sauve encore la nulle.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Le long du bord, ton roi ne fait que courir après le pion h et ne le rattrape jamais. Ton propre pion a aussi besoin de lui.
+done: Le roi marche avec deux buts. Si les Noirs prennent avec ...Kxc6, alors Kf4 rattrape le pion. Si le pion continue avec ...h3, alors Kd6 mène ton propre pion jusqu’au bout. Une diagonale est aussi rapide qu’une ligne droite.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: Roi et pion contre roi, tu as les Noirs. Le roi blanc est hors du carré : fais une dame et mate.
+goal: win
+done: Regarde d’abord le carré, puis cours. Tu connais déjà le mat avec roi et dame.
+
+# endgames-opposition | L’opposition
+goal: Sers-toi de l’arme la plus forte du roi : se tenir face à face.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: Les rois se font face avec une case entre eux. Aucun ne peut s’approcher. Le camp qui doit jouer doit céder, et l’on dit que l’autre camp a l’opposition. Ici, c’est aux Noirs de jouer, donc les Blancs l’ont.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Aux Noirs de jouer. Touche toutes les cases où le roi noir peut aller.
+squares: moves e8
+done: Dans les deux cas, ton roi passe de l’autre côté : 1...Kd8 2. Kf7 ou 1...Kf8 2. Kd7. Alors rien ne peut arrêter le pion.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: Tu as les Blancs. Mets ton roi devant le pion, et prends l’opposition encore et encore.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | Après 1. g4 Kf6, le roi noir passe devant le pion, et c’est nulle.
+wrong: Ke3 | Après 1. Ke3 Ke5, les Noirs ont l’opposition, et maintenant c’est à toi de céder.
+done: Chaque fois, les Noirs devaient jouer et céder. Ton roi ouvre la voie, le pion suit.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Maintenant, tu as les Noirs et veux la nulle. Trouve la seule case pour ton roi.
+line: Ke7
+wrong: Kd8 | Les Blancs répondent 2. Kd6 et ont l’opposition. Ton roi doit céder.
+wrong: Kc7 | Les Blancs répondent 2. Ke6, et le roi escorte le pion jusqu’en d8.
+done: Maintenant, les Blancs doivent jouer. Après 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8, tu fais de nouveau face au roi.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: Les rois peuvent aussi se faire face de loin, avec trois cases entre eux. Tu as les Blancs et veux gagner.
+line: Ke4
+wrong: Ke3 | Les Noirs répondent 1...Ke7, et il y a de nouveau trois cases entre les rois. Maintenant, c’est à toi de jouer.
+done: C’est l’opposition à distance. Avec une, trois ou cinq cases entre les rois, le camp qui n’a pas à jouer l’a.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: Roi et pion contre roi. Prends l’opposition, laisse ton roi ouvrir la voie et fais du pion une dame.
+goal: win
+done: Pose la question avant chaque coup de roi dans ces finales : quand les rois sont face à face, qui doit jouer ?
+
+# endgames-key-squares | Les cases clés
+goal: Sache où ton roi doit aller pour que le pion soit sûrement promu.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Chaque pion a des cases clés. Si ton roi en atteint une, le pion devient une dame, quel que soit le camp qui doit jouer. Pour un pion sur la deuxième, troisième ou quatrième rangée, il y en a trois. Elles sont deux rangées devant lui.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Touche les trois cases clés de ce pion.
+squares: square b5 c5 d5
+done: Deux rangées devant : la case sur sa colonne et celles de chaque côté. Une seule chose passe avant : si le roi noir va prendre le pion, sauve-le.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: Ton roi est sur une case clé de ce pion. Le pion doit-il aller en e4 maintenant ?
+right: Non, cela abandonne le gain | loses:e4
+wrong: Oui, il se rapproche de e8 | not loses:e4 | Après 1. e4 Ke7, les cases clés ont monté en d6, e6 et f6, et les Noirs les contrôlent toutes.
+done: Quand le pion avance, ses cases clés avancent aussi. D’abord le roi, puis le pion. Un coup de pion en réserve vaut la peine d’être gardé.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: Les cases clés sont b6, c6 et d6. Va du côté qui est loin du roi noir.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | Après 1. Kd3 Ke6, le roi noir est aussi rapide de ce côté et contrôle les cases clés.
+wrong: c5 | Après 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6, le roi noir se tient devant le pion, et c’est nulle.
+done: Les Noirs doivent céder. Après ...Kd7, tu joues Kb6, après ...Kb7, tu joues Kd6, et ton roi est sur une case clé.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: Sur la cinquième rangée, un pion a six cases clés : la rangée juste devant lui compte aussi. Il en va de même sur la sixième. Les pions des colonnes a et h suivent d’autres règles, et ils ont leur propre leçon.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: Roi et pion contre roi. Amène ton roi sur une case clé du pion f, puis fais la promotion et gagne.
+goal: win
+done: Avec les cases clés, pas besoin de compter les coups. Tu demandes seulement quel roi y arrive en premier.
+
+# endgames-pawn-draw | Tenir roi contre roi et pion
+goal: Sauve la nulle quand ton adversaire a le dernier pion.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: Tu as un pion de moins, mais un roi seul peut tenir ici. Reste devant le pion aussi longtemps que possible. Si tu dois reculer, recule tout droit sur la colonne du pion. Tu pourras alors faire face au roi blanc où qu’il monte.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: Tu as les Noirs. Le roi blanc veut avancer. Tiens la nulle.
+line: Kf7
+wrong: Ke8 | Tout droit en arrière, mais trop tôt. Après 2. Ke6, les Blancs ont l’opposition et gagnent.
+wrong: Kd7 | Après 2. Kf6, le roi blanc se tient à côté du chemin du pion et le mène jusqu’au bout.
+done: Maintenant, les rois sont face à face, et les Blancs doivent jouer. Après 1...Kf7 2. e6+ Ke7 3. Ke5, la question suivante arrive.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Maintenant, tu dois reculer. Il y a trois cases, et une seule tient.
+line: Ke8
+wrong: Kd8 | Après 2. Kd6 Ke8 3. e7 Kf7 4. Kd7, le pion passe.
+wrong: Kf8 | Après 2. Kf6 Ke8 3. e7 Kd7 4. Kf7, le pion passe.
+done: Tout droit en arrière. Après 1...Ke8 2. Kd6 Kd8 ou 1...Ke8 2. Kf6 Kf8, tu fais face au roi blanc à temps.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: Le roi blanc a choisi un côté. Réponds-lui.
+line: Kd8
+wrong: Kf8 | Après 2. Kd7, le roi blanc contrôle e8, et le pion avance.
+done: Après 1...Kd8 2. e7+ Ke8, les Blancs ne peuvent garder le pion qu’avec 3. Ke6, et c’est pat.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: La même position, mais cette fois c’est aux Blancs de jouer. Les Noirs peuvent-ils encore la tenir ?
+right: Non, le pion passe | not loses:e7
+wrong: Oui, comme avant | loses:e7 | Après 1. e7 Kf7 2. Kd7, le pion est promu. Les Noirs ont dû quitter la case devant lui.
+done: Un bon signe quand le roi blanc est à côté de son pion : si le pion arrive sur la septième rangée avec échec, c’est nulle. S’il arrive sans échec, il gagne.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: Roi contre roi et pion, tu as les Noirs. Reste devant le pion et tiens la nulle.
+goal: draw
+done: Devant le pion, tout droit en arrière, puis face au roi. Trois règles sauvent la nulle encore et encore.
+
+# endgames-rook-pawn | Le pion tour
+goal: Sache pourquoi un pion au bord gagne si rarement.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: Les pions des colonnes a et h s’appellent des pions tour. À côté d’eux, l’échiquier s’arrête, donc le roi attaquant ne peut pas contourner par l’autre côté. Si le roi qui défend atteint le coin devant le pion, c’est nulle. Ici, c’est pat.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: Tu as les Noirs. Cours vers le coin avant que le roi blanc t’en barre la route.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Hors du carré du pion. Après 2. a6 Kd7 3. a7 Kc7 4. a8=Q, il est trop tard pour toi.
+wrong: Kd5 | Après 2. Kb5, le roi blanc te barre la route et continue en b6 et b7.
+done: Depuis d7 ou d6, tu atteins le coin à temps. Et si le roi blanc marche devant son propre pion, tu l’enfermes depuis c7.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: C’est l’autre chemin vers la nulle. Le roi blanc est allé lui-même dans le coin, devant son propre pion, et le roi noir a fermé la porte en c7. Les Blancs n’ont plus aucun coup. C’est pat aussi.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Maintenant, tu as les Blancs. Tiens le roi noir loin du coin.
+line: Kb7
+also: Kb6
+wrong: Ka7 | Après 1. Ka7 Kc7, ton propre roi est enfermé devant le pion, et c’est nulle.
+wrong: Kb5 | Après 1. Kb5 Kc7, le roi noir atteint b8 ou a8.
+done: Un pion tour n’a que deux cases clés, ici b7 et b8. De là, le roi contrôle a8, et le pion peut avancer.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: Tu as les Noirs et tu gagnes un pion. Puis tiens le roi blanc loin du coin a1.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | Les Blancs prennent en passant : 1...a5 2. bxa6 Kb6 3. a7 Kxa7, et il ne reste que les rois.
+done: Le roi passe devant, le long de la colonne voisine du pion. Depuis b2, il contrôle a1, et le pion peut avancer.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: Roi contre roi et pion tour, tu as les Noirs. Cours dans le coin devant le pion et tiens la nulle.
+goal: draw
+done: Deux chemins vers la nulle : atteins toi-même le coin, ou enferme le roi blanc devant son propre pion.
+
+# endgames-outside | Le pion passé éloigné
+goal: Sers-toi d’un pion loin des autres pour gagner de l’autre côté.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Un pion passé n’a aucun pion ennemi devant lui, ni sur sa colonne ni sur les colonnes voisines. Le pion en a5 est passé, et il est loin de tous les autres. C’est un pion passé éloigné.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Les deux camps ont ici un pion passé. Touche celui qui est le plus loin des autres pions.
+squares: square a7
+done: Le pion en a7. Un roi qui doit l’arrêter est très loin des pions de l’autre côté.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Le pion n’a pas besoin de devenir une dame. C’est un leurre. Après 1. a6 Kc6, le roi noir doit aller jusqu’à la colonne a. Ton roi marche dans l’autre sens, vers les pions que plus personne ne protège.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Les Noirs vont prendre le pion a. Laisse-le. Va avec ton roi vers les pions noirs.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | Cela gagne encore, mais va dans le mauvais sens. Le pion a a fait son travail, et les pions noirs sont de l’autre côté.
+done: Pendant que les Noirs prennent le pion, tu te rapproches : 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7, et le pion en g6 tombe ensuite.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: Tu as les Noirs, et les Blancs veulent prendre en a5. Sers-toi du pion comme leurre.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | Après 1...axb4 2. Kxb4, ton leurre a disparu, et le roi blanc passe par le milieu.
+done: Compte les pas : le roi blanc est en a3, le tien en b5. Tu atteins les pions en e4 et g3 en premier.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Finale de pions avec un pion passé éloigné. Attire le roi noir au loin, prends les autres pions et fais la promotion.
+goal: win
+done: Un leurre d’un côté, une récolte de l’autre. C’est pourquoi un pion passé éloigné vaut tant.
+
+# endgames-breakthrough | La percée
+goal: Donne deux pions pour que le troisième devienne une dame.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Trois pions contre trois, et aucun n’est passé. Mais les pions blancs sont très avancés, et le roi noir est loin. Si deux pions se sacrifient, le troisième passe. C’est ce qu’on appelle une percée.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: Aux Blancs de jouer. Quel pion doit partir en premier ? Suis-le jusqu’au bout.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | Après 1. a6 bxa6 2. bxa6, tes pions sont bloqués, et le roi noir vient les ramasser.
+wrong: c6 | Après 1. c6 bxc6 2. bxc6, tes pions sont bloqués, et le roi noir vient les ramasser.
+done: Le pion noir de a7 a quitté sa colonne en prenant, et ton pion court sur cette colonne. Le roi en g7 est hors du carré.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: Cette fois, les Noirs ont pris en b6 avec le pion c. Quel pion passe maintenant ?
+line: a6 bxa6 c6
+wrong: axb6 | Après 1. axb6 axb6 2. cxb6, ton dernier pion est bloqué devant b7.
+done: Maintenant, la colonne c est restée vide, donc le pion c court. Donne d’abord le pion de l’autre côté.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Maintenant, tu as les Noirs, et les Blancs sont plus près de tes pions que toi. Fais la percée.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | Après 1...a3 2. b3, les pions blancs tiennent, et le roi revient ramasser les tiens.
+done: Le même motif de l’autre côté. Un pion à trois pas de la promotion vaut deux sacrifices.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: Tu as les Noirs, mais cette fois tu dois défendre. Arrête la percée.
+line: b6
+wrong: a6 | Après 2. c6, l’un des pions blancs passe.
+wrong: c6 | Après 2. a6, l’un des pions blancs passe.
+done: La percée commence en b6, alors mets-y d’abord ton propre pion. Puis reprends avec le pion de la même colonne : 1...b6 2. axb6 axb6 ou 1...b6 2. cxb6 cxb6. Avec l’autre pion, tu laisserais passer les Blancs.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Regarde le roi ennemi avant de commencer. Ici, il est près, et l’idée échoue : après 1. b6 cxb6 2. a6 bxa6 3. c6 Kd6, le roi prend ensuite le dernier pion, et les Noirs ont encore trois pions.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Trois pions contre trois, tu as les Noirs. Fais la percée, fais une dame et gagne.
+goal: win
+done: Le pion du milieu d’abord, puis regarde quelle colonne est restée ouverte. Connais le motif, et tu le trouves en quelques secondes.
+
+# endgames-triangulation | Perdre un coup exprès
+goal: Retrouve la même position, mais avec ton adversaire au trait.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Les Noirs doivent jouer et préféreraient passer. Après 1...Kc7 2. Kc5, les Blancs vont en b6 et prennent le pion a. Après 1...Kd8 ou 1...Kb8 2. Kd6 Kc8 3. c7, le pion c gagne. Quand chaque coup aggrave les choses, on parle de zugzwang.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: La même position, mais c’est aux Blancs de jouer. Les voies directes échouent : 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 est pat, et après 1. Kc5 Kc7 les Blancs doivent reculer. Si seulement c’était aux Noirs de jouer.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Fais un détour. Recule sur une case d’où c5 et d5 sont toutes deux à un pas.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | Après 1. c7 Kxc7, le pion a disparu, et le gain avec lui.
+done: Si le roi noir va maintenant en c7, Kc5 est fort tout de suite. Il ne peut donc qu’attendre sur la dernière rangée.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: Le roi blanc est en c4, le noir en d8. Ne retourne pas encore en d5 : fais le deuxième côté d’un triangle.
+claim: lands:d4
+wrong: Kd5 | Après 1. Kd5 Kc8, c’est de nouveau à toi de jouer, et rien n’a été gagné.
+done: Depuis d4, tu atteins toujours c5 et d5. Les Noirs doivent encore jouer, et seule la dernière rangée est sûre.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: Le roi noir est de retour en c8. Complète le triangle.
+claim: lands:d5
+wrong: Kc5 | Après 1. Kc5 Kc7, le roi noir te tient à distance, et tu dois recommencer.
+done: La position du début, mais maintenant c’est aux Noirs de jouer. Tu as mis trois coups pour revenir en d5, le roi noir en a eu besoin de deux. C’est ce qu’on appelle la triangulation.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Finale de pions, tu as les Noirs, et c’est à toi de jouer. Perds un coup avec un triangle, puis gagne.
+goal: win
+done: Cela marche quand ton roi a plus de cases où aller que l’autre. Compte-les avant d’essayer.
+
+# endgames-queen-pawn | La dame contre un pion en septième
+goal: Arrête un pion à un pas de la promotion, et sache quand c’est impossible.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: Le pion noir est sur sa septième rangée, à un pas de la promotion, et son roi le protège. Les Blancs gagnent avec une idée simple : donner des échecs jusqu’à ce que le roi noir doive se placer devant son propre pion. Alors le pion ne peut plus avancer, et ton roi peut se rapprocher.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Trouve l’échec après lequel le roi noir doit bloquer son pion ou le perdre.
+claim: lands:f3
+wrong: Qxe2+ | Le roi prend la dame, et il ne reste que les deux rois.
+wrong: Qf4+ | Cet échec laisse g2 libre. Le roi y sort, et tu dois recommencer.
+done: En e1, le roi bloque son propre pion. S’il va plutôt en g1, ta dame prend le pion gratuitement.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: Le pion est bloqué, donc tu as un coup libre. Rapproche ton roi du pion.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | Le roi prend la dame, et il ne reste que les deux rois.
+done: Puis tout se répète : le roi noir sort, la dame le renvoie en e1, et ton roi fait un pas de plus. À la fin, le roi et la dame gagnent le pion ou matent.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: Tu as les Noirs et un pion c, et la dame blanche donne échec. Sauve la nulle.
+line: Ka1
+wrong: Kc1 | C’est ce que les Blancs espèrent. Le roi bloque le pion, et le roi blanc a le temps de se rapprocher.
+done: Laisse le pion. Après 1...Ka1 2. Qxc2, les Noirs n’ont aucun coup et ne sont pas en échec : pat. Sinon, les Blancs doivent continuer à donner des échecs, et leur roi n’a jamais le temps de se rapprocher.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: Un pion tour fait aussi nulle. Le roi noir est dans le coin et n’a aucun coup, donc les Blancs doivent le laisser ressortir aussitôt et n’ont jamais de temps pour leur roi. Les pions a, c, f et h font nulle ainsi si le roi blanc est loin.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Maintenant, le pion est sur la colonne b, et le roi noir se cache de nouveau dans le coin. Est-ce aussi nulle ?
+right: Non, les Blancs continuent avec Qa4+ | not loses:Qa4+
+wrong: Oui, c’est le même procédé | loses:Qa4+ | Il n’y a pas pat ici, car le roi peut toujours aller en b1.
+done: Après 1. Qa4+ Kb1, le roi est devant son pion, et 2. Kg2 se rapproche d’un pas. Les pions b, d, e et g perdent en règle générale.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: La dame contre un pion en septième. Donne échec au roi devant son pion, rapproche-toi et recommence.
+goal: win
+done: Échec, blocage, un pas avec le roi. Regarde d’abord la colonne du pion, et tu connais le résultat.
+
+# endgames-lucena | Construire un pont
+goal: Gagne avec tour et pion contre tour quand ton roi est devant le pion.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: Le pion est à un pas de la promotion, mais ton propre roi lui barre la route. La tour noire contrôle la colonne a et le roi noir contrôle c7 et c8, donc il ne peut pas sortir. C’est la position de Lucena, et les Blancs la gagnent avec un plan qui vaut d’être su par cœur.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: Chasse d’abord le roi noir une colonne plus loin.
+claim: lands:d1
+wrong: Rc8+ | Après 1. Rc8+ Kd7, le roi noir est aussi près qu’avant.
+done: Le roi noir doit aller en e7 ou e8. Maintenant c7 est libre, et ton roi peut sortir.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: Mais ne te presse pas. Si le roi sort tout de suite, la tour noire le pourchasse : 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, et il n’y a d’abri nulle part. Ta tour doit donc en préparer un.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Prépare l’abri. Mets ta tour sur la quatrième rangée.
+claim: lands:d4
+done: Il a l’air modeste, mais c’est le coup clé. Construire un pont, c’est le nom de ce plan. Tu verras dans un instant ce que la tour fait là.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Maintenant, le roi sort, et les échecs commencent : 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Pas à pas, le roi est descendu vers sa propre tour.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: La tour noire donne encore un échec. Mets-y fin.
+claim: blocks:b1-b5
+wrong: Kc6 | Ce n’est pas une erreur, mais les échecs continuent. Il y a mieux.
+done: Le pont est terminé. Après 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q, le pion est passé. Avec un pion a ou h, le plan échoue en général, car le roi ne peut sortir que d’un côté.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Tour et pion contre tour, roi devant le pion. Construis le pont, fais la promotion et gagne.
+goal: win
+done: Coupe le roi, mets la tour sur la quatrième rangée, sors le roi et bloque le dernier échec.
+
+# endgames-philidor | Le mur de Philidor
+goal: Tiens tour contre tour et pion quand ton roi est devant le pion.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: Les Noirs ont un pion de moins mais ne perdent pas. Le roi noir est devant le pion, et la tour contrôle toute la sixième rangée, donc le roi blanc ne peut pas avancer. Ce dispositif porte le nom de Philidor, un maître du 18e siècle.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: Tu as les Noirs. Construis le mur avant que le roi blanc avance.
+claim: lands:a6
+wrong: Ra8 | La tour n’y est pas en sécurité. Après 2. Rh8+ Ke7 3. Rxa8, elle est perdue.
+done: Tant que le pion reste en e5, tu déplaces simplement la tour le long de la sixième rangée, hors de portée du roi. Les Blancs n’arrivent à rien.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: Les Blancs ont poussé le pion. Maintenant, passe derrière lui : descends ta tour sur la colonne a aussi loin que possible.
+claim: lands:a1
+wrong: Rxe6 | Le roi prend simplement la tour.
+done: Avec le pion en e6, le roi blanc n’a plus rien pour se cacher. C’est pourquoi tu attends ce moment avant de placer la tour derrière lui.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: Les Blancs menacent mat en h8. Que fais-tu ?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | Après 2. e7+ Kg8 3. e8=Q+ Kxh7, les Blancs ont une dame contre ta tour, et c’est perdu.
+wrong: Kd8 | Après 2. Rh8#, c’est mat tout de suite.
+done: Échec, et encore échec. Le roi blanc ne trouve aucun abri : s’il va loin, tu gagnes le pion en e6.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: Cette fois, tu as oublié le mur. Le roi blanc est en e6, et mat en a8 est menacé. Sauve-toi.
+line: Rc6+
+wrong: Rc8 | Cela arrête le mat, mais ta tour est attachée à la dernière rangée, et le roi et le pion blancs avancent.
+wrong: Kd8 | Après 2. Ra8+ Kc7 3. Kf7, ton roi a été chassé de devant le pion.
+done: L’échec éloigne le roi de e6, et le mur sur la sixième rangée est de nouveau en place. Sans cet échec, les Noirs seraient perdus.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Tour contre tour et pion, tu as les Noirs. Construis le mur, attends, puis donne échec par-derrière. Tiens la nulle.
+goal: draw
+done: Le mur sur la sixième rangée jusqu’à ce que le pion y arrive. Puis la tour passe derrière et donne des échecs.
+
+# endgames-rook-behind | Les tours vont derrière les pions passés
+goal: Place ta tour là où chaque pas du pion l’aide.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: La tour blanche est derrière son pion passé. À chaque pas du pion, elle gagne de la place. La tour noire est devant, et à chaque pas elle en perd. C’est pourquoi les tours vont derrière les pions passés.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: Aux Blancs de jouer. Suis la règle : mets ta tour derrière ton pion passé.
+claim: lands:a1
+done: Derrière le pion. D’ici, elle contrôle toutes les cases où le pion passera.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: La règle vaut aussi contre les pions ennemis. Tu as les Blancs. Gagne le pion h.
+line: Rh7
+wrong: Kd4 | Après 1. Kd4 h3 2. Ke3 h2, le roi noir protège le pion, et ta tour arrive trop tard.
+wrong: Rf4 | Après 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2, le roi noir soutient le pion, et à la fin tu dois donner ta tour pour lui.
+done: De derrière, la tour garde le pion en ligne de mire tout du long : 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Maintenant, tu as les Noirs. Passe derrière le pion passé blanc.
+claim: lands:a2
+done: Ta tour attaque le pion et le suit où qu’il aille. La tour blanche doit le protéger et n’est pas libre.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: Regarde ce qui se passe dans l’autre sens. La tour blanche est enterrée devant son propre pion. Si elle part, le pion tombe. Si le roi vient aider, la tour noire donne des échecs par-derrière. Les Blancs ne peuvent pas gagner.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Tour et pion contre tour, ta tour derrière le pion. Amène le roi au pion, fais la promotion et gagne.
+goal: win
+done: La tour travaille par-derrière, le roi dégage la route devant. Même un pion tour gagne ainsi.
+
+# endgames-rook-cut | Couper le roi
+goal: Sers-toi de ta tour comme d’un mur qui tient le roi ennemi loin de ton pion.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: La tour en f1 contrôle toute la colonne f. Le roi noir ne peut pas la traverser, donc il n’arrive jamais devant le pion. On appelle cela couper le roi, et dans les finales de tours cela décide souvent la partie.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: Le roi noir veut se placer devant ton pion. Quel coup de tour l’en empêche ?
+line: Re1
+wrong: Kc6 | Après 1. Kc6 Ke7, le roi noir arrive tout juste à temps.
+wrong: Rf1+ | Après 1. Rf1+ Ke7, l’échec n’a fait que chasser le roi là où il veut aller.
+done: Le mur est maintenant sur la colonne e, juste entre le roi et le pion. Un coup tranquille était plus fort qu’un échec.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: C’est aux Noirs de jouer. Touche toutes les cases où le roi noir peut aller.
+squares: moves f7
+done: Aucune n’est sur la colonne e. Le roi doit regarder du mauvais côté du mur.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Maintenant, tu as les Noirs, et le mur n’est pas encore construit. Que dois-tu faire tout de suite ?
+line: Ke7
+wrong: Kf5 | Après 2. Re1, le mur est en place, et ton roi est du mauvais côté.
+wrong: Rc2+ | Après 2. Kd6, le roi blanc soutient son pion, et ton propre roi est toujours dehors.
+done: Devant le pion, ton roi tient la nulle, comme tu le sais grâce au mur de Philidor.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: Un mur peut aussi longer une rangée. Le roi noir est bloqué derrière le pion, et les Blancs gagnent. Retiens encore une chose : si ton pion a encore un long chemin, un roi coupé d’une seule colonne tient souvent. Deux ou trois colonnes, c’est mieux.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Tour et pion contre tour, et le roi noir est coupé. Pousse le pion, construis un pont et gagne.
+goal: win
+done: D’abord le mur, puis le pion, puis le pont. Beaucoup de finales de tours gagnées avec un pion suivent cet ordre.
+
+# endgames-vancura | Tenir contre un pion tour par le côté
+goal: Fais nulle avec tour contre tour et pion tour en attaquant le pion par le côté.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: La tour blanche est devant son propre pion. La tour noire attaque le pion par le côté, donc la tour blanche ne peut pas partir. Le roi noir attend en g7 ou h7. C’est la position de Vancura, et c’est nulle.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: Tu as les Noirs. Le roi blanc est en route vers le pion. Quelle est la place de ta tour ?
+line: Re6
+wrong: Ra1 | Après 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7, le roi se cache devant son pion, et plus tard la tour blanche sort.
+wrong: Rd1+ | Après 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7, le roi se cache devant son pion, et tu n’as plus d’échecs.
+done: Par le côté, la tour attaque le pion en permanence. La tour blanche doit rester en a8 et le protéger.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: Le roi blanc protège maintenant le pion, donc la tour en a8 est libre de partir. Que fais-tu ?
+line: Rf5+
+wrong: Kh7 | Après 2. Rb8, la tour blanche est sortie, et plus rien n’arrête le pion.
+done: Après 1...Rf5+ 2. Kb6 Rf6+, les échecs continuent. Ils viennent du côté, donc le pion n’offre aucun abri au roi. Si le roi s’éloigne, tu attaques de nouveau le pion.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: Cette fois, le pion est allé en a7. Quelle est maintenant la place de ta tour ?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | Après 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8, les Blancs ont une tour de plus.
+done: Maintenant, la tour doit être derrière le pion. Le pion lui-même est en a7, donc le roi blanc ne peut pas s’y cacher, et tes échecs par-derrière ne finissent jamais.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: Les Noirs doivent jouer. f7 est-elle une bonne case pour le roi ?
+right: Non, il tombe dans un piège | loses:Kf7
+wrong: Oui, il se rapproche | not loses:Kf7 | Après 1...Kf7 2. Rh8 Rxa7 3. Rh7+, les Blancs gagnent la tour.
+done: Rh8 menace la promotion, et si la tour prend le pion, un échec le long de la septième rangée la gagne. En g7 ou h7, le roi contrôle h8, et le piège disparaît.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Tour contre tour et pion a, tu as les Noirs. Attaque le pion par le côté, donne des échecs et tiens la nulle.
+goal: draw
+done: La tour sur le côté, le roi en g7 ou h7, et un échec dès que le roi blanc protège le pion.
+
+# endgames-opposite-bishops | Des fous qui ne se rencontrent jamais
+goal: Tiens la nulle avec deux pions de moins, parce que ton fou règne sur l’autre couleur.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: Un fou court sur les cases blanches, l’autre sur les noires. Ce sont des fous de couleurs opposées, et ils ne peuvent jamais se rencontrer. Les Noirs ont deux pions de plus, mais rien ne chasse les Blancs de d3 et e4, qui sont des cases blanches. C’est nulle.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Touche toutes les cases où le fou noir peut aller.
+squares: moves f8
+done: Elles sont toutes noires, et cela ne change jamais. Les cases blanches appartiennent aux Blancs.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: Les pions noirs veulent avancer côte à côte. Où ton fou les arrête-t-il ?
+line: Bf5
+wrong: Kd3 | Après 1. Kd3 e4+, le pion d protège le pion e, et tous deux avancent sur les cases noires, où ton fou ne peut pas les arrêter.
+done: Le fou contrôle e4. Après 1. Bf5 d4+ 2. Kd3, ton roi et ton fou tiennent les cases blanches devant les pions, comme avant.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: Les Noirs n’ont plus qu’un pion. Mets fin à tout danger d’un seul coup.
+claim: captures:d3
+done: Le roi et le fou seuls ne peuvent pas mater. Si ton adversaire n’a plus qu’un fou et un pion, cela vaut la peine de donner ton fou pour ce pion.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: Mais attention. Ici, les deux pions sont très éloignés, et le roi et le fou ne peuvent pas arrêter les deux. Les Blancs perdent. Et tant que les dames ou les tours sont sur l’échiquier, les fous de couleurs opposées aident l’attaquant, car le fou qui défend ne peut pas contrôler les mêmes cases.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Fous de couleurs opposées, et les Noirs ont deux pions de plus. Garde le roi et le fou sur les cases blanches, et tiens la nulle.
+goal: draw
+done: Les pions noirs n’ont jamais dépassé les cases blanches. Deux pions côte à côte ne suffisent pas toujours.
+
+# endgames-wrong-bishop | Le mauvais fou
+goal: Sache quand un fou et un pion tour ne peuvent pas gagner.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: Les Blancs ont un fou et un pion de plus, et c’est pourtant nulle. Le pion doit être promu en h8. C’est une case noire, et le fou court sur les blanches, donc il ne peut jamais chasser le roi du coin. C’est le mauvais fou.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: De quel fou les Blancs auraient-ils besoin pour gagner avec ce pion ?
+right: D’un fou des cases noires | dark:h8
+wrong: D’un fou des cases blanches | light:h8 | Il n’attaque jamais h8, et le roi noir reste simplement dans le coin.
+done: Le fou doit contrôler le coin où le pion est promu. Cela ne compte que pour les pions a et h. Avec les autres pions, un fou de plus gagne presque toujours.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: Tu as les Noirs. Les Blancs ont le mauvais fou, mais tu n’es pas encore dans le coin. Que joues-tu ?
+line: Kg7
+also: Kf7
+wrong: Ke7 | Après 2. h6 Kf7 3. Bh7, le chemin vers le coin est fermé.
+done: Maintenant, personne ne peut te tenir loin de h8. Une fois ton roi là, les Blancs ne peuvent plus progresser.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Maintenant, tu as les Blancs. Le roi noir a un coup de retard. Comment gagnes-tu ?
+line: Bh7
+wrong: h7 | Après 1...Kg7, le roi atteint h8, et c’est nulle.
+wrong: Kg5 | Après 1...Kg8, le roi atteint le coin, et c’est nulle.
+done: Le pion contrôle g7 et le fou contrôle g8, donc le roi noir ne peut pas atteindre le coin. Ton propre roi vient maintenant aider le pion.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: Tu as les Noirs et deux pions de moins. Trouve le chemin vers la nulle.
+line: Nxg5
+wrong: Nf4 | Après 2. Kxf4, les Blancs gardent les deux pions, et le pion g gagne.
+done: Après 1...Nxg5 2. Kxg5, il ne reste que le pion h et le mauvais fou, et ton roi est à côté du coin. Quand tu es en train de perdre, cherche cette finale.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: Les Blancs ont un pion h et un fou qui ne peut pas contrôler h8. Amène ton roi dans le coin et tiens la nulle.
+goal: draw
+done: Depuis le coin, tu vas simplement de h8 aux cases voisines et retour. Les Blancs peuvent t’enlever des cases, mais cela ne mène qu’au pat.
+
+# endgames-knight-pawn | Un cavalier arrête un pion
+goal: Retiens un pion sur le point d’être promu avec un seul cavalier.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: Le roi blanc est loin, mais le cavalier contrôle b1. Si le pion est promu, le cavalier prend la nouvelle dame, et deux rois seuls font nulle. Un cavalier peut donc souvent arrêter un pion seul. Avant tout, il doit contrôler une case devant lui.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Un autre pion, en c2. Depuis quelles cases un cavalier peut-il contrôler c1 ? Touche-les toutes.
+squares: square a2 b3 d3 e2
+done: Il y en a quatre. Quand un roi chasse le cavalier de l’une d’elles, il doit trouver le chemin vers une autre, et un échec lui en donne souvent le temps.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: Tu as les Blancs, et le pion est sur le point d’être promu. Arrête-le avec ton cavalier.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | Après 1...Kd3, le cavalier n’a aucun moyen de revenir en b1, et le pion est promu.
+wrong: Kg2 | Ton roi est beaucoup trop loin. Le pion est simplement promu.
+done: L’échec a gagné du temps, et en b1 le cavalier bloque le pion. Si le roi vient en c2 l’attaquer, le cavalier retourne en a3 avec un autre échec.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: Un pion tour est plus difficile, car le cavalier a moins de place au bord. Arrête-le.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | Après 1...a2, le pion attaque le cavalier, et il est promu en a1 ou en b1.
+done: Depuis c1, le cavalier contrôle a2. Quand le roi l’attaquait, il partait avec un échec. Si le roi retourne en c3, le cavalier revient en c1.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Ici, le pion tour est déjà en a2. Aux Noirs de jouer. Le cavalier le retient-il ?
+right: Non, le roi le chasse | not loses:Kb3
+wrong: Oui, il contrôle a1 | loses:Kb3 | Après 1...Kb3 2. Na1+ Kb2, le cavalier est pris au piège dans le coin.
+done: Seules c2 et b3 sont à un saut de cavalier de a1. C’est pourquoi un pion tour en septième bat en général un cavalier seul. Il faut l’arrêter plus tôt.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Cavalier contre pion, et ton roi est loin. Retiens le pion avec le cavalier et fais nulle.
+goal: draw
+done: Contrôle la case devant le pion, et sers-toi des échecs pour gagner du temps. Quand tu le peux, donne le cavalier pour le pion.
+
+# endgames-simplify | Échanger vers une finale gagnée
+goal: Échange les dernières pièces quand la finale de pions est gagnée, et seulement alors.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: Les Blancs peuvent échanger les tours : 1. Rxa5 Kxa5 2. f5. Le roi noir est hors du carré du pion, donc le pion est promu. Avec les tours sur l’échiquier, les Noirs tiendraient. On ne peut pas revenir sur un échange vers une finale de pions, alors calcule-le d’abord jusqu’au bout.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Fou contre cavalier, et un pion chacun. Trouve le chemin vers le gain.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | Le fou est à l’abri, mais le roi et le cavalier noirs tiennent ensemble. Il y a mieux.
+done: Sans les pièces, seuls les rois comptent, et le tien est plus près des pions. Il prend en b5 et mène son propre pion jusqu’au bout.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: Tu as les Noirs, avec un pion de moins. Faut-il échanger les tours en f4 ?
+right: Non, la finale de pions est perdue | loses:Rxf4
+wrong: Oui, les échanges aident le défenseur | not loses:Rxf4 | Après 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6, le pion passe.
+done: Le camp qui a moins de pions doit échanger des pions, pas des pièces. Avec les tours sur l’échiquier, les Noirs peuvent encore tenir, par exemple avec des échecs et un mur.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: Tu as les Noirs, avec un pion chacun. Peux-tu échanger et gagner ? Pense au carré.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | L’échec ne change rien. Avec les tours sur l’échiquier, les Blancs tiennent.
+done: Après 2...a5, le roi blanc est hors du carré du pion a, et le pion blanc est trop lent.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: Tu as les Noirs. Deux prises mènent à une finale de pions gagnée. Vois-la jusqu’au bout.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | Cela arrête le pion, mais les Blancs tiennent. Le pion en a3 peut être pris avec échec.
+done: Les rois sont face à face et les Blancs doivent jouer. Tu as l’opposition, ton roi passe devant le pion c, et le pion est promu.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: Une tour chacun, et tu as un pion de plus. Échange les tours, garde ton roi devant le pion et gagne.
+goal: win
+done: Après l’échange, c’était roi et pion contre roi, et tu sais gagner cela. C’est pourquoi les finales simples valent d’être connues : elles te disent quels échanges sont bons.

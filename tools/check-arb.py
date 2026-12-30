@@ -4,11 +4,14 @@
     python3 -I tools/check-arb.py es [de ..]
 """
 import json
+import os
 import re
+import runpy
 import sys
 
 FOLDER = 'app/lib/l10n'
 # The plural forms every language needs besides "other". "=0" and "=1" are allowed everywhere.
+RIGHT_TO_LEFT = {'ar', 'he'}
 PLURALS = {'ar': {'zero', 'one', 'two', 'few', 'many'}, 'he': {'one', 'two'}, 'ru': {'one', 'few', 'many'}}
 
 
@@ -61,6 +64,9 @@ def parts(text, issues):
 def check(language):
     english = {k: v for k, v in json.load(open(f'{FOLDER}/app_en.arb')).items() if not k.startswith('@')}
     said = json.load(open(f'{FOLDER}/app_{language}.arb'))
+    everything = json.load(open(f'{FOLDER}/app_en.arb'))
+    tool = runpy.run_path(os.path.join(os.path.dirname(__file__), 'isolate-arb.py'), run_name='tool')
+    names_in = tool['words'](everything)
     problems = []
     if said.get('@@locale') != language:
         problems.append('@@locale is not ' + language)
@@ -95,6 +101,8 @@ def check(language):
                 issues.append(f'the cases of {name} differ from the English')
         if "''" in text:
             issues.append('one apostrophe is enough')
+        if language in RIGHT_TO_LEFT and tool['isolate'](text, names_in.get(key, [])) != text:
+            issues.append('run isolate-arb.py ' + language)
         if len(text) > len(english[key]) * 2.2 + 30:
             issues.append('much longer than the English')
         problems += [f'{key}: {issue}' for issue in issues]

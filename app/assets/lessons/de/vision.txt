@@ -1,0 +1,254 @@
+group: vision | Brettblick | Kurze Übungen, um Felder, Linien und Sprünge ohne Mühe zu sehen.
+
+# vision-names | Die Namen der Felder
+goal: Finde jedes Feld sofort, von Weiß aus und von Schwarz aus.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Kennst du die Namen der Felder, kannst du einer Partie folgen, ohne abzuzählen. Beginne mit ein paar festen Punkten: den vier Ecken a1, h1, a8 und h8 und den vier Feldern des Zentrums, d4, e4, d5 und e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tippe auf c3, f3, c6 und f6.
+squares: square c3 f3 c6 f6
+done: Jedes davon berührt eine Ecke des Zentrums. Springer gehen oft schon mit ihrem ersten Zug dorthin.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tippe auf jedes Feld der fünften Reihe.
+squares: rank 5
+done: Von a5 bis h5. Die Bretthälfte von Weiß endet direkt darunter, mit der vierten Reihe.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Starte auf e4. Geh zwei Felder nach oben und eins nach rechts. Wo bist du?
+right: Auf f6 | dark:f6
+wrong: Auf f5 | dark:f5 | Das ist nur ein Feld nach oben und eins nach rechts.
+wrong: Auf e6 | dark:e6 | Das sind zwei Felder nach oben, aber der Schritt nach rechts fehlt.
+done: Nach oben ändert sich die Zahl, nach rechts der Buchstabe. So springt auch ein Springer.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Bring den Turm zu allen drei Sternen. Sag den Namen jedes Feldes, bevor du dorthin ziehst.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. Jeder Zug hat entweder den Buchstaben oder die Zahl geändert, nie beides.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Jetzt hast du Schwarz, und das Brett ist umgedreht. Ziehe den Turm nach f5.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Das ist die c-Linie, einen Schritt in Richtung Weiß. Der Buchstabe muss sich ändern, nicht die Zahl.
+done: Die Namen bleiben gleich, aber von hier aus liegt die h-Linie links und die erste Reihe oben.
+
+# vision-colours | Hell oder dunkel
+goal: Kenne die Farbe eines Feldes, ohne es anzusehen.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Die Ecken a1 und h8 sind dunkel, h1 und a8 sind hell. Von dort aus findest du den Rest: Ein Schritt nach oben, unten oder zur Seite wechselt die Farbe, ein schräger Schritt behält sie.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tippe auf jedes helle Feld der ersten Reihe.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Hell und dunkel wechseln sich ab, also ist es jedes zweite Feld, angefangen mit b1.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Hier ist ein Trick, wenn kein Brett in Sicht ist. Mach aus dem Buchstaben eine Zahl, von a als 1 bis h als 8, und zähle die Reihe dazu. Eine gerade Summe ist ein dunkles Feld, eine ungerade ein helles. Bei c5 ist das 3 plus 5, also 8: dunkel.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Schau vom Brett weg und rechne es aus. Welche Farbe hat g4?
+right: Hell | light:g4
+wrong: Dunkel | dark:g4 | Die g-Linie ist Nummer 7, und 7 plus 4 ergibt 11. Eine ungerade Summe ist ein helles Feld.
+done: 7 plus 4 ist 11, eine ungerade Summe, also ist g4 hell.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Dieser Springer steht auf einem dunklen Feld. Und die Felder, auf die er springen kann?
+right: Sie sind alle hell | light:g6
+wrong: Sie sind alle dunkel | dark:g6 | Probiere eines davon: g6 ist ein helles Feld.
+wrong: Es gibt beide Sorten | dark:c4 | Probiere c4 und g6. Beide sind hell, und die anderen sechs auch.
+done: Ein Springer wechselt mit jedem Sprung die Farbe. Ein Läufer nie.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Welches dieser Felder kann dieser Läufer irgendwann erreichen?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 plus 4 ist gerade, also ist h4 dunkel. Dieser Läufer ist auf einem hellen Feld gestartet.
+wrong: a3 | light:a3 | 1 plus 3 ist gerade, also ist a3 dunkel. Dieser Läufer ist auf einem hellen Feld gestartet.
+done: b1 ist hell, also bleibt der Läufer die ganze Partie auf hellen Feldern.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Jetzt geh dorthin. Wie wenige Züge brauchst du?
+piece: b1
+stars: h5
+moves: 2
+done: Auf einem leeren Brett braucht ein Läufer höchstens zwei Züge zu jedem Feld seiner Farbe.
+
+# vision-diagonals | Diagonalen sehen
+goal: Sieh eine Diagonale von einem Brettrand bis zum anderen.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Linien und Reihen sieht man leicht, Diagonalen sind schwerer. Die zwei längsten gehen von Ecke zu Ecke: a1 bis h8 auf dunklen Feldern und h1 bis a8 auf hellen. Eine Figur, die weit weg auf so einer Diagonale steht, übersieht man leicht.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Tippe auf jedes Feld, das dieser Läufer angreift.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: Eine kurze Diagonale nach a3 und eine lange nach h6. Folge beiden bis zum Rand.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Eine schwarze Figur greift den Bauern auf g2 an. Tippe sie an.
+squares: attackers g2 black
+expect: b7
+done: Der Läufer auf b7 blickt über das ganze Brett. Die Dame auf d6 hat auch eine lange Diagonale, aber sie endet auf h2.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: Wo trifft die Diagonale dieses Läufers die a-Linie?
+right: Auf a6 | attacks:f1-a6
+wrong: Auf a5 | attacks:f1-a5 | Geh Schritt für Schritt: e2, d3, c4, b5 und dann a6.
+wrong: Auf a7 | attacks:f1-a7 | Geh Schritt für Schritt: e2, d3, c4, b5 und dann a6.
+done: Fünf Linien nach links und fünf Reihen nach oben. Auf einer Diagonale sind beide Zahlen immer gleich.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: Zwei Läufer, vier Diagonalen. Tippe auf beide Felder, die beide Läufer gemeinsam angreifen.
+squares: square b2 h6
+expect: b2 h6
+done: Eines liegt nah beim weißen Läufer, das andere nah beim schwarzen. Folge jeder Diagonale bis zum Ende, auch den kurzen.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: Der Bauer versperrt den kurzen Weg. Bring den Läufer mit möglichst wenigen Zügen zum Stern.
+piece: c1
+stars: a3
+moves: 3
+done: Hinaus auf die lange Diagonale, hinüber und zurück. Ist eine Diagonale zu, such die, die sie kreuzt.
+
+# vision-knight-routes | Springerwege
+goal: Sieh, wie viele Sprünge ein Springer braucht und welchen Weg er nimmt.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Auf kurze Entfernung ist ein Springer ungeschickt. Er deckt keines der Felder, die ihn berühren, und manche nahen Felder dauern länger als ferne. In dieser Lektion findest du heraus, welche.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Der Stern liegt direkt neben dem Springer. Wie wenige Züge brauchst du?
+piece: d4
+stars: d5
+moves: 3
+done: Drei Sprünge für einen einzigen Schritt nach vorn. Zwei können es nicht sein, denn nach zwei Sprüngen steht ein Springer wieder auf seiner ersten Farbe.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Jetzt liegt der Stern zwei Schritte entfernt auf der Diagonale. Wie wenige Züge brauchst du?
+piece: d4
+stars: f6
+moves: 4
+done: Vier Sprünge, mehr als zu den meisten Feldern auf dem Brett. Ein König zwei Schritte entfernt auf der Diagonale ist eine Weile sicher vor dem Springer.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Der Springer will in zwei Zügen nach f4. Tippe auf beide Felder, auf denen er unterwegs halten kann.
+squares: square e2 h3
+expect: e2 h3
+done: Denke rückwärts: Welche Felder deckt ein Springer auf f4, und welche davon erreicht er von g1 aus?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Bring den Springer mit möglichst wenigen Zügen zu allen drei Sternen.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: Von b1 nach c3, nach d5 und nach f6, jedes Mal ein Sprung. So ist ein Springer unterwegs zum gegnerischen König.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: Von einem Feld aus würde ein Springer König und Turm zugleich angreifen. Tippe darauf.
+squares: square c7
+expect: c7
+done: Der Springer auf d5 kann sofort dorthin. Such zuerst das Feld und dann den Weg dorthin.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Der Springer will von b1 nach b8. Kann er das in einer geraden Anzahl von Zügen?
+right: Nein, immer in ungerader Zahl | dark:b8
+wrong: Ja, zum Beispiel in vier | light:b8 | b1 ist hell und b8 ist dunkel. Nach vier Sprüngen steht der Springer wieder auf einem hellen Feld.
+done: Die Farbe wechselt mit jedem Sprung, also braucht es von hell nach dunkel eine ungerade Zahl. Der schnellste Weg braucht fünf.
+
+# vision-without-board | Ohne das Brett
+goal: Stell dir Figuren vor, die nur beschrieben werden, und beantworte Fragen dazu.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Um vorauszudenken, musst du Figuren auf Feldern sehen, auf denen sie noch nicht stehen. Das kannst du üben. Ab jetzt werden die Figuren nur beschrieben. Stell sie dir auf dem leeren Brett vor und antworte dann.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Stell dir einen Springer auf f3 vor. Tippe auf jedes Feld, auf das er springen kann.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Acht Felder, wie ein Kreis um f3. In einer echten Partie steht ein Springer oft dort.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Stell dir einen weißen Läufer auf g2 und einen schwarzen Bauern auf c6 vor. Tippe auf jedes Feld, auf das der Läufer ziehen kann.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: Auf c6 darf er schlagen, aber hinter den Bauern kommt er nicht. Die drei kurzen Schritte nach f1, h1 und h3 vergisst man leicht.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Gezeigt werden nur die Könige. Weiß hat einen Läufer auf d3, Schwarz einen Bauern auf g6. Greift der Läufer h7 an?
+right: Nein, der Bauer steht im Weg | light:g6
+wrong: Ja, die Diagonale ist offen | dark:g6 | Die Diagonale läuft über e4, f5 und g6. Der Bauer steht genau darauf.
+done: d3, e4, f5, g6, h7: Geh die Diagonale im Kopf entlang und halte bei der ersten Figur an.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Eine neue Stellung: Schwarz hat Bauern auf f7, g7 und h6, und ein weißer Turm gibt Schach auf a8. Wohin kann der König gehen?
+squares: square h7
+expect: h7
+done: Der Turm bewacht f8 und h8, und die Bauern versperren f7 und g7. Der Bauer auf h6 hat einen Ausweg gelassen.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Stell dir einen Turm auf e1 und einen Läufer auf b2 vor, beide weiß. Tippe auf jedes Feld, das beide angreifen.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5 ist leicht zu finden. a1 und c1 liegen auf der ersten Reihe, auf die der Turm auch blickt.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Eine Partie beginnt mit 1. e4 e5 2. Nf3. Tippe auf das Feld, auf dem jetzt ein schwarzer Bauer angegriffen wird.
+squares: square e5
+expect: e5
+done: Der Bauer ist nach e5 gegangen, und der Springer auf f3 greift ihn an. Folge so den Zügen einer Partie, jedes Mal ein Stück weiter.

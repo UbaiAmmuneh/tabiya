@@ -1,0 +1,524 @@
+group: rules | Die Regeln | Wie die Figuren ziehen und wie eine Partie endet.
+
+# rules-board | Das Brett
+goal: Finde jedes Feld nach seinem Namen und lerne, wie eine Partie beginnt.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Jedes Feld hat einen Namen. Von Weiß aus gesehen laufen die Buchstaben a bis h von links nach rechts und die Zahlen 1 bis 8 von Weiß nach Schwarz. Eine Spalte heißt Linie, eine Zeile Reihe. Dieser Bauer steht auf e4: auf der e-Linie, in der vierten Reihe.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tippe auf das Feld f6.
+squares: square f6
+done: Erst der Buchstabe, dann die Zahl.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tippe auf jedes Feld der c-Linie.
+squares: file c
+done: Acht Felder, von c1 auf der Seite von Weiß bis c8 auf der von Schwarz.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: So beginnt jede Partie. Weiß zieht zuerst. Dann ziehen beide Seiten abwechselnd, je ein Zug, und niemand darf aussetzen. Du gewinnst, wenn du den gegnerischen König einsperrst.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Von jeder Ecke nach innen stehen ein Turm, ein Springer und ein Läufer. Dame und König stehen in der Mitte, und jede Dame beginnt auf einem Feld ihrer Farbe. Davor stehen acht Bauern.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Die Könige stehen auf der e-Linie. Tippe auf den weißen.
+squares: square e1
+done: Im Schach dreht sich alles um diese Figur. Sieh jetzt, wie die anderen ziehen, eine nach der anderen.
+
+# rules-rook | Der Turm
+goal: Zieh einen Turm und schlage mit ihm.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Das ist ein Turm. Er zieht in geraden Linien, vorwärts, rückwärts und seitwärts, so weit er will.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Turm ziehen kann.
+squares: moves c3
+done: Ein Turm kann nicht springen. Die zwei weißen Bauern versperren ihm den Weg, denn keine Figur darf auf einer Figur der eigenen Seite landen.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: Eine gegnerische Figur kann geschlagen werden. Der Turm zieht auf ihr Feld, und die geschlagene Figur verlässt das Brett für immer. Eine Figur greift jedes Feld an, auf dem sie schlagen könnte.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Turm ziehen kann. Schlagzüge zählen auch.
+squares: moves c4
+done: Zwei schwarze Bauern können geschlagen werden. Dort bleibt der Turm stehen, er kann also nicht hinter sie ziehen.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Bring den Turm mit so wenigen Zügen wie möglich zu beiden Sternen.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Erst hoch, dann zur Seite. Auf leerem Brett erreicht ein Turm jedes Feld in zwei Zügen.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Um Figuren zu vergleichen, rechnet man in Bauern. Ein Turm ist etwa fünf Bauern wert, Läufer oder Springer etwa drei, die Dame etwa neun. Das ist nur eine Faustregel: Du gewinnst, indem du den König einsperrst, nicht nach Punkten.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | Der Läufer
+goal: Zieh einen Läufer und erfahre, warum du zwei davon hast.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: Ein Läufer zieht diagonal, so weit er will. Wie der Turm kann er nicht über andere Figuren springen.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Läufer ziehen kann.
+squares: moves d4
+done: Der schwarze Bauer auf b6 kann geschlagen werden. Die weißen Bauern stehen im Weg.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Jede Seite beginnt mit zwei Läufern. Einer lebt auf den dunklen Feldern und einer auf den hellen. Sie wechseln nie die Farbe, also treffen sie sich nie.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Dieser Läufer steht auf einem hellen Feld. Welches Feld kann er nie erreichen?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 ist ein helles Feld, einen Schritt entfernt.
+wrong: a8 | dark:a8 | a8 ist auch ein helles Feld, und der Läufer kommt dorthin.
+done: e5 ist dunkel. Ein Läufer auf hellen Feldern kann es nie berühren.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Bring den Läufer mit so wenigen Zügen wie möglich zu beiden Sternen.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Zwei Diagonalen, je ein Zug. Ein Stern zählt nur, wenn der Läufer darauf stehen bleibt.
+
+## choose
+ask: Du kannst einen Turm schlagen, verlierst dafür aber deinen Läufer. Ist das gut für dich?
+right: Ja, ein Turm ist mehr wert | value:rook=5
+wrong: Nein, ein Läufer ist mehr wert | value:bishop=9 | Ein Läufer ist etwa drei Bauern wert, ein Turm etwa fünf.
+done: Du gibst drei und bekommst fünf. Läufer und Springer sind beide etwa drei Bauern wert.
+
+# rules-queen-king | Die Dame und der König
+goal: Zieh deine stärkste Figur und deine wichtigste.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: Die Dame zieht wie Turm und Läufer zusammen: gerade oder diagonal, so weit sie will. Sie ist etwa neun Bauern wert.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Tippe auf jedes Feld, auf das diese Dame ziehen kann.
+squares: moves a1
+done: Selbst die Dame kann nicht springen. Diese kann nur nach b1 ziehen oder auf c1 schlagen.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: Der König zieht einen Schritt in jede Richtung. Er ist langsam, aber am wichtigsten. Er wird nie geschlagen: Ist er angegriffen und nicht zu retten, ist die Partie verloren.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: Ein König darf nie auf ein angegriffenes Feld ziehen. Tippe auf jedes Feld, auf das der weiße König ziehen kann.
+squares: moves e2
+done: Der schwarze Turm greift die ganze d-Linie an, also muss der König ihr fernbleiben.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Bring die Dame mit so wenigen Zügen wie möglich zu allen drei Sternen.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Gerade, dann diagonal, dann seitwärts. Keine andere Figur kann das.
+
+# rules-knight | Der Springer
+goal: Finde jedes Feld, auf das ein Springer springen kann.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Der Springer zieht in Form eines L: zwei Felder gerade, dann eines zur Seite. Er landet immer auf einem Feld der anderen Farbe.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Springer springen kann.
+squares: moves b1
+done: Nur drei. Am Rand hat ein Springer weniger Felder, deshalb steht er meist besser nahe am Zentrum.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: Der Springer ist die einzige Figur, die über andere springen kann. Dieser ist umringt und kann trotzdem hinaus.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Springer ziehen kann. Schlagzüge zählen auch.
+squares: moves d4
+done: Schwarze Figuren können geschlagen werden. Weiße Figuren sind nur im Weg, wenn der Springer auf ihnen landen würde.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Bring den Springer mit so wenigen Zügen wie möglich zu beiden Sternen.
+piece: g1
+stars: f3 e5
+moves: 2
+done: Von g1 nach f3 nach e5: ein Springer auf dem Weg zur Brettmitte.
+
+## choose
+ask: Wie viel ist ein Springer wert?
+right: Drei Bauern | value:knight=3
+wrong: Einen Bauern | value:knight=1 | Ein Springer kann viel mehr als ein Bauer, der nur vorwärts geht.
+wrong: Fünf Bauern | value:knight=5 | Fünf ist der Wert eines Turms.
+done: Springer und Läufer sind etwa gleich viel wert, je drei Bauern.
+
+# rules-pawn | Der Bauer
+goal: Zieh Bauern, schlage mit ihnen und verwandle einen in eine Dame.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: Ein Bauer geht geradeaus nach vorn, ein Feld auf einmal. Von seinem Startfeld aus darf er auch zwei Schritte auf einmal machen. Er geht nie zurück.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Dieser Bauer hat noch nicht gezogen. Tippe auf jedes Feld, auf das er ziehen kann.
+squares: moves d2
+done: Ein Schritt oder zwei. Nach seinem ersten Zug macht ein Bauer nur noch einen Schritt auf einmal.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Bauern schlagen anders, als sie ziehen: ein Feld schräg nach vorn. Sie sind die einzigen, die das tun.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das dieser Bauer ziehen kann.
+squares: moves e4
+done: Er kann auf beiden Seiten schlagen. Geradeaus ist er blockiert, und nach vorn kann er nicht schlagen.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Ein Bauer, der die letzte Reihe erreicht, wird zu einer anderen Figur. Verwandle diesen in eine Dame.
+claim: promotes:queen
+done: Das nennt man Umwandlung. Du darfst Turm, Läufer oder Springer wählen, aber eine Dame ist fast immer am besten. Du kannst zwei Damen zugleich haben.
+
+## choose
+ask: Wie viel ist ein Bauer wert?
+right: Eins | value:pawn=1
+wrong: Drei | value:pawn=3 | Drei ist der Wert eines Springers oder Läufers.
+done: Er ist das Maß für alle anderen. Ein Bauer kurz vor der Umwandlung ist viel mehr wert.
+
+# rules-check | Schach
+goal: Erkenne ein Schach und die drei Wege heraus.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: Der Turm greift den schwarzen König an. Das nennt man Schach. Schwarz muss sofort etwas dagegen tun, was auch sonst passiert.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Der Turm gibt dir Schach. Der erste Ausweg: Bring deinen König in Sicherheit.
+claim: moves:king
+wrong: Be3 | Das blockt das Schach, was auch erlaubt ist. Zieh diesmal den König.
+done: Der König hat die e-Linie verlassen, die der Turm angreift.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Der zweite Ausweg: Stell eine Figur dazwischen.
+claim: blocks:e8-e1
+done: Der Läufer steht im Weg und schirmt den König ab.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: Der dritte Ausweg: Schlage die Figur, die Schach gibt.
+claim: captures:e8
+wrong: Be2 | Das blockt das Schach. Aber schau noch einmal: Es geht etwas Besseres.
+done: Kein Turm, kein Schach. Wenn du sicher schlagen kannst, ist das oft der beste Weg.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Du darfst nie einen Zug machen, der deinen eigenen König im Schach lässt. Dieser Läufer schirmt seinen König vor dem Turm ab, also darf er gar nicht ziehen.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Jetzt bist du dran, Schach zu geben. Greife den schwarzen König mit deinem Turm an.
+claim: check
+done: Schwarz muss darauf antworten. Ein Schach hilft nur, wenn es zu etwas führt, gib also keines, nur weil du kannst.
+
+# rules-mate | Schachmatt
+goal: Gewinne die Partie, indem du den König einsperrst.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: Der König steht im Schach und hat keinen Ausweg. Er kann nicht ziehen, nichts kann blocken, und der Turm kann nicht geschlagen werden. Das ist Schachmatt, und Weiß hat gewonnen.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: Ist das Matt?
+right: Nein, der König steht nicht einmal im Schach | not check
+wrong: Ja, der König ist eingesperrt | mate | Der König kann noch nach f8, und jetzt greift ihn nichts an.
+done: Matt ist immer zuerst ein Schach. Hier kann Schwarz einfach weiterspielen.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: Der Turm gibt Schach. Ist es Matt?
+right: Nein, der König kann nach h7 | legal:Kh7
+wrong: Ja, es gibt keinen Ausweg | mate | Schau auf h7. Dort steht kein Bauer, also kann der König hinaus.
+done: So ein kleines Loch rettet viele Partien. Suche immer nach einem letzten Feld.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: Weiß am Zug. Setze in einem Zug matt.
+line: Rd8#
+claim: mate
+done: Der König ist von den eigenen Bauern eingesperrt. Das ist das Grundreihenmatt, und du wirst es oft sehen.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: Weiß am Zug. Setze in einem Zug matt.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | Der König geht nach g7 oder h7, weil kein Turm diese Reihe mehr bewacht.
+done: Ein Turm bewacht die siebte Reihe, der andere gibt Schach auf der achten. Der König kann nirgendwohin.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: Weiß am Zug. Setze in einem Zug matt.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Jetzt steht der schwarze König nicht im Schach, kann aber auch nicht ziehen. Das ist Remis. Die nächste Lektion erklärt es.
+done: Dein König hilft. Er bewacht die Felder vor dem schwarzen König, und die Dame macht den Rest.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Nicht jede Partie geht bis zum Matt. Wer keine Hoffnung mehr sieht, darf aufgeben. Und in einer Partie mit Uhr verliert meist, wem die Zeit ausgeht.
+
+# rules-stalemate | Patt
+goal: Lerne das Remis, das verlorene Partien rettet, und verschenke es nicht.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: Schwarz ist am Zug. Der König steht nicht im Schach, aber jedes Feld, auf das er könnte, ist angegriffen, und es gibt keine andere Figur, die ziehen kann. Das ist Patt, und die Partie ist remis.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Schwarz am Zug. Was ist das?
+right: Patt, also Remis | stalemate
+wrong: Matt, also gewinnt Weiß | mate | Der schwarze König ist nicht angegriffen, also kann es kein Matt sein.
+wrong: Keines, Schwarz kann ziehen | not stalemate | a7, b7 und b8 werden alle von der Dame angegriffen.
+done: Kein Schach, aber auch kein erlaubter Zug. Eine ganze Dame mehr, und trotzdem nur Remis.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Weiß kann sofort gewinnen. Setze matt und pass auf das Patt auf.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Jetzt steht der schwarze König nicht im Schach und kann nicht ziehen. Das ist Patt, ein Remis.
+done: Die Dame gibt Schach, und dein König deckt sie. Ein Schach ist nie Patt, aber achte darauf, dass deine Dame nicht geschlagen werden kann.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Dieselbe Stellung. Mach den Fehler mit Absicht: Spiele den Zug, der pattsetzt.
+claim: stalemate
+done: Jetzt weißt du, wie es aussieht. Frag vor jedem Zug ohne Schach, was die andere Seite noch ziehen kann.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Du liegst weit vorn. Worauf achtest du vor jedem Zug?
+right: Es ist Schach, oder Schwarz kann ziehen | not stalemate
+wrong: Schwarz hat keine Züge mehr | stalemate | Ohne Schach wäre das Patt, und der Sieg ist weg.
+done: Gib Schach oder lass der anderen Seite einen Zug.
+
+# rules-castling | Die Rochade
+goal: Bring mit einem Zug deinen König in Sicherheit und deinen Turm ins Spiel.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Einmal in der Partie darfst du zwei Figuren zugleich ziehen. Der König geht zwei Felder auf einen Turm zu, und der Turm springt auf seine andere Seite.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Rochiere. Zieh deinen König zwei Felder nach rechts.
+claim: castles
+done: Der König versteckt sich hinter seinen Bauern, und der Turm kommt zur Mitte. Versuche, in jeder Partie früh zu rochieren.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: Es geht auch auf der anderen Seite. Rochiere dorthin.
+claim: castles
+done: Das ist die lange Rochade. Der König geht wieder zwei Felder, und der Turm landet neben ihm.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: Der König und dieser Turm dürfen noch nie gezogen haben, und nichts darf zwischen ihnen stehen. Der König darf nicht im Schach stehen, kein angegriffenes Feld überqueren und auf keinem landen. Hier muss zuerst der Läufer aus dem Weg.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: Darf Weiß jetzt rochieren?
+right: Nein, der König müsste über f1 | not legal:O-O
+wrong: Ja, nichts steht dazwischen | legal:O-O | Der schwarze Turm greift f1 an, und der König darf kein angegriffenes Feld überqueren.
+done: Alle anderen Bedingungen sind erfüllt. Sobald der Turm die f-Linie verlässt, darf Weiß rochieren.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: Der schwarze Turm greift b1 an, das dein Turm überquert. Darf Weiß lang rochieren?
+right: Ja, das ist erlaubt | legal:O-O-O
+wrong: Nein, der Turm verhindert es | not legal:O-O-O | Nur die Felder des Königs zählen. Er geht von e1 über d1 nach c1.
+done: Der König berührt b1 nie. Ob der Turm ein angegriffenes Feld überquert, ist egal.
+
+# rules-en-passant | En passant
+goal: Nutze den seltensten Schlagzug im Schach und lerne, wann er erlaubt ist.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Schwarz hat gerade den Bauern zwei Felder gezogen, von d7 nach d5, direkt an deinem Bauern vorbei. Du darfst ihn schlagen, als wäre er nur eines gezogen. Das heißt en passant, französisch für „im Vorbeigehen“.
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Schlage den Bauern en passant.
+claim: captures:d5
+done: Dein Bauer landet auf d6, und der Bauer auf d5 verschwindet. Nur dieser Schlagzug geht so.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Nur ein Bauer kann das, und nur sofort, mit deinem nächsten Zug. Spielst du erst etwas anderes, ist die Chance vorbei. Hier hat der schwarze Bauer vor einiger Zeit gezogen.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Jetzt hast du Schwarz. Weiß hat gerade den Bauern von e2 nach e4 gezogen. Schlage ihn.
+claim: captures:e4
+done: Es geht für beide Seiten gleich.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Schwarz hat gerade den Bauern von c7 nach c5 gezogen. Kannst du ihn schlagen?
+right: Ja, mit einem Zug nach c6 | legal:dxc6
+wrong: Ja, mit einem Zug nach c5 | legal:dxc5 | Ein Bauer schlägt ein Feld schräg nach vorn. c5 liegt direkt neben ihm.
+wrong: Nein, es ist zu spät | not legal:dxc6 | Er hat eben erst gezogen, also ist genau jetzt der Moment.
+done: Dein Bauer geht auf das übersprungene Feld.
+
+# rules-draws | Wenn niemand gewinnt
+goal: Lerne, auf welche Arten eine Partie remis enden kann.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: Weiß hat König und Springer, Schwarz nur den König. Niemand kann je matt setzen, also endet die Partie sofort remis. Dasselbe gilt für König und einen Läufer gegen König.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: Weiß hat noch einen Bauern. Ist das schon Remis?
+right: Nein, der Bauer kann zur Dame werden | not dead
+wrong: Ja, ein Bauer kann nicht matt setzen | dead | Allein kann er das nicht. Aber er kann zur letzten Reihe gehen und umgewandelt werden.
+done: Solange es einen Bauern gibt, gibt es Hoffnung auf eine Dame.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Kommt dieselbe Stellung dreimal vor, ist die Partie remis. Vergehen fünfzig Züge jeder Seite ohne Schlagzug oder Bauernzug, ist sie auch remis. In dieser App passiert beides von selbst.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Zwei Spieler können sich auch einfach auf Remis einigen. Geht deine Zeit aus, die andere Seite könnte aber nie matt setzen, ist es auch Remis. Und es gibt das Patt, das du schon kennst.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Schwarz hat zwei Springer gegen einen nackten König. Ist die Partie zu Ende?
+right: Nein, sie geht weiter | not dead
+wrong: Ja, es ist Remis | dead | Weiß kann aus Versehen in ein Matt laufen, also geht die Partie weiter.
+done: Zu wenige Figuren beenden die Partie nur, wenn gar kein Matt mehr möglich ist. Zwei Springer können das Matt nicht erzwingen, aber die andere Seite kann hineinlaufen.
+
+# rules-notation | Züge lesen
+goal: Lies und verstehe Züge wie Nf3 und exd5.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Züge kann man aufschreiben. Jede Figur hat einen englischen Buchstaben: K, Q, R, B und N für den Springer. Danach kommt das Feld, auf das die Figur zieht. Ein Bauer hat keinen Buchstaben, also ist e4 ein Bauernzug.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Spiele Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Einen Zug ohne Buchstaben macht ein Bauer. N steht für den Springer.
+done: Der Buchstabe ist die Figur, und der Rest ist das Feld, auf das sie zieht.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: Ein x bedeutet schlagen. Spiele exd5.
+claim: captures:d5
+done: Schlägt ein Bauer, ist der erste Buchstabe die Linie, von der er kommt. Hier ist es die e-Linie.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: Ein Pluszeichen bedeutet Schach. Welcher dieser Züge ist richtig geschrieben?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | Auf a7 greift der Turm den König nicht an, also gibt es kein Pluszeichen.
+done: Eine Raute statt des Pluszeichens bedeutet Matt.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: Die Rochade schreibt man O-O auf der kurzen Seite und O-O-O auf der langen. Spiele O-O.
+claim: castles
+claim: lands:g1
+done: Auf der kurzen Seite liegen zwei Felder zwischen König und Turm, auf der langen drei. So kann man es sich leicht merken.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: Manchmal können zwei gleiche Figuren auf ein Feld ziehen. Dann kommt die Linie dazu, von der die Figur kommt, oder die Reihe, wenn die Linie dieselbe ist. Nbd2 ist der Springer von der b-Linie.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Ein Gleichheitszeichen zeigt, was aus einem Bauern wird. Spiele d8=Q+.
+claim: promotes:queen
+done: Jetzt kannst du jeden Zug in dieser App lesen.

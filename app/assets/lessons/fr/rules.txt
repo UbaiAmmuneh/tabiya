@@ -1,0 +1,524 @@
+group: rules | Les règles | Comment les pièces se déplacent, et comment une partie se termine.
+
+# rules-board | L’échiquier
+goal: Trouve chaque case par son nom, et apprends comment commence une partie.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Chaque case a un nom. Vues du côté des Blancs, les lettres a à h vont de gauche à droite et les chiffres 1 à 8 des Blancs vers les Noirs. Une ligne verticale s’appelle une colonne, une ligne horizontale une rangée. Ce pion est en e4 : sur la colonne e, à la quatrième rangée.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Touche la case f6.
+squares: square f6
+done: D’abord la lettre, puis le chiffre.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Touche toutes les cases de la colonne c.
+squares: file c
+done: Huit cases, de c1 du côté des Blancs jusqu’à c8 du côté des Noirs.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Toute partie commence ainsi. Les Blancs jouent en premier. Puis les camps jouent à tour de rôle, un coup chacun, et personne ne peut passer son tour. Tu gagnes en enfermant le roi adverse.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: De chaque coin vers l’intérieur se trouvent une tour, un cavalier et un fou. La dame et le roi sont au milieu, et chaque dame commence sur une case de sa couleur. Devant se tiennent huit pions.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Les rois sont sur la colonne e. Touche le blanc.
+squares: square e1
+done: Aux échecs, tout tourne autour de cette pièce. Vois maintenant comment les autres se déplacent, une par une.
+
+# rules-rook | La tour
+goal: Déplace une tour, et prends avec elle.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Voici une tour. Elle se déplace en ligne droite, en avant, en arrière et de côté, aussi loin qu’elle veut.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Touche toutes les cases où cette tour peut aller.
+squares: moves c3
+done: Une tour ne peut pas sauter. Les deux pions blancs la bloquent, car aucune pièce ne peut aller sur une pièce de son propre camp.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: On peut prendre une pièce adverse. La tour se met sur sa case, et la pièce prise quitte l’échiquier pour de bon. Une pièce attaque toutes les cases où elle pourrait prendre.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Touche toutes les cases où cette tour peut aller. Les prises comptent aussi.
+squares: moves c4
+done: On peut prendre deux pions noirs. La tour s’arrête là, elle ne peut donc pas continuer derrière eux.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Amène la tour sur les deux étoiles en aussi peu de coups que possible.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Vers le haut, puis de côté. Sur un échiquier vide, une tour atteint n’importe quelle case en deux coups.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Pour comparer les pièces, les joueurs comptent en pions. Une tour vaut environ cinq pions, un fou ou un cavalier environ trois, la dame environ neuf. Ce n’est qu’un repère : on gagne en enfermant le roi, pas avec des points.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | Le fou
+goal: Déplace un fou, et découvre pourquoi tu en as deux.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: Un fou se déplace en diagonale, aussi loin qu’il veut. Comme la tour, il ne peut pas sauter par-dessus d’autres pièces.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Touche toutes les cases où ce fou peut aller.
+squares: moves d4
+done: On peut prendre le pion noir en b6. Les pions blancs gênent.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Chaque camp commence avec deux fous. L’un vit sur les cases noires et l’autre sur les cases blanches. Ils ne changent jamais de couleur, donc ils ne se rencontrent jamais.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Ce fou est sur une case blanche. Quelle case ne pourra-t-il jamais atteindre ?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 est une case blanche, à un pas.
+wrong: a8 | dark:a8 | a8 est aussi une case blanche, et le fou peut y arriver.
+done: e5 est noire. Un fou de cases blanches ne peut jamais la toucher.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Amène le fou sur les deux étoiles en aussi peu de coups que possible.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Deux diagonales, un coup chacune. Une étoile ne compte que si le fou s’arrête dessus.
+
+## choose
+ask: Tu peux prendre une tour, mais tu perds ton fou pour elle. Est-ce bon pour toi ?
+right: Oui, une tour vaut plus | value:rook=5
+wrong: Non, un fou vaut plus | value:bishop=9 | Un fou vaut environ trois pions, une tour environ cinq.
+done: Tu donnes trois et tu reçois cinq. Les fous et les cavaliers valent tous les deux environ trois pions.
+
+# rules-queen-king | La dame et le roi
+goal: Déplace ta pièce la plus forte et ta pièce la plus importante.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: La dame se déplace comme une tour et un fou réunis : tout droit ou en diagonale, aussi loin qu’elle veut. Elle vaut environ neuf pions.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Touche toutes les cases où cette dame peut aller.
+squares: moves a1
+done: Même la dame ne peut pas sauter. Celle-ci ne peut qu’aller d’un pas en b1 ou prendre en c1.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: Le roi avance d’une case dans toutes les directions. Il est lent, mais c’est lui qui compte le plus. On ne le prend jamais : quand il est attaqué et ne peut pas être sauvé, la partie est perdue.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: Un roi ne peut jamais aller sur une case attaquée. Touche toutes les cases où le roi blanc peut aller.
+squares: moves e2
+done: La tour noire attaque toute la colonne d, donc le roi doit s’en tenir à l’écart.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Amène la dame sur les trois étoiles en aussi peu de coups que possible.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Tout droit, puis en diagonale, puis de côté. Aucune autre pièce ne peut faire cela.
+
+# rules-knight | Le cavalier
+goal: Trouve toutes les cases où un cavalier peut sauter.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Le cavalier se déplace en L : deux cases tout droit, puis une de côté. Il arrive toujours sur une case de l’autre couleur.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Touche toutes les cases où ce cavalier peut sauter.
+squares: moves b1
+done: Trois seulement. Au bord, un cavalier a moins de cases, il est donc en général meilleur près du centre.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: Le cavalier est la seule pièce qui peut sauter par-dessus les autres. Celui-ci est encerclé, et il peut quand même sortir.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Touche toutes les cases où ce cavalier peut aller. Les prises comptent aussi.
+squares: moves d4
+done: On peut prendre les pièces noires. Les pièces blanches ne gênent que si le cavalier devait arriver sur elles.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Amène le cavalier sur les deux étoiles en aussi peu de coups que possible.
+piece: g1
+stars: f3 e5
+moves: 2
+done: De g1 en f3 puis en e5 : un cavalier en route vers le milieu de l’échiquier.
+
+## choose
+ask: Combien vaut un cavalier ?
+right: Trois pions | value:knight=3
+wrong: Un pion | value:knight=1 | Un cavalier fait bien plus qu’un pion, qui ne fait qu’avancer.
+wrong: Cinq pions | value:knight=5 | Cinq, c’est la valeur d’une tour.
+done: Un cavalier et un fou valent à peu près autant, trois pions chacun.
+
+# rules-pawn | Le pion
+goal: Déplace des pions, prends avec eux, et transformes-en un en dame.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: Un pion avance tout droit, d’une case à la fois. Depuis sa case de départ, il peut aussi avancer de deux cases d’un coup. Il ne recule jamais.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Ce pion n’a pas encore bougé. Touche toutes les cases où il peut aller.
+squares: moves d2
+done: Une case ou deux. Après son premier coup, un pion n’avance plus que d’une case à la fois.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Les pions prennent autrement qu’ils avancent : d’une case en diagonale vers l’avant. C’est la seule pièce qui le fait.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Touche toutes les cases où ce pion peut aller.
+squares: moves e4
+done: Il peut prendre de chaque côté. Tout droit, il est bloqué, et il ne peut pas prendre devant lui.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Un pion qui atteint la dernière rangée devient une autre pièce. Transforme celui-ci en dame.
+claim: promotes:queen
+done: Cela s’appelle la promotion. Tu peux choisir une tour, un fou ou un cavalier, mais la dame est presque toujours le meilleur choix. On peut avoir deux dames à la fois.
+
+## choose
+ask: Combien vaut un pion ?
+right: Un | value:pawn=1
+wrong: Trois | value:pawn=3 | Trois, c’est la valeur d’un cavalier ou d’un fou.
+done: C’est la mesure de toutes les autres. Un pion près de la promotion vaut beaucoup plus.
+
+# rules-check | L’échec
+goal: Vois un échec, et connais les trois façons d’en sortir.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: La tour attaque le roi noir. Cela s’appelle un échec. Les Noirs doivent réagir tout de suite, quoi qu’il se passe d’autre.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: La tour te donne échec. Première façon d’en sortir : mets ton roi à l’abri.
+claim: moves:king
+wrong: Be3 | Cela bloque l’échec, ce qui est permis aussi. Cette fois, déplace le roi.
+done: Le roi a quitté la colonne e, que la tour attaque.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Deuxième façon d’en sortir : place une pièce entre les deux.
+claim: blocks:e8-e1
+done: Le fou fait obstacle et protège le roi.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: Troisième façon d’en sortir : prends la pièce qui donne échec.
+claim: captures:e8
+wrong: Be2 | Cela bloque l’échec. Mais regarde encore : on peut faire mieux.
+done: Plus de tour, plus d’échec. Si tu peux prendre sans risque, c’est souvent le meilleur moyen.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Tu ne peux jamais jouer un coup qui laisse ton propre roi en échec. Ce fou protège son roi de la tour, il ne peut donc pas bouger du tout.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: À ton tour de donner échec. Attaque le roi noir avec ta tour.
+claim: check
+done: Les Noirs doivent y répondre. Un échec n’aide que s’il mène à quelque chose, alors n’en donne pas juste parce que tu le peux.
+
+# rules-mate | Échec et mat
+goal: Gagne la partie en enfermant le roi.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: Le roi est en échec et n’a aucune issue. Il ne peut pas bouger, rien ne peut bloquer, et la tour ne peut pas être prise. C’est échec et mat, et les Blancs ont gagné.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: Est-ce échec et mat ?
+right: Non, le roi n’est même pas en échec | not check
+wrong: Oui, le roi est enfermé | mate | Le roi peut encore aller en f8, et rien ne l’y attaque.
+done: Un mat commence toujours par un échec. Ici, les Noirs peuvent simplement continuer.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: La tour donne échec. Est-ce échec et mat ?
+right: Non, le roi peut aller en h7 | legal:Kh7
+wrong: Oui, il n’y a aucune issue | mate | Regarde h7. Aucun pion n’y est, donc le roi peut sortir.
+done: Un petit trou comme celui-ci sauve bien des parties. Cherche toujours une dernière case.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: Aux Blancs de jouer. Fais mat en un coup.
+line: Rd8#
+claim: mate
+done: Le roi est enfermé par ses propres pions. C’est le mat du couloir, et tu le verras souvent.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: Aux Blancs de jouer. Fais mat en un coup.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | Le roi va en g7 ou h7, car plus aucune tour ne contrôle cette rangée.
+done: Une tour contrôle la septième rangée, l’autre donne échec sur la huitième. Le roi n’a nulle part où aller.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: Aux Blancs de jouer. Fais mat en un coup.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Maintenant le roi noir n’est pas en échec, mais il ne peut pas bouger non plus. C’est une nulle. La leçon suivante l’explique.
+done: Ton roi aide. Il contrôle les cases devant le roi noir, et la dame fait le reste.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Toutes les parties ne vont pas jusqu’au mat. Un joueur qui ne voit plus d’espoir peut abandonner, c’est-à-dire renoncer. Et dans une partie à la pendule, celui qui n’a plus de temps perd en général.
+
+# rules-stalemate | Pat
+goal: Connais la nulle qui sauve des parties perdues, et ne la donne pas.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: C’est aux Noirs de jouer. Le roi n’est pas en échec, mais toutes les cases où il pourrait aller sont attaquées, et il n’y a aucune autre pièce à jouer. C’est le pat, et la partie est nulle.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Aux Noirs de jouer. Qu’est-ce que c’est ?
+right: Pat, donc nulle | stalemate
+wrong: Mat, donc les Blancs gagnent | mate | Le roi noir n’est pas attaqué, donc ce ne peut pas être un mat.
+wrong: Ni l’un ni l’autre, les Noirs peuvent jouer | not stalemate | a7, b7 et b8 sont toutes attaquées par la dame.
+done: Pas d’échec, mais pas de coup légal non plus. Toute une dame d’avance, et seulement une nulle.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Les Blancs peuvent gagner tout de suite. Fais mat, et prends garde au pat.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Maintenant le roi noir n’est pas en échec et ne peut pas bouger. C’est le pat, une nulle.
+done: La dame donne échec et ton roi la protège. Un échec n’est jamais un pat, mais assure-toi que ta dame ne puisse pas être prise.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: La même position. Fais l’erreur exprès : joue le coup qui donne pat.
+claim: stalemate
+done: Maintenant tu sais à quoi cela ressemble. Avant chaque coup sans échec, demande-toi ce que l’autre camp peut encore jouer.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Tu as une grosse avance. De quoi t’assures-tu avant chaque coup ?
+right: Échec, ou les Noirs peuvent jouer | not stalemate
+wrong: Les Noirs n’ont plus aucun coup | stalemate | Sans échec, ce serait un pat, et la victoire serait perdue.
+done: Donne échec, ou laisse à l’autre camp un coup à jouer.
+
+# rules-castling | Le roque
+goal: Mets ton roi à l’abri et ta tour en jeu en un seul coup.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Une fois par partie, tu peux déplacer deux pièces à la fois. Le roi avance de deux cases vers une tour, et la tour saute de l’autre côté de lui.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Roque. Déplace ton roi de deux cases vers la droite.
+claim: castles
+done: Le roi se cache derrière ses pions, et la tour vient au milieu. Essaie de roquer tôt à chaque partie.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: Cela marche aussi de l’autre côté. Roque là.
+claim: castles
+done: C’est le grand roque. Le roi avance encore de deux cases, et la tour se place à côté de lui.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: Le roi et cette tour ne doivent jamais avoir bougé, et il ne doit rien y avoir entre eux. Le roi ne peut pas être en échec, traverser une case attaquée, ni y arriver. Ici, le fou doit d’abord libérer le passage.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: Les Blancs peuvent-ils roquer maintenant ?
+right: Non, le roi passerait par f1 | not legal:O-O
+wrong: Oui, il n’y a rien entre eux | legal:O-O | La tour noire attaque f1, et le roi ne peut pas traverser une case attaquée.
+done: Toutes les autres conditions sont remplies. Dès que la tour quitte la colonne f, les Blancs peuvent roquer.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: La tour noire attaque b1, que ta tour va traverser. Les Blancs peuvent-ils faire le grand roque ?
+right: Oui, c’est permis | legal:O-O-O
+wrong: Non, la tour l’empêche | not legal:O-O-O | Seules les cases du roi comptent. Il va de e1 à c1 en passant par d1.
+done: Le roi ne touche jamais b1. Que la tour traverse une case attaquée ne change rien.
+
+# rules-en-passant | La prise en passant
+goal: Utilise la prise la plus rare des échecs, et sache quand elle est permise.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Les Noirs viennent d’avancer le pion de deux cases, de d7 en d5, juste à côté de ton pion. Tu peux le prendre comme s’il n’avait avancé que d’une case. Cela s’appelle la prise en passant.
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Prends le pion en passant.
+claim: captures:d5
+done: Ton pion arrive en d6, et le pion en d5 disparaît. C’est la seule prise qui marche ainsi.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Seul un pion peut le faire, et seulement tout de suite, au coup suivant. Si tu joues d’abord autre chose, l’occasion est perdue. Ici, le pion noir a bougé il y a un moment.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Maintenant tu as les Noirs. Les Blancs viennent de jouer le pion de e2 en e4. Prends-le.
+claim: captures:e4
+done: Cela marche de la même façon pour les deux camps.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Les Noirs viennent de jouer le pion de c7 en c5. Peux-tu le prendre ?
+right: Oui, en allant en c6 | legal:dxc6
+wrong: Oui, en allant en c5 | legal:dxc5 | Un pion prend d’une case en diagonale vers l’avant. c5 est juste à côté de lui.
+wrong: Non, c’est trop tard | not legal:dxc6 | Il vient juste de bouger, c’est donc exactement le moment.
+done: Ton pion va sur la case qui a été sautée.
+
+# rules-draws | Quand personne ne gagne
+goal: Connais les façons dont une partie peut finir par une nulle.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: Les Blancs ont un roi et un cavalier, les Noirs seulement un roi. Personne ne pourra jamais faire mat, donc la partie est tout de suite nulle. Il en va de même pour un roi et un seul fou contre un roi.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: Les Blancs ont encore un pion. Est-ce déjà nulle ?
+right: Non, le pion peut devenir dame | not dead
+wrong: Oui, un pion ne peut pas mater | dead | Il ne le peut pas seul. Mais il peut marcher jusqu’à la dernière rangée et être promu.
+done: Tant qu’il y a un pion, il y a l’espoir d’une dame.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Si la même position se produit trois fois, la partie est nulle. Si cinquante coups passent de chaque côté sans prise ni coup de pion, c’est nulle aussi. Dans cette application, les deux se font tout seuls.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Deux joueurs peuvent aussi simplement convenir d’une nulle. Si ton temps s’écoule mais que l’autre camp ne pourrait jamais mater, c’est nulle aussi. Et il y a le pat, que tu connais déjà.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Les Noirs ont deux cavaliers contre un roi seul. La partie est-elle finie ?
+right: Non, elle continue | not dead
+wrong: Oui, c’est nulle | dead | Les Blancs peuvent tomber dans un mat par erreur, donc la partie continue.
+done: Trop peu de pièces ne mettent fin à la partie que si aucun mat n’est possible. Deux cavaliers ne peuvent pas forcer le mat, mais l’autre camp peut y tomber.
+
+# rules-notation | Lire les coups
+goal: Lis et comprends des coups comme Nf3 et exd5.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Les coups peuvent s’écrire. Chaque pièce a une lettre : K, Q, R, B, et N pour le cavalier. Vient ensuite la case où va la pièce. Un pion n’a pas de lettre, donc e4 est un coup de pion.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Joue Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Un coup sans lettre est joué par un pion. N désigne le cavalier.
+done: La lettre, c’est la pièce, et le reste, c’est la case où elle va.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: Un x signifie une prise. Joue exd5.
+claim: captures:d5
+done: Quand un pion prend, la première lettre est la colonne d’où il vient. Ici, c’est la colonne e.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: Un signe plus signifie échec. Lequel de ces coups est écrit correctement ?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | En a7, la tour n’attaque pas le roi, donc il n’y a pas de signe plus.
+done: Un dièse à la place du plus signifie échec et mat.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: Le petit roque s’écrit O-O et le grand roque O-O-O. Joue O-O.
+claim: castles
+claim: lands:g1
+done: Il y a deux cases entre le roi et la tour pour le petit roque, trois pour le grand. C’est une façon facile de s’en souvenir.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: Parfois, deux pièces de même sorte peuvent aller sur une même case. On ajoute alors la colonne d’où vient la pièce, ou la rangée si la colonne est la même. Nbd2, c’est le cavalier de la colonne b.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Un signe égal montre ce que devient un pion. Joue d8=Q+.
+claim: promotes:queen
+done: Maintenant tu peux lire tous les coups de cette application.

@@ -11,6 +11,7 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_he.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
@@ -100,6 +101,7 @@ abstract class Strings {
     Locale('es'),
     Locale('fr'),
     Locale('he'),
+    Locale('hi'),
     Locale('it'),
     Locale('pt'),
     Locale('ru'),
@@ -4317,6 +4319,7 @@ class _StringsDelegate extends LocalizationsDelegate<Strings> {
     'es',
     'fr',
     'he',
+    'hi',
     'it',
     'pt',
     'ru',
@@ -4342,6 +4345,8 @@ Strings lookupStrings(Locale locale) {
       return StringsFr();
     case 'he':
       return StringsHe();
+    case 'hi':
+      return StringsHi();
     case 'it':
       return StringsIt();
     case 'pt':

@@ -1,0 +1,905 @@
+group: endgames | Endspiele | Gewinne, was gewonnen ist, und rette, was zu retten ist, wenn nur noch wenige Figuren da sind.
+
+# endgames-rook-mate | Matt mit einem Turm
+goal: Gewinne mit König und Turm gegen den blanken König.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: Der Turm ist eine Mauer. Von h4 aus bewacht er die ganze vierte Reihe, also kann der schwarze König nicht herunter. Ein Schach auf h5 aber würde den König nur nach unten daran vorbeiziehen lassen. Ein Turm allein kann nicht matt setzen. Dein König muss kommen und helfen.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Jetzt stehen sich die Könige gegenüber. Dränge den schwarzen König mit einem Schach eine Reihe zurück.
+claim: lands:h5
+wrong: Re4+ | Der Turm steht dort sicher, aber der schwarze König geht nach d5 oder f5 und bleibt auf derselben Reihe.
+done: Dein König bewacht d4, e4 und f4, also kann der schwarze König nicht nach vorn. Er muss zurück auf die sechste Reihe, und die Mauer rückt nach oben.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: Die Könige stehen sich noch nicht gegenüber. Mach mit dem Turm einen Wartezug: Geh die b-Linie hinunter.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | Auch das setzt matt: 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. Hier aber übe den Wartezug und behalte den Turm auf der b-Linie.
+done: Schwarz muss vor deinen König treten: 1. Rb1 Ka6 2. Ra1# ist Matt, und ebenso 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1#. Ein Schach wirkt, wenn sich die Könige gegenüberstehen.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: Der schwarze König greift deinen Turm an. Halte die Mauer auf der dritten Reihe, aber geh dorthin, wo der König dich nicht erreicht.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | Der Turm steht dort sicher, aber die Mauer ist weg, und der schwarze König kann herunterkommen.
+done: Die Mauer steht noch. Je weiter der Turm weg ist, desto länger braucht der König, um ihn wieder anzugreifen.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: Der König ist in der Ecke. Matt in zwei Zügen.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Jetzt steht Schwarz nicht im Schach und hat keinen Zug. Das ist Patt, nur ein Remis.
+done: Schwarz hatte nur einen Zug, und er führte auf das Feld gegenüber deinem König. Dann war das Schach auf der letzten Reihe Matt.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: König und Turm gegen König. Mach seinen Raum kleiner, bring deinen König näher und setz matt.
+goal: win
+done: Mauer, König, Schach. Ist der Moment für das Schach noch nicht da, gibt ein ruhiger Turmzug den Zug an Schwarz weiter.
+
+# endgames-bishops-mate | Matt mit zwei Läufern
+goal: Treibe den blanken König mit zwei Läufern und deinem König in eine Ecke.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Zwei Läufer nebeneinander bewachen Diagonalen, die aneinander liegen. Der schwarze König kann so eine Mauer nicht überqueren. Ein einzelner Läufer würde ihm jedes Feld der anderen Farbe lassen.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Tippe auf jedes Feld, auf das der schwarze König gehen könnte.
+squares: moves e6
+done: Vier Felder, und keines führt hinaus. Aber die Läufer können den Rest nicht allein, also kommt der weiße König nach vorn.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: Das ist dein Ziel. Der König steht in einer Ecke. Ein Läufer gibt Schach, der andere bewacht b8, und dein König bewacht a7 und b7. Jede Ecke ist gut genug, weil du für jede Farbe einen Läufer hast.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: Der Läufer auf c5 bewacht f8 schon. Matt in zwei Zügen.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Jetzt bewacht niemand f8, und der schwarze König schlüpft dort hinaus.
+done: Erst treibt ein Läufer den König in die Ecke, dann setzt der andere matt.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: Der König ist schon in der Ecke. Wozu führt der ruhige Zug Bc4?
+right: Es ist sofort Remis | loses:Bc4
+wrong: Es ist Matt | mate | Der Läufer auf c4 bewacht g8, aber niemand greift den König auf h8 an.
+wrong: Schwarz ist verloren, Matt folgt | not loses:Bc4 | Schwarz kann jetzt gar nicht mehr ziehen und steht nicht im Schach. Das ist Patt.
+done: g7, h7 und g8 sind alle bewacht, und h8 wird nicht angegriffen. In der Ecke lass dem König immer ein Feld oder gib Schach.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: König und zwei Läufer gegen König. Halte die Mauer, bring deinen König und treibe den schwarzen König in eine Ecke.
+goal: win
+done: Erst die Mauer, dann der König, dann die Ecke. Mit einem Läufer für jede Farbe ist kein Feld außer Reichweite.
+
+# endgames-square | Das Quadrat des Bauern
+goal: Sieh auf einen Blick, ob ein König einen einsamen Bauern einholen kann.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: Dieser Bauer läuft allein, und Schwarz ist am Zug. Zeichne ein Quadrat vom Bauern bis zur letzten Reihe und genauso weit zur Seite: b4, b8, f8, f4. Ein König, der jetzt in das Quadrat treten kann, holt den Bauern ein. Hier geht das, auf f4.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: Dieser Bauer hat noch drei Schritte. Tippe auf die vier Ecken seines Quadrats, nach rechts gezeichnet.
+squares: square c5 c8 f8 f5
+done: Drei Reihen nach oben, also drei Linien zur Seite. Zieht der Bauer weiter, wird das Quadrat kleiner.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: Du hast Schwarz. Hole den Bauern ein.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Immer noch draußen. Nach 2. b6 Kd5 3. b7 Kc6 4. b8=Q ist der König einen Schritt zu spät.
+wrong: Kf5 | Immer noch draußen. Nach 2. b6 Ke6 3. b7 Kd7 4. b8=Q ist der König einen Schritt zu spät.
+done: Das Quadrat ist b5, b8, e8, e5. Nach 1...Ke5 2. b6 Kd6 3. b7 Kc7 ist der König rechtzeitig da.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: Du hast Weiß. Der Bauer steht noch auf seinem ersten Feld. Gewinne das Rennen.
+line: b4
+claim: lands:b4
+wrong: b3 | Nach 1. b3 Kg5 ist der schwarze König im Quadrat und holt den Bauern ein.
+done: Ein Bauer auf der zweiten Reihe kann zwei Schritte auf einmal gehen. Zeichne sein Quadrat also von der dritten Reihe aus: b3, b8, g8, g3. Der König auf h5 ist draußen.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Schau auch auf den Weg. Der König auf d5 ist im Quadrat a5, a8, d8, d5. Aber sein eigener Bauer auf c6 steht im Weg. Nach 1. a6 Kd6 2. a7 Kc7 3. a8=Q kommt er zu spät.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: Dein Bauer wird fallen, und der schwarze Bauer läuft davon. Eine Idee rettet noch das Remis.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Am Rand entlang läuft dein König dem h-Bauern nur hinterher und holt ihn nie ein. Dein eigener Bauer braucht ihn auch.
+done: Der König läuft mit zwei Zielen. Schlägt Schwarz mit ...Kxc6, holt Kf4 den Bauern ein. Läuft er mit ...h3 weiter, bringt Kd6 deinen eigenen Bauern durch. Eine Diagonale ist so schnell wie eine gerade Linie.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: König und Bauer gegen König, du hast Schwarz. Der weiße König ist außerhalb des Quadrats: Hole dir eine Dame und setz matt.
+goal: win
+done: Schau zuerst auf das Quadrat, dann lauf. Das Matt mit König und Dame kennst du schon.
+
+# endgames-opposition | Die Opposition
+goal: Nutze die stärkste Waffe des Königs: sich gegenüberstehen.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: Die Könige stehen sich gegenüber, mit einem Feld dazwischen. Keiner darf näher treten. Wer ziehen muss, muss weichen, und man sagt, die andere Seite hat die Opposition. Hier ist Schwarz am Zug, also hat Weiß sie.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Schwarz am Zug. Tippe auf jedes Feld, auf das der schwarze König gehen kann.
+squares: moves e8
+done: So oder so kommt dein König auf der anderen Seite vorbei: 1...Kd8 2. Kf7 oder 1...Kf8 2. Kd7. Dann kann nichts den Bauern aufhalten.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: Du hast Weiß. Bring deinen König vor den Bauern und nimm immer wieder die Opposition.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | Nach 1. g4 Kf6 kommt der schwarze König vor den Bauern, und es ist Remis.
+wrong: Ke3 | Nach 1. Ke3 Ke5 hat Schwarz die Opposition, und jetzt musst du weichen.
+done: Jedes Mal musste Schwarz ziehen und weichen. Dein König führt, der Bauer folgt.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Jetzt hast du Schwarz und willst ein Remis. Finde das einzige Feld für deinen König.
+line: Ke7
+wrong: Kd8 | Weiß antwortet 2. Kd6 und hat die Opposition. Dein König muss weichen.
+wrong: Kc7 | Weiß antwortet 2. Ke6, und der König geleitet den Bauern nach d8.
+done: Jetzt muss Weiß ziehen. Nach 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8 stehst du dem König wieder gegenüber.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: Die Könige können sich auch aus der Ferne gegenüberstehen, mit drei Feldern dazwischen. Du hast Weiß und willst gewinnen.
+line: Ke4
+wrong: Ke3 | Schwarz antwortet 1...Ke7, und wieder liegen drei Felder zwischen den Königen. Jetzt bist du am Zug.
+done: Das ist die Fernopposition. Bei einem, drei oder fünf Feldern zwischen den Königen hat sie die Seite, die nicht ziehen muss.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: König und Bauer gegen König. Nimm die Opposition, lass deinen König führen und verwandle den Bauern in eine Dame.
+goal: win
+done: Frage dich in solchen Endspielen vor jedem Königszug: Wenn sich die Könige gegenüberstehen, wer muss dann ziehen?
+
+# endgames-key-squares | Schlüsselfelder
+goal: Wisse, wohin dein König muss, damit der Bauer sicher umgewandelt wird.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Jeder Bauer hat Schlüsselfelder. Erreicht dein König eines davon, wird der Bauer zur Dame, egal wer am Zug ist. Für einen Bauern auf der zweiten, dritten oder vierten Reihe gibt es drei. Sie liegen zwei Reihen vor ihm.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Tippe auf die drei Schlüsselfelder dieses Bauern.
+squares: square b5 c5 d5
+done: Zwei Reihen voraus: das Feld auf seiner eigenen Linie und die auf beiden Seiten davon. Nur eines geht vor: Will der schwarze König den Bauern gleich schlagen, rette ihn.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: Dein König steht auf einem Schlüsselfeld dieses Bauern. Soll der Bauer jetzt nach e4?
+right: Nein, das verschenkt den Sieg | loses:e4
+wrong: Ja, er kommt näher an e8 | not loses:e4 | Nach 1. e4 Ke7 sind die Schlüsselfelder nach d6, e6 und f6 vorgerückt, und Schwarz bewacht sie alle.
+done: Zieht der Bauer, ziehen auch seine Schlüsselfelder mit. Erst der König, dann der Bauer. Einen Reservezug des Bauern lohnt es sich aufzuheben.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: Die Schlüsselfelder sind b6, c6 und d6. Geh auf die Seite, die weit vom schwarzen König entfernt ist.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | Nach 1. Kd3 Ke6 ist der schwarze König auf dieser Seite genauso schnell und bewacht die Schlüsselfelder.
+wrong: c5 | Nach 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6 steht der schwarze König vor dem Bauern, und es ist Remis.
+done: Schwarz muss weichen. Nach ...Kd7 spielst du Kb6, nach ...Kb7 spielst du Kd6, und dein König steht auf einem Schlüsselfeld.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: Auf der fünften Reihe hat ein Bauer sechs Schlüsselfelder: Die Reihe direkt davor zählt auch. Auf der sechsten Reihe ist es genauso. Bauern auf der a-Linie und der h-Linie folgen anderen Regeln, und sie bekommen eine eigene Lektion.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: König und Bauer gegen König. Führe deinen König auf ein Schlüsselfeld des f-Bauern, dann wandle um und gewinne.
+goal: win
+done: Mit Schlüsselfeldern musst du keine Züge zählen. Du fragst nur, welcher König zuerst dort ist.
+
+# endgames-pawn-draw | König gegen König und Bauer halten
+goal: Rette das Remis, wenn dein Gegner den letzten Bauern hat.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: Du hast einen Bauern weniger, aber ein blanker König kann das halten. Bleib so lange wie möglich vor dem Bauern. Musst du zurückweichen, geh gerade zurück auf der Linie des Bauern. Dann kannst du dich dem weißen König gegenüberstellen, wo immer er auftaucht.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: Du hast Schwarz. Der weiße König will nach vorn. Halte das Remis.
+line: Kf7
+wrong: Ke8 | Gerade zurück, aber zu früh. Nach 2. Ke6 hat Weiß die Opposition und gewinnt.
+wrong: Kd7 | Nach 2. Kf6 steht der weiße König neben dem Weg des Bauern und führt ihn ans Ziel.
+done: Jetzt stehen sich die Könige gegenüber, und Weiß muss ziehen. Nach 1...Kf7 2. e6+ Ke7 3. Ke5 kommt die nächste Frage.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Jetzt musst du zurückweichen. Es gibt drei Felder, und nur eines davon hält.
+line: Ke8
+wrong: Kd8 | Nach 2. Kd6 Ke8 3. e7 Kf7 4. Kd7 kommt der Bauer durch.
+wrong: Kf8 | Nach 2. Kf6 Ke8 3. e7 Kd7 4. Kf7 kommt der Bauer durch.
+done: Gerade zurück. Nach 1...Ke8 2. Kd6 Kd8 oder 1...Ke8 2. Kf6 Kf8 stehst du dem weißen König rechtzeitig gegenüber.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: Der weiße König hat eine Seite gewählt. Antworte darauf.
+line: Kd8
+wrong: Kf8 | Nach 2. Kd7 bewacht der weiße König e8, und der Bauer geht weiter.
+done: Nach 1...Kd8 2. e7+ Ke8 kann Weiß den Bauern nur mit 3. Ke6 behalten, und das ist Patt.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: Dieselbe Stellung, aber diesmal ist Weiß am Zug. Kann Schwarz sie noch halten?
+right: Nein, der Bauer kommt durch | not loses:e7
+wrong: Ja, genau wie vorher | loses:e7 | Nach 1. e7 Kf7 2. Kd7 wird der Bauer umgewandelt. Schwarz musste das Feld davor verlassen.
+done: Ein gutes Zeichen, wenn der weiße König neben seinem Bauern steht: Erreicht der Bauer die siebte Reihe mit Schach, ist es Remis. Kommt er ohne Schach an, gewinnt er.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: König gegen König und Bauer, du hast Schwarz. Bleib vor dem Bauern und halte das Remis.
+goal: draw
+done: Vor dem Bauern, gerade zurück, dann dem König gegenüber. Drei Regeln retten immer wieder das Remis.
+
+# endgames-rook-pawn | Der Randbauer
+goal: Wisse, warum ein Bauer am Rand so selten gewinnt.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: Bauern auf der a-Linie und der h-Linie heißen Randbauern. Neben ihnen endet das Brett, also kann der angreifende König nicht auf der anderen Seite herumkommen. Erreicht der verteidigende König die Ecke vor dem Bauern, ist es Remis. Hier ist es Patt.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: Du hast Schwarz. Lauf zur Ecke, bevor der weiße König dich aussperrt.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Außerhalb des Quadrats des Bauern. Nach 2. a6 Kd7 3. a7 Kc7 4. a8=Q bist du zu spät.
+wrong: Kd5 | Nach 2. Kb5 steht der weiße König in deinem Weg und geht weiter nach b6 und b7.
+done: Von d7 oder d6 aus erreichst du die Ecke rechtzeitig. Und läuft der weiße König vor seinen eigenen Bauern, sperrst du ihn von c7 aus ein.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: Das ist der andere Weg zum Remis. Der weiße König ging selbst in die Ecke, vor den eigenen Bauern, und der schwarze König hat die Tür auf c7 verschlossen. Weiß hat keinen Zug mehr. Auch das ist Patt.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Jetzt hast du Weiß. Halte den schwarzen König aus der Ecke fern.
+line: Kb7
+also: Kb6
+wrong: Ka7 | Nach 1. Ka7 Kc7 ist dein eigener König vor dem Bauern eingesperrt, und es ist Remis.
+wrong: Kb5 | Nach 1. Kb5 Kc7 kommt der schwarze König nach b8 oder a8.
+done: Ein Randbauer hat nur zwei Schlüsselfelder, hier b7 und b8. Von dort aus bewacht der König a8, und der Bauer kann laufen.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: Du hast Schwarz und gewinnst einen Bauern. Halte dann den weißen König von der Ecke a1 fern.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | Weiß schlägt en passant: 1...a5 2. bxa6 Kb6 3. a7 Kxa7, und nur die Könige bleiben.
+done: Der König geht zuerst, die Linie neben dem Bauern hinunter. Von b2 aus bewacht er a1, und der Bauer kann laufen.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: König gegen König und Randbauer, du hast Schwarz. Lauf in die Ecke vor dem Bauern und halte das Remis.
+goal: draw
+done: Zwei Wege zum Remis: Erreiche selbst die Ecke oder sperre den weißen König vor seinem eigenen Bauern ein.
+
+# endgames-outside | Der entfernte Freibauer
+goal: Nutze einen Bauern weit weg von den anderen, um auf der anderen Seite zu gewinnen.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Ein Freibauer hat keinen gegnerischen Bauern vor sich, weder auf seiner eigenen Linie noch auf den Linien daneben. Der Bauer auf a5 ist ein Freibauer, und er ist weit von allen anderen entfernt. Das ist ein entfernter Freibauer.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Beide Seiten haben hier einen Freibauern. Tippe auf den, der weiter von den anderen Bauern entfernt ist.
+squares: square a7
+done: Der Bauer auf a7. Ein König, der ihn aufhalten muss, ist weit weg von den Bauern auf der anderen Seite.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Der Bauer muss keine Dame werden. Er ist ein Köder. Nach 1. a6 Kc6 muss der schwarze König zur a-Linie laufen. Dein König läuft in die andere Richtung, zu den Bauern, die niemand mehr bewacht.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Schwarz will gleich den a-Bauern schlagen. Lass ihn gehen. Geh mit deinem König auf die schwarzen Bauern zu.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | Das gewinnt noch, aber es geht in die falsche Richtung. Der a-Bauer hat seine Arbeit getan, und die schwarzen Bauern sind auf der anderen Seite.
+done: Während Schwarz den Bauern schlägt, kommst du näher: 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7, und als Nächstes fällt der Bauer auf g6.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: Du hast Schwarz, und Weiß will auf a5 schlagen. Nutze den Bauern als Köder.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | Nach 1...axb4 2. Kxb4 ist dein Köder weg, und der weiße König marschiert durch die Mitte.
+done: Zähle die Schritte: Der weiße König steht auf a3, deiner auf b5. Du erreichst die Bauern auf e4 und g3 zuerst.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Bauernendspiel mit einem entfernten Freibauern. Locke den schwarzen König weg, schlage die anderen Bauern und wandle um.
+goal: win
+done: Ein Köder auf der einen Seite, eine Ernte auf der anderen. Darum ist ein entfernter Freibauer so viel wert.
+
+# endgames-breakthrough | Der Durchbruch
+goal: Gib zwei Bauern her, damit der dritte eine Dame wird.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Drei Bauern gegen drei, und keiner davon ist ein Freibauer. Aber die weißen Bauern sind weit vorn, und der schwarze König ist weit weg. Opfern sich zwei Bauern, kommt der dritte durch. Das nennt man Durchbruch.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: Weiß am Zug. Welcher Bauer muss zuerst gehen? Verfolge ihn bis zum Ende.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | Nach 1. a6 bxa6 2. bxa6 stecken deine Bauern fest, und der schwarze König kommt, um sie einzusammeln.
+wrong: c6 | Nach 1. c6 bxc6 2. bxc6 stecken deine Bauern fest, und der schwarze König kommt, um sie einzusammeln.
+done: Der schwarze Bauer von a7 hat seine Linie beim Schlagen verlassen, und auf dieser Linie läuft dein Bauer. Der König auf g7 ist außerhalb des Quadrats.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: Diesmal hat Schwarz auf b6 mit dem c-Bauern geschlagen. Welcher Bauer kommt jetzt durch?
+line: a6 bxa6 c6
+wrong: axb6 | Nach 1. axb6 axb6 2. cxb6 steckt dein letzter Bauer vor b7 fest.
+done: Jetzt wurde die c-Linie leer gelassen, also läuft der c-Bauer. Gib zuerst den Bauern auf der anderen Seite her.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Jetzt hast du Schwarz, und Weiß ist näher an deinen Bauern als du. Brich durch.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | Nach 1...a3 2. b3 halten die weißen Bauern, und der König kommt zurück, um deine einzusammeln.
+done: Dasselbe Muster von der anderen Seite. Ein Bauer drei Schritte vor der Umwandlung ist zwei Opfer wert.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: Du hast Schwarz, aber diesmal musst du verteidigen. Stoppe den Durchbruch.
+line: b6
+wrong: a6 | Nach 2. c6 kommt einer der weißen Bauern durch.
+wrong: c6 | Nach 2. a6 kommt einer der weißen Bauern durch.
+done: Der Durchbruch beginnt auf b6, also stell zuerst deinen eigenen Bauern dorthin. Schlage dann mit dem Bauern von derselben Linie zurück: 1...b6 2. axb6 axb6 oder 1...b6 2. cxb6 cxb6. Mit dem anderen Bauern würdest du Weiß durchlassen.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Schau auf den gegnerischen König, bevor du beginnst. Hier ist er nah, und die Idee scheitert: Nach 1. b6 cxb6 2. a6 bxa6 3. c6 Kd6 schlägt der König als Nächstes den letzten Bauern, und Schwarz hat drei Bauern übrig.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Drei Bauern gegen drei, du hast Schwarz. Brich durch, hole dir eine Dame und gewinne.
+goal: win
+done: Zuerst der mittlere Bauer, dann schau, welche Linie offen geblieben ist. Kennst du das Muster, findest du es in Sekunden.
+
+# endgames-triangulation | Absichtlich einen Zug verlieren
+goal: Erreiche dieselbe Stellung noch einmal, aber mit deinem Gegner am Zug.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Schwarz ist am Zug und würde lieber aussetzen. Nach 1...Kc7 2. Kc5 geht Weiß nach b6 und schlägt den a-Bauern. Nach 1...Kd8 oder 1...Kb8 2. Kd6 Kc8 3. c7 gewinnt der c-Bauer. Macht jeder Zug alles schlimmer, nennt man das Zugzwang.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: Dieselbe Stellung, aber Weiß ist am Zug. Die direkten Wege scheitern: 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 ist Patt, und nach 1. Kc5 Kc7 muss Weiß zurück. Wäre doch nur Schwarz am Zug.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Mach einen Umweg. Tritt auf ein Feld zurück, von dem aus sowohl c5 als auch d5 einen Schritt entfernt sind.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | Nach 1. c7 Kxc7 ist der Bauer weg und mit ihm der Sieg.
+done: Tritt der schwarze König jetzt nach c7, ist Kc5 sofort stark. Also kann er nur auf der letzten Reihe warten.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: Der weiße König ist auf c4, der schwarze auf d8. Geh noch nicht nach d5 zurück: Mach die zweite Seite eines Dreiecks.
+claim: lands:d4
+wrong: Kd5 | Nach 1. Kd5 Kc8 bist du wieder am Zug, und nichts ist gewonnen.
+done: Von d4 aus erreichst du weiter c5 und d5. Schwarz muss wieder ziehen, und nur die letzte Reihe ist sicher.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: Schwarz ist zurück auf c8. Vollende das Dreieck.
+claim: lands:d5
+wrong: Kc5 | Nach 1. Kc5 Kc7 hält dich der schwarze König ab, und du musst neu anfangen.
+done: Die Stellung vom Anfang, aber jetzt ist Schwarz am Zug. Du hast drei Züge gebraucht, um nach d5 zurückzukommen, der schwarze König brauchte zwei. Das nennt man Dreiecksmanöver.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Bauernendspiel, du hast Schwarz und bist am Zug. Verliere mit einem Dreieck einen Zug und gewinne dann.
+goal: win
+done: Es klappt, wenn dein König mehr Felder zum Ziehen hat als der andere. Zähle sie, bevor du es versuchst.
+
+# endgames-queen-pawn | Dame gegen Bauer auf der siebten Reihe
+goal: Stoppe einen Bauern, der einen Schritt vor der Umwandlung steht, und wisse, wann es nicht geht.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: Der schwarze Bauer steht auf seiner siebten Reihe, einen Schritt vor der Umwandlung, und sein König deckt ihn. Weiß gewinnt mit einer einfachen Idee: Gib Schach, bis der schwarze König vor seinen eigenen Bauern treten muss. Dann kann der Bauer nicht ziehen, und dein König kann näher kommen.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Finde das Schach, nach dem der schwarze König seinen Bauern verstellen muss oder ihn verliert.
+claim: lands:f3
+wrong: Qxe2+ | Der König schlägt die Dame, und nur die beiden Könige bleiben.
+wrong: Qf4+ | Dieses Schach lässt g2 offen. Der König tritt dort hinaus, und du musst neu anfangen.
+done: Auf e1 verstellt der König seinen eigenen Bauern. Geht er stattdessen nach g1, schlägt deine Dame den Bauern umsonst.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: Der Bauer ist blockiert, also hast du einen freien Zug. Bring deinen König näher an den Bauern.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | Der König schlägt die Dame, und nur die beiden Könige bleiben.
+done: Dann wiederholt sich alles: Der schwarze König tritt heraus, die Dame treibt ihn zurück nach e1, und dein König macht einen weiteren Schritt. Am Ende gewinnen König und Dame den Bauern oder setzen matt.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: Du hast Schwarz und einen c-Bauern, und die weiße Dame gibt Schach. Rette das Remis.
+line: Ka1
+wrong: Kc1 | Darauf hofft Weiß. Der König verstellt den Bauern, und der weiße König hat Zeit, näher zu kommen.
+done: Lass den Bauern stehen. Nach 1...Ka1 2. Qxc2 hat Schwarz keinen Zug und steht nicht im Schach: Patt. Sonst muss Weiß weiter Schach geben, und der eigene König bekommt nie Zeit, näher zu kommen.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: Auch ein Randbauer hält Remis. Der schwarze König sitzt in der Ecke und hat keinen Zug, also muss Weiß ihn sofort wieder herauslassen und bekommt nie Zeit für den König. Bauern auf a, c, f und h halten so remis, wenn der weiße König weit weg ist.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Jetzt steht der Bauer auf der b-Linie, und der schwarze König versteckt sich wieder in der Ecke. Ist das auch Remis?
+right: Nein, Weiß macht mit Qa4+ weiter | not loses:Qa4+
+wrong: Ja, es ist derselbe Trick | loses:Qa4+ | Hier gibt es kein Patt, weil der König immer nach b1 ziehen kann.
+done: Nach 1. Qa4+ Kb1 steht der König vor seinem Bauern, und 2. Kg2 kommt einen Schritt näher. Bauern auf b, d, e und g verlieren in der Regel.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: Dame gegen Bauer auf der siebten Reihe. Treibe den König mit Schach vor seinen Bauern, tritt näher und wiederhole.
+goal: win
+done: Schach, Blockade, ein Schritt mit dem König. Schau zuerst auf die Linie des Bauern, und du kennst das Ergebnis.
+
+# endgames-lucena | Baue eine Brücke
+goal: Gewinne mit Turm und Bauer gegen Turm, wenn dein König vor dem Bauern steht.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: Der Bauer ist einen Schritt vor der Umwandlung, aber dein eigener König steht ihm im Weg. Der schwarze Turm bewacht die a-Linie, und der schwarze König bewacht c7 und c8, also kann er nicht heraus. Das ist die Lucena-Stellung, und Weiß gewinnt sie mit einem Plan, den man auswendig kennen sollte.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: Treibe zuerst den schwarzen König eine Linie weiter weg.
+claim: lands:d1
+wrong: Rc8+ | Nach 1. Rc8+ Kd7 ist der schwarze König so nah wie vorher.
+done: Der schwarze König muss nach e7 oder e8. Jetzt ist c7 frei, und dein König kann heraus.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: Aber eile nicht. Kommt der König sofort heraus, jagt ihn der schwarze Turm: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, und nirgends ist Schutz. Also muss dein Turm einen vorbereiten.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Bereite den Schutz vor. Stell deinen Turm auf die vierte Reihe.
+claim: lands:d4
+done: Er sieht bescheiden aus, aber es ist der Schlüsselzug. Brückenbau ist der Name dieses Plans. Gleich siehst du, was der Turm dort macht.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Jetzt kommt der König heraus, und die Schachs beginnen: 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Schritt für Schritt ist der König zu seinem eigenen Turm hinuntergelaufen.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: Der schwarze Turm gibt noch ein Schach. Mach dem ein Ende.
+claim: blocks:b1-b5
+wrong: Kc6 | Das ist kein Fehler, aber die Schachs gehen weiter. Etwas Besseres ist möglich.
+done: Die Brücke ist fertig. Nach 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q ist der Bauer durch. Bei einem a-Bauern oder h-Bauern scheitert der Plan meist, weil der König nur auf einer Seite herauskommen kann.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Turm und Bauer gegen Turm, König vor dem Bauern. Baue die Brücke, wandle um und gewinne.
+goal: win
+done: Schneide den König ab, Turm auf die vierte Reihe, König heraus und blocke das letzte Schach.
+
+# endgames-philidor | Philidors Mauer
+goal: Halte Turm gegen Turm und Bauer, wenn dein König vor dem Bauern steht.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: Schwarz hat einen Bauern weniger, verliert aber nicht. Der schwarze König steht vor dem Bauern, und der Turm bewacht die ganze sechste Reihe, also kann der weiße König nicht nach vorn. Der Aufbau ist nach Philidor benannt, einem Meister des 18. Jahrhunderts.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: Du hast Schwarz. Baue die Mauer, bevor der weiße König nach vorn kommt.
+claim: lands:a6
+wrong: Ra8 | Der Turm ist dort nicht sicher. Nach 2. Rh8+ Ke7 3. Rxa8 ist er weg.
+done: Solange der Bauer auf e5 bleibt, ziehst du den Turm einfach auf der sechsten Reihe, außer Reichweite des Königs. Weiß kommt nicht weiter.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: Weiß hat den Bauern vorgestoßen. Geh jetzt hinter ihn: Zieh deinen Turm auf der a-Linie so weit hinunter wie möglich.
+claim: lands:a1
+wrong: Rxe6 | Der König schlägt den Turm einfach.
+done: Mit dem Bauern auf e6 hat der weiße König nichts mehr, wohinter er sich verstecken kann. Darum wartest du auf diesen Moment, bevor der Turm hinter ihn geht.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: Weiß droht Matt auf h8. Was machst du?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | Nach 2. e7+ Kg8 3. e8=Q+ Kxh7 hat Weiß eine Dame gegen deinen Turm, und das ist verloren.
+wrong: Kd8 | Nach 2. Rh8# ist es sofort Matt.
+done: Schach und noch einmal Schach. Der weiße König findet keinen Schutz: Geht er weit weg, gewinnst du den Bauern auf e6.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: Diesmal hast du die Mauer vergessen. Der weiße König ist auf e6, und ein Matt auf a8 droht. Rette dich.
+line: Rc6+
+wrong: Rc8 | Das stoppt das Matt, aber dein Turm ist an die letzte Reihe gebunden, und der weiße König und der Bauer gehen vor.
+wrong: Kd8 | Nach 2. Ra8+ Kc7 3. Kf7 ist dein König von der Front des Bauern vertrieben.
+done: Das Schach schickt den König von e6 weg, und die Mauer auf der sechsten Reihe steht wieder. Ohne dieses Schach wäre Schwarz verloren.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Turm gegen Turm und Bauer, du hast Schwarz. Baue die Mauer, warte, dann gib Schach von hinten. Halte das Remis.
+goal: draw
+done: Mauer auf der sechsten Reihe, bis der Bauer dorthin tritt. Dann geht der Turm nach hinten und gibt Schach.
+
+# endgames-rook-behind | Türme gehören hinter Freibauern
+goal: Stell deinen Turm so, dass jeder Schritt des Bauern ihm hilft.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: Der weiße Turm steht hinter seinem Freibauern. Mit jedem Schritt des Bauern bekommt er mehr Platz. Der schwarze Turm steht davor, und mit jedem Schritt bekommt er weniger. Darum gehören Türme hinter Freibauern.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: Weiß am Zug. Folge der Regel: Stell deinen Turm hinter deinen Freibauern.
+claim: lands:a1
+done: Hinter dem Bauern. Von hier aus bewacht er jedes Feld, das der Bauer je betreten wird.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: Die Regel gilt genauso gegen gegnerische Bauern. Du hast Weiß. Gewinne den h-Bauern.
+line: Rh7
+wrong: Kd4 | Nach 1. Kd4 h3 2. Ke3 h2 deckt der schwarze König den Bauern, und dein Turm kommt zu spät.
+wrong: Rf4 | Nach 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2 stützt der schwarze König den Bauern, und am Ende musst du deinen Turm für ihn geben.
+done: Von hinten behält der Turm den Bauern den ganzen Weg im Blick: 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Jetzt hast du Schwarz. Komm hinter den weißen Freibauern.
+claim: lands:a2
+done: Dein Turm greift den Bauern an und folgt ihm, wohin er auch geht. Der weiße Turm muss ihn bewachen und ist nicht frei.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: Schau, was umgekehrt passiert. Der weiße Turm ist vor seinem eigenen Bauern vergraben. Geht er weg, fällt der Bauer. Kommt der König zu Hilfe, gibt der schwarze Turm von hinten Schach. Weiß kann das nicht gewinnen.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Turm und Bauer gegen Turm, dein Turm hinter dem Bauern. Führe den König zum Bauern, wandle um und gewinne.
+goal: win
+done: Der Turm arbeitet von hinten, der König räumt vorn den Weg frei. So gewinnt sogar ein Randbauer.
+
+# endgames-rook-cut | Schneide den König ab
+goal: Nutze deinen Turm als Mauer, die den gegnerischen König von deinem Bauern fernhält.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: Der Turm auf f1 bewacht die ganze f-Linie. Der schwarze König kann sie nicht überqueren, also kommt er nie vor den Bauern. Das nennt man den König abschneiden, und in Turmendspielen entscheidet es oft die Partie.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: Der schwarze König will sich vor deinen Bauern stellen. Welcher Turmzug verhindert das?
+line: Re1
+wrong: Kc6 | Nach 1. Kc6 Ke7 ist der schwarze König gerade noch rechtzeitig.
+wrong: Rf1+ | Nach 1. Rf1+ Ke7 hat das Schach den König nur dorthin getrieben, wo er hinwill.
+done: Die Mauer steht jetzt auf der e-Linie, genau zwischen dem König und dem Bauern. Ein ruhiger Zug war stärker als ein Schach.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: Schwarz ist am Zug. Tippe auf jedes Feld, auf das der schwarze König gehen kann.
+squares: moves f7
+done: Keines davon liegt auf der e-Linie. Der König muss von der falschen Seite der Mauer zuschauen.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Jetzt hast du Schwarz, und die Mauer ist noch nicht gebaut. Was musst du sofort tun?
+line: Ke7
+wrong: Kf5 | Nach 2. Re1 steht die Mauer, und dein König ist auf der falschen Seite davon.
+wrong: Rc2+ | Nach 2. Kd6 stützt der weiße König seinen Bauern, und dein eigener König ist noch draußen.
+done: Vor dem Bauern hält dein König das Remis, wie du es von Philidors Mauer kennst.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: Eine Mauer kann auch eine Reihe entlanglaufen. Der schwarze König steckt hinter dem Bauern fest, und Weiß gewinnt. Merk dir noch etwas: Hat dein Bauer noch einen weiten Weg, hält ein König oft, der nur um eine Linie abgeschnitten ist. Zwei oder drei Linien sind besser.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Turm und Bauer gegen Turm, und der schwarze König ist abgeschnitten. Stoße den Bauern vor, baue eine Brücke und gewinne.
+goal: win
+done: Erst die Mauer, dann der Bauer, dann die Brücke. Viele gewonnene Turmendspiele mit einem Bauern folgen dieser Reihenfolge.
+
+# endgames-vancura | Einen Randbauern von der Seite halten
+goal: Halte Turm gegen Turm und Randbauer remis, indem du den Bauern von der Seite angreifst.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: Der weiße Turm steht vor seinem eigenen Bauern. Der schwarze Turm greift den Bauern von der Seite an, also kann der weiße Turm nicht weg. Der schwarze König wartet auf g7 oder h7. Das ist die Vancura-Stellung, und sie ist Remis.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: Du hast Schwarz. Der weiße König ist auf dem Weg zum Bauern. Wohin gehört dein Turm?
+line: Re6
+wrong: Ra1 | Nach 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7 versteckt sich der König vor seinem Bauern, und später kommt der weiße Turm heraus.
+wrong: Rd1+ | Nach 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7 versteckt sich der König vor seinem Bauern, und du hast keine Schachs mehr.
+done: Von der Seite greift der Turm den Bauern die ganze Zeit an. Der weiße Turm muss auf a8 bleiben und ihn bewachen.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: Der weiße König bewacht jetzt den Bauern, also kann der Turm auf a8 weg. Was machst du?
+line: Rf5+
+wrong: Kh7 | Nach 2. Rb8 ist der weiße Turm draußen, und nichts stoppt den Bauern mehr.
+done: Nach 1...Rf5+ 2. Kb6 Rf6+ gehen die Schachs weiter. Sie kommen von der Seite, also gibt der Bauer dem König keinen Schutz. Läuft der König weg, greifst du den Bauern wieder an.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: Diesmal ist der Bauer nach a7 gegangen. Wohin gehört dein Turm jetzt?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | Nach 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8 hat Weiß einen Turm mehr.
+done: Jetzt gehört der Turm hinter den Bauern. Der Bauer selbst steht auf a7, also kann sich der weiße König dort nicht verstecken, und deine Schachs von hinten hören nie auf.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: Schwarz muss ziehen. Ist f7 ein gutes Feld für den König?
+right: Nein, er läuft in einen Trick | loses:Kf7
+wrong: Ja, er kommt näher | not loses:Kf7 | Nach 1...Kf7 2. Rh8 Rxa7 3. Rh7+ gewinnt Weiß den Turm.
+done: Rh8 droht die Umwandlung, und schlägt der Turm den Bauern, gewinnt ihn ein Schach entlang der siebten Reihe. Auf g7 oder h7 bewacht der König h8, und der Trick ist weg.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Turm gegen Turm und a-Bauer, du hast Schwarz. Greife den Bauern von der Seite an, gib Schach und halte das Remis.
+goal: draw
+done: Turm an der Seite, König auf g7 oder h7, und ein Schach, sobald der weiße König den Bauern bewacht.
+
+# endgames-opposite-bishops | Läufer, die sich nie treffen
+goal: Halte mit zwei Bauern weniger remis, weil deinem Läufer die andere Farbe gehört.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: Ein Läufer läuft auf hellen Feldern, der andere auf dunklen. Das sind ungleichfarbige Läufer, und sie können sich nie treffen. Schwarz hat zwei Bauern mehr, aber nichts vertreibt Weiß von d3 und e4, die helle Felder sind. Es ist Remis.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Tippe auf jedes Feld, auf das der schwarze Läufer ziehen kann.
+squares: moves f8
+done: Alle sind dunkel, und das ändert sich nie. Die hellen Felder gehören Weiß.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: Die schwarzen Bauern wollen nebeneinander vorrücken. Wo verhindert dein Läufer das?
+line: Bf5
+wrong: Kd3 | Nach 1. Kd3 e4+ bewacht der d-Bauer den e-Bauern, und beide gehen weiter über die dunklen Felder, wo dein Läufer sie nicht stoppen kann.
+done: Der Läufer bewacht e4. Nach 1. Bf5 d4+ 2. Kd3 halten dein König und Läufer die hellen Felder vor den Bauern, wie zuvor.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: Schwarz hat nur noch einen Bauern. Beende sofort jede Gefahr.
+claim: captures:d3
+done: König und Läufer allein können nicht matt setzen. Hat dein Gegner nur noch einen Läufer und einen Bauern, lohnt es sich, deinen Läufer für diesen Bauern zu geben.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: Aber sei vorsichtig. Hier stehen die beiden Bauern weit auseinander, und König und Läufer können nicht beide stoppen. Weiß verliert. Und solange Damen oder Türme auf dem Brett sind, helfen ungleichfarbige Läufer dem Angreifer, weil der verteidigende Läufer nicht dieselben Felder bewachen kann.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Ungleichfarbige Läufer, und Schwarz hat zwei Bauern mehr. Halte König und Läufer auf den hellen Feldern und halte das Remis.
+goal: draw
+done: Die schwarzen Bauern sind nie an den hellen Feldern vorbeigekommen. Zwei Bauern nebeneinander reichen nicht immer.
+
+# endgames-wrong-bishop | Der falsche Läufer
+goal: Wisse, wann Läufer und Randbauer nicht gewinnen können.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: Weiß hat einen Läufer und einen Bauern mehr, und trotzdem ist es Remis. Der Bauer muss auf h8 umgewandelt werden. Das ist ein dunkles Feld, und der Läufer läuft auf hellen, also kann er den König nie aus der Ecke vertreiben. Es ist der falsche Läufer.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: Welchen Läufer bräuchte Weiß, um mit diesem Bauern zu gewinnen?
+right: Einen auf den dunklen Feldern | dark:h8
+wrong: Einen auf den hellen Feldern | light:h8 | Er greift h8 nie an, und der schwarze König bleibt einfach in der Ecke.
+done: Der Läufer muss die Ecke bewachen, in der der Bauer umgewandelt wird. Das ist nur bei a-Bauern und h-Bauern wichtig. Bei anderen Bauern gewinnt ein Läufer mehr fast immer.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: Du hast Schwarz. Weiß hat den falschen Läufer, aber du bist noch nicht in der Ecke. Was spielst du?
+line: Kg7
+also: Kf7
+wrong: Ke7 | Nach 2. h6 Kf7 3. Bh7 ist der Weg in die Ecke zu.
+done: Jetzt kann dich niemand mehr von h8 fernhalten. Ist dein König dort, kommt Weiß nicht weiter.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Jetzt hast du Weiß. Der schwarze König ist einen Schritt zu spät. Wie gewinnst du?
+line: Bh7
+wrong: h7 | Nach 1...Kg7 erreicht der König h8, und es ist Remis.
+wrong: Kg5 | Nach 1...Kg8 erreicht der König die Ecke, und es ist Remis.
+done: Der Bauer bewacht g7 und der Läufer g8, also kann der schwarze König nicht in die Ecke. Dein eigener König kommt jetzt dem Bauern zu Hilfe.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: Du hast Schwarz und zwei Bauern weniger. Finde den Weg ins Remis.
+line: Nxg5
+wrong: Nf4 | Nach 2. Kxf4 behält Weiß beide Bauern, und der g-Bauer gewinnt.
+done: Nach 1...Nxg5 2. Kxg5 bleiben nur der h-Bauer und der falsche Läufer, und dein König steht neben der Ecke. Wenn du schlechter stehst, suche dieses Endspiel.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: Weiß hat einen h-Bauern und einen Läufer, der h8 nicht bewachen kann. Bring deinen König in die Ecke und halte das Remis.
+goal: draw
+done: In der Ecke ziehst du einfach zwischen h8 und den Feldern daneben. Weiß kann dir Felder nehmen, aber das führt nur zum Patt.
+
+# endgames-knight-pawn | Ein Springer stoppt einen Bauern
+goal: Halte einen Bauern kurz vor der Umwandlung mit nichts als einem Springer auf.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: Der weiße König ist weit weg, aber der Springer bewacht b1. Wird der Bauer umgewandelt, schlägt der Springer die neue Dame, und zwei blanke Könige sind Remis. So kann ein Springer oft allein einen Bauern stoppen. Vor allem muss er ein Feld vor dem Bauern bewachen.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Ein anderer Bauer, auf c2. Von welchen Feldern aus kann ein Springer c1 bewachen? Tippe auf alle.
+squares: square a2 b3 d3 e2
+done: Es sind vier. Vertreibt ein König den Springer von einem davon, muss er den Weg zu einem anderen finden, und ein Schach gibt ihm oft die Zeit.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: Du hast Weiß, und der Bauer steht vor der Umwandlung. Stoppe ihn mit deinem Springer.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | Nach 1...Kd3 hat der Springer keinen Weg zurück nach b1, und der Bauer wird umgewandelt.
+wrong: Kg2 | Dein König ist viel zu weit weg. Der Bauer wird einfach umgewandelt.
+done: Das Schach hat Zeit gewonnen, und auf b1 blockiert der Springer den Bauern. Kommt der König nach c2, um ihn anzugreifen, geht der Springer mit einem weiteren Schach zurück nach a3.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: Ein Randbauer ist schwerer, weil der Springer am Rand weniger Platz hat. Stoppe ihn.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | Nach 1...a2 greift der Bauer den Springer an und wird auf a1 oder b1 umgewandelt.
+done: Von c1 aus bewacht der Springer a2. Als der König ihn angriff, ging er mit Schach weg. Geht der König zurück nach c3, geht der Springer zurück nach c1.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Hier steht der Randbauer schon auf a2. Schwarz ist am Zug. Kann der Springer ihn halten?
+right: Nein, der König vertreibt ihn | not loses:Kb3
+wrong: Ja, er bewacht a1 | loses:Kb3 | Nach 1...Kb3 2. Na1+ Kb2 ist der Springer in der Ecke gefangen.
+done: Nur c2 und b3 liegen einen Springerzug von a1 entfernt. Darum schlägt ein Randbauer auf seiner siebten Reihe meist einen einzelnen Springer. Du musst ihn früher stoppen.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Springer gegen Bauer, und dein König ist weit weg. Halte den Bauern mit dem Springer und erreiche das Remis.
+goal: draw
+done: Bewache das Feld vor dem Bauern und gewinne mit Schachs Zeit. Wenn du kannst, gib den Springer für den Bauern.
+
+# endgames-simplify | In ein gewonnenes Endspiel tauschen
+goal: Tausche die letzten Figuren, wenn das Bauernendspiel gewonnen ist, und nur dann.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: Weiß kann die Türme tauschen: 1. Rxa5 Kxa5 2. f5. Der schwarze König ist außerhalb des Quadrats des Bauern, also wird der Bauer umgewandelt. Mit Türmen auf dem Brett würde Schwarz halten. Ein Abtausch ins Bauernendspiel lässt sich nicht zurücknehmen, also rechne ihn zuerst bis zum Ende.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Läufer gegen Springer und je ein Bauer. Finde den Weg zum Sieg.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | Der Läufer ist sicher, aber der schwarze König und der Springer halten zusammen. Etwas Besseres ist möglich.
+done: Ohne die Figuren zählen nur die Könige, und deiner ist näher an den Bauern. Er schlägt auf b5 und führt den eigenen Bauern ans Ziel.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: Du hast Schwarz und einen Bauern weniger. Solltest du die Türme auf f4 tauschen?
+right: Nein, das Bauernendspiel ist verloren | loses:Rxf4
+wrong: Ja, Abtausche helfen dem Verteidiger | not loses:Rxf4 | Nach 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6 kommt der Bauer durch.
+done: Die Seite mit weniger Bauern sollte Bauern tauschen, keine Figuren. Mit Türmen auf dem Brett kann Schwarz noch halten, zum Beispiel mit Schachs und einer Mauer.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: Du hast Schwarz, je ein Bauer. Kannst du tauschen und gewinnen? Denk an das Quadrat.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | Das Schach ändert nichts. Mit den Türmen auf dem Brett hält Weiß.
+done: Nach 2...a5 ist der weiße König außerhalb des Quadrats des a-Bauern, und der eigene weiße Bauer ist zu langsam.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: Du hast Schwarz. Zwei Schläge führen in ein gewonnenes Bauernendspiel. Sieh es bis zum Ende durch.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | Das stoppt den Bauern, aber Weiß hält. Der Bauer auf a3 kann mit Schach geschlagen werden.
+done: Die Könige stehen sich gegenüber, und Weiß muss ziehen. Du hast die Opposition, dein König kommt vor den c-Bauern, und der Bauer wird umgewandelt.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: Je ein Turm, und du hast einen Bauern mehr. Tausche die Türme, halte deinen König vor dem Bauern und gewinne.
+goal: win
+done: Nach dem Tausch war es König und Bauer gegen König, und wie man das gewinnt, weißt du. Darum lohnt es sich, einfache Endspiele zu kennen: Sie sagen dir, welche Abtausche gut sind.

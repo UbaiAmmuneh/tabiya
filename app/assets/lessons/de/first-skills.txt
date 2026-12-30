@@ -1,0 +1,363 @@
+group: first-skills | Erste Schritte | Sieh, was angegriffen ist, tausche gut und gewinne mit einer Dame oder zwei Türmen.
+
+# first-skills-attacked | Angegriffen und gedeckt
+goal: Erkenne auf einen Blick, welche Figuren umsonst zu schlagen sind.
+
+## say
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+text: Der Turm greift den Springer an, und keine schwarze Figur deckt ihn. Weiß kann ihn schlagen und verliert nichts. Man sagt, so eine Figur hängt.
+fact: loose:d5
+draw: Rd1d5
+
+## say
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+text: Jetzt deckt ein Bauer den Springer. Schlägt der Turm, schlägt der Bauer zurück, und Weiß hat einen Turm für einen Springer gegeben.
+fact: defended:d5
+draw: Rd1d5 Gc6d5
+
+## tap
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Weiß ist am Zug. Tippe jede schwarze Figur an, die hängt.
+squares: loose black
+expect: d5 h4
+done: Der Läufer und der Turm sind angegriffen und haben keinen Verteidiger. Der Bauer auf b7 deckt den Springer.
+
+## tap
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Schau jetzt als Weiß auf deine eigene Seite. Tippe an, was hängt.
+squares: loose white
+expect: b4
+done: Der Läufer greift b4 an, und niemand deckt diesen Bauern. Der Springer hat den Bauern auf e3 hinter sich.
+
+## choose
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+ask: Soll der Turm den Springer schlagen?
+right: Nein, ein Bauer schlägt zurück | defended:d5
+wrong: Ja, der Springer hängt | loose:d5 | Schau auf c6. Dieser Bauer schlägt schräg, genau auf d5.
+done: Angegriffen heißt noch nicht, dass die Figur hängt. Suche immer den Verteidiger.
+
+# first-skills-free | Nimm, was umsonst ist
+goal: Frag dich vor jedem Schlagen, ob die andere Seite zurückschlagen kann.
+
+## say
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+text: Weiß kann hier zwei Figuren schlagen. Stell dir vor dem Schlagen eine Frage: Können sie zurückschlagen?
+fact: defended:c6
+fact: loose:d5
+draw: Yc1c6 Yb3d5
+
+## find
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+ask: Weiß ist am Zug. Schlage die Figur, die umsonst ist.
+line: Bxd5
+claim: captures:d5
+wrong: Rxc6 | Der Bauer auf b7 schlägt zurück. Du bekommst einen Springer und verlierst einen Turm.
+done: Nichts hat den Turm gedeckt. Du hast umsonst fünf Bauern an Wert gewonnen.
+
+## find
+fen: 3qk3/8/8/8/3N3B/2P5/8/4K3 b - - 0 1
+ask: Jetzt hast du Schwarz. Schlage die Figur, die umsonst ist.
+line: Qxh4+
+claim: captures:h4
+wrong: Qxd4 | Der Bauer auf c3 schlägt deine Dame. Das ist ein Springer nicht wert.
+done: Der Läufer hat deine Dame angegriffen, aber du warst zuerst dran, und niemand hat ihn gedeckt.
+
+## choose
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Zwei schwarze Figuren hängen. Welche ist mehr wert?
+right: Der Turm auf h4 | value:rook=5
+wrong: Der Läufer auf d5 | value:bishop=5 | Ein Läufer ist etwa drei Bauern wert, ein Turm etwa fünf.
+done: Wenn du wählen kannst, schau zuerst auf die wertvollste Figur.
+
+## puzzles
+theme: hangingPiece
+rating: 400-700
+count: 4
+
+# first-skills-save | Rette deine Figur
+goal: Kenne vier Antworten, wenn eine deiner Figuren angegriffen wird.
+
+## say
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+text: Der schwarze Turm greift deinen Springer an. Es gibt vier Antworten, nach denen du suchen kannst: die Figur wegziehen, sie decken, etwas dazwischenstellen oder den Angreifer schlagen. Nicht jedes Mal gehen alle.
+fact: loose:d4
+draw: Rd8d4
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Decke den Springer mit einem Bauern.
+claim: defends:d4
+claim: moves:pawn
+done: Schlägt der Turm jetzt, schlägt dein Bauer zurück, und Schwarz verliert einen Turm für einen Springer.
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Dieselbe Stellung. Zieh den Springer diesmal auf ein Feld, das nicht angegriffen ist.
+claim: moves:knight
+claim: safe
+done: Wegziehen klappt, wenn das neue Feld sicher ist und hinter der Figur nichts Wertvolleres stand. Prüfe beides, bevor du loslässt.
+
+## do
+fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Jetzt hast du auch noch einen Läufer. Beseitige den Angreifer.
+claim: captures:d8
+done: Die beste Verteidigung überhaupt. Der Turm hing, und dein Springer ist wieder sicher.
+
+## choose
+fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
+ask: Ein Bauer greift deinen Springer an, und dein eigener Bauer deckt ihn. Reicht das?
+right: Nein, ich verliere einen Springer für einen Bauern | value:pawn=1
+wrong: Ja, ich kann den Bauern zurückschlagen | value:pawn=3 | Du bekämst einen Bauern für einen Springer, der drei wert ist. Zieh den Springer weg.
+done: Ist der Angreifer weniger wert als deine Figur, hilft Decken nicht.
+
+# first-skills-trades | Gute und schlechte Abtausche
+goal: Zähle, was du gibst und was du bekommst.
+
+## say
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+text: Abtauschen heißt, dass beide Seiten etwas schlagen. Vergleiche die Werte: ein Bauer 1, ein Springer oder Läufer 3, ein Turm 5, eine Dame 9.
+fact: value:pawn=1
+fact: value:knight=3
+fact: value:bishop=3
+fact: value:rook=5
+fact: value:queen=9
+draw: Yb4e1
+
+## find
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+ask: Schwarz ist am Zug. Mach einen guten Abtausch.
+line: Bxe1
+claim: captures:e1
+done: Der andere Turm schlägt zurück, aber du hast drei gegeben und fünf bekommen. Einen Turm für einen Läufer oder Springer zu gewinnen heißt, die Qualität zu gewinnen.
+
+## choose
+ask: Du kannst einen Turm geben und dafür einen Springer und einen Bauern bekommen. Ist das ein guter Abtausch?
+right: Nein, du gibst 5 und bekommst 4 | value:rook=5
+wrong: Ja, zwei Figuren für eine | value:rook=3 | Die Zahl der Figuren ist egal. Zähle ihre Werte zusammen.
+done: 3 und 1 sind 4, etwas weniger als 5. Die Zahlen sind eine Faustregel, kein Gesetz, aber eine gute.
+
+## choose
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+ask: Beide Seiten haben drei Bauern und einen Springer. Wer steht vorne?
+right: Weiß, um einen Turm | ahead:white=5
+wrong: Niemand, es ist ausgeglichen | ahead:white=0 | Zähle noch einmal: Weiß hat einen Turm auf d2, und Schwarz hat keinen.
+done: Wer vorne liegt, tauscht gern. Sind weniger Figuren da, zählt ein zusätzlicher Turm umso mehr.
+
+## say
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+text: Merke dir also zwei Dinge. Tausche, wenn du mehr bekommst, als du gibst. Und wenn du vorne liegst, ist auch ein gleicher Abtausch gut für dich.
+fact: ahead:white=5
+
+# first-skills-count | Zähle, bevor du schlägst
+goal: Wisse, wer gewinnt, wenn mehrere Figuren um ein Feld kämpfen.
+
+## say
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+text: Oft greifen mehrere Figuren dasselbe Feld an, und mehrere decken es. Dann zähle. Hast du mehr Angreifer als die andere Seite Verteidiger, klappt das Schlagen meistens.
+fact: attacks:d4-e5
+fact: attacks:f3-e5
+fact: attacks:d6-e5
+draw: Gd4e5 Gf3e5 Rd6e5
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Tippe jede weiße Figur an, die den Bauern auf e5 angreift.
+squares: attackers e5 white
+done: Zwei Angreifer: ein Bauer und ein Springer.
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Tippe jetzt jede schwarze Figur an, die ihn deckt.
+squares: attackers e5 black
+done: Ein Verteidiger, der Bauer auf d6. Zwei gegen einen, also kann Weiß einen Bauern gewinnen.
+
+## find
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Weiß ist am Zug. Gewinne den Bauern.
+line: dxe5
+margin: 60
+claim: captures:e5
+wrong: Nxe5 | Der Bauer auf d6 schlägt zurück, und ein Springer ist mehr wert als zwei Bauern.
+done: Beginne mit der am wenigsten wertvollen Figur. Dann verlierst du am wenigsten, wenn die andere Seite zurückschlägt.
+
+## choose
+fen: 4r1k1/p1p2pp1/2np3p/4p3/8/2PP1N1P/PP3PP1/4R1K1 w - - 0 1
+ask: Dein Turm und dein Springer greifen e5 an. Darf der Springer den Bauern schlagen?
+right: Nein, zu viele Figuren decken ihn | loses:Nxe5
+wrong: Ja, zwei Figuren greifen ihn an | not loses:Nxe5 | Ein Bauer, ein Springer und ein Turm decken ihn. Du würdest einen Springer für einen Bauern verlieren.
+done: Drei Verteidiger gegen zwei Angreifer. Und einer davon ist ein Bauer, der immer gern einen Springer schlägt.
+
+# first-skills-opening | Die ersten zehn Züge
+goal: Beginne jede Partie mit einem Plan, auch ohne eine Eröffnung zu kennen.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Am Anfang zählen drei Dinge: Stell einen Bauern ins Zentrum, bring deine Springer und Läufer heraus und rochiere. Das Zentrum sind die vier Felder in der Mitte.
+draw: Ge4 Gd4 Ge5 Gd5
+
+## do
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Besetze das Zentrum mit dem Bauern vor deinem König. Zieh ihn zwei Felder.
+claim: lands:e4
+done: Der Bauer hält ein zentrales Feld, und die Dame und ein Läufer können jetzt heraus.
+
+## do
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+ask: Schwarz hat dasselbe getan. Bring einen Springer heraus, der den Bauern auf e5 angreift.
+claim: moves:knight
+claim: attacks:e5
+done: Ein Zug, der eine Figur herausbringt und etwas angreift, zählt doppelt. Figuren herauszubringen nennt man Entwickeln.
+
+## do
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+ask: Schwarz verteidigt sich. Bring den Läufer heraus und ziele auf den Bauern auf f7.
+claim: moves:bishop
+claim: attacks:f7
+done: Solange die Könige nicht rochiert haben, sind f7 und f2 schwach, weil nur der König sie deckt.
+
+## do
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+ask: Zwischen deinem König und deinem Turm steht nichts mehr. Bring den König in Sicherheit.
+claim: castles
+done: Vier gute Züge. Zieh nicht ohne Grund zweimal dieselbe Figur und lass die Dame vorerst zu Hause.
+
+## say
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+text: Warte mit der Dame. Jede schwächere Figur kann sie herumjagen, und jedes Mal verlierst du einen Zug, während die andere Seite etwas Neues herausbringt.
+
+# first-skills-four-moves | Das Schäfermatt
+goal: Stoppe den häufigsten Trick gegen Anfänger.
+
+## say
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+text: Dame und Läufer blicken beide auf f7. Sieht Schwarz das nicht, spielt Weiß Qxf7#, und die Partie ist nach vier Zügen vorbei.
+fact: attacks:h5-f7
+fact: attacks:c4-f7
+draw: Rh5f7 Rc4f7
+
+## tap
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Tippe die einzige schwarze Figur an, die f7 deckt.
+squares: attackers f7 black
+done: Nur der König. Und er darf auf f7 keine Dame schlagen, weil der Läufer dieses Feld deckt.
+
+## find
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Schwarz ist am Zug. Verhindere das Matt.
+line: g6
+also: Qe7 Qf6 Nh6
+wrong: Nf6 | Er greift die Dame an, aber das stört Weiß nicht: 4. Qxf7# ist Matt.
+wrong: d6 | f7 wird immer noch nur vom König gedeckt, also ist 4. Qxf7# Matt.
+done: Der Bauernzug nach g6 ist am einfachsten: Er blockt die Dame und greift sie an. f7 ein zweites Mal zu decken geht auch. Pass auf: Von f3 aus würde die Dame wieder auf f7 blicken.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+ask: Jetzt hast du Weiß, und stattdessen hat Schwarz deine Dame angegriffen. Beende die Partie.
+line: Qxf7#
+claim: mate
+done: Kenne den Trick, aber verlass dich nicht darauf. Sieht ihn jemand, ist die Dame zu früh herausgekommen.
+
+# first-skills-two-rooks | Matt mit zwei Türmen
+goal: Treibe den König an den Rand, Reihe für Reihe.
+
+## say
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+text: Der Turm auf h4 bewacht die ganze vierte Reihe, also kann der König nicht herunter. Der andere Turm nimmt ihm die nächste Reihe weg. So wird der König Schritt für Schritt das Brett hinaufgedrängt.
+fact: attacks:h4-e4,d4,c4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+ask: Dränge den König zurück. Gib Schach mit dem Turm, der nicht die vierte Reihe bewacht.
+claim: check
+claim: lands:g5
+wrong: Rd1+ | Das ist auch ein Schach, aber es treibt den König nur zur Seite, nicht das Brett hinauf.
+wrong: Rh5+ | Dieser Turm muss auf der vierten Reihe bleiben, sonst kommt der König wieder herunter.
+done: Der König muss nach oben. Beim nächsten Mal gibt der andere Turm das Schach.
+
+## find
+fen: 8/2k5/7R/6R1/8/8/8/K7 w - - 0 1
+ask: Der König ist fast am Rand. Matt in zwei Zügen.
+line: Rg7+ Kd8 Rh8#
+claim: Rh8# mate
+done: Ein Turm sperrt die siebte Reihe, der andere gibt auf der achten Matt.
+
+## say
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
+text: Kommt der König nah an einen Turm, kann er ihn angreifen. Dann zieh diesen Turm auf derselben Reihe ans andere Ende des Bretts und mach weiter.
+draw: Gh6a6
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+ask: Spiel es jetzt zu Ende. Setze den einsamen König matt.
+goal: win
+done: Zwei Türme brauchen keine Hilfe von ihrem König. So wirst du viele Partien gewinnen.
+
+# first-skills-queen | Matt mit der Dame
+goal: Gewinne mit König und Dame gegen den nackten König, ohne Patt.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Die Dame allein kann nicht matt setzen, also muss dein König helfen. Zuerst macht die Dame den Raum des schwarzen Königs kleiner. Dann läuft dein König heran.
+draw: Gd4d8 Gd4h4
+
+## tap
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+ask: Tippe jedes Feld an, auf das der schwarze König noch ziehen kann.
+squares: moves e6
+done: Die Dame nimmt ihm schon den größten Teil des Bretts weg.
+
+## find
+fen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1
+ask: Dein König ist angekommen. Setze in einem Zug matt.
+line: Qa8#
+claim: mate
+wrong: Qe6 | Jetzt hat Schwarz keinen Zug und steht nicht im Schach. Das ist Patt, nur ein Remis.
+wrong: Qc6 | Jetzt hat Schwarz keinen Zug und steht nicht im Schach. Das ist Patt, nur ein Remis.
+done: Dein König bewacht die Felder davor, und die Dame nimmt die ganze letzte Reihe.
+
+## say
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+text: Die Gefahr ist das Patt. Steht der König am Rand, nimm ihm nicht sein letztes Feld, außer du gibst Schach.
+fact: stalemate
+
+## play
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+ask: Spiel es jetzt zu Ende. Setze den einsamen König matt.
+goal: win
+done: Dieses Endspiel wirst du am meisten brauchen. Ein Bauer, der zur Dame wird, gewinnt die Partie so.
+
+# first-skills-look | Schau, bevor du ziehst
+goal: Gewöhne dir drei Fragen an, die mehr Partien retten als jede Eröffnung.
+
+## say
+fen: 3r2k1/5ppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1
+text: Frag dich vor jedem Zug: Was hat der letzte gegnerische Zug getan? Womit kann die andere Seite als Nächstes Schach geben, schlagen oder angreifen? Ist das Feld sicher, auf das ich ziehe?
+
+## find
+fen: 6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w - - 0 1
+ask: Schau zuerst auf den schwarzen König. Weiß ist am Zug.
+line: Rb8#
+claim: mate
+done: Eine vergessene Grundreihe. Das kann dir auch passieren, schau also auch auf deinen eigenen König.
+
+## choose
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Der schwarze Turm greift deinen an. Was passiert, wenn du ihn nach a2 ziehst?
+right: Schwarz setzt auf d1 matt | loses:Ra2
+wrong: Nichts, alles ist sicher | not loses:Ra2 | Die drei Bauern sperren deinen König ein, also ist ein Turm auf d1 Matt.
+done: Ein Feld kann für den Turm sicher sein und trotzdem die Partie verlieren. Stoße in einem ruhigen Moment den h-Bauern einen Schritt vor, damit der König Luft hat.
+
+## find
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Was spielst du also?
+line: Rxd8#
+claim: captures:d8
+claim: mate
+done: Der schwarze Turm hing, und ihn zu schlagen war auch noch Matt. Schau immer auf Schläge, bevor du zurückweichst.
+
+## puzzles
+theme: mateIn1
+rating: 400-600
+count: 5

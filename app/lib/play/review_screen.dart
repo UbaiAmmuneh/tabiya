@@ -267,7 +267,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 children: [
                   Icon(_iconOf(move.label), color: _colorOf(context, move.label), size: 22),
                   const SizedBox(width: 10),
-                  Expanded(child: Text(move.numbered, style: context.text.labelLarge)),
+                  Expanded(child: Text(context.moves(move.numbered), style: context.text.labelLarge)),
                   Text(strings.moveLabel(move.label.name), style: context.text.bodyMedium),
                 ],
               ),

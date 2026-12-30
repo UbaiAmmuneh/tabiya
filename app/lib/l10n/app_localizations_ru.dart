@@ -1938,7 +1938,7 @@ class StringsRu extends Strings {
   }
 
   @override
-  String get puzzleStormMiss => 'Это стоит десяти секунд.';
+  String get puzzleStormMiss => 'Это стоит вам десять секунд.';
 
   @override
   String puzzleThemesWere(String themes) {
@@ -2017,7 +2017,7 @@ class StringsRu extends Strings {
 
   @override
   String get howLongEachDayAbout =>
-      'Понемногу каждый день лучше, чем много раз в неделю. Это можно изменить в любой момент.';
+      'Понемногу каждый день лучше, чем долго, но раз в неделю. Это можно изменить в любой момент.';
 
   @override
   String minutesADay(int minutes) {
@@ -3233,218 +3233,220 @@ class StringsRu extends Strings {
   }
 
   @override
-  String get otherReplies => 'Other replies';
+  String get otherReplies => 'Другие ответы';
 
   @override
   String otherRepliesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more replies to learn',
-      one: '1 more reply to learn',
+      other: 'Осталось выучить $count ответа',
+      many: 'Осталось выучить $count ответов',
+      few: 'Осталось выучить $count ответа',
+      one: 'Осталось выучить $count ответ',
     );
     return '$_temp0';
   }
 
   @override
-  String get otherRepliesDone => 'Every other reply learned';
+  String get otherRepliesDone => 'Все другие ответы выучены';
 
   @override
   String get otherRepliesAbout =>
-      'What else your opponent can play along this line, and your best answer to it. Answers you have learned come back in reviews and quizzes.';
+      'Что ещё может сыграть соперник в этом варианте и ваш лучший ответ на это. Выученные ответы возвращаются в повторениях и тестах.';
 
   @override
-  String get learnNextReply => 'Learn the next one';
+  String get learnNextReply => 'Выучить следующий';
 
   @override
   String replyTitle(String move) {
-    return 'What if $move?';
+    return 'Что, если $move?';
   }
 
   @override
   String replyAfterMove(String move) {
-    return 'After $move';
+    return 'После $move';
   }
 
   @override
-  String get replyAtStart => 'On the first move';
+  String get replyAtStart => 'На первом ходу';
 
   @override
   String replyInThisLine(String move) {
-    return 'This line answers $move.';
+    return 'Этот вариант отвечает на $move.';
   }
 
   @override
   String replyShare(int percent) {
-    return '$percent% play this';
+    return 'Так играют $percent%';
   }
 
   @override
-  String get replyRare => 'Rarely played';
+  String get replyRare => 'Играют редко';
 
   @override
-  String get replyBest => 'Engine\'s first choice';
+  String get replyBest => 'Первый выбор движка';
 
   @override
-  String get replyMistake => 'Mistake';
+  String get replyMistake => 'Ошибка';
 
   @override
-  String get replyBlunder => 'Serious mistake';
+  String get replyBlunder => 'Грубая ошибка';
 
   @override
-  String get replyFalls => 'Falls into a trap';
+  String get replyFalls => 'Попадает в ловушку';
 
   @override
-  String get replyTraps => 'Sets a trap';
+  String get replyTraps => 'Ставит ловушку';
 
   @override
   String replyTaught(String line) {
-    return 'A line of its own: $line';
+    return 'Отдельный вариант: $line';
   }
 
   @override
   String replyIdeaShare(int percent) {
-    return '$percent out of 100 players choose this move.';
+    return 'Этот ход выбирают $percent из 100 игроков.';
   }
 
   @override
-  String get replyIdeaRare => 'Few players choose this move.';
+  String get replyIdeaRare => 'Этот ход выбирают немногие.';
 
   @override
-  String get replyIdeaBest => 'It is the engine\'s first choice.';
+  String get replyIdeaBest => 'Это первый выбор движка.';
 
   @override
-  String get replyIdeaMistake => 'It is a mistake, and you are about to see why.';
+  String get replyIdeaMistake => 'Это ошибка, и сейчас вы увидите почему.';
 
   @override
-  String get replyIdeaFalls => 'It takes something that only looks free.';
+  String get replyIdeaFalls => 'Берёт то, что только кажется бесплатным.';
 
   @override
-  String get replyIdeaTraps => 'A natural answer goes wrong here, so take care.';
+  String get replyIdeaTraps => 'Естественный ответ здесь неудачен, так что будьте внимательны.';
 
   @override
-  String get replyIdeaSound => 'It is a sound move, so have an answer ready.';
+  String get replyIdeaSound => 'Это крепкий ход, так что держите ответ наготове.';
 
   @override
   String replyNot(String move, String text) {
-    return 'Not $move. $text';
+    return 'Только не $move. $text';
   }
 
   @override
   String replyStands(String evaluation) {
-    return 'At the end of this line: $evaluation.';
+    return 'В конце этого варианта: $evaluation.';
   }
 
   @override
-  String get replyMates => 'It ends in checkmate.';
+  String get replyMates => 'Заканчивается матом.';
 
   @override
-  String get factSame => 'The same move as in the line you know.';
+  String get factSame => 'Тот же ход, что и в знакомом вам варианте.';
 
   @override
-  String get factTakesBack => 'Takes back.';
+  String get factTakesBack => 'Берёт в ответ.';
 
   @override
   String factTakes(String piece, String square) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Takes the $_temp0 on $square.';
+    return 'Берёт $_temp0 на $square.';
   }
 
   @override
-  String get factCheck => 'Gives check.';
+  String get factCheck => 'Даёт шах.';
 
   @override
-  String get factCastles => 'Brings the king to safety and a rook into play.';
+  String get factCastles => 'Уводит короля в безопасное место и вводит в игру ладью.';
 
   @override
   String factPins(String piece, String square, String behind) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    String _temp1 = intl.Intl.selectLogic(behind, {'queen': 'queen', 'other': 'king'});
-    return 'Pins the $_temp0 on $square to the $_temp1.';
+    String _temp1 = intl.Intl.selectLogic(behind, {'queen': 'ферзём', 'other': 'королём'});
+    return 'Связывает $_temp0 на $square с $_temp1.';
   }
 
   @override
   String factAttacks(String piece, String square) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Attacks the $_temp0 on $square.';
+    return 'Атакует $_temp0 на $square.';
   }
 
   @override
   String factProtects(String piece, String square) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Protects the $_temp0 on $square.';
+    return 'Защищает $_temp0 на $square.';
   }
 
   @override
   String factSaves(String piece) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Takes the $_temp0 out of danger.';
+    return 'Уводит $_temp0 из-под удара.';
   }
 
   @override
   String factDevelops(String piece) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешку',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладью',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Brings the $_temp0 into play.';
+    return 'Вводит в игру $_temp0.';
   }
 
   @override
   String factLetsOut(String piece, String square) {
     String _temp0 = intl.Intl.selectLogic(piece, {
-      'pawn': 'pawn',
-      'knight': 'knight',
-      'bishop': 'bishop',
-      'rook': 'rook',
-      'queen': 'queen',
-      'other': 'king',
+      'pawn': 'пешки',
+      'knight': 'коня',
+      'bishop': 'слона',
+      'rook': 'ладьи',
+      'queen': 'ферзя',
+      'other': 'короля',
     });
-    return 'Makes room for the $_temp0 on $square.';
+    return 'Освобождает место для $_temp0 на $square.';
   }
 
   @override
   String factCentre(String square) {
-    return 'Fights for $square in the centre.';
+    return 'Борется за поле $square в центре.';
   }
 
   @override
@@ -3452,28 +3454,30 @@ class StringsRu extends Strings {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Learn $count other replies',
-      one: 'Learn 1 other reply',
+      other: 'Выучить $count других ответа',
+      many: 'Выучить $count других ответов',
+      few: 'Выучить $count других ответа',
+      one: 'Выучить $count другой ответ',
     );
     return '$_temp0';
   }
 
   @override
-  String get stepRepliesDone => 'Other replies learned';
+  String get stepRepliesDone => 'Другие ответы выучены';
 
   @override
   String replyMet(String side, String move) {
-    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
-    return '$_temp0 left your line with $move. You can learn the answer.';
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'Белые', 'other': 'Чёрные'});
+    return '$_temp0 ушли из вашего варианта ходом $move. Можно выучить ответ.';
   }
 
   @override
-  String get learnReply => 'Learn the answer';
+  String get learnReply => 'Выучить ответ';
 
   @override
   String get unsoundNote =>
-      'An honest word: against the best answers this gambit loses. It wins games because those answers are hard to find.';
+      'Скажем честно: против лучших ответов этот гамбит проигрывает. Он приносит победы, потому что эти ответы трудно найти.';
 
   @override
-  String get unsoundTag => 'The engine does not trust it';
+  String get unsoundTag => 'Движок ему не доверяет';
 }

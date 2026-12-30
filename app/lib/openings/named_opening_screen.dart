@@ -150,7 +150,7 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
-                  SizedBox(width: 64, child: Text(_san(move.uci), style: context.text.labelLarge)),
+                  SizedBox(width: 64, child: Text(context.moves(_san(move.uci)), style: context.text.labelLarge)),
                   Expanded(
                     child: LinearProgressIndicator(
                       value: move.total / all,

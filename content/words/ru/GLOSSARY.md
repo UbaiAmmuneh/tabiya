@@ -10,11 +10,11 @@ One choice per term. Follow it in every file.
 
 ## Pieces and board
 - king король, queen ферзь (masculine), rook ладья, bishop слон, knight конь, pawn пешка, piece фигура.
-- "the knight on c6": конь на c6. "the e-pawn": пешка e. "the c-file": вертикаль c. "a5-pawn": пешка a5.
+- "the knight on c6": конь на c6 (after выпустить, открыть дорогу, and where «на» reads badly: слон f8). "the e-pawn": пешка e. "the c-file": вертикаль c. "a5-pawn": пешка a5.
 - square поле; light / dark squares: белые / чёрные поля; light-/dark-squared bishop: белопольный / чернопольный слон.
 - file вертикаль; rank горизонталь (шестая горизонталь); diagonal диагональ; long diagonal большая диагональ.
 - centre центр; kingside (also "king side") королевский фланг; queenside ферзевый фланг; edge край доски.
-- castling рокировка; "to castle" сделать рокировку, рокировать; short / long: короткая / длинная рокировка.
+- castling рокировка; "to castle" сделать рокировку; short / long: короткая / длинная рокировка.
 
 ## Rules
 - check шах (give check: дать шах); checkmate мат; mate in 3: мат в 3 хода; stalemate пат.
@@ -27,24 +27,26 @@ One choice per term. Follow it in every file.
 - open file открытая вертикаль; half-open file полуоткрытая вертикаль; "open lines" (files and diagonals) открытые линии.
 - passed / isolated / backward / doubled pawn: проходная / изолированная / отсталая пешка / сдвоенные пешки.
 - pawn chain пешечная цепь; bishop pair два слона; outpost форпост; space пространство.
-- tempo темп; development развитие; to develop (a piece) вывести (фигуру). "Develop." alone: Выведите фигуру.
+- tempo темп; development развитие; to develop (a piece) вывести (фигуру). "Develop." and "Develop and ...": Выведите фигуру (и ...).
+- "... and develop" (at the end): ... и развивайтесь. "Develop first / with ...": развивайтесь. "It develops ...": Развивает ... / Выводит ...
 - exchange (rook for bishop or knight) качество; to trade разменять, "a trade": размен; Exchange Variation разменный вариант.
 - sacrifice жертва, пожертвовать; gambit гамбит; trap ловушка; threat угроза; defender, protector защитник.
 - mistake ошибка; blunder зевок; inaccuracy неточность; material материал.
 - side pawn фланговая пешка; centre pawn центральная пешка; setup расстановка.
 
 ## Verbs
-- attacks атакует; protects (a piece) защищает; guards (a square) контролирует; supports поддерживает; pins связывает.
+- attacks атакует; protects защищает; "Guard d4." / "It guards d4": защитите / защищает; "It guards the square d4" only: контролирует поле d4.
+- supports поддерживает; pins связывает.
 - looks at смотрит на; aim at целиться в; chase прогнать (chases: гонит); push двинуть; push past продвинуть дальше.
 - bring перевести; bring out вывести; put поставить; jump прыгнуть; step back отступить; block the check закрыться от шаха.
 - take back (recapture) взять в ответ; take back (undo) вернуть ход; win a pawn back отыграть пешку.
 - "Ask the bishop." Спросите слона. "let the bishop out" выпустить слона. "open the way for" открыть дорогу.
 - "make room for" освободить место для. "takes control of" берёт под контроль.
-- "stands in between": стоит на пути. "is still in the way": всё ещё мешает. "stands in its way": стоит у неё на пути.
+- "stands in between": стоит на пути. "is still in the way": всё ещё мешает. "stands in its way": стоит на пути (no pronoun).
 - "keeps X off / out of e4": не пускает X на e4. "clear the file" освободить вертикаль.
 
 ## Training words
-- move ход; opening дебют; middlegame миттельшпиль; endgame, ending эндшпиль; game (played) партия; position позиция.
+- move ход; opening дебют; middlegame миттельшпиль; endgame эндшпиль; ending(s) окончание, окончания; reply ответ; game (played) партия; position позиция.
 - line (opening line) вариант; variation вариант; the line of a bishop диагональ; "close the line" закрыть диагональ.
 - review (of learned moves) повторение, повторить; game review разбор партии; Analyse, analysis анализ.
 - quiz тест; exam экзамен; streak серия; coach тренер; lesson урок; course курс; hint подсказка.
@@ -55,9 +57,9 @@ No subject: third person present, the verb first, one short clause, the same sha
 - Атакует пешку на e4. / Защищает пешку на c5. / Контролирует поле d4.
 - Открывает дорогу слону f8. / Освобождает место для слона на g7. / Выпускает слона c8.
 - Связывает коня на f3. / Даёт шах королю. / Даёт вам проходную пешку на d4.
-- Меняет вашу пешку c на центральную. / Берёт в ответ и контролирует d5. / Выигрывает пешку.
+- Меняет вашу пешку c на центральную. / Берёт в ответ и защищает d5. / Выигрывает пешку.
 - "It is checkmate.": Это мат. "She attacks ...": Ферзь атакует ... (never он or она alone).
-- "... does that.": Это делает ... "... does that next.": Это сделает следующим ходом ... "It would.": Оттуда — да.
+- "... does that.": Это делает ... "... does that next.": Это сделает следующим ходом ... "It would.": Оттуда — да. "It did.": так и было. "It doesn't.": Нет.
 
 ## Openings (course titles)
 | English | Русский |
@@ -95,7 +97,7 @@ No subject: third person present, the verb first, one short clause, the same sha
 
 ## Other names
 - Sicilian Сицилианская защита; Morra Gambit гамбит Морра; Advance Variation вариант с продвижением; Moscow Variation московский вариант.
-- Alien гамбит пришельцев; Martian марсианский гамбит; Danish северный гамбит; Göring гамбит Геринга; Scotch шотландский гамбит.
+- Alien гамбит пришельцев; Martian марсианский гамбит; Danish северный гамбит; Göring гамбит Гёринга; Scotch шотландский гамбит.
 - Halloween гамбит «Хэллоуин»; Cochrane гамбит Кохрейна; Blackmar-Diemer гамбит Блэкмара — Димера; Wing фланговый гамбит.
 - Milner-Barry гамбит Милнера-Барри; Tennison гамбит Теннисона; Stafford гамбит Стаффорда; Latvian латышский гамбит.
 - Elephant слоновый гамбит; Traxler контратака Тракслера; Rousseau гамбит Руссо; Schliemann гамбит Яниша.

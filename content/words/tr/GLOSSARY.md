@@ -27,7 +27,7 @@ One choice per term. Follow it in every file.
 - castling rok, rok at; short / long kısa rok / uzun rok
 
 ## Rules
-- check şah (give check: şah çek; with check: şah çekerek; in check: şah altında); checkmate mat (şah mat); stalemate pat
+- check şah (give check: şah çek; with check: şah çekerek; in check: şah altında); checkmate mat (never “şah mat”); stalemate pat
 - block the check: şahı kapat. "Stop a check / a push" (prevent): önle
 - draw beraberlik (berabere); capture, take al (alma); en passant geçerken alma
 - promotion terfi (terfi eder); resign terk et; legal move kurallı hamle
@@ -53,6 +53,12 @@ One choice per term. Follow it in every file.
 - again yine; a second time ikinci kez; once more bir kez daha
 - side pawn yan piyon; centre pawn merkez piyonu; keeps a pawn on d5: d5’te piyon kalmasını sağlar
 - "From b4 it would.": b4’ten yapardı. "From f6 it did.": f6’dan bunu yapıyordu.
+- "The d-pawn does that.": Bunu d piyonu yapar. "simply takes": alıverir
+- push past: ilerleyip geç (past a named pawn: …piyonunun ötesine sür); setup düzen; win back geri kazan; shut in içeri kapat
+- still at home: hâlâ yerinde duruyor; still has to move: daha oynaması gerekiyor; has pawns in its way: piyonlar onun yolunda
+- pin to the queen: vezire karşı açmaza al; light- / dark-squared bishop: açık / koyu kare fili
+- A pawn push written as a square (...d5, b4) takes the square suffix: ...d5’i sür. A piece move (...Bg7) never does.
+- "your knight" when White, Black or a piece is the subject: say senin (Beyaz senin atını alır).
 
 ## Training words
 - move hamle; opening açılış; middlegame oyun ortası; endgame oyun sonu

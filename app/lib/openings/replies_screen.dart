@@ -208,7 +208,7 @@ class _ReplyRow extends StatelessWidget {
         color: isLearned && !isLine ? context.colors.right : context.colors.ink,
         semanticLabel: isLearned && !isLine ? strings.lineLearned : null,
       ),
-      title: Text(reply.numbered, style: context.text.labelLarge),
+      title: Text(context.moves(reply.numbered), style: context.text.labelLarge),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -1,0 +1,1202 @@
+group: tactics | Taktik | Gabeln, Fesselungen, Abzugsangriffe und mehr: wie Figuren gemeinsam Material gewinnen.
+
+# tactics-fork-knight | Die Springergabel
+goal: Greife mit einem Springerzug zwei Figuren an.
+
+## say
+fen: 2r3k1/pp2Nppp/8/8/8/8/PP3PPP/6K1 b - - 0 1
+text: Dieser Springer greift König und Turm zugleich an. Wenn eine Figur zwei andere auf einmal angreift, nennt man das eine Gabel. Der König muss aus dem Schach, und dann schlägt der Springer den Turm.
+fact: check
+fact: attacks:e7-g8,c8
+draw: Re7g8 Re7c8
+
+## tap
+fen: 3q3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1
+ask: Ein Sprung greift König und Dame zugleich an. Tippe auf das Feld, auf das der Springer soll.
+squares: square f7
+done: Von f7 aus gibt der Springer Schach und greift d8 an. Der König geht nach g8, und die Dame ist verloren.
+
+## find
+fen: 5rk1/pppr1p1p/6p1/8/4N3/1P2P2P/PR3PPK/8 w - - 1 24
+ask: Weiß am Zug. Gable König und einen Turm auf.
+line: Nf6+ Kg7 Nxd7
+from: qrdc3
+claim: forks:g8,d7
+wrong: Nc5 | Das greift den Turm und einen Bauern an, ist aber kein Schach, also zieht der Turm einfach weg.
+done: Das Schach kommt zuerst, also hat Schwarz keine Zeit, den Turm auf d7 zu retten.
+
+## find
+fen: 8/p3q1kp/1pp3p1/2p1P3/5Q2/1Pn4P/P1P2NP1/6K1 b - - 4 28
+ask: Jetzt hast du Schwarz. Schau auf den weißen König und die weiße Dame.
+line: Ne2+ Kh2 Nxf4
+from: UEwGT
+claim: forks:g1,f4
+wrong: Nxa2 | Das gewinnt einen Bauern. Viel mehr war möglich.
+done: Suche vor jedem Springerzug nach einem Schach, das auch noch etwas anderes angreift.
+
+## choose
+fen: 2r2bk1/pp3ppp/8/3N4/8/8/PP3PPP/3R2K1 w - - 0 1
+ask: Auf e7 würde der Springer König und Turm angreifen. Ist das ein guter Zug?
+right: Nein, der Läufer schlägt den Springer | loses:Ne7+
+wrong: Ja, er gewinnt den Turm | not loses:Ne7+ | Schau auf den Läufer auf f8. Er bewacht e7, also wird der Springer zuerst geschlagen.
+done: Eine Gabel klappt nur, wenn die Gabelfigur nicht geschlagen werden kann. Prüfe das Feld, bevor du springst.
+
+## puzzles
+theme: fork
+rating: 600-800
+count: 5
+
+# tactics-fork-pawn | Die Bauerngabel
+goal: Lass deine billigste Figur zwei andere angreifen.
+
+## say
+fen: 6k1/5ppp/3n1r2/4P3/8/7P/5PP1/6K1 b - - 0 1
+text: Ein Bauer greift auf jeder Seite ein Feld an, also kann er auch gabeln. Hier werden ein Springer und ein Turm angegriffen, und Schwarz kann nur eine Figur retten.
+fact: attacks:e5-d6,f6
+draw: Re5d6 Re5f6
+
+## do
+fen: rnbq1rk1/pppp1ppp/3bpn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5
+ask: Weiß am Zug. Gable zwei schwarze Figuren mit einem Bauern auf.
+claim: moves:pawn
+claim: forks:d6,f6
+wrong: c5 | Das greift nur den Läufer an, und er kann wegziehen.
+done: Läufer und Springer sind beide angegriffen. Schlägt der Läufer den Bauern, schlägt der Bauer auf d4 zurück. So oder so gewinnt Weiß eine Figur für höchstens einen Bauern.
+
+## choose
+fen: rnbq1rk1/pppp1ppp/3bpn2/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5
+ask: Ein Bauer und die Dame decken den Springer auf f6. Rettet ihn das?
+right: Nein, ein Bauer ist weniger wert als ein Springer | value:pawn=1
+wrong: Ja, Schwarz schlägt den Bauern zurück | value:pawn=3 | Schwarz holt einen Bauern zurück, hat aber einen Springer im Wert von drei verloren.
+done: Eine Bauerngabel klappt auch bei gedeckten Figuren, weil jede von ihnen mehr wert ist als ein Bauer.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5
+ask: Schwarz hat auf e4 einen Springer gegeben und holt sich jetzt eine Figur zurück. Finde den Zug.
+line: d5
+claim: forks:c4,e4
+wrong: f5 | Das greift nur den Springer an. Er zieht weg, und Schwarz hat immer noch eine Figur weniger.
+done: Der Bauer greift Läufer und Springer an, und die Dame deckt ihn. Das passiert oft in der Eröffnung.
+
+## find
+fen: 8/1p6/p7/3kpn1p/1B4p1/1P1KP1P1/P6P/8 w - - 6 43
+ask: Du hast wieder Weiß. Es gibt eine Gabel für deinen Bauern.
+line: e4+ Ke6 exf5+
+from: 30S9y
+claim: forks:d5,f5
+done: Der König kann eines der zwei Ziele sein. Er muss ziehen, und der Springer ist verloren.
+
+## puzzles
+theme: fork
+rating: 650-850
+count: 5
+
+# tactics-fork-queen | Die Damengabel
+goal: Nutze ein Schach, um eine Figur einzusammeln, die niemand deckt.
+
+## say
+fen: r5k1/6pp/8/3Q4/8/8/5PPP/6K1 b - - 0 1
+text: Die Dame greift in acht Richtungen an, also gabelt sie leichter als jede andere Figur. Hier gibt sie Schach und greift den Turm an. Der König zieht, und die Dame schlägt den Turm.
+fact: check
+fact: attacks:d5-g8,a8
+draw: Rd5g8 Rd5a8
+
+## choose
+fen: 3r2k1/1p3ppp/p1n5/8/8/5Q2/5PPP/6K1 w - - 0 1
+ask: Die Dame greift den Springer und den Bauern auf f7 an. Gewinnt das etwas?
+right: Nein, beide sind gedeckt | defended:c6
+wrong: Ja, eines von beiden fällt | loose:c6 | Der Bauer auf b7 oder der König schlägt zurück. Du würdest die Dame für sehr wenig verlieren.
+done: Die Dame braucht lose Ziele, also Figuren ohne Verteidiger. Der König ist immer ein gutes zweites Ziel.
+
+## tap
+fen: 8/5pk1/4p1p1/1q2P2p/2p1N3/2Q5/5PP1/6K1 b - - 1 47
+ask: Schwarz am Zug. Eine weiße Figur hat keinen Verteidiger. Tippe darauf.
+squares: square e4
+done: Der Springer deckt die Dame, aber nichts deckt den Springer.
+
+## find
+fen: 8/5pk1/4p1p1/1q2P2p/2p1N3/2Q5/5PP1/6K1 b - - 1 47
+ask: Jetzt gewinne ihn.
+line: Qb1+ Kh2 Qxe4
+from: Aoacx
+claim: forks:g1,e4
+wrong: Qd5 | Das greift den Springer an, aber Weiß ist am Zug, und der Springer kann weg.
+done: Ein Damenzug, Schach und ein Angriff. Der Springer hatte keine Zeit zu entkommen.
+
+## find
+fen: 6k1/1p2rp2/6p1/2p2r2/2PQ4/6KP/PP6/8 w - - 0 38
+ask: Du hast Weiß, und ein Bauer greift deine Dame an. Zieh nicht einfach zurück.
+line: Qd8+ Kh7 Qxe7
+from: Ybbaw
+claim: forks:g8,e7
+wrong: Qc3 | Dort steht die Dame sicher, aber Schwarz behält beide Türme.
+done: Der Turm auf e7 hatte keinen Verteidiger. Wenn du die Dame ziehen musst, suche nach einem Schach, das etwas angreift.
+
+## puzzles
+theme: fork
+rating: 700-900
+count: 5
+
+# tactics-fork-others | Gabeln mit Turm, Läufer und König
+goal: Sieh, dass jede Figur gabeln kann, sogar der König.
+
+## say
+fen: 6k1/5ppp/8/n3R2b/8/8/5PPP/6K1 b - - 0 1
+text: Ein Turm greift in vier Richtungen an, ein Läufer auch. Hier hat der Turm auf einer Seite einen losen Springer und auf der anderen einen losen Läufer. Nur einer kann gerettet werden.
+fact: attacks:e5-a5,h5
+fact: loose:a5
+fact: loose:h5
+draw: Re5a5 Re5h5
+
+## find
+fen: 8/p4k1p/8/8/5KP1/8/r3B2P/8 w - - 1 48
+ask: Weiß am Zug. Dein Läufer kann gabeln.
+line: Bc4+ Kg6 Bxa2
+from: Ou3l4
+claim: forks:f7,a2
+done: Läufer gabeln entlang zweier Diagonalen. Eine Figur am Brettrand vergisst man leicht.
+
+## find
+fen: 8/8/2k1N3/2P5/1P5r/P7/4KP2/8 b - - 2 48
+ask: Jetzt hast du Schwarz. König und Springer stehen auf derselben Linie.
+line: Re4+ Kd2 Rxe6
+from: eLasb
+claim: forks:e2,e6
+done: Der Turm ging dazwischen und griff in beide Richtungen entlang der Linie an.
+
+## do
+fen: 8/2K5/8/1p1p4/1P1P4/8/6k1/8 w - - 0 1
+ask: Im Endspiel ist der König eine starke Figur. Greife mit ihm beide schwarzen Bauern an.
+claim: moves:king
+claim: forks:b5,d5
+done: Keiner der Bauern kann ziehen, und der schwarze König ist zu weit weg, um beide zu decken. Weiß gewinnt sofort einen davon.
+
+## puzzles
+theme: fork
+rating: 750-950
+count: 5
+
+# tactics-pin | Die Fesselung
+goal: Halte eine Figur fest, weil ihr König hinter ihr steht.
+
+## say
+fen: 4k3/ppp2ppp/4n3/8/8/8/PPP2PPP/4R1K1 b - - 0 1
+text: Der Springer steht zwischen dem Turm und dem eigenen König. Zöge er, stünde der König im Schach, und das ist nicht erlaubt. Der Springer ist gefesselt.
+fact: pinned:e6
+fact: not legal:Nd4
+draw: Re1e8
+
+## tap
+fen: r3k2r/pp1nbppp/5n2/1B6/8/2N2N2/PPP2PPP/R3R1K1 b - - 0 1
+ask: Tippe auf beide schwarzen Figuren, die an den König gefesselt sind.
+squares: square d7 e7
+done: Der Läufer auf b5 blickt durch d7, und der Turm auf e1 blickt durch e7. Der Springer auf f6 ist frei.
+
+## find
+fen: 6k1/6pp/8/p2n4/1p6/1P4P1/4B2P/5K2 w - - 0 40
+ask: Weiß am Zug. Fessle den Springer.
+line: Bc4 Kf7 Bxd5+
+from: JoyGP
+claim: pins:d5-g8
+wrong: Bf3 | Das greift den Springer an, aber er ist nicht gefesselt und kann wegspringen.
+done: Der Springer darf nicht ziehen, und der König kommt zu spät, um ihn zu decken.
+
+## find
+fen: 6k1/2b2p2/7p/2R1p1p1/4P1P1/5P1P/8/6K1 b - - 0 38
+ask: Jetzt hast du Schwarz. Der Turm hat gerade deinen Läufer angegriffen. Antworte mit einer Fesselung.
+line: Bb6 Kf1 Bxc5
+from: 3RlSg
+claim: pins:c5-g1
+wrong: Bd6 | Das greift den Turm an, aber er kann wegziehen.
+done: Der Turm steht zwischen dem Läufer und dem eigenen König, und ein Turm kann nicht entlang einer Diagonale ziehen. Er steckt fest und ist verloren.
+
+## puzzles
+theme: pin
+rating: 600-900
+count: 5
+
+# tactics-pin-queen | An die Dame gefesselt
+goal: Verstehe, warum eine Figur vor der Dame trotzdem ziehen darf.
+
+## say
+fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4
+text: Der schwarze Läufer greift den Springer an, und hinter dem Springer steht die Dame. Auch das ist eine Fesselung. Zieht der Springer weg, kann der Läufer die Dame schlagen.
+fact: attacks:g4-f3
+fact: legal:Nd4
+draw: Rg4d1
+
+## choose
+fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4
+ask: Darf der Springer auf f3 ziehen?
+right: Ja, aber es kann die Dame kosten | legal:Nd4
+wrong: Nein, die Regeln verbieten es | not legal:Nd4 | Sie verbieten es nur, wenn der König hinter der gefesselten Figur steht.
+done: Eine Fesselung an die Dame ist also eine Drohung, keine Kette. Beide Seiten sollten fragen, was passiert, wenn die Figur trotzdem zieht.
+
+## do
+fen: rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4
+ask: Jetzt fessle einen schwarzen Springer an seine Dame.
+claim: moves:bishop
+claim: pins:f6-d8
+done: Schwarz wird diesen Springer nicht ziehen wollen, bevor die Dame die Linie verlassen hat oder etwas dazwischen steht.
+
+## find
+fen: r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
+ask: Du hast Schwarz. Weiß hat auf die Fesselung vertraut und einen Bauern auf d5 geschlagen. Sitzt der Springer wirklich fest?
+line: Nxd5 Bxd8 Bb4+
+claim: captures:d5
+claim: Bb4+ check
+wrong: h6 | Weiß antwortet Bxf6, zieht als Nächstes den Springer weg und hat einen Bauern mehr.
+done: Weiß muss mit Qd2 blocken, und Schwarz holt die Dame zurück. Am Ende hat Schwarz einen Springer für einen Bauern gewonnen.
+
+## find
+fen: rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+ask: Der Springer auf f3 ist an deine Dame gefesselt. Zieh ihn trotzdem und sieh, was passiert, wenn Schwarz die Dame schlägt.
+line: Nxe5 Bxd1 Bxf7+ Ke7 Nd5#
+claim: captures:e5
+claim: Nd5# mate
+done: Zwei Springer und ein Läufer setzen matt. Schwarz sollte stattdessen den Springer auf e5 schlagen, aber dann schlägt deine Dame den Läufer auf g4, und du hast einen Bauern gewonnen.
+
+## puzzles
+theme: pin
+rating: 700-950
+count: 5
+
+# tactics-pin-use | Nutze die Fesselung
+goal: Greife eine gefesselte Figur noch einmal an und traue ihr nicht als Verteidiger.
+
+## say
+fen: 4k3/pp3ppp/4n3/8/3P1P2/8/PP4PP/4R1K1 w - - 0 1
+text: Der Springer ist an den König gefesselt, also kann er nicht weglaufen. Du musst ihn nicht eilig schlagen. Greife ihn noch einmal an, am besten mit einem Bauern.
+fact: pinned:e6
+fact: defended:e6
+draw: Re1e8
+
+## do
+fen: 4k3/pp3ppp/4n3/8/3P1P2/8/PP4PP/4R1K1 w - - 0 1
+ask: Greife den gefesselten Springer mit einem Bauern an.
+claim: moves:pawn
+claim: attacks:e6
+wrong: Rxe6+ | Der Bauer auf f7 schlägt zurück, und du hast einen Turm für einen Springer gegeben.
+done: Der Springer kann nicht weg, und gegen einen Bauern hilft kein Verteidiger. Er ist verloren.
+
+## tap
+fen: 8/2r5/R3pk1p/2b2p2/1Np5/7P/2K5/8 w - - 2 55
+ask: Ein schwarzer Bauer ist an seinen König gefesselt. Tippe darauf.
+squares: square e6
+done: Der Turm auf a6 blickt die ganze Reihe entlang. Verließe der Bauer e6, stünde der König im Schach.
+
+## find
+fen: 8/2r5/R3pk1p/2b2p2/1Np5/7P/2K5/8 w - - 2 55
+ask: Eine gefesselte Figur kann auch nicht schlagen. Nutze das. Weiß am Zug.
+line: Nd5+ Ke5 Nxc7
+from: kBILa
+claim: forks:f6,c7
+wrong: Nc6 | Dort versperrt der Springer deinen eigenen Turm, und der Bauer auf e6 ist nicht mehr gefesselt.
+done: Der Bauer auf e6 schien d5 zu bewachen, durfte aber nicht schlagen. So konnte der Springer König und Turm gabeln.
+
+## find
+fen: 2k5/pp4r1/3p1p2/4n3/5B2/3P3r/PPP2PP1/4RRK1 b - - 1 28
+ask: Jetzt hast du Schwarz. Der Bauer auf g2 ist gefesselt. Matt in einem Zug.
+line: Nf3#
+from: 39Eek
+claim: mate
+wrong: Nxd3 | Der Bauer auf c2 schlägt den Springer.
+done: Der Bauer auf g2 scheint f3 und h3 zu bewachen, aber der Turm auf g7 fesselt ihn an den König. Eine gefesselte Figur ist ein schlechter Verteidiger.
+
+## puzzles
+theme: pin
+rating: 800-1050
+count: 5
+
+# tactics-skewer | Der Spieß
+goal: Greife eine wertvolle Figur an und gewinne die dahinter.
+
+## say
+fen: 7q/pp6/8/4k3/8/8/PB4KP/8 b - - 0 1
+text: Ein Spieß ist eine umgedrehte Fesselung: Die wertvollere Figur steht vorn. Der König steht im Schach und muss zur Seite. Dann schlägt der Läufer die Dame dahinter.
+fact: check
+fact: attacks:b2-e5
+draw: Rb2h8
+
+## choose
+fen: 6k1/5ppp/8/8/1b6/8/3R1PPP/4K3 w - - 0 1
+ask: Der Läufer greift einen Turm an, und hinter dem Turm steht der König. Was ist das?
+right: Eine Fesselung | pinned:d2
+wrong: Ein Spieß | not pinned:d2 | Beim Spieß steht die wertvollere Figur vorn. Hier steht der König hinten.
+done: Bei der Fesselung steht die weniger wertvolle Figur vorn und schirmt die andere ab. Beim Spieß steht die wertvollere vorn, muss weg und lässt die andere zurück.
+
+## find
+fen: 6R1/8/5p1k/4p3/4P3/5PK1/8/2r5 b - - 3 51
+ask: Schwarz am Zug. Der weiße König und der Turm stehen auf derselben Linie.
+line: Rg1+ Kf2 Rxg8
+from: yqOmV
+claim: pins:g3-g8
+done: Das Schach treibt den König von der Linie, und nichts deckt den Turm dahinter.
+
+## find
+fen: 8/3k2r1/p2r4/4p3/4P2P/1Q2K3/P7/8 w - - 9 49
+ask: Du hast Weiß. Suche eine Linie mit dem König vorn und etwas Losem dahinter.
+line: Qb7+ Ke6 Qxg7
+from: wW9od
+claim: pins:d7-g7
+wrong: Qf7+ | Der Turm auf g7 schlägt die Dame.
+done: Die Dame kann in alle Richtungen aufspießen. Schwarz hatte dieselbe Idee: Ein Turmschach auf g3 hätte deine Dame gewonnen.
+
+## find
+fen: 8/4k1bp/6p1/r1p1p3/1p2P3/5P2/P2R1P1P/2R3K1 b - - 0 29
+ask: Schwarz am Zug. Diesmal gibt es kein Schach, aber zwei Türme auf einer Diagonale.
+line: Bh6 Rdd1 Bxc1
+from: YJrn7
+claim: pins:d2-c1
+wrong: Rxa2 | Der Turm auf d2 schlägt zurück.
+done: Beide Türme sind mehr wert als der Läufer, also ist es egal, welcher vorn steht. Schwarz gewinnt die Qualität.
+
+## puzzles
+theme: skewer
+rating: 700-1000
+count: 5
+
+# tactics-discovered | Der Abzugsangriff
+goal: Zieh eine Figur weg und lass eine andere angreifen.
+
+## say
+fen: 3q2k1/pp3ppp/8/8/3B4/8/PP3PPP/3RR1K1 w - - 0 1
+text: Der Läufer steht zwischen dem Turm und der schwarzen Dame. Wenn er zieht, greift der Turm die Dame an. Das ist ein Abzugsangriff. Der Läufer kann seinen Zug für etwas anderes nutzen: Bxa7 gewinnt einen Bauern.
+fact: attacks:d4-a7
+draw: Yd1d8 Gd4a7
+
+## do
+fen: r4rk1/pp3ppp/8/3q4/8/3B4/PP3PPP/3R1RK1 w - - 0 1
+ask: Dein Läufer verbirgt den Turm vor der schwarzen Dame. Zieh ihn mit Schach aus dem Weg.
+claim: moves:bishop
+claim: check
+claim: reaches:d1-d5
+done: Schwarz muss auf das Schach antworten, und dann schlägt der Turm die Dame. Ein Läufer ist dafür ein kleiner Preis.
+
+## tap
+fen: 8/4q1k1/6pp/4b3/4Q3/6PB/P6K/8 b - - 3 43
+ask: Schwarz am Zug. Die beiden Damen würden sich angreifen, wenn eine Figur weg wäre. Tippe darauf.
+squares: square e5
+done: Der Läufer ist eine eigene Figur von Schwarz, also entscheidet Schwarz, wann und wohin er zieht.
+
+## find
+fen: 8/4q1k1/6pp/4b3/4Q3/6PB/P6K/8 b - - 3 43
+ask: Wähle das beste Feld für den Läufer.
+line: Bxg3+ Kxg3 Qxe4
+from: f33eO
+claim: captures:g3
+claim: check
+wrong: Bd6 | Jetzt greifen sich die Damen an, aber Weiß ist am Zug. Weiß tauscht die Damen, und du hast nichts gewonnen.
+done: Der König darf den Läufer schlagen, aber das Schach gab Schwarz die Zeit, die Dame zu schlagen, die niemand deckte.
+
+## find
+fen: 7k/4p2p/3p1pp1/1p6/1Q1Bqb2/P6P/1P4P1/6K1 w - - 0 37
+ask: Jetzt hast du Weiß. Die schwarze Dame greift deinen Läufer an.
+line: Bxf6+ exf6 Qxe4
+from: enIQq
+claim: captures:f6
+claim: check
+wrong: Bc3 | Der Läufer ist sicher, aber Schwarz ist am Zug. Bestenfalls werden die Damen getauscht, und du hast nichts gewonnen.
+done: Dieselbe Idee entlang einer Reihe. Immer wenn sich zwei Damen durch deine Figur anblicken, suche nach einem Schach.
+
+## puzzles
+theme: discoveredAttack
+rating: 700-950
+count: 5
+
+# tactics-discovered-check | Das Abzugsschach
+goal: Lass die hintere Figur Schach geben, während die vordere nimmt, was sie will.
+
+## say
+fen: 4k3/ppp2ppp/2n5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1
+text: Der Springer steht zwischen dem Turm und dem schwarzen König. Wenn er zieht, gibt der Turm Schach. Das ist ein Abzugsschach. Schwarz muss darauf antworten, also kann der Springer einen Zug lang tun, was er will.
+fact: attacks:e5-c6
+fact: defended:c6
+draw: Ye1e8 Ge5c6
+
+## do
+fen: 4k3/ppp2ppp/2n5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Ein Bauer deckt den Springer auf c6. Schlage ihn trotzdem.
+claim: captures:c6
+claim: check
+done: Der Bauer darf nicht zurückschlagen, weil der Turm Schach gibt. Der König muss ziehen, und dann zieht dein Springer wieder weg.
+
+## find
+fen: 6k1/6pp/3q4/5p2/1pP5/1B1nP3/3K3P/6Q1 w - - 3 35
+ask: Weiß am Zug. Auch ein Bauer kann ein Schach aufdecken.
+line: c5+ Kh8 cxd6
+from: dlpRq
+claim: check
+claim: attacks:d6
+claim: reaches:b3-g8
+done: Der Läufer gab das Schach, und der Bauer griff zugleich die Dame an.
+
+## find
+fen: 7k/5R2/3q3p/2pB2pP/2Pp4/6r1/5Q1K/8 b - - 2 39
+ask: Du hast Schwarz. Dein Turm verbirgt den weißen König vor deiner Dame. Wohin soll er?
+line: Rf3+ Kg2 Rxf2+
+from: InQ6H
+claim: attacks:f2
+claim: reaches:d6-h2
+wrong: Rg2+ | Das ist Schach von zwei Seiten, aber der König schlägt einfach den Turm.
+done: Weiß bewacht f3 dreimal. Das macht nichts, weil zuerst auf das Schach deiner Dame geantwortet werden muss.
+
+## find
+fen: 8/3b4/p7/1p1p1k2/3P1P1p/P1PN3K/1P6/8 b - - 2 49
+ask: Wieder Schwarz. Sogar ein König kann zur Seite gehen und ein Schach aufdecken.
+line: Ke4+ Kxh4 Kxd3
+from: hoibE
+claim: moves:king
+claim: attacks:d3
+claim: reaches:d7-h3
+done: Ein König gibt nie selbst Schach, aber er kann einem Läufer die Linie öffnen. Dabei hat er den Springer angegriffen.
+
+## puzzles
+theme: discoveredCheck
+rating: 700-1000
+count: 5
+
+# tactics-double-check | Das Doppelschach
+goal: Gib mit zwei Figuren zugleich Schach, sodass nur der König antworten kann.
+
+## say
+fen: 4k3/5pp1/5N2/8/8/8/5PPP/4R1K1 b - - 0 1
+text: Der Springer hat die Linie des Turms verlassen, und jetzt geben beide Schach. Das ist ein Doppelschach. Der Bauer auf g7 darf den Springer nicht schlagen, weil der Turm den König weiter angreifen würde.
+fact: attacks:e1-e8
+fact: attacks:f6-e8
+fact: not legal:gxf6
+draw: Re1e8 Rf6e8
+
+## tap
+fen: 4k3/5pp1/5N2/8/8/8/5PPP/4R1K1 b - - 0 1
+ask: Schwarz kann nur den König ziehen. Tippe auf jedes Feld, auf das er kann.
+squares: moves e8
+done: Niemand kann in einem Zug zwei Figuren schlagen oder zwei Linien blocken. Bei einem Doppelschach muss also immer der König ziehen.
+
+## find
+fen: r4k2/5pp1/3R4/2B5/1p2r3/p6P/5PP1/5bK1 w - - 0 41
+ask: Weiß am Zug. Dein Turm steht vor deinem Läufer. Matt in einem Zug.
+line: Rd8#
+from: 26FG9
+claim: mate
+claim: reaches:c5-f8
+done: Der Turm auf a8 könnte auf d8 schlagen, aber auch der Läufer gibt Schach. Und der König hat kein Feld mehr.
+
+## find
+fen: 5r1k/6pp/3R4/Q7/3q4/6P1/P4rBP/5RK1 b - - 1 29
+ask: Jetzt hast du Schwarz. Gib mit zwei Figuren Schach, und es ist Matt.
+line: Rxf1#
+from: AYFLt
+claim: mate
+claim: reaches:d4-g1
+done: Der Läufer könnte den Turm schlagen, aber die Dame gäbe weiter Schach. Der König kann nicht schlagen, weil der Turm auf f8 das Feld f1 bewacht.
+
+## find
+fen: 8/p7/4kp1p/3N2p1/2B1K1P1/7r/8/8 w - - 0 49
+ask: Weiß am Zug. Dein Springer kann auf ein Feld, das ein Bauer bewacht.
+line: Nf4+ Kd6 Nxh3
+from: LZri2
+claim: attacks:e6,h3
+claim: reaches:c4-e6
+done: Der Bauer auf g5 darf den Springer nicht schlagen, weil auch der Läufer Schach gibt. Der König zieht, und der Turm ist verloren.
+
+## puzzles
+theme: doubleCheck
+rating: 700-1050
+count: 5
+
+# tactics-capture-defender | Schlage den Verteidiger
+goal: Beseitige die Figur, die alles zusammenhält.
+
+## say
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+text: Dein Turm greift den Läufer auf e7 an, aber der Läufer ist gedeckt. Bevor du so ein Ziel aufgibst, frag, wer es deckt und ob du diesen Verteidiger loswerden kannst.
+fact: attacks:e1-e7
+fact: defended:e7
+draw: Re1e7
+
+## tap
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Tippe auf die einzige schwarze Figur, die den Läufer auf e7 deckt.
+squares: attackers e7 black
+done: Nur der Springer tut das. Der König auf g8 ist einen Schritt zu weit weg.
+
+## do
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Schlage den Verteidiger.
+claim: captures:c6
+wrong: Rxe7 | Der Springer schlägt zurück, und du hast einen Turm für einen Läufer gegeben.
+done: Schlägt der Bauer zurück, schlägt dein Turm auf e7. Rettet Schwarz den Läufer, hast du einfach einen Springer gewonnen.
+
+## find
+fen: 8/p4pk1/1p4p1/4p3/3qn3/5BP1/PQ3PK1/8 w - - 2 38
+ask: Schwarz bietet einen Damentausch an. Was deckt die schwarze Dame?
+line: Qxd4 exd4 Bxe4
+from: IcWgV
+claim: captures:d4
+wrong: Bxe4 | Deine eigene Dame auf b2 hat keinen Verteidiger. Schwarz schlägt sie.
+done: Der Tausch war gleichwertig, aber er hat den einzigen Verteidiger des Springers beseitigt. Schau nach jedem Abtausch, was jetzt lose ist.
+
+## find
+fen: 1r5k/6pp/4q3/1N2Qp2/2pPbP2/4P1PP/5K2/R7 b - - 1 36
+ask: Jetzt hast du Schwarz. Der Springer auf b5 hat einen Verteidiger.
+line: Qxe5 fxe5 Rxb5
+from: tsSDH
+claim: captures:e5
+wrong: Rxb5 | Die weiße Dame schlägt deine Dame auf e6, die niemand deckt.
+done: Die weiße Dame war der Verteidiger, und sogar eine Dame kann abgetauscht werden.
+
+## puzzles
+theme: capturingDefender
+rating: 850-1150
+count: 5
+
+# tactics-deflection | Die Ablenkung
+goal: Locke einen Verteidiger von seinem Posten weg.
+
+## say
+fen: 1r4k1/5pp1/7p/1q6/8/7P/6P1/1QR4K w - - 0 41
+text: Die Damen greifen sich an. Der Turm auf b8 deckt die schwarze Dame, also ist das Schlagen jetzt nur ein Abtausch. Aber was, wenn dieser Turm woanders hin müsste? Einen Verteidiger vom Posten zu locken heißt Ablenkung.
+fact: attacks:b1-b5
+fact: attacks:b8-b5
+draw: Gb1b5 Yb8b5
+
+## find
+fen: 1r4k1/5pp1/7p/1q6/8/7P/6P1/1QR4K w - - 0 41
+ask: Weiß am Zug. Sorge dafür, dass der Turm die b-Linie verlässt.
+line: Rc8+ Rxc8 Qxb5
+from: aGhmv
+claim: check
+wrong: Qxb5 | Der Turm auf b8 schlägt zurück, und es ist nur ein Abtausch.
+done: Schwarz musste auf das Schach antworten, und der Turm verlor seine Dame aus den Augen. Du hast einen Turm gegeben und eine Dame bekommen.
+
+## tap
+fen: 7k/6p1/5r1p/1p6/3p4/3P3P/PqQ3P1/2R4K b - - 3 48
+ask: Du hast Schwarz, und wieder greifen sich die Damen an. Tippe auf die Figur, die die weiße deckt.
+squares: attackers c2 white
+done: Der Turm auf c1. Jetzt suche ein Feld, auf dem dieser Turm oder sein König sofort gebraucht wird.
+
+## find
+fen: 7k/6p1/5r1p/1p6/3p4/3P3P/PqQ3P1/2R4K b - - 3 48
+ask: Schwarz am Zug. Locke den Turm weg.
+line: Rf1+ Rxf1 Qxc2
+from: 8a5nU
+claim: check
+wrong: Qxc2 | Der Turm auf c1 schlägt zurück, und es ist nur ein Abtausch.
+done: Der Turm ließ seine Dame allein. Geht stattdessen der König nach h2, gewinnst du den Turm auf c1.
+
+## find
+fen: 8/P7/1n4p1/8/5k2/2p1N3/3pK3/8 w - - 3 59
+ask: Weiß am Zug. Der Springer auf b6 bewacht das Feld a8.
+line: Nd5+ Nxd5 a8=Q
+from: YXUYH
+claim: check
+claim: attacks:b6
+wrong: a8=Q | Der schwarze Springer schlägt die neue Dame.
+done: Das Schach greift auch den Springer an. Zieht stattdessen der König weg, schlägt dein Springer auf b6.
+
+## puzzles
+theme: deflection
+rating: 850-1150
+count: 5
+
+# tactics-attraction | Die Hinlenkung
+goal: Bring eine gegnerische Figur auf ein Feld, auf dem du etwas gewinnen kannst.
+
+## say
+fen: 3q3k/5p2/6p1/6N1/8/8/5PP1/4K3 w - - 0 1
+text: Steht der König auf h8, hat der Springer eine Gabel: Nxf7+ greift König und Dame an. Stell dir jetzt den König ein Feld weiter links vor, auf g8. Dann ist die Gabel weg, weil der König den Springer einfach schlägt.
+fact: attacks:g5-f7
+fact: legal:Nxf7+
+draw: Gg5f7
+
+## find
+fen: 3q2k1/5p2/6p1/6N1/8/8/5PP1/4K2R w - - 0 1
+ask: Bring den König also zuerst auf das falsche Feld.
+line: Rh8+ Kxh8 Nxf7+ Kg7 Nxd8
+claim: check
+claim: Nxf7+ forks:h8,d8
+wrong: Nxf7 | Es gibt kein Schach, also kann Schwarz die Dame retten oder einfach den Springer schlagen.
+done: Der Turm war der Preis. Schlägt der König ihn nicht, schlägt der Turm die Dame.
+
+## tap
+fen: 8/p4k2/1p2p2p/2r2n2/2P2QPP/8/2K5/8 b - - 0 40
+ask: Du hast Schwarz. Auf welches Feld kann dein Springer springen, um c2 und c4 zugleich anzugreifen? Tippe darauf.
+squares: square e3
+done: Der König steht schon auf c2. Auf c4 fehlt noch etwas Wertvolles.
+
+## find
+fen: 8/p4k2/1p2p2p/2r2n2/2P2QPP/8/2K5/8 b - - 0 40
+ask: Jetzt bring die Dame nach c4.
+line: Rxc4+ Qxc4 Ne3+ Kd3 Nxc4
+from: 1ovQE
+claim: attacks:c2,f4
+claim: Ne3+ forks:c2,c4
+done: Der Turm griff König und Dame zugleich an, also hatte Weiß kaum eine Wahl. Das heißt Hinlenkung: Eine Figur wird auf ein schlechtes Feld gelenkt.
+
+## find
+fen: 6R1/kp4P1/8/3r4/8/p6P/6K1/8 w - - 0 45
+ask: Weiß am Zug. Dein Turm steht deinem Bauern im Weg.
+line: Ra8+ Kxa8 g8=Q+
+from: 3ZpIs
+claim: check
+claim: g8=Q+ promotes:queen
+wrong: Rh8 | Schwarz hat Zeit, den Turm mit Schach nach g5 zu stellen, und er stoppt den Bauern.
+done: Auf a8 steht der König auf der letzten Reihe, also gibt die neue Dame Schach. Sie greift auch den Turm auf d5 an.
+
+## puzzles
+theme: attraction
+rating: 800-1200
+count: 5
+
+# tactics-overload | Die überlastete Figur
+goal: Finde die Figur mit zwei Aufgaben und gib ihr eine zu viel.
+
+## say
+fen: 6k1/5pp1/5n1b/8/3B4/7R/5PPP/6K1 w - - 0 1
+text: Der Bauer auf g7 deckt den Springer und auch den Läufer. Das ist eine Aufgabe zu viel. Erfüllt er eine, gibt er die andere auf. So eine Figur nennt man überlastet.
+fact: attacks:g7-f6,h6
+fact: attacks:d4-f6
+fact: attacks:h3-h6
+draw: Yg7f6 Yg7h6
+
+## do
+fen: 6k1/5pp1/5n1b/8/3B4/7R/5PPP/6K1 w - - 0 1
+ask: Schlage den Springer und lass den Bauern wählen.
+claim: captures:f6
+done: Schlägt der Bauer deinen Läufer, deckt er h6 nicht mehr, und der Turm schlägt dort. Du bekommst zwei Figuren für eine.
+
+## tap
+fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
+ask: Eine schwarze Figur deckt sowohl den Turm auf e8 als auch den Springer auf d5. Tippe darauf.
+squares: square a8
+done: Die Dame auf a8 blickt die achte Reihe und die lange Diagonale entlang. Das sind zwei Aufgaben.
+
+## find
+fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
+ask: Weiß am Zug. Gib der Dame eine Aufgabe zu viel.
+line: Rxe8+ Qxe8 Qxd5+
+from: nfQbI
+claim: captures:e8
+claim: Qxd5+ captures:d5
+wrong: Qxd5+ | Die Dame auf a8 schlägt deine Dame. Ihre andere Aufgabe muss zuerst kommen.
+done: Die Dame musste auf e8 zurückschlagen, und dann deckte niemand den Springer. Auf die Reihenfolge kommt es an.
+
+## find
+fen: 6k1/5p2/P4q2/1r1p4/4pP2/4P2P/6B1/RR5K b - - 0 36
+ask: Jetzt hast du Schwarz. Welche weiße Figur hat zwei Aufgaben?
+line: Rxb1+ Rxb1 Qxa6
+from: UeMSD
+claim: captures:b1
+claim: check
+done: Der Turm auf a1 deckte den anderen Turm und den Bauern auf a6. Ein Bauer so nah am Ziel ist eine Taktik wert.
+
+## puzzles
+theme: deflection
+rating: 950-1250
+count: 5
+
+# tactics-interference | Die Unterbrechung
+goal: Kappe die Verbindung zwischen einer Figur und ihrem Verteidiger.
+
+## say
+fen: 8/8/p1n2kp1/5p2/7R/1P4P1/P4P1P/2q2BK1 w - - 2 41
+text: Die schwarze Dame deckt den Springer aus der Ferne, die c-Linie entlang. Landet eine weiße Figur sicher dazwischen, ist die Verbindung gekappt. Das heißt Unterbrechung.
+fact: attacks:c1-c6
+draw: Yc1c6
+
+## find
+fen: 8/8/p1n2kp1/5p2/7R/1P4P1/P4P1P/2q2BK1 w - - 2 41
+ask: Weiß am Zug. Kappe die Verbindung.
+line: Rc4 Qb1 Rxc6+
+from: 5uqbv
+claim: attacks:c1,c6
+wrong: Ra4 | Das greift den Bauern auf a6 an, aber der Springer kann mit einer Drohung gegen deinen König wegspringen.
+done: Von c4 aus greift der Turm beide an, und die Dame deckt den Springer nicht mehr. Ein Bauer und der Läufer decken den Turm.
+
+## choose
+fen: 2r3k1/5ppp/8/2B5/1P6/2nR4/5PPP/6K1 b - - 0 1
+ask: Der Läufer hat gerade auf c5 die Verbindung gekappt. Ist der schwarze Springer jetzt verloren?
+right: Nein, er hat Zeit wegzuziehen | legal:Ne4
+wrong: Ja, er kann nicht mehr entkommen | not legal:Ne4 | Schwarz ist am Zug, und die Unterbrechung kam ohne zweite Drohung.
+done: Die Verbindung zu kappen ist nur die halbe Sache. Am besten klappt es mit Schach oder einem Angriff auf etwas anderes.
+
+## find
+fen: 2q2r1k/4b2p/6p1/4P3/3B1Pb1/2P3P1/4QK1P/6R1 w - - 9 33
+ask: Du hast Weiß. Die schwarze Dame deckt den Läufer auf g4 entlang der Diagonale.
+line: e6+ Kg8 Qxg4
+from: 0rfoh
+claim: check
+claim: reaches:d4-h8
+wrong: Qxg4 | Die schwarze Dame schlägt deine Dame.
+done: Ein Bauernzug hat zwei Dinge getan. Er hat die Linie deines Läufers mit Schach geöffnet und die Linie der schwarzen Dame geschlossen.
+
+## find
+fen: 8/3r1k2/2p3p1/p2r1p2/2Q1b3/P6P/1P2R1PK/8 b - - 0 51
+ask: Jetzt hast du Schwarz. Die weiße Dame deckt den Turm auf e2.
+line: Bd3 Qh4 Bxe2
+from: ns8VP
+claim: forks:c4,e2
+claim: blocks:c4-e2
+done: Der Läufer greift Dame und Turm an und steht zwischen ihnen. Der Turm auf d5 deckt ihn von hinten.
+
+## puzzles
+theme: interference
+rating: 850-1250
+count: 5
+
+# tactics-clearance | Die Räumung
+goal: Schaff deine eigene Figur mit einer Drohung aus dem Weg.
+
+## say
+fen: 4R3/4P3/p7/1kbp4/1p3r2/8/P2K4/8 w - - 0 55
+text: Dein Bauer will nach e8, aber dort steht dein eigener Turm, und Schwarz droht ...Bxe7. Für eine eigene Figur Platz zu machen heißt Räumung. Tu es mit einer Drohung, damit Schwarz keine Zeit hat.
+fact: attacks:c5-e7
+draw: Ye7e8 Rc5e7
+
+## find
+fen: 4R3/4P3/p7/1kbp4/1p3r2/8/P2K4/8 w - - 0 55
+ask: Weiß am Zug. Räume das Feld.
+line: Rb8+ Kc4 e8=Q
+from: PBo2z
+claim: check
+wrong: Rh8 | Ohne Schach hat Schwarz Zeit, den Bauern auf e7 zu schlagen.
+done: Das Schach hat den einen Zug gewonnen, den der Bauer brauchte.
+
+## find
+fen: 1k6/2r5/8/6R1/1P6/2n3Pp/3R1PbP/6K1 b - - 1 41
+ask: Du hast Schwarz. Dein Turm will nach c1, aber dein eigener Springer steht ihm im Weg.
+line: Ne2+ Rxe2 Rc1+ Re1 Rxe1#
+from: U1Ujq
+claim: check
+claim: Rxe1# mate
+wrong: Nd1 | Der Turm auf d2 schlägt einfach den Springer.
+done: Der Springer verließ die c-Linie mit Schach, also hatte Weiß keine Zeit zur Verteidigung. Der Läufer bewacht die Felder neben dem König.
+
+## find
+fen: 3Q1K2/5ppk/8/5PP1/8/8/q7/1q6 w - - 0 48
+ask: Weiß am Zug. Schwarz hat zwei Damen, also muss jeder Zug zählen.
+line: g6+ fxg6 Qh4#
+from: iVs1y
+claim: check
+claim: reaches:d8-h4
+claim: Qh4# mate
+done: Der Bauer stand auf der Diagonale deiner Dame. Er zog mit Schach, und der Weg nach h4 war frei.
+
+## puzzles
+theme: clearance
+rating: 900-1250
+count: 5
+
+# tactics-x-ray | Der Röntgenangriff
+goal: Sieh, was deine Figur erreichen würde, wenn die Figur davor zöge.
+
+## say
+fen: 6k1/3N1ppp/8/3q4/8/8/4BPPP/3R2K1 b - - 0 1
+text: Die schwarze Dame greift den Springer an, und keine weiße Figur deckt ihn direkt. Aber schlägt die Dame, ist die d-Linie offen, und der Turm schlägt zurück. Der Turm deckt den Springer durch die Dame hindurch. Das heißt Röntgenangriff.
+fact: loose:d7
+fact: attacks:d1-d5
+fact: not attacks:d1-d7
+fact: legal:Qxd7
+draw: Gd1d5 Rd5d7
+
+## find
+fen: Rr5k/5Bpp/8/1r3b2/8/3R4/6PP/6K1 w - - 5 29
+ask: Weiß am Zug. Dein Turm auf a8 blickt weiter als der Turm auf b8.
+line: Rd8+ Rxd8 Rxd8#
+from: 7TwUl
+claim: check
+claim: Rxd8# mate
+wrong: Rxb8+ | Der Turm auf b5 schlägt zurück, und der Angriff ist vorbei.
+done: Der Turm auf a8 deckte d8 durch den schwarzen Turm hindurch. Als dieser Turm auf d8 schlug, öffnete er die Linie selbst.
+
+## tap
+fen: 4r3/7p/2p3k1/2P5/8/8/P3R1PP/3rR2K b - - 0 35
+ask: Du hast Schwarz. Tippe auf die Figur, die dein Turm auf e8 nur durch eine andere Figur sieht.
+squares: square e1
+done: Der Turm auf e8 greift e2 an, und dahinter auf derselben Linie steht der Turm auf e1.
+
+## find
+fen: 4r3/7p/2p3k1/2P5/8/8/P3R1PP/3rR2K b - - 0 35
+ask: Schwarz am Zug. Auf welche weiße Figur blicken deine beiden Türme?
+line: Rxe1+ Rxe1 Rxe1#
+from: P3T29
+claim: captures:e1
+claim: check
+wrong: Rxe2 | Weiß schlägt deinen Turm auf d1, also hast du nur Türme getauscht.
+done: Der Turm von e2 musste zurückschlagen, und dein zweiter Turm war darauf vorbereitet. Der weiße König war von den eigenen Bauern eingesperrt.
+
+## find
+fen: 5rk1/5r2/4Qqp1/8/6R1/4P1P1/5PK1/8 w - - 1 47
+ask: Weiß am Zug. Was sieht deine Dame hinter der schwarzen Dame?
+line: Rxg6+ Qxg6 Qxg6+
+from: IG758
+claim: captures:g6
+claim: check
+wrong: Qxf6 | Ein Turm schlägt zurück, und Schwarz hat zwei Türme gegen einen.
+done: Die Dame deckte den Turm auf g6 durch die schwarze Dame hindurch. Geht stattdessen der König zur Seite, schlägt dein Turm die Dame.
+
+## puzzles
+theme: xRayAttack
+rating: 900-1250
+count: 5
+
+# tactics-in-between | Der Zwischenzug
+goal: Suche etwas Stärkeres, bevor du schlägst.
+
+## say
+fen: 6k1/5Rp1/7p/p2r4/8/1P4PP/r4RK1/8 w - - 0 31
+text: Dein Turm auf f2 kann auf a2 schlagen, aber er deckt auch deinen anderen Turm, den der König angreift. Suche vor dem Schlagen nach einem Schach oder einer größeren Drohung. Ein Zug, den du zuerst einschiebst, heißt Zwischenzug.
+fact: attacks:f2-a2
+fact: attacks:f2-f7
+fact: attacks:g8-f7
+draw: Gf2a2 Yf2f7 Rg8f7
+
+## find
+fen: 6k1/5Rp1/7p/p2r4/8/1P4PP/r4RK1/8 w - - 0 31
+ask: Weiß am Zug. Gewinne den Turm auf a2, ohne deinen eigenen zu verlieren.
+line: Rf8+ Kh7 Rxa2
+from: GlbJK
+claim: check
+wrong: Rxa2 | Der König schlägt deinen Turm auf f7, also ist es nur ein Abtausch.
+done: Der Turm ging mit Schach weg. Schwarz musste antworten, und der Turm auf a2 war noch da.
+
+## choose
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+ask: Du hast Schwarz. Der weiße Turm auf b4 hat keinen Verteidiger. Kannst du ihn sofort schlagen?
+right: Nein, das kostet meinen eigenen Turm | loses:Qxb4
+wrong: Ja, das gewinnt einen Turm | not loses:Qxb4 | Du verlierst auch einen. Nach ...Qxb4 deckt niemand d8, und Weiß spielt Qxd8+.
+done: Der Turm auf b4 ist trotzdem zu gewinnen, aber nicht mit dem ersten Zug.
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+ask: Was kommt also zuerst?
+line: Rd1+ Kh2 Qxb4
+from: QY6ny
+claim: check
+done: Der Turm brachte sich mit Schach in Sicherheit, und Weiß hatte keine Zeit, den anderen zu retten.
+
+## find
+fen: 8/2k2p2/1p2p1p1/p1B1P3/5P2/1b6/P5P1/5K2 w - - 0 38
+ask: Weiß am Zug. Jede Seite greift einen Läufer mit einem Bauern an.
+line: Bd6+ Kc6 axb3
+from: SL8GH
+claim: check
+wrong: axb3 | Der Bauer auf b6 schlägt deinen Läufer, und du hast nichts gewonnen.
+done: Der Läufer ging mit Schach weg, und auf d6 deckt ihn der Bauer auf e5. Erst dann hast du den anderen Läufer geschlagen.
+
+## puzzles
+theme: intermezzo
+rating: 950-1300
+count: 5
+
+# tactics-trapped | Die gefangene Figur
+goal: Greife eine Figur an, die kein sicheres Feld mehr hat.
+
+## say
+fen: 6k1/1p3ppp/8/n2P4/8/3P4/PP3PPP/6K1 w - - 0 1
+text: Ein Springer am Rand hat wenige Felder. Dieser könnte nach b3, c4 oder c6, und jedes davon bewacht ein weißer Bauer. Noch greift ihn nichts an. Tut es etwas, ist er gefangen: angegriffen und ohne sicheres Feld.
+fact: attacks:a2-b3
+fact: attacks:d3-c4
+fact: attacks:d5-c6
+draw: Ra5b3 Ra5c4 Ra5c6
+
+## find
+fen: 6k1/1p3ppp/8/n2P4/8/3P4/PP3PPP/6K1 w - - 0 1
+ask: Weiß am Zug. Jetzt greife ihn an.
+line: b4
+claim: attacks:a5
+wrong: b3 | Das bewacht c4 noch einmal, greift aber den Springer nicht an.
+done: Der Springer geht für höchstens einen Bauern verloren. Nimm ihm erst die Felder und greife dann an.
+
+## tap
+fen: r5k1/ppp2pbp/8/5p2/8/PPP1P3/R1nB2PP/1N4K1 b - - 2 20
+ask: Schwarz am Zug. Tippe auf jedes Feld, auf das der angegriffene Springer auf c2 kann.
+squares: moves c2
+done: Sechs Felder, und Weiß bewacht jedes. Der Springer ist gefangen und kann nur noch einen Bauern mitnehmen.
+
+## find
+fen: 8/2b2p2/1p4k1/1P4p1/6B1/4PK1P/5P2/8 b - - 2 48
+ask: Du hast Schwarz. Welchen Ausweg hat der Läufer auf g4 noch?
+line: f5
+from: ImZUb
+claim: attacks:g4
+done: Der Bauer greift den Läufer an und versperrt ihm den Rückweg. Auf der anderen Seite stehen der eigene König und Bauer, und dein König bewacht h5. Er bekommt höchstens einen Bauern.
+
+## do
+fen: r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 4 11
+ask: Schwarz am Zug, in einer alten Eröffnungsfalle. Fange eine weiße Figur mit einem Bauern.
+claim: moves:pawn
+claim: attacks:b3
+done: Weiß kann zwei Bauern für den Läufer bekommen, mehr nicht. Der Bauer versperrt auch die Linie von b3 nach f7. Das ist die Arche-Noah-Falle.
+
+## find
+fen: r5k1/4Bppp/4p1b1/1B1pP3/PP3P2/6qP/6P1/R4RK1 w - - 1 30
+ask: Weiß am Zug. Die schwarze Dame ist sehr nah gekommen.
+line: Rf3 Qxf3 gxf3
+from: 4uC32
+claim: attacks:g3
+wrong: Rf2 | Die Dame hat noch einen Ausweg, zum Beispiel nach c3.
+done: Sogar eine Dame kann gefangen werden. Jedes erreichbare Feld war bewacht, also bekam Schwarz nur einen Turm für sie.
+
+## puzzles
+theme: trappedPiece
+rating: 1000-1350
+count: 5
+
+# tactics-back-rank | Die schwache Grundreihe
+goal: Gewinne etwas, weil der König hinten keinen Ausweg hat.
+
+## say
+fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
+text: Die Grundreihe ist die Reihe, die dir am nächsten ist, für Schwarz die achte. Der schwarze König ist dort von den eigenen Bauern eingesperrt, also kann ein Schach entlang der Reihe matt sein. Der Turm muss zu Hause bleiben. Er deckt auch den Springer, aber kann er wirklich auf d5 zurückschlagen?
+fact: attacks:d8-d5
+fact: attacks:d1-d5
+draw: Yd8d5 Gd1d5
+
+## do
+fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
+ask: Schlage, was der Turm nur scheinbar deckt.
+claim: captures:d5
+done: Schlägt der Turm zurück, gibt deine Dame Schach auf b8. Der Turm kann nur zurück nach d8, wo die Dame ihn mit Matt schlägt.
+
+## find
+fen: 3r2k1/ppq2ppp/8/3n4/8/1Q6/PP3PPP/4R1K1 w - - 0 1
+ask: Weiß am Zug. Schwarz hat einen Springer mehr. Welcher Verteidiger darf nicht ziehen?
+line: Qxd5
+claim: captures:d5
+wrong: Rd1 | Der Springer ist jetzt zweimal angegriffen, aber er zieht einfach weg.
+done: Schlägt der Turm deine Dame, geht dein eigener Turm mit Matt nach e8. Die Dame war die ganze Zeit sicher.
+
+## choose
+fen: 3r2k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1
+ask: Weiß am Zug, und jetzt ist auch deine Grundreihe schwach. Welcher Zug ist sicher?
+right: h3, um dem König einen Ausweg zu geben | not loses:h3
+wrong: Rc7, um zwei Bauern anzugreifen | not loses:Rc7 | Der Turm verlässt die Grundreihe, und ...Rd1 ist Matt.
+wrong: Rd1, um die Türme zu tauschen | not loses:Rd1 | Dort deckt nichts den Turm, und ...Rxd1 ist Matt.
+done: Ein stiller Bauernzug, und der Turm darf frei weg. Mach ihn, bevor du ihn brauchst.
+
+## find
+fen: 4r1k1/5pp1/6R1/p5P1/4q3/2P5/PP5Q/K6R b - - 0 32
+ask: Jetzt hast du Schwarz, und Weiß droht Matt auf h8.
+line: Qe1+ Rxe1 Rxe1#
+from: oAUJh
+claim: check
+claim: Rxe1# mate
+wrong: fxg6 | Weiß bekommt das erste Schach, auf h8, und der Angriff geht weiter.
+wrong: Qxh1+ | Die weiße Dame schlägt zurück. Du bekommst zwei Türme für die Dame, aber Weiß behält eine Dame gegen einen Turm.
+done: Der weiße Turm war der einzige Wächter der Grundreihe, und die Dame hat ihn nach e1 gelenkt.
+
+## puzzles
+theme: backRankMate
+rating: 1000-1400
+count: 5
+
+# tactics-pawn-tactics | Bauern kurz vor dem Ziel
+goal: Nutze einen Bauern kurz vor der Umwandlung und wähle die richtige Figur.
+
+## say
+fen: 1b5k/8/1PP5/8/8/6p1/2K5/6r1 w - - 0 54
+text: Deine Bauern auf b6 und c6 sind zwei Schritte von der letzten Reihe entfernt, und nur der Läufer hält sie auf. Aber der schwarze Bauer auf g3 ist genauso nah. Für einen langsamen Zug ist keine Zeit.
+fact: passed:b6
+fact: passed:c6
+fact: passed:g3
+fact: attacks:b8-c7
+draw: Gb6b8 Gc6c8 Rg3g1
+
+## find
+fen: 1b5k/8/1PP5/8/8/6p1/2K5/6r1 w - - 0 54
+ask: Weiß am Zug. Welcher Bauer geht zuerst?
+line: c7 Bxc7 bxc7
+from: HUBaR
+claim: attacks:b8
+wrong: b7 | Jetzt hält der Läufer beide Bauern, und ...g2 gewinnt für Schwarz.
+done: Ein Bauer hat sich geopfert, und der andere kommt durch. Lässt Schwarz den Bauern auf c7 in Ruhe, schlägt er den Läufer und wird zur Dame.
+
+## choose
+fen: 8/5P1k/5K2/8/8/8/8/8 w - - 0 1
+ask: Weiß am Zug. Der Bauer geht nach f8. Was soll er werden?
+right: Ein Turm | not loses:f8=R
+wrong: Eine Dame | not loses:f8=Q | Schwarz hat keinen erlaubten Zug mehr und steht nicht im Schach. Das ist Patt, ein Remis.
+wrong: Ein Springer | not loses:f8=N+ | König und Springer allein können nicht matt setzen.
+done: Der König muss nach h6, und dann setzt der Turm auf h8 matt. Weniger als eine Dame zu wählen heißt Unterverwandlung.
+
+## find
+fen: 2R5/8/8/3p1k2/P5p1/1P4K1/2P2p1r/8 b - - 3 50
+ask: Du hast Schwarz, und dein Bauer ist einen Schritt entfernt.
+line: f1=N#
+from: Yb5Fq
+claim: mate
+wrong: f1=Q | Weiß gibt Schach auf f8 und schlägt dann die neue Dame.
+done: Der Springer gibt Schach und deckt den Turm auf h2. Eine Dame täte keines von beidem.
+
+## find
+fen: 8/P1k5/1q5p/4p1p1/2K3P1/7P/8/8 w - - 0 60
+ask: Weiß am Zug. Die schwarze Dame greift deinen Bauern an.
+line: a8=N+ Kb7 Nxb6
+from: J6aIs
+claim: promotes:knight
+claim: forks:b6,c7
+wrong: a8=Q | Nach ...Qc6+ kann Weiß bestenfalls die Damen tauschen und hat weiter einen Bauern weniger.
+done: Von a8 aus greift nur ein Springer König und Dame zugleich an.
+
+## puzzles
+theme: promotion
+rating: 1000-1350
+count: 5
+
+# tactics-desperado | Der Desperado
+goal: Hole so viel wie möglich für eine Figur, die ohnehin fällt.
+
+## say
+fen: r2r2k1/1p3ppp/1p6/1q2p3/P2Q4/8/5PPP/2R1R1K1 w - - 0 1
+text: Ein Bauer greift deine Dame an, und dein Bauer auf a4 greift die schwarze an. Nach axb5 ...exd4 ist nichts gewonnen. Aber eine Figur, die sowieso fällt, kann vorher selbst etwas schlagen. Man nennt sie Desperado.
+fact: attacks:e5-d4
+fact: attacks:a4-b5
+fact: legal:axb5
+draw: Re5d4 Ga4b5
+
+## find
+fen: r2r2k1/1p3ppp/1p6/1q2p3/P2Q4/8/5PPP/2R1R1K1 w - - 0 1
+ask: Weiß am Zug. Was ist das Meiste, das deine Dame schlagen kann?
+line: Qxd8+ Rxd8 axb5
+claim: captures:d8
+claim: check
+wrong: axb5 | Schwarz schlägt auch deine Dame, und es ist nur ein Abtausch.
+wrong: Qxe5 | Das ist nur ein Bauer, und die schwarze Dame entkommt.
+done: Beide Damen sind weg, aber deine hat vorher einen Turm geschlagen.
+
+## do
+fen: 8/pp3pkB/6p1/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Weiß am Zug. Dein Läufer ist gefangen. Hole wenigstens etwas für ihn.
+claim: captures:g6
+done: Schwarz schlägt den Läufer so oder so. Jetzt kostet es einen Bauern.
+
+## find
+fen: 6k1/7p/3p2p1/4p3/1pPnb2P/1P1R4/2BK2P1/r3N3 w - - 0 44
+ask: Weiß am Zug. Der Läufer auf e4 greift deinen Turm an.
+line: Rxd4 exd4 Bxe4
+from: bvicw
+claim: captures:d4
+claim: reaches:c2-e4
+wrong: Rg3 | Schwarz schlägt auf c2, und wenn dein Springer zurückschlägt, fesselt ...Ra2 ihn.
+done: Der Turm hat einen Springer geschlagen und deinem Läufer die Linie nach e4 geöffnet. Du bekommst zwei Figuren für den Turm.
+
+## find
+fen: 1r4k1/1p3pq1/p2p4/2p3pp/2P1r1b1/1P2N1P1/P4N1Q/R3R1K1 b - - 1 27
+ask: Jetzt hast du Schwarz. Der Springer auf f2 greift deinen Turm an.
+line: Rxe3 Rxe3 Qxa1+
+from: 6IQIq
+claim: captures:e3
+wrong: Re6 | Der Turm ist sicher, aber Weiß tauscht einen Springer gegen deinen Läufer auf g4 und behält einen Springer mehr.
+done: Der Turm hat auf dem Weg hinaus einen Springer geschlagen. Der weiße Turm, der zurückschlug, deckt den auf a1 nicht mehr.
+
+## puzzles
+theme: hangingPiece
+rating: 1100-1400
+count: 5
+
+# tactics-f7 | Der schwache Punkt f7
+goal: Greife den Bauern an, den nur der König deckt, und decke ihn.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Schau auf den Bauern auf f7. Jeden anderen schwarzen Bauern deckt eine Figur, aber diesen nur der König. Und ein König kann keine gedeckte Figur schlagen. Für Weiß gilt dasselbe für f2.
+fact: attacks:e8-f7
+fact: attacks:e1-f2
+draw: Yf7 Yf2
+
+## tap
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4
+ask: Weiß hat denselben Springer zweimal gezogen. Tippe auf jede weiße Figur, die f7 angreift.
+squares: attackers f7 white
+done: Zwei Angreifer und ein Verteidiger. Darum hat Weiß den Springer so früh noch einmal gezogen.
+
+## do
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4
+ask: Du hast Schwarz. Versperre dem Läufer mit einem Bauern den Weg.
+claim: moves:pawn
+claim: blocks:c4-f7
+done: Das ist die übliche Antwort. Nach exd5 ist ...Na5 der sicherere Weg, was den Läufer angreift. Nach ...Nxd5 kann Weiß mit Nxf7 einen Springer geben und bekommt einen starken Angriff.
+
+## find
+fen: r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5
+ask: Hier hat Schwarz den Springer stattdessen mit dem h-Bauern angegriffen. Weiß am Zug.
+line: Nxf7 Qe7 Nxh8
+claim: forks:d8,h8
+wrong: Nf3 | Der Springer ist sicher, aber die Chance auf f7 ist vorbei.
+wrong: Bxf7+ | Der König geht nach e7, und Schwarz greift deinen Läufer und deinen Springer an.
+done: Der Springer greift Dame und Turm an, und der König kann ihn nicht schlagen, weil der Läufer ihn deckt.
+
+## find
+fen: r3k2r/ppp3pp/4Nq2/3p4/6Q1/4P1b1/PPP2PPP/R3KB1R b KQkq - 0 13
+ask: Jetzt hast du Schwarz. Weiß hat nicht rochiert, also schau auf f2.
+line: Qxf2+ Kd1 Qe1#
+from: zGj8a
+claim: captures:f2
+claim: check
+claim: Qe1# mate
+wrong: Bxf2+ | Der König geht nach e2, und es gibt kein Matt.
+done: Der Läufer deckt die Dame auf f2 und wieder auf e1. Der weiße König kann nirgendwohin.
+
+## find
+fen: r3k1nr/pppb1p1p/3b2q1/4p3/2B1P3/2N5/PPP3PP/R2Q1RK1 w kq - 0 13
+ask: Weiß am Zug. Dein Läufer und dein Turm blicken beide auf f7.
+line: Bxf7+ Qxf7 Rxf7
+from: H7BVS
+claim: captures:f7
+claim: check
+wrong: Rxf7 | Das ist kein Schach, und Schwarz rochiert aus der Gefahr.
+done: Den Läufer deckt der Turm, also kann der König ihn nicht schlagen. Schwarz verliert die Dame für Turm und Läufer.
+
+## puzzles
+theme: attackingF2F7
+rating: 1050-1400
+count: 5
+
+# tactics-mixed | Ohne Tipp
+goal: Finde die Taktik, wenn dir niemand sagt, welche es ist.
+
+## say
+fen: 6k1/3q1pp1/p2r1bp1/1p1B4/1P6/P2Q3P/5PP1/3R2K1 w - - 0 31
+text: In einer Partie sagt dir niemand, dass es eine Taktik gibt. Schau also zuerst auf forcierende Züge, auf die der Gegner antworten muss: erst Schachs, dann Schlagzüge, dann Drohungen. Schau auch auf die, die scheinbar eine Figur verlieren.
+
+## find
+fen: 6k1/3q1pp1/p2r1bp1/1p1B4/1P6/P2Q3P/5PP1/3R2K1 w - - 0 31
+ask: Weiß am Zug. Beginne mit den Schachs.
+line: Bxf7+ Qxf7 Qxd6
+from: pPVN6
+claim: check
+done: Es gab nur ein Schach. Es hat die d-Linie geräumt und die Dame vom Turm auf d6 weggelenkt.
+
+## tap
+fen: 3rk3/p2bp3/1p2q1p1/3RP1p1/6P1/1Q3P1r/PPP5/2KR4 w - - 2 24
+ask: Weiß am Zug. Hier gibt es kein Schach. Tippe auf jede schwarze Figur, die du schlagen könntest.
+squares: square b6 d7
+done: Zwei Schlagzüge. Beide Figuren sind gedeckt, aber schau einen Zug weiter, bevor du sie abschreibst.
+
+## find
+fen: 3rk3/p2bp3/1p2q1p1/3RP1p1/6P1/1Q3P1r/PPP5/2KR4 w - - 2 24
+ask: Weiß am Zug.
+line: Rxd7 Rxd7 Qxe6
+from: 1p3Yq
+done: Der Turm stand zwischen den beiden Damen. Er schlug einen Läufer und deckte einen Angriff auf die schwarze Dame auf. Nach ...Qxb3 hat Weiß zuerst Rxd8+.
+
+## find
+fen: r1b1r1k1/1pb2pp1/p6p/3Bn3/8/1P3N2/PB3PPP/RN2R1K1 b - - 1 16
+ask: Schwarz am Zug.
+line: Nxf3+ gxf3 Rxe1+
+from: KPjCi
+done: Ein Schlagzug, ein Schach und eine offene Linie für deinen Turm, alles in einem Zug. Schlägt der Läufer zurück, ist ...Rxe1 sogar Matt.
+
+## find
+fen: 8/p4k2/7r/2p5/2Pn1P2/6P1/P2R2KP/8 b - - 5 38
+ask: Schwarz am Zug.
+line: Rxh2+ Kxh2 Nf3+ Kg2 Nxd2
+from: SPJCZ
+done: Der Turm lenkte den König nach h2, wo der Springer ihn und den weißen Turm gabeln konnte. Auf jedes Schach zu schauen reicht, um so einen Zug zu finden.
+
+## puzzles
+theme: short
+rating: 1200-1500
+count: 6

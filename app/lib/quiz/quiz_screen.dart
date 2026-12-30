@@ -292,7 +292,7 @@ class _Panel extends StatelessWidget {
           // The order on screen must not give the answer away.
           final OrderQuestion q => [
             for (final i in q.first.uci.compareTo(q.tooEarly.uci) < 0 ? [0, 1] : [1, 0])
-              _option(context, i, i == 0 ? q.first.san : q.tooEarly.san),
+              _option(context, i, context.moves(i == 0 ? q.first.san : q.tooEarly.san)),
           ],
           _ => const <Widget>[],
         },
@@ -333,7 +333,7 @@ class _Panel extends StatelessWidget {
       MoveQuestion(kind: QuizKind.completeLine) => (strings.askCompleteLine, after(quiz.expected!)),
       MoveQuestion(kind: QuizKind.blindfold, :final first) => (
         strings.askBlindfold,
-        _movesUntil(question.chapter, first.ply),
+        context.moves(_movesUntil(question.chapter, first.ply)),
       ),
       MoveQuestion(kind: QuizKind.punish, :final first) => (
         strings.askPunish(_side(question.chapter.side.opposite)),
@@ -347,7 +347,7 @@ class _Panel extends StatelessWidget {
       ChoiceQuestion(kind: QuizKind.why, :final move) => (strings.askWhy(move.san), after(move)),
       ChoiceQuestion(kind: QuizKind.nameOpening) => (
         strings.askName,
-        _movesUntil(question.chapter, question.move.ply + 1),
+        context.moves(_movesUntil(question.chapter, question.move.ply + 1)),
       ),
       ChoiceQuestion(kind: QuizKind.plan) => (
         strings.askPlan,

@@ -1,0 +1,158 @@
+[CourseId "four-knights"]
+[Course "Vierspringerspiel"]
+[Side "white"]
+[Order "140"]
+[Summary "Bring zuerst beide Springer heraus und dann den Läufer nach b5. Du bekommst eine solide Stellung, und manche natürlichen Züge von Schwarz laufen in einen kleinen Trick."]
+[ChapterId "four-knights-bb4"]
+[Chapter "Beide Seiten ahmen nach: 4...Bb4"]
+[Tier "starter"]
+[Idea "Schwarz macht deine Züge nach. Rochiere, sichere e4 und fessle dann als Erster einen Springer."]
+[Plan "Spring mit dem Springer nach d5. || Dann greifen zwei deiner Figuren den gefesselten Springer auf f6 an. Spielt Schwarz zuerst ...Bxc3, schlage mit dem Bauern zurück und bereite d4 vor. Bewacht ...Ne7 d5, tausche auf f6 und gib Schwarz Doppelbauern."]
+[PlanMoves "Nd5"]
+[NotPlan1 "a3 | Vertreibe den Läufer mit dem a-Bauern. | Schwarz schlägt auf c3, und es bleibt kein Springer, der nach d5 springen kann."]
+[NotPlan2 "Bxc6 | Tausche zuerst den Läufer auf c6. | Der schwarze b-Bauer schlägt zurück, und von c6 aus deckt er d5."]
+[Structure "Deine Bauern auf d3 und e4 gegen die schwarzen auf d6 und e5"]
+
+1. e4 { Besetze das Zentrum und öffne Läufer und Dame den Weg. [%claim controls:d5 opens:f1,d1] } e5
+2. Nf3 { Entwickle einen Springer und greife den Bauern auf e5 an. [%cal Gf3e5] [%claim develops attacks:e5] } Nc6
+3. Nc3 { Entwickle dich und decke e4, bevor du etwas anderes machst. || Sobald e4 sicher ist, wird dein Angriff auf e5 ernst. Schwarz muss diesen Bauern ab jetzt im Auge behalten. [%cal Gc3e4,Gc3d5] [%claim develops defends:e4 controls:d5] [%right defends:e4 | Er deckt den Bauern auf e4.] [%wrong attacks:e5 | Er greift den Bauern auf e5 an. | Das macht der andere Springer. Von c3 aus blickt dieser auf d5 und e4.] [%wrong opens:f1 | Er öffnet dem Läufer auf f1 den Weg. | Das hat schon dein erster Zug getan.] } Nf6
+4. Bb5 { Greife den Springer an, der e5 deckt. || Schlägst du später auf c6, verliert der Bauer auf e5 seine Wache. [%cal Gb5c6,Gf3e5] [%claim develops attacks:c6 can-castle:king] [%right attacks:c6 | Er greift den Springer auf c6 an.] [%wrong pins:c6-e8 | Er fesselt den Springer an den König. | Noch nicht. Der Bauer auf d7 steht dazwischen.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] } ( 4. d4 { Auch gut. Du öffnest das Zentrum sofort. [%claim attacks:e5 opens:c1] } ) Bb4
+5. O-O { Rochiere und bring deinen König aus dem Zentrum. || Schlägt Schwarz jetzt auf c3, schlage mit dem b-Bauern zurück. Er rückt zum Zentrum und kann später d4 stützen. [%claim castles] } O-O
+6. d3 { Decke e4 erneut und lass den Läufer auf c1 heraus. [%cal Gd3e4,Gc1g5] [%claim defends:e4 opens:c1] [%right opens:c1 | Er öffnet dem Läufer auf c1 den Weg.] [%wrong attacks:e5 | Er greift den Bauern auf e5 an. | Von d3 aus bewacht der Bauer c4 und e4.] [%wrong defends:c3 | Er deckt den Springer auf c3. | Das macht der Bauer auf b2.] } d6
+7. Bg5 { Fessle den Springer auf f6 an die Dame. || Dein Springer auf c3 kann als Nächstes nach d5 springen und f6 ein zweites Mal angreifen. Schwarz verhindert das oft mit 7...Bxc3. Schlage mit 8. bxc3 zurück und bereite mit Re1 d4 vor. [%cal Gg5d8,Gc3d5] [%claim develops pins:f6-d8] [%right pins:f6-d8 | Er fesselt den Springer an die Dame.] [%wrong attacks:d8 | Er greift die Dame auf d8 an. | Der Springer auf f6 steht noch dazwischen.] [%wrong attacks:h7 | Er greift den Bauern auf h7 an. | Von g5 aus blickt der Läufer auf f6 und h6.] } *
+
+[ChapterId "four-knights-d6"]
+[Chapter "Schwarz baut eine Mauer: 4...d6"]
+[Tier "starter"]
+[Idea "Schwarz deckt e5 mit dem d-Bauern, aber dieser Zug fesselt den Springer auf c6. Öffne das Zentrum sofort mit d4."]
+[Plan "Stell den Turm nach e1, um e4 zu stützen. || Bring dann den Läufer nach f4, wo er auf d6 blickt."]
+[PlanMoves "Re1 Bf4"]
+[NotPlan1 "Nf3 | Bring den Springer zurück nach f3. | Auf d4 steht er besser, und der Rückzug kostet Zeit."]
+[NotPlan2 "e5 | Stoße den e-Bauern gegen den Springer vor. | Der schwarze d-Bauer schlägt ihn und greift deinen Springer auf d4 an."]
+[Structure "Dein Bauer auf e4 gegen den schwarzen auf d6, mit mehr Raum für dich"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Nf6 4. Bb5 { Greife den Springer an, der e5 deckt. } d6 { Jetzt ist der Springer auf c6 an den König gefesselt. }
+5. d4 { Öffne das Zentrum, solange der Springer auf c6 gefesselt ist. || Dein Springer und dein Bauer greifen beide e5 an. Spielt Schwarz 5...Bd7, rochiere und halte den Druck. [%cal Gd4e5,Gf3e5,Gb5e8] [%claim attacks:e5 opens:c1] [%right attacks:e5 | Er greift den Bauern auf e5 an.] [%wrong attacks:c6 | Er greift den Springer auf c6 an. | Das macht dein Läufer. Von d4 aus greift der Bauer c5 und e5 an.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] } exd4 { [%threat dxc3 | Schwarz gewinnt deinen Springer.] }
+6. Nxd4 { Schlage zurück und greife den gefesselten Springer ein zweites Mal an. [%cal Gd4c6,Gb5c6] [%claim captures:d4 attacks:c6] [%right attacks:c6 | Er greift den Springer auf c6 an.] [%wrong attacks:d6 | Er greift den Bauern auf d6 an. | Von d4 aus blickt der Springer auf c6, e6 und f5.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] } Bd7
+7. O-O { Rochiere. Dein Turm kann als Nächstes nach e1. [%claim castles] } *
+
+[ChapterId "four-knights-a6"]
+[Chapter "Der Abtausch auf c6: 4...a6"]
+[Tier "starter"]
+[Idea "Schwarz greift deinen Läufer an. Schlage den Springer auf c6 und dann den Bauern auf e5. Kommt die Dame heraus, bewacht dein Springer auf c3 e4."]
+[Plan "Stoße den d-Bauern nach d4 vor. || Stell dann einen Turm nach e1 und nutze deinen Entwicklungsvorsprung."]
+[PlanMoves "d4 Re1"]
+[NotPlan1 "b4 | Hole dir Raum mit dem b-Bauern. | Nichts deckt ihn, und der Läufer auf f8 schlägt ihn."]
+[NotPlan2 "h4 | Stoße den h-Bauern vor, um einen Angriff zu starten. | Er schwächt die Felder vor deinem eigenen König."]
+[Structure "Du hast einen Bauern mehr, und Schwarz hat Doppelbauern auf der c-Linie"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Nf6 4. Bb5 { Greife den Springer an, der e5 deckt. } a6 { [%threat axb5 | Schwarz gewinnt deinen Läufer.] }
+5. Bxc6 { Schlage den Springer, der e5 deckt. || Schwarz muss zurückschlagen, und dann deckt nichts mehr den Bauern auf e5. Nach 5...bxc6 schlägst du ihn genauso mit 6. Nxe5. [%cal Gb5c6,Gf3e5] [%claim captures:c6] } dxc6
+6. Nxe5 { Schlage den Bauern. Der Springer auf c3 deckt e4 weiterhin. || Die kniffligste Antwort ist 6...Nxe4 7. Nxe4 Qd4, und die Dame greift beide Springer an. Rochiere dann mit 8. O-O. Nach 8...Qxe5 9. Re1 deckt dein Turm den Springer und blickt auf die Dame dahinter. [%cal Gc3e4] [%claim captures:e5 attacks:f7] [%right attacks:f7 | Er greift den Bauern auf f7 an.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3. Deshalb gehört e5 dir.] [%wrong attacks:d8 | Er greift die Dame auf d8 an. | Von e5 aus blickt der Springer auf c6, d7, f7 und g6.] } Qd4 { [%threat Qxe5 | Die Dame greift deinen Springer an, und nichts deckt ihn.] }
+7. Nf3 { Hole den Springer zurück und greife die Dame an. || In manchen anderen Eröffnungen holt Schwarz jetzt den Bauern auf e4 zurück. Hier deckt ihn der Springer auf c3. [%cal Gf3d4,Gc3e4] [%claim attacks:d4] [%right attacks:d4 | Er greift die Dame auf d4 an.] [%wrong hanging:e4 | Er lässt e4 ohne Wache. | Der Springer auf c3 deckt diesen Bauern.] [%wrong attacks:f6 | Er greift den Springer auf f6 an. | Von f3 aus blickt er auf d4, e5, g5 und h4.] } Qd8
+8. O-O { Rochiere. Du hast einen Bauern mehr und zwei Springer im Spiel. [%claim castles] } *
+
+[ChapterId "four-knights-3-d6"]
+[Chapter "Das frühe 3...d6"]
+[Tier "starter"]
+[Idea "Schwarz sperrt den Läufer auf f8 ein. Öffne das Zentrum mit d4, stell deine Figuren auf gute Felder und rochiere lang."]
+[Plan "Spiele f3, um e4 zu festigen. || Schicke dann den g-Bauern gegen den schwarzen König vor. Greift ...Nh5 deinen Läufer an, ziehe ihn zuerst nach e3."]
+[PlanMoves "f3 g4"]
+[NotPlan1 "e5 | Stoße sofort mit dem e-Bauern gegen den Springer vor. | Der Springer auf c6 schlägt ihn, und du hast einen Bauern verloren."]
+[NotPlan2 "b4 | Hole dir Raum mit dem b-Bauern. | Der Springer auf c6 schlägt ihn, direkt vor deinem eigenen König."]
+[Structure "Dein Bauer auf e4 gegen den schwarzen auf d6, und die Könige auf verschiedenen Seiten"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } d6
+4. d4 { Greife e5 an und öffne das Zentrum. || Fesselt Schwarz deinen Springer mit 4...Bg4, fessle den anderen mit 5. Bb5. [%cal Gd4e5] [%claim attacks:e5 opens:c1] } exd4 { [%threat dxc3 | Schwarz gewinnt deinen Springer.] }
+5. Nxd4 { Schlage in der Mitte zurück. || Tauscht Schwarz mit 5...Nxd4, schlage mit 6. Qxd4 zurück. Schwarz hat gerade den Springer getauscht, der deine Dame vertreiben konnte. [%claim captures:d4 attacks:c6] } Nf6
+6. Bf4 { Entwickle dich und schau auf d6. [%cal Gf4d6] [%claim develops attacks:d6] [%right attacks:d6 | Er greift den Bauern auf d6 an.] [%wrong attacks:f6 | Er greift den Springer auf f6 an. | Von g5 aus täte er das. Auf f4 blickt er nach d6.] [%wrong can-castle:queen | Als Nächstes kannst du lang rochieren. | Die Dame steht noch auf d1, im Weg.] } Be7
+7. Qd2 { Mach den Weg für die lange Rochade frei. || Die Dame deckt auch den Läufer auf f4 und den Springer auf d4. [%cal Ge1c1] [%claim can-castle:queen defends:f4,d4] [%right can-castle:queen | Als Nächstes kannst du lang rochieren.] [%wrong attacks:d6 | Sie greift den Bauern auf d6 an. | Dein eigener Springer auf d4 steht dazwischen.] [%wrong defends:e4 | Sie deckt den Bauern auf e4. | Das macht der Springer auf c3.] } O-O
+8. O-O-O { Rochiere. Dein Turm landet auf der d-Linie. [%claim castles] } *
+
+[ChapterId "four-knights-3-bb4"]
+[Chapter "Das frühe 3...Bb4"]
+[Tier "starter"]
+[Idea "Noch ist nichts gefesselt, also kann dein Springer nach d5 springen und den Läufer angreifen. Lässt Schwarz dich ihn schlagen, behältst du deine beiden Läufer."]
+[Plan "Spiele Qc2, um e4 zu sichern. || Bring dann den Läufer nach e2 und rochiere. Später stützt der Bauer auf c3 den Vorstoß nach d4."]
+[PlanMoves "Qc2 Be2 O-O"]
+[NotPlan1 "Nxe5 | Schlage den Bauern auf e5 mit dem Springer. | Der Springer auf c6 deckt ihn und schlägt deinen."]
+[NotPlan2 "Bf4 | Bring den Läufer nach f4 heraus. | Der schwarze Bauer auf e5 schlägt ihn."]
+[Structure "Deine Bauern auf c3, d3 und e4 bereiten d4 vor"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Bb4
+4. Nd5 { Spring vor und greife den Läufer an. || Zieht der Läufer mit 4...Bc5 zurück, schlage den Bauern: 5. Nxe5 Nxe5 6. d4 greift Springer und Läufer an. [%cal Gd5b4] [%claim attacks:b4 controls:f6] [%right attacks:b4 | Er greift den Läufer auf b4 an.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Von c3 aus tat er das. Auf d5 nicht mehr.] [%wrong attacks:c6 | Er greift den Springer auf c6 an. | Von d5 aus blickt der Springer auf b4, c7, e7 und f6.] } Nf6
+5. Nxb4 { Schlage den Läufer. Du behältst deine beiden. [%claim captures:b4] } Nxb4
+6. c3 { Vertreibe den Springer und bereite d4 vor. || Schlägt Schwarz jetzt den Bauern auf e4, schlägst du den Springer auf b4. [%cal Gc3b4] [%claim attacks:b4 controls:d4] [%right attacks:b4 | Er greift den Springer auf b4 an.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Noch tut es nichts. Aber Schwarz hat keine Zeit, ihn zu schlagen.] [%wrong attacks:e5 | Er greift den Bauern auf e5 an. | Das macht dein Springer auf f3.] } Nc6
+7. d3 { Decke e4 und öffne dem Läufer auf c1 den Weg. [%cal Gd3e4] [%claim defends:e4 opens:c1] [%right defends:e4 | Er deckt den Bauern auf e4.] [%wrong attacks:e5 | Er greift den Bauern auf e5 an. | Von d3 aus bewacht der Bauer c4 und e4.] [%wrong can-castle:king | Als Nächstes kannst du kurz rochieren. | Der Läufer auf f1 steht noch im Weg.] } *
+
+[ChapterId "four-knights-bc5-d4"]
+[Chapter "Bestrafe 3...Bc5"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Gib einen Springer für den Bauern auf e5. Eine Bauerngabel holt eine Figur zurück, und deine Dame übernimmt das Zentrum."]
+[Plan "Fessle den Springer auf f6 mit Bg5. || Dann vertreibt f4 den anderen Springer. Greift ...Nc6 deine Dame an, ziehe zuerst nach d2 zurück. Bewacht ...h6 oder ...Nfg4 g5, spiele sofort f4."]
+[PlanMoves "Bg5 f4"]
+[NotPlan1 "Bd3 | Stell den Läufer nach d3. | Er steht zwischen deinem Turm und deiner Dame, und Schwarz bekommt Zeit zu rochieren."]
+[NotPlan2 "b4 | Stoße den b-Bauern vor, um Raum zu holen. | Der Springer geht nach c6 und greift deine Dame und diesen Bauern an."]
+[Structure "Dein Bauer auf e4 gegen den schwarzen auf d6, und du hast das Läuferpaar"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Bc5 { Natürlich, aber jetzt klappt ein kleiner Trick. }
+4. Nxe5 { Schlage den Bauern. Eine Bauerngabel holt die Figur zurück. || Der Springer muss auf e5 zurückschlagen. Dort steht er neben dem Läufer, und ein Bauer kann beide angreifen. [%cal Gf3e5,Gd2d4] [%claim captures:e5 attacks:c6] [%right attacks:c6 | Er greift den Springer auf c6 an.] [%wrong safe | Schwarz kann den Springer nicht schlagen. | Der Springer auf c6 kann es. Dann folgt die Bauerngabel.] [%wrong attacks:c5 | Er greift den Läufer auf c5 an. | Von e5 aus blickt der Springer auf c6, d7, f7 und g6.] } Nxe5
+5. d4 { Greife den Läufer und den Springer mit einem Bauern an. || Spielt Schwarz 5...Bd6, ist die Antwort 6. dxe5 Bxe5 7. Bd3, und du rochierst als Nächstes. [%cal Gd4c5,Gd4e5] [%claim forks:c5,e5 opens:c1] [%right forks:c5,e5 | Er greift Läufer und Springer an.] [%wrong safe | Schwarz kann diesen Bauern auf keine Weise schlagen. | Der Läufer kann es, und deine Dame schlägt zurück.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] } Bxd4
+6. Qxd4 { Schlage zurück. Deine Dame greift den Springer auf e5 an. || Noch deckt nichts diesen Springer, also muss Schwarz einen Zug dafür aufwenden. [%cal Gd4e5] [%claim captures:d4 attacks:e5] [%right attacks:e5 | Sie greift den Springer auf e5 an.] [%wrong attacks:g7 | Sie greift den Bauern auf g7 an. | Der Springer auf e5 steht noch dazwischen.] [%wrong can-castle:queen | Als Nächstes kannst du lang rochieren. | Der Läufer auf c1 steht noch im Weg.] } d6
+7. Be3 { Entwickle dich und mach den Weg für die lange Rochade frei. [%cal Ge1c1] [%claim develops defends:d4 can-castle:queen] [%right can-castle:queen | Als Nächstes kannst du lang rochieren.] [%wrong attacks:a7 | Er greift den Bauern auf a7 an. | Deine eigene Dame auf d4 steht dazwischen.] [%wrong attacks:e5 | Er greift den Springer auf e5 an. | Von f4 aus schon. Auf e3 stützt er die Dame.] } Nf6
+8. O-O-O { Rochiere. Turm und Dame stehen jetzt auf der d-Linie. [%claim castles] } *
+
+[ChapterId "four-knights-bc5-f2"]
+[Chapter "Bestrafe 4...Bxf2+"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Schwarz gibt den Läufer, um dir das Recht zur Rochade zu nehmen. Baue ein großes Zentrum und führe den König selbst nach g1."]
+[Plan "Fessle den Springer auf f6 mit Bg5. || Dein Turm auf f1 greift ihn schon an. Stoppt dich Schwarz mit ...h6, greife ihn stattdessen mit Qf3 an. Greift ...Be6 deinen Läufer an, decke ihn zuerst mit Qd3."]
+[PlanMoves "Bg5"]
+[NotPlan1 "e5 | Stoße den e-Bauern gegen den Springer vor. | Der schwarze Bauer schlägt ihn, und dein starkes Zentrum ist weg."]
+[NotPlan2 "Nd5 | Spring nach d5 und greife den Springer an. | Schwarz tauscht die Springer, und dein Ziel auf f6 ist weg."]
+[Structure "Deine Bauern auf d4 und e4 beherrschen das Zentrum, und die f-Linie ist halboffen"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Bc5 4. Nxe5 { Schlage und halte die Gabel auf d4 bereit. } Bxf2+ { Schwarz weicht der Gabel aus, aber es kostet etwas. }
+5. Kxf2 { Schlage den Läufer. Dein König findet auf g1 ein Zuhause. || Du kannst nicht mehr rochieren. Aber du bekommst das Zentrum und beide Läufer. [%cal Gf2g1] [%claim captures:f2] } Nxe5
+6. d4 { Besetze das Zentrum und vertreibe den Springer. || Gibt die Dame mit 6...Qf6+ Schach, spiele 7. Kg1. Dann droht 7...Ng4 Matt auf f2. Schlage den Springer nicht, denn 8. Qxg4 Qxd4+ 9. Be3 Qxe3# ist Matt. Spiele 8. Qd2 und vertreibe ihn danach mit h3. [%cal Gd4e5] [%claim attacks:e5 opens:c1] [%right attacks:e5 | Er greift den Springer auf e5 an.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] [%wrong passed:d4 | Er gibt dir einen Freibauern. | Der schwarze c-Bauer und d-Bauer können ihn noch aufhalten.] } Ng6
+7. Bc4 { Entwickle dich, ziele auf f7 und mach Platz für den Turm. [%cal Gc4f7,Gh1f1] [%claim develops attacks:f7] [%right attacks:f7 | Er greift den Bauern auf f7 an.] [%wrong attacks:g6 | Er greift den Springer auf g6 an. | Von d3 aus schon, wenn e4 leer wäre.] [%wrong defends:e4 | Er deckt den Bauern auf e4. | Das macht der Springer auf c3.] } d6
+8. Rf1 { Stell den Turm auf die f-Linie, hinter deinen König. || Wenn der König nach g1 geht, blickt der Turm bis nach f7. [%cal Gf2g1,Gf1f7] [%claim defends:f2] } Nf6
+9. Kg1 { Der König ist sicher, und der Turm blickt die f-Linie entlang. || Du hast von Hand rochiert. Das hat Zeit gekostet, aber Schwarz hat auch Züge für den Springer verbraucht. [%cal Gf1f6] [%claim opens:f1] [%right opens:f1 | Er macht dem Turm die f-Linie frei.] [%wrong attacks:f7 | Der Turm greift den Bauern auf f7 an. | Der Springer auf f6 steht dazwischen.] [%wrong can-castle:queen | Als Nächstes kannst du lang rochieren. | Dein König hat schon gezogen, also kannst du nicht mehr rochieren.] } *
+
+[ChapterId "four-knights-nd4"]
+[Chapter "Der Springersprung: 4...Nd4"]
+[Tier "club"]
+[Idea "Schwarz greift deinen Läufer mit einem Springer an, den du schlagen kannst. Tausche die Springer, stoße e5 vor, und beide Seiten schlagen unterwegs einen Springer."]
+[Plan "Bring den Läufer nach d3. || Dann ist die e-Linie offen, und Re1 greift die Dame an. Droht ...Bd6 Matt auf h2, spiele zuerst g3."]
+[PlanMoves "Bd3 Re1"]
+[NotPlan1 "b4 | Greife den Läufer mit dem b-Bauern an. | Der Läufer schlägt ihn. Schlägst du zurück, schlägt die Dame deinen Turm auf a1."]
+[NotPlan2 "Be3 | Biete auf e3 den Läufertausch an. | Schwarz tauscht und schlägt dann mit Schach deinen Bauern auf e3."]
+[Structure "Je sieben Bauern, und du hast Doppelbauern auf der c-Linie"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Nf6 4. Bb5 { Greife den Springer an, der e5 deckt. } Nd4 { Schwarz greift deinen Läufer und deinen Springer auf f3 an. }
+5. Nxd4 { Tausche den Springer, der zwei Figuren angreift. [%cal Gf3d4] [%claim captures:d4] } exd4 { [%threat dxc3 | Schwarz gewinnt deinen Springer.] }
+6. e5 { Greife im Gegenzug einen Springer an. || Der schwarze Bauer greift deinen Springer an, und dein Bauer greift den schwarzen an. Jetzt schlagen beide Seiten. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | Er greift den Springer auf f6 an.] [%wrong defends:c3 | Er deckt den Springer auf c3. | Das machen die Bauern auf b2 und d2. Dieser schlägt zurück.] [%wrong attacks:d4 | Er greift den Bauern auf d4 an. | Von e5 aus greift der Bauer d6 und f6 an.] } dxc3
+7. exf6 { Schlage den Springer. Dein Bauer greift auch g7 an. || Gibt Schwarz mit 7...cxd2+ Schach, schlage mit 8. Bxd2 zurück. Dann bist du in der Entwicklung voraus. [%claim captures:f6 attacks:g7] } Qxf6 { [%threat cxb2 | Der Bauer würde deinen Läufer und deinen Turm angreifen.] }
+8. dxc3 { Schlage den Bauern, bevor er auf b2 Schaden anrichtet. [%cal Gc1e3] [%claim captures:c3 opens:c1] [%right opens:c1 | Er öffnet dem Läufer den Weg.] [%wrong attacks:f6 | Er greift die Dame auf f6 an. | Nein. Er öffnet dem Läufer auf c1 den Weg.] [%wrong defends:b5 | Er deckt den Läufer auf b5. | Von c3 aus blickt der Bauer auf b4 und d4.] } Qe5+
+9. Be2 { Blocke das Schach. Du kannst noch rochieren. || Die schwarze Dame hat schon zweimal gezogen. Wenn der Läufer weitergeht, kann ein Turm auf e1 sie erneut vertreiben. [%claim blocks:e5-e1 can-castle:king] [%right blocks:e5-e1 | Er blockt das Schach von e5.] [%wrong safe | Keine schwarze Figur greift den Läufer an. | Die Dame tut es. Aber dein König und deine Dame decken es.] [%wrong attacks:e5 | Er greift die Dame auf e5 an. | Ein Läufer auf e2 blickt nur auf helle Felder.] } Bc5
+10. O-O { Rochiere. Die Fesselung auf der e-Linie ist weg. [%claim castles] } *
+
+[ChapterId "four-knights-bc5"]
+[Chapter "Hauptvariante: 4...Bc5"]
+[Tier "club"]
+[Idea "Derselbe Trick klappt hier. Schlage auf e5, hole die Figur mit d4 zurück und rolle deine Bauern vor."]
+[Plan "Schlage den Springer auf f6. || Dein Bauer auf d5 greift den anderen noch an. Gibt Schwarz mit ...Bc5+ Schach, ziehe zuerst nach h1. Spielt Schwarz ...Nxd5, schlage diesen Springer."]
+[PlanMoves "exf6"]
+[NotPlan1 "dxc6 | Schlage stattdessen den Springer auf c6. | Ein Bauer schlägt zurück und greift deinen Läufer an, und der andere Springer entkommt."]
+[NotPlan2 "Be2 | Bring den Läufer zurück in Sicherheit. | Nichts greift ihn an, und die schwarzen Springer entkommen."]
+[Structure "Deine Bauern auf d5, e5 und f4 vertreiben die schwarzen Figuren"]
+
+1. e4 { Besetze das Zentrum. } e5 2. Nf3 { Greife e5 an. } Nc6 3. Nc3 { Decke e4. } Nf6 4. Bb5 { Greife den Springer an, der e5 deckt. } Bc5
+5. O-O { Rochiere zuerst. Der Trick auf e5 läuft nicht weg. || Deckt Schwarz e5 mit 5...d6, öffne das Zentrum mit 6. d4 und schlage auf d4 mit dem Springer zurück. [%claim castles] } O-O
+6. Nxe5 { Schlage den Bauern. Die Gabel, die folgt, kennst du. [%cal Gf3e5,Gd2d4] [%claim captures:e5 attacks:c6] [%right attacks:c6 | Er greift den Springer auf c6 an.] [%wrong safe | Schwarz kann den Springer nicht schlagen. | Der Springer auf c6 kann es. Dann holt d4 eine Figur zurück.] [%wrong attacks:f6 | Er greift den Springer auf f6 an. | Von e5 aus blickt der Springer auf c6, d7, f7 und g6.] } Nxe5
+7. d4 { Greife den Läufer und den Springer an. [%cal Gd4c5,Gd4e5] [%claim forks:c5,e5 opens:c1] } Bd6 { Schwarz deckt den Springer und hofft, die Figur zu behalten. }
+8. f4 { Vertreibe den Springer. Schlage ihn noch nicht. || Nachdem der Springer gezogen ist, geht dein e-Bauer nach e5 und greift wieder zwei Figuren an. [%cal Gf4e5,Ge4e5] [%claim attacks:e5] [%right attacks:e5 | Er greift den Springer auf e5 an.] [%wrong attacks:d6 | Er greift den Läufer auf d6 an. | Das macht der nächste Bauernzug.] [%wrong defends:d4 | Er deckt den Bauern auf d4. | Das macht die Dame.] } Nc6
+9. e5 { Eine zweite Gabel, auf den Läufer und den Springer. || Eine der beiden fällt, was auch immer Schwarz tut. [%cal Ge5d6,Ge5f6] [%claim forks:d6,f6] [%right forks:d6,f6 | Er greift Läufer und Springer an.] [%wrong safe | Schwarz kann diesen Bauern auf keine Weise schlagen. | Der Läufer und der Springer können es. Dein f-Bauer schlägt zurück.] [%wrong attacks:c6 | Er greift den Springer auf c6 an. | Das macht der d-Bauer im nächsten Zug.] } Be7
+10. d5 { Greife auch den zweiten Springer an. || Zwei schwarze Springer werden von Bauern angegriffen, und nur einer kann ziehen. [%cal Gd5c6,Ge5f6] [%claim attacks:c6] [%right attacks:c6 | Er greift den Springer auf c6 an.] [%wrong attacks:f6 | Er greift den Springer auf f6 an. | Das macht der Bauer auf e5.] [%wrong defends:e5 | Er deckt den Bauern auf e5. | Das macht der Bauer auf f4.] } *

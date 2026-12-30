@@ -1,0 +1,846 @@
+group: mates | Mattbilder | Wie Figuren zusammen den König fangen, ein Bild nach dem anderen.
+
+# mates-back-rank | Die Grundreihe
+goal: Setze einen König matt, den die eigenen Bauern einsperren, auch wenn die Grundreihe bewacht ist.
+
+## say
+fen: 3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: Die Grundreihe ist die Reihe, auf der ein König startet. Dieser König versteckt sich hinter drei Bauern, und sie lassen ihm keinen Ausweg, wenn ein Turm oder eine Dame von der Seite Schach gibt. Frag also immer, wer die Grundreihe bewacht.
+fact: mate
+fact: attacks:d8-f8
+draw: Rd8g8 Yf7 Yg7 Yh7
+
+## tap
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: Weiß würde gern auf e8 landen. Tippe jede schwarze Figur an, die dieses Feld bewacht.
+squares: attackers e8 black
+expect: d8
+done: Nur der Turm. Die Dame auf b6 reicht nicht bis e8. Weiß hat zwei Figuren auf der e-Linie.
+
+## find
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Qe8+ Rxe8 Rxe8#
+from: cvJTN
+claim: Rxe8# mate
+wrong: Qe7 | Schwarz antwortet ...Rf8, und die Grundreihe hält.
+wrong: Rd1 | Die Türme werden getauscht, und eine Dame allein kommt nicht durch.
+done: Zwei Angreifer gegen einen Verteidiger. Die Dame geht zuerst und geht verloren, aber der Turm dahinter setzt matt.
+
+## choose
+fen: 8/4R2p/6p1/kP6/8/8/5PPP/2r3K1 w - - 0 1
+ask: Jetzt steht Weiß auf der Grundreihe im Schach. Ist es Matt?
+right: Nein, der Turm kann nach e1 | legal:Re1
+wrong: Ja, der König kann nicht ziehen | mate | Der König kann nicht, aber eine andere Figur kann noch dazwischenziehen.
+done: Eine Figur dazwischen hilft nur, wenn sie gedeckt ist. Hier deckt nichts e1, also schlägt Schwarz den Turm, und das ist Matt.
+
+## find
+fen: 6k1/5p2/6pp/8/2r1R3/5P2/6PP/7K b - - 0 38
+ask: Schwarz ist am Zug. Matt in zwei Zügen.
+line: Rc1+ Re1 Rxe1#
+from: EoWwi
+claim: Rxe1# mate
+wrong: Rxe4 | Der Bauer auf f3 schlägt zurück. Das ist ein gleicher Abtausch, und die Chance ist weg.
+done: Suche ein Schach, bevor du tauschst. Der weiße Turm konnte das Matt nur um einen Zug aufschieben.
+
+## puzzles
+theme: backRankMate
+rating: 500-800
+count: 5
+
+# mates-helper | Die Dame und ihr Helfer
+goal: Setze mit der Dame direkt neben dem König matt, gedeckt von einer anderen Figur.
+
+## say
+fen: 5rk1/5pQp/5P2/8/8/8/6PP/6K1 b - - 0 1
+text: Eine Dame kann direkt neben dem König matt setzen, wenn ein Helfer sie deckt. Hier ist der Helfer der Bauer auf f6, also darf der König nicht schlagen. Die Dame bewacht h8, und auf den anderen Feldern stehen schwarze Figuren.
+fact: mate
+fact: defended:g7
+fact: attacks:g7-h8
+draw: Gf6g7 Rg7g8
+
+## choose
+fen: 5rk1/5ppp/8/6Q1/8/8/6PP/6K1 w - - 0 1
+ask: Der Bauer auf f6 ist weg. Kann die Dame jetzt auf g7 schlagen?
+right: Nein, der König schlägt sie | loses:Qxg7+
+wrong: Ja, es ist wieder Matt | not loses:Qxg7+ | Nichts deckt g7, also schlägt der König die Dame.
+done: Die Dame neben dem König braucht einen Helfer. Suche zuerst den Helfer, dann das Feld.
+
+## tap
+fen: r4rk1/pp3ppp/7B/8/8/8/1Q3PPP/6K1 w - - 0 1
+ask: Tippe beide weißen Figuren an, die g7 angreifen.
+squares: attackers g7 white
+expect: b2 h6
+done: Die Dame geht nach g7, und der Läufer deckt sie dort. Ein Helfer kann weit weg oder ganz nah sein.
+
+## find
+fen: 4q1k1/1b3pp1/2p5/1p3NQ1/8/7P/6P1/6K1 w - - 2 43
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Qxg7#
+from: mGRrE
+claim: mate
+wrong: Nh6+ | Der König geht nach h7, und dein Springer deckt g7 nicht mehr.
+wrong: Ne7+ | Die schwarze Dame schlägt den Springer.
+done: Diesmal ist der Helfer der Springer auf f5.
+
+## find
+fen: 8/6pk/p1q3rp/5Q2/7P/8/5PP1/4R1K1 b - - 0 34
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Qxg2#
+from: C6nOG
+claim: mate
+claim: attacks:f2
+done: Der Turm auf g6 ist der Helfer. Er schirmt seinen eigenen König ab und könnte nicht weg, aber die Dame deckt er trotzdem.
+
+## find
+fen: 6k1/p1p3pp/1p1q4/8/6P1/4RbP1/2Q2P1K/8 b - - 0 27
+ask: Schwarz ist am Zug. Finde den Helfer, dann matt in zwei Zügen.
+line: Qh6+ Kg1 Qh1#
+from: 7h7B4
+claim: Qh1# mate
+wrong: Qxg3+ | Der Bauer auf f2 schlägt die Dame. Der Läufer deckt g3 nicht.
+done: Der Läufer auf f3 bewacht g2 und deckt h1. Das erste Schach bringt den König nur auf den richtigen Platz.
+
+## puzzles
+theme: mateIn1
+rating: 600-800
+count: 5
+
+# mates-opera | Das Opernmatt
+goal: Setze einen König in der Mitte mit Turm und Läufer matt.
+
+## say
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+text: Der Turm gibt direkt neben dem König Schach. Der Läufer hat zwei Aufgaben: Er deckt den Turm, und er bewacht e7. Der Turm selbst bewacht d7. Das nennt man das Opernmatt.
+fact: mate
+fact: attacks:g5-d8,e7
+fact: attacks:d8-e8,d7
+draw: Rd8e8 Gg5d8 Ge7 Gd7
+
+## tap
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+ask: Tippe die zwei schwarzen Figuren an, die ihrem eigenen König im Weg stehen.
+squares: square f7 f8
+expect: f7 f8
+done: Ein König, der nicht rochiert hat, steht oft zwischen seinen eigenen Figuren. Darum kommt dieses Matt meistens früh.
+
+## choose
+fen: 3Rkb1r/5ppp/p7/4p3/8/8/PP3PPP/2K5 b - - 0 1
+ask: Dieselbe Stellung ohne den Läufer. Ist es noch Matt?
+right: Nein, der König schlägt den Turm | legal:Kxd8
+wrong: Ja, der König ist noch eingesperrt | mate | Jetzt deckt nichts den Turm, also darf der König ihn schlagen.
+done: Turm und Läufer müssen zusammenarbeiten. Einer allein reicht hier nicht.
+
+## find
+fen: 2kr1b1r/ppp1pp2/7p/6p1/2P1N1b1/P3P1B1/2R2PPP/4KB1R b K - 0 15
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Rd1#
+from: Cxjet
+claim: mate
+wrong: Bg7 | Weiß antwortet Be2. Dann bewacht der Läufer d1 und versperrt deinem eigenen Läufer den Weg.
+wrong: Bf5 | Jetzt greift dein Läufer den Springer an, blickt aber nicht mehr auf d1.
+done: Der Läufer auf g4 deckt den Turm und bewacht e2. Weiße Figuren stehen selbst auf f1 und f2.
+
+## find
+fen: 2r1kb1r/5ppp/p1q5/4pPB1/B7/2p5/1P4PP/2KR4 w k - 0 23
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Bxc6+ Rxc6 Rd8#
+from: uBNOQ
+claim: Rd8# mate
+wrong: Rd8+ | Der Turm auf c8 bewacht dieses Feld und schlägt.
+done: Der Turm musste die achte Reihe verlassen, um zurückzuschlagen. Jetzt erreicht nur noch der König d8, und der Läufer deckt dort den Turm.
+
+## find
+fen: 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+ask: Paul Morphy hatte diese Stellung 1858 in der Oper in Paris. Weiß ist am Zug. Matt in zwei Zügen.
+line: Qb8+ Nxb8 Rd8#
+claim: Rd8# mate
+wrong: Qxe6+ | Der Bauer schlägt zurück. Die Damen sind weg, und der Angriff auch.
+done: Die Dame lenkt den Springer von der d-Linie ab, und der Turm geht nach d8. Diese Partie hat dem Muster seinen Namen gegeben.
+
+## puzzles
+theme: operaMate
+rating: 500-800
+count: 4
+
+# mates-smothered | Das erstickte Matt
+goal: Setze einen König mit einem einzigen Springer matt, wenn die eigenen Figuren ihm keine Luft lassen.
+
+## say
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: Der Springer gibt Schach, und der König kann gar nicht ziehen. Dazwischenziehen geht nicht, denn ein Springer springt, und keine schwarze Figur kann ihn schlagen. Das ist das erstickte Matt.
+fact: mate
+fact: attacks:f7-h8
+fact: not attacked:f7=black
+draw: Rf7h8
+
+## tap
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+ask: Tippe jedes Feld neben dem schwarzen König an.
+squares: attacks h8
+expect: g8 g7 h7
+done: Ein Turm und zwei Bauern, alle schwarz. Dem König fehlt die Luft wegen seiner eigenen Figuren.
+
+## find
+fen: 8/p4ppk/7p/8/8/3n1P2/P3N1PP/6RK b - - 0 32
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Nf2#
+from: s0Ojk
+claim: mate
+wrong: Nf4 | Der weiße Springer schlägt deinen.
+wrong: Nb4 | Du gehst auf einen Bauern und verpasst den König in der Ecke.
+done: Der Turm auf g1 und die Bauern auf g2 und h2 sperren den König ein, und mehr als einen Springer brauchst du nicht.
+
+## find
+fen: 3N3k/p5pp/8/8/2b5/4q3/P5PP/5R1K w - - 0 25
+ask: Weiß ist am Zug. Ein Feld neben dem König ist noch frei. Matt in zwei Zügen.
+line: Rf8+ Bg8 Nf7#
+from: rTdfy
+claim: Nf7# mate
+wrong: Nf7+ | Der König geht nach g8, auf das Feld, das noch frei ist. Der Läufer könnte sogar den Springer schlagen.
+done: Das Schach hat Schwarz gezwungen, das letzte freie Feld mit einem Läufer zu füllen. Er kann nicht auf f7 schlagen, weil er den König vor dem Turm abschirmt.
+
+## say
+fen: 5rk1/6pp/7N/8/2Q5/8/5PPP/6K1 b - - 0 1
+text: Dame und Springer geben gleichzeitig Schach. Das ist ein Doppelschach. Schwarz kann nicht beide mit einem Zug stoppen, also muss der König ziehen: Den Springer mit dem Bauern zu schlagen ist nicht einmal erlaubt.
+fact: check
+fact: attacks:c4-g8
+fact: attacks:h6-g8
+fact: legal:Kh8
+fact: not legal:gxh6
+draw: Rc4g8 Rh6g8
+
+## find
+fen: 5rk1/p4Npp/4Qp2/2q1p3/8/7P/5PPK/8 w - - 4 45
+ask: Weiß ist am Zug. Beginne mit einem Doppelschach und lass Schwarz das letzte Feld füllen. Matt in drei Zügen.
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+from: ACPsa
+claim: Nf7# mate
+wrong: Nxe5+ | Er gewinnt einen Bauern, aber nur die Dame gibt Schach. Ein Doppelschach lässt Schwarz keine Wahl.
+done: Eine Figur mit Absicht herzugeben nennt man ein Opfer. Die Dame landet auf g8, der Turm muss sie schlagen, und der König ist eingemauert.
+
+## puzzles
+theme: smotheredMate
+rating: 600-1000
+count: 4
+
+# mates-anastasia | Das Matt der Anastasia
+goal: Setze einen König am Brettrand mit Turm und Springer matt.
+
+## say
+fen: 5r2/4Nppk/8/7R/8/8/5PPP/6K1 b - - 0 1
+text: Das nennt man das Matt der Anastasia. Der Turm gibt entlang der h-Linie Schach. Der Springer auf e7 bewacht g8 und g6, und der schwarze Bauer auf g7 versperrt den letzten Ausweg.
+fact: mate
+fact: attacks:e7-g8,g6
+fact: attacks:h5-h7,h6
+draw: Rh5h7 Ge7g8 Ge7g6 Yg7
+
+## tap
+fen: 5r2/4Nppk/8/2R5/8/8/5PPP/6K1 b - - 0 1
+ask: Hier steht der Turm noch nicht auf der h-Linie. Tippe jedes Feld an, auf das der schwarze König ziehen kann.
+squares: moves h7
+expect: h8 h6
+done: Beide liegen auf der h-Linie. Ein Turmschach dort nimmt ihm beide zugleich.
+
+## find
+fen: r7/pp2N1pk/1b6/8/4n3/5R2/PPP5/1K6 w - - 6 26
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Rh3#
+from: OSAL2
+claim: mate
+wrong: Rg3 | Der Springer auf e4 schlägt den Turm.
+wrong: Rf7 | Der Turm greift g7 an, aber der König steht nicht im Schach, und Schwarz bekommt einen Zug.
+done: Der Springer hatte seine Arbeit schon getan. Nur die h-Linie hat gefehlt.
+
+## find
+fen: 8/pp4Q1/1k6/7P/3n1r2/8/PP4P1/6K1 b - - 0 35
+ask: Schwarz ist am Zug. Matt in zwei Zügen.
+line: Ne2+ Kh2 Rh4#
+from: WvoDu
+claim: Rh4# mate
+wrong: Nf3+ | Der Bauer auf g2 schlägt den Springer.
+wrong: Rf1+ | Der König schlägt den Turm, weil ihn nichts deckt.
+done: Der Springer auf e2 bewacht g1 und g3, und der weiße Bauer versperrt selbst g2. Dasselbe Bild, von der anderen Seite gesehen.
+
+## find
+fen: 5rk1/5ppp/2N5/3R3Q/8/5P2/qr3PKP/8 w - - 2 29
+ask: Weiß ist am Zug. Die h-Linie ist zu. Öffne sie und setze in drei Zügen matt.
+line: Ne7+ Kh8 Qxh7+ Kxh7 Rh5#
+from: ZUa1R
+claim: Rh5# mate
+wrong: Qxh7+ | Der König schlägt, und nach dem Turmschach flieht er nach g6 und greift den Turm an. Der Springer muss zuerst g6 und g8 bewachen.
+wrong: Qxf7+ | Der Turm schlägt deine Dame, und dahinter gibt es kein Matt.
+done: Zuerst nimmt der Springer g8 und g6 weg. Dann opfert sich die Dame, um dem Turm die Linie zu öffnen.
+
+## puzzles
+theme: anastasiaMate
+rating: 600-1000
+count: 4
+
+# mates-arabian | Das arabische Matt
+goal: Fange einen König in der Ecke mit Turm und Springer.
+
+## say
+fen: 7k/pp5R/5N2/8/8/8/5PPP/6K1 b - - 0 1
+text: Turm und Springer fangen den König in der Ecke. Der Springer auf f6 hat zwei Aufgaben: Er deckt den Turm auf h7 und bewacht g8. Der Turm bewacht g7. Das nennt man das arabische Matt.
+fact: mate
+fact: attacks:f6-h7,g8
+fact: attacks:h7-h8,g7
+draw: Rh7h8 Gf6h7 Gf6g8
+
+## do
+fen: 7k/1R6/p7/1p6/4N3/8/5PPP/6K1 w - - 0 1
+ask: Bring den Springer auf das Feld, von dem aus er h7 deckt und g8 bewacht.
+claim: moves:knight
+claim: controls:h7,g8
+claim: threatens:Rh7#
+wrong: Ng5 | Von g5 aus deckt der Springer h7, aber der König kann nach g8.
+done: Jetzt droht der Turm Matt auf h7. Mit einem schwarzen König auf h8 ist ein weißer Springer auf f6 immer gefährlich.
+
+## find
+fen: 7k/2R5/5N2/1p5p/2b4K/8/6rP/8 w - - 0 48
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Rh7#
+from: pFoje
+claim: mate
+wrong: Rc8+ | Der König flieht nach g7, direkt neben deinen Springer.
+done: Der Turm geht neben den König, weil der Springer ihn dort deckt.
+
+## find
+fen: 8/1p1N1p1k/7p/pr6/8/8/7r/2K3R1 w - - 8 53
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Nf6+ Kh8 Rg8#
+from: xUNzC
+claim: Rg8# mate
+wrong: Nf8+ | Der König geht nach h8. Von f8 aus deckt der Springer g8 nicht, also hat der Turm dort keine Stütze.
+wrong: Rg7+ | Der König schlägt den Turm.
+done: Dieselben zwei Figuren, nur steht der Turm diesmal auf g8. Der Springer auf f6 deckt ihn und bewacht h7.
+
+## find
+fen: 8/5k2/5p2/5B2/4PN2/4rn1P/6R1/7K b - - 6 55
+ask: Schwarz ist am Zug. Dein Springer steht schon richtig. Matt in zwei Zügen.
+line: Re1+ Rg1 Rxg1#
+from: yYE4v
+claim: Rxg1# mate
+wrong: Rxe4 | Du gewinnst einen Bauern, und Weiß gewinnt den Turm: Der Läufer schlägt zurück.
+done: Weiß musste den Turm dazwischenstellen, und deiner schlägt ihn. Der Springer auf f3 deckt g1 und bewacht h2.
+
+## puzzles
+theme: arabianMate
+rating: 600-1000
+count: 4
+
+# mates-hook | Das Hakenmatt
+goal: Baue eine Kette aus Bauer, Springer und Turm, die im Matt endet.
+
+## say
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+text: Bauer, Springer und Turm bilden eine Kette: Der Bauer auf g5 deckt den Springer, und der Springer deckt den Turm. So kann der Turm direkt neben dem König matt setzen. Das ist das Hakenmatt.
+fact: mate
+fact: attacks:g5-f6,h6
+fact: attacks:f6-g8,h7
+draw: Gg5f6 Gf6g8 Rg8g7
+
+## choose
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+ask: Welche weiße Figur hält den König von h7 fern?
+right: Der Springer | attacks:f6-h7
+wrong: Der Turm | attacks:g8-h7 | Der Turm blickt seine Reihe und seine Linie entlang, nicht schräg.
+wrong: Der Bauer | attacks:g5-h7 | Der Bauer bewacht f6 und h6.
+done: Jedes Glied der Kette hat eine zweite Aufgabe. Der Bauer bewacht h6, der Springer h7 und der Turm f8 und h8.
+
+## find
+fen: 8/p7/2R5/4pk2/4Nb2/1r3P2/8/4K3 w - - 0 43
+ask: Weiß ist am Zug. Die Kette klappt auch in der Mitte des Bretts. Matt in einem Zug.
+line: Rf6#
+from: hNliR
+claim: mate
+wrong: Ng3+ | Der Läufer schlägt den Springer.
+wrong: Nd6+ | Der Springer verlässt den Bauern, der ihn deckt, und der König läuft davon.
+done: Der Bauer auf f3 deckt den Springer, und der Springer deckt den Turm. Der schwarze Bauer und Läufer versperren selbst e5 und f4.
+
+## find
+fen: 5r1k/1b6/5Np1/6P1/4PR2/p5K1/1q6/8 w - - 0 43
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Rh4+ Kg7 Rh7#
+from: f2UFV
+claim: Rh7# mate
+wrong: e5 | Die schwarze Dame schlägt den Bauern, und dein Turm kann nicht weg: Er schirmt deinen König ab.
+done: Der Bauer auf g5 bewacht h6, und der Springer bewacht g8. Der schwarze Turm und Bauer stehen selbst auf f8 und g6.
+
+## find
+fen: 8/5k2/3R4/5p2/5B1p/7P/6P1/3r1n1K b - - 3 47
+ask: Schwarz ist am Zug. Matt in zwei Zügen.
+line: Ng3+ Kh2 Rh1#
+from: bNIEV
+claim: Rh1# mate
+wrong: Rxd6 | Der Läufer schlägt zurück, und von deinem Angriff bleibt nur ein Abtausch.
+wrong: Ne3+ | Weiß schlägt deinen Turm auf d1, und dein Springer schlägt zurück. Das ist nur ein Abtausch, und das Matt ist weg.
+done: Der Bauer auf h4 deckt den Springer, und der Springer deckt den Turm auf h1. Weiße Bauern versperren selbst g2 und h3.
+
+## puzzles
+theme: hookMate
+rating: 600-1000
+count: 4
+
+# mates-boden | Das Boden-Matt
+goal: Setze mit zwei gekreuzten Läufern einen König matt, der lang rochiert hat.
+
+## say
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+text: Die Diagonalen zweier Läufer kreuzen sich vor einem König, der lang rochiert hat. Ein Läufer gibt von a6 aus Schach, der andere bewacht c7 und b8. Schwarze Figuren stehen selbst auf d7 und d8. Das ist das Boden-Matt.
+fact: mate
+fact: attacks:a6-c8,b7
+fact: attacks:f4-c7,b8
+draw: Ra6c8 Gf4b8 Yd7 Yd8
+
+## tap
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+ask: Tippe die drei Felder neben dem schwarzen König an, die die weißen Läufer angreifen.
+squares: square b7 b8 c7
+expect: b7 b8 c7
+done: Der Läufer auf a6 bewacht b7, der auf f4 bewacht b8 und c7. Hat der Bauer b7 verlassen, muss ein König auf dieser Seite aufpassen.
+
+## find
+fen: 2r5/1p1k1p2/p2bpp1p/5b2/2P5/4P3/P2N1PPP/2KR3R b - - 2 20
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Ba3#
+from: 5vMeo
+claim: mate
+wrong: Rxc4+ | Der Springer schlägt den Turm.
+done: Der Läufer auf f5 bewacht b1 und c2, der auf a3 bewacht b2. Der weiße Turm und Springer stehen selbst auf d1 und d2.
+
+## find
+fen: 2kr3r/pp1n4/2q2bp1/P7/5B2/5Q1P/1PP2P2/R4BK1 w - - 0 26
+ask: Weiß ist am Zug. Ein Bauer steht deinem Läufer auf f1 im Weg. Matt in zwei Zügen.
+line: Qxc6+ bxc6 Ba6#
+from: 3t8c4
+claim: Ba6# mate
+wrong: Ba6 | Schwarz schlägt deine Dame auf f3. Der Bauer auf b7 deckt noch immer seinen König.
+done: Der Bauer auf b7 musste die Dame schlagen, und das hat die Diagonale von a6 nach c8 geöffnet.
+
+## find
+fen: 2r4r/pp2bpkp/8/1B3b2/8/2P5/PP1N1P1P/2KR3R b - - 0 18
+ask: Schwarz ist am Zug. Matt in zwei Zügen.
+line: Rxc3+ bxc3 Ba3#
+from: 5LPRw
+claim: Ba3# mate
+wrong: Ba3 | Der Bauer auf b2 schlägt den Läufer. Lenke diesen Bauern zuerst weg.
+done: Dieselbe Idee mit einem Turm statt einer Dame. Das Opfer lenkt den b-Bauern von seinem König weg.
+
+## puzzles
+theme: bodenMate
+rating: 700-1100
+count: 4
+
+# mates-epaulette | Das Epaulettenmatt
+goal: Setze einen König matt, der die eigenen Türme auf beiden Seiten hat.
+
+## say
+fen: 3rkr2/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+text: Eine Epaulette ist ein Schmuck auf der Schulter einer Uniform. Dieser König trägt zwei davon: seine eigenen Türme. Die Dame bewacht die drei Felder davor. Sie braucht keinen Helfer, weil der König sie nicht erreicht.
+fact: mate
+fact: attacks:e6-d7,e7,f7
+draw: Re6e8 Ge6d7 Ge6f7 Yd8 Yf8
+
+## choose
+fen: 3rk3/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+ask: Einer der Türme ist weg. Ist es noch Matt?
+right: Nein, der König geht nach f8 | legal:Kf8
+wrong: Ja, die Dame reicht aus | mate | Schau auf f8. Die Dame bewacht es nicht, und dort steht kein Turm mehr.
+done: Die eigenen Türme haben den König gefangen. Die Dame auf e6 bewacht weder d8 noch f8.
+
+## find
+fen: 2rkr3/8/p6Q/q7/3P2Pp/2P1P3/3n1P2/2R2RK1 w - - 3 29
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Qd6#
+from: 5wTJN
+claim: mate
+wrong: Qf6+ | Von f6 aus bewacht die Dame c7 und d7 nicht, also läuft der König davon.
+wrong: Qg5+ | Die schwarze Dame schlägt deine.
+done: Die Dame gehört gerade vor den König, mit einem Feld dazwischen.
+
+## find
+fen: 5r1k/ppp3pp/3pB3/8/2P1Qq1P/5P2/PP2P3/5RKR b - - 0 23
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Qg3#
+from: g1tCv
+claim: mate
+wrong: Qg4+ | Der Bauer auf f3 schlägt die Dame.
+wrong: Qxe4 | Der Bauer auf f3 schlägt zurück. Das ist ein Abtausch, und der weiße König ist wieder sicher.
+done: Die weißen Türme stehen auf f1 und h1, direkt neben dem König, und die Dame bewacht f2, g2 und h2.
+
+## find
+fen: 7r/p4b1k/q5r1/1p2B1Qp/2pP4/2P5/4BKPP/8 w - - 12 31
+ask: Weiß ist am Zug. Auch ein König am Rand kann Epauletten tragen. Matt in zwei Zügen.
+line: Qxh5+ Rh6 Qxf7#
+from: d2fNW
+claim: Qxf7# mate
+wrong: Qxg6+ | Schwarz schlägt zurück, und du hast eine Dame für einen Turm gegeben.
+done: Die Türme stehen jetzt auf h8 und h6, über und unter dem König. Die Dame bewacht g6, g7 und g8.
+
+## puzzles
+theme: epauletteMate
+rating: 700-1100
+count: 4
+
+# mates-dovetail | Cozio-Matt und Schwalbenschwanz
+goal: Wisse, welche zwei Felder eine Dame neben dem König offen lässt.
+
+## say
+fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
+text: Die Dame berührt den König über Eck, gedeckt vom Bauern auf g2. Neben dem König erreicht sie nur d4 und e5 nicht, und dort stehen schwarze Figuren. Das ist das Cozio-Matt. Es braucht nicht einmal den Brettrand.
+fact: mate
+fact: defended:f3
+fact: not attacks:f3-d4
+fact: not attacks:f3-e5
+draw: Gg2f3 Rf3e4 Yd4 Ye5
+
+## tap
+fen: 8/8/8/3k4/2Q5/1P6/8/6K1 b - - 0 1
+ask: Hier steht dem König nichts im Weg. Tippe jedes Feld an, auf das er ziehen kann.
+squares: moves d5
+expect: d6 e5
+done: Die Dame steht links unter dem König. Das Feld über dem König und das rechts von ihm erreicht sie nicht. Stünden auf beiden schwarze Figuren, wäre das Matt.
+
+## find
+fen: 6q1/5k2/5p2/8/4PK2/5Q2/6P1/8 b - - 4 51
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Qg5#
+from: J9NTN
+claim: mate
+wrong: Qg4+ | Die weiße Dame oder der König schlägt deine. Nichts deckt g4.
+wrong: Qb8+ | Der König entwischt nach g4.
+done: Der Bauer auf f6 deckt die Dame. Die weiße Dame und ein weißer Bauer stehen selbst auf den zwei Feldern, die übrig sind.
+
+## say
+fen: 8/5r1p/6k1/6Q1/6K1/7P/8/8 b - - 0 1
+text: Jetzt steht die Dame gerade vor dem König. Die zwei Felder, die sie nicht erreicht, liegen schräg hinter dem König, f7 und h7. Beide sind besetzt, also ist auch das Matt: der Schwalbenschwanz.
+fact: mate
+fact: defended:g5
+fact: not attacks:g5-f7
+fact: not attacks:g5-h7
+draw: Gg4g5 Rg5g6 Yf7 Yh7
+
+## find
+fen: 8/8/6pk/8/2P5/4bP1P/1P2Q1K1/1q6 b - - 9 54
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Qg1#
+from: Vufgn
+claim: mate
+wrong: Qxb2 | Die weiße Dame schlägt deine.
+wrong: Qh1+ | Der König schlägt die Dame, weil sie dort nichts deckt.
+done: Der Läufer auf e3 deckt die Dame. Die weißen Bauern auf f3 und h3 bilden den Schwanz.
+
+## find
+fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
+ask: Weiß ist am Zug. Cozio-Matt oder Schwalbenschwanz? Matt in zwei Zügen.
+line: Qg8+ Kf5 Qg4#
+from: exHVn
+claim: Qg4# mate
+wrong: Qxd4 | Der Läufer auf e5 schlägt die Dame.
+wrong: Qd3+ | Der Turm auf e3 schlägt die Dame.
+done: Ein Cozio-Matt: Die Dame berührt den König über Eck, und der schwarze Läufer und Bauer stehen auf e5 und f6.
+
+## puzzles
+theme: dovetailMate
+rating: 800-1200
+count: 4
+
+# mates-pillsbury | Das Matt von Pillsbury und Morphy
+goal: Setze mit einem Turm auf der g-Linie und einem Läufer auf der Diagonale von Ecke zu Ecke matt.
+
+## say
+fen: 5rk1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: Der schwarze g-Bauer ist weg, und das öffnet zwei Wege zugleich. Der Turm gibt auf der g-Linie Schach. Der Läufer bewacht g7 und h8, und schwarze Figuren versperren den Rest. Das ist das Matt von Pillsbury.
+fact: mate
+fact: attacks:g4-g8
+fact: attacks:f6-g7,h8
+draw: Rg4g8 Gf6h8 Yf8 Yf7 Yh7
+
+## say
+fen: 5r1k/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: Dieselben Figuren, aber jetzt steht der König in der Ecke. Diesmal gibt der Läufer Schach, und der Turm bewacht g7 und g8. Das ist das Matt von Morphy. Wer Schach gibt, hängt davon ab, wo der König steht.
+fact: mate
+fact: attacks:f6-h8
+fact: attacks:g4-g7,g8
+draw: Rf6h8 Gg4g8 Yh7
+
+## tap
+fen: 6k1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+ask: Hier fehlt der Turm auf f8. Tippe jedes Feld an, auf das der schwarze König ziehen kann.
+squares: moves g8
+expect: f8
+done: Der König entkommt über f8. Schau also auf dieses Feld, bevor du auf dieses Matt zählst.
+
+## find
+fen: r4rk1/p4p1p/1ppn1B2/8/6b1/6R1/P4PPP/5RK1 w - - 3 24
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Rxg4#
+from: wZtyp
+claim: mate
+wrong: Be7 | Der Läufer greift zwei Figuren an, aber er bewacht g7 und h8 nicht mehr.
+done: Der schwarze Läufer war das Einzige zwischen dem Turm und dem König.
+
+## find
+fen: r2k4/6r1/pR6/3p4/3P2b1/P1P5/P2B3P/4R2K b - - 0 35
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Bf3#
+from: mJb6t
+claim: mate
+wrong: Bh3 | Der Läufer bewacht g2, aber der König steht nicht im Schach, und Weiß bekommt einen Zug.
+done: Der Turm bewacht g1 und g2, der Läufer gibt Schach, und der weiße Bauer versperrt selbst h2. Das ist das Matt von Morphy.
+
+## find
+fen: 2r3k1/4Bp1p/2p5/2R4p/p7/6K1/r5P1/8 w - - 0 32
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Rg5+ Kh8 Bf6#
+from: xCFQW
+claim: Bf6# mate
+wrong: Bf6 | Der König steht noch nicht im Schach, also gibt Schwarz zuerst mit ...h4+ Schach.
+done: Der Turm übernimmt die g-Linie und treibt den König in die Ecke, und dort setzt der Läufer matt.
+
+## puzzles
+theme: pillsburysMate
+rating: 800-1100
+count: 3
+
+## puzzles
+theme: morphysMate
+rating: 900-1200
+count: 3
+
+# mates-two-bishops | Zwei Läufer nebeneinander
+goal: Setze einen König in der Ecke mit zwei Läufern auf benachbarten Diagonalen matt.
+
+## say
+fen: 7k/7p/8/8/2BB4/8/5PPP/6K1 b - - 0 1
+text: Beim Boden-Matt kreuzen sich die zwei Diagonalen. Hier laufen sie nebeneinander. Ein Läufer gibt von d4 aus Schach und bewacht g7, der andere bewacht g8. Der schwarze Bauer versperrt selbst h7.
+fact: mate
+fact: attacks:d4-h8,g7
+fact: attacks:c4-g8
+draw: Rd4h8 Gc4g8 Yh7
+
+## tap
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Ein Läufer steht noch nicht richtig. Tippe jedes Feld an, auf das der schwarze König ziehen kann.
+squares: moves h8
+expect: g7
+done: Nur g7. Ein Läufer auf der Diagonale von a1 nach h8 würde es bewachen und gleichzeitig Schach geben.
+
+## choose
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Welcher Läufer kann einem König auf h8 Schach geben?
+right: Der auf den dunklen Feldern | dark:h8
+wrong: Der auf den hellen Feldern | light:h8 | h8 ist ein dunkles Feld, also kann dieser Läufer es nie angreifen.
+done: Der Läufer auf den dunklen Feldern gibt Schach. Der andere bewacht g8, ein helles Feld.
+
+## find
+fen: 7k/4B2p/3pB1p1/3P4/2n5/1r4bP/6P1/6K1 w - - 8 48
+ask: Weiß ist am Zug. Matt in einem Zug.
+line: Bf6#
+from: PewnQ
+claim: mate
+wrong: Bxd6 | Jetzt setzt Schwarz zuerst matt, mit dem Turm auf b1.
+done: Der Läufer auf e6 hat g8 schon bewacht, und der Bauer auf h7 hat den Rest getan.
+
+## find
+fen: 7k/4B3/4p1b1/1N6/3b4/8/7P/7K b - - 2 41
+ask: Schwarz ist am Zug. Matt in einem Zug.
+line: Be4#
+from: t4gbC
+claim: mate
+wrong: Bd3 | Du greifst den Springer an, aber er schlägt einfach deinen anderen Läufer auf d4.
+done: Der Springer greift d4 weiter an, aber Weiß steht durch e4 im Schach und muss zuerst darauf antworten. Nichts kann das Schach stoppen.
+
+## find
+fen: 7k/4b2p/3B2p1/3B1p2/7P/8/1r4P1/3K4 w - - 0 48
+ask: Weiß ist am Zug. Matt in zwei Zügen.
+line: Be5+ Bf6 Bxf6#
+from: f0W4T
+claim: Bxf6# mate
+wrong: Bxe7 | Du gewinnst einen Läufer, aber der König entkommt nach g7.
+done: Schwarz konnte nur den Läufer dazwischenstellen. Der andere weiße Läufer hat g8 die ganze Zeit bewacht.
+
+## puzzles
+theme: doubleBishopMate
+rating: 800-1200
+count: 4
+
+# mates-blind-swine | Zwei Türme auf der siebten Reihe
+goal: Setze mit zwei Türmen matt, die nebeneinander vor dem König stehen.
+
+## say
+fen: 5rk1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+text: Zwei Türme auf der siebten Reihe decken sich gegenseitig. Zusammen bewachen sie f7 und h8, und der schwarze Turm versperrt selbst f8. Man nennt solche Türme Schweine, weil sie fressen, was auf der Reihe steht. Das Matt heißt das Matt der blinden Schweine.
+fact: mate
+fact: defended:g7
+fact: defended:h7
+fact: attacks:g7-g8,f7
+fact: attacks:h7-h8
+draw: Rg7g8 Gg7f7 Gh7h8 Yf8
+
+## tap
+fen: 6k1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+ask: Hier fehlt der Turm auf f8. Tippe jedes Feld an, auf das der schwarze König ziehen kann.
+squares: moves g8
+expect: f8
+done: Auf f8 ist der König aus dem Netz. Dieses Matt braucht also eine schwarze Figur auf diesem Feld oder eine weiße, die es bewacht.
+
+## find
+fen: 2krr3/pR3R2/8/4p3/8/6p1/P4PK1/8 w - - 2 39
+ask: Weiß ist am Zug. Es klappt auch auf der anderen Seite des Bretts. Matt in einem Zug.
+line: Rfc7#
+from: sEv9f
+claim: mate
+wrong: Rbc7+ | Der König geht nach b8. Der Turm auf b7 muss bleiben und dieses Feld bewachen.
+done: Die Türme decken sich auf b7 und c7, und der schwarze Turm versperrt selbst d8.
+
+## find
+fen: r4rk1/1R1R3p/p7/8/8/8/5PPP/6K1 w - - 0 1
+ask: Weiß ist am Zug. Gib mit jedem Zug Schach. Matt in drei Zügen.
+line: Rg7+ Kh8 Rxh7+ Kg8 Rbg7#
+claim: Rbg7# mate
+wrong: Rxh7 | Das ist kein Schach, also hat Schwarz Zeit für ...Rf6, und der König kann nach f8.
+done: Ein Turm gibt zweimal Schach und räumt den Bauern weg. Dann nimmt der zweite Turm seinen Platz auf g7 ein.
+
+## find
+fen: 8/p5kp/2p3p1/8/8/1N6/P3rr2/1RKR4 b - - 25 41
+ask: Schwarz ist am Zug. Die zweite Reihe ist die siebte von Schwarz, von der anderen Seite gesehen. Matt in einem Zug.
+line: Rc2#
+from: vSHso
+claim: mate
+wrong: Rxa2 | Du gewinnst einen Bauern, aber der König steht nicht im Schach, und Weiß bekommt einen Zug.
+done: Der Turm auf f2 deckt den auf c2. Weiße Türme stehen selbst auf beiden Seiten ihres Königs.
+
+## find
+fen: 3Q4/5Pkp/6p1/8/7P/6P1/rr3n2/5RK1 b - - 0 34
+ask: Schwarz ist am Zug. Weiß droht, auf f8 umzuwandeln, also muss jeder Zug ein Schach sein. Matt in zwei Zügen.
+line: Nh3+ Kh1 Rh2#
+from: 07uNx
+claim: Rh2# mate
+wrong: Kxf7 | Weiß antwortet Qd7+. Die Dame bewacht jetzt auch h3, also klappt dein Springerschach dort nicht mehr.
+done: Türme auf dieser Reihe brauchen nur wenig Hilfe. Hier bewacht der Springer g1, und die Türme erledigen den Rest.
+
+## puzzles
+theme: blindSwineMate
+rating: 900-1300
+count: 4
+
+# mates-greek-gift | Das griechische Geschenk
+goal: Wisse, wann sich ein Läufer auf h7 opfern darf und wann nicht.
+
+## say
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+text: Das Läuferopfer auf h7 ist so häufig, dass es einen Namen hat, das griechische Geschenk. Weiß braucht einen Läufer, der h7 angreift, einen Springer, der nach g5 springen kann, und eine Dame, die nach h5 folgen kann. Hier deckt nur der König h7.
+fact: attacks:d3-h7
+fact: attacks:f3-g5
+fact: attacks:g8-h7
+draw: Rd3h7 Gf3g5 Gd1h5
+
+## choose
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Ein schwarzer Springer auf f6 würde h7 und h5 bewachen. Welche weiße Figur hält Springer von dort fern?
+right: Der Bauer auf e5 | attacks:e5-f6
+wrong: Der Springer auf f3 | attacks:f3-f6 | Er bewacht unter anderem g5 und h4, aber nicht f6.
+wrong: Der Läufer auf c1 | attacks:c1-f6 | Seine Diagonale läuft über f4 und g5 nach h6.
+done: Der Bauer auf e5 gehört also zum Angriff, obwohl er nie zieht. Auch der Läufer auf c1 hilft: Er wird den Springer auf g5 vor der schwarzen Dame decken.
+
+## find
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Weiß ist am Zug. Spiel die drei Züge in der richtigen Reihenfolge.
+line: Bxh7+ Kxh7 Ng5+ Kg8 Qh5
+claim: captures:h7
+claim: Ng5+ check
+wrong: Ng5 | Ohne Schach hat Schwarz Zeit für ...g6, und auf h7 passiert nichts.
+done: Die Dame droht Matt auf h7. Das Beste für Schwarz ist, die Dame für den Springer auf g5 zu geben.
+
+## find
+fen: r1bqr1k1/pp3pp1/1bn1p3/3pP1NQ/3P4/8/PP3PPP/R1B2RK1 w - - 3 15
+ask: Schwarz hat stattdessen auf f8 Platz für den König gemacht. Gib mit jedem Zug Schach. Matt in fünf Zügen.
+line: Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#
+claim: Qxf7+ captures:f7
+claim: Qxg7# mate
+wrong: Qh7+ | Der König läuft über f8 nach e7. Dort schirmt ihn der Bauer auf f7 noch ab.
+done: Die Dame hat zuerst auf f7 geschlagen, damit kein Bauer den König vor dem letzten Schach entlang der Reihe abschirmt.
+
+## find
+fen: r1bq1r2/pp3pp1/1bn1p1k1/3pP1N1/3P4/8/PP3PPP/R1BQ1RK1 w - - 2 14
+ask: Hier ist der König nach dem Springerschach nach g6 gegangen. Den stärksten Zug macht ein Bauer. Welcher ist es?
+line: h4
+wrong: Qg4 | Auch gut für Weiß, aber Schwarz antwortet ...f5 und kann weiterkämpfen. Ein Bauernzug ist viel stärker.
+wrong: Qd3+ | Auch gut für Weiß, aber Schwarz antwortet ...f5, und der König bekommt Platz. Ein Bauernzug ist viel stärker.
+done: Die Drohung ist, mit Schach weiter nach h5 zu gehen. Berechnest du ein griechisches Geschenk, schau dir diesen Königszug genau an: Er ist oft die beste Verteidigung.
+
+## choose
+fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Diesmal steht kein Bauer auf e5, und ein Springer steht auf f6. Ist das Schlagen auf h7 eine gute Idee?
+right: Nein, der Springer schlägt zurück | loses:Bxh7+
+wrong: Ja, der König wird herausgezogen | not loses:Bxh7+ | Der König muss nicht ziehen. Der Springer auf f6 schlägt den Läufer.
+done: Ein Verteidiger mehr, und das Geschenk ist nur ein verlorener Läufer. Prüfe zuerst f6, dann g5 und h5.
+
+## puzzles
+theme: kingsideAttack
+rating: 1100-1400
+count: 4
+
+# mates-mate-in-two | Matt in zwei Zügen
+goal: Suche zuerst ein Schach und dann einen stillen Zug, auf den es keine Antwort gibt.
+
+## say
+fen: k7/6R1/1K6/P6p/8/6pr/8/8 b - - 0 1
+text: Der weiße König ist gerade nach b6 gegangen. Das ist ein stiller Zug: kein Schach und kein Schlagen. Aber der Turm droht jetzt Matt auf g8, und Schwarz kann nichts dagegen tun. Viele Matts in zwei Zügen beginnen mit Schach, manche aber so.
+fact: attacks:b6-a7,b7
+fact: attacks:g7-g8
+draw: Gg7g8 Gb6a7 Gb6b7
+
+## find
+fen: 8/8/5Q2/6pk/8/6PP/4p1K1/4q3 w - - 0 51
+ask: Weiß ist am Zug. Beginne mit einem Schach. Matt in zwei Zügen.
+line: g4+ Kh4 Qh6#
+from: ctv0b
+claim: Qh6# mate
+wrong: Qf3+ | Schwarz stellt auf g4 den Bauern dazwischen.
+wrong: Qxg5+ | Der König schlägt die Dame.
+done: Weiß hatte sieben Schachgebote. Das bescheidene mit dem Bauern schickt den König nach h4, und dort sitzt er in der Falle.
+
+## tap
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Eine neue Stellung. Tippe jedes Feld an, auf das der schwarze König jetzt ziehen könnte.
+squares: moves h4
+expect: g3
+done: Nur g3. Der Läufer auf c1 bewacht g5, und die Bauern bewachen g4 und h3.
+
+## find
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Weiß ist am Zug. Ein Schach klappt hier nicht. Matt in zwei Zügen.
+line: Kh2 Bf1 g3#
+from: 02kCY
+claim: g3# mate
+wrong: g3+ | Der König schlägt auf g3 oder auf h3. Noch deckt nichts diese Bauern.
+wrong: Bg5+ | Der König schlägt den Läufer.
+done: Der König hat g3 weggenommen und den Bauern gedeckt, der dorthin zieht. Schwarz konnte nur den Läufer ziehen, und das hat nicht geholfen.
+
+## find
+fen: 8/8/2k5/K1p5/2P3r1/1PR3P1/8/8 b - - 8 44
+ask: Schwarz ist am Zug. Finde den stillen Zug. Matt in zwei Zügen.
+line: Rg8 b4 Ra8#
+from: 5X0vr
+claim: Ra8# mate
+wrong: Rg7 | Fast. Aber Weiß spielt Ka6, und ein Turm auf a7 würde geschlagen.
+wrong: Rxg3 | Der weiße Turm schlägt deinen.
+done: Der schwarze König bewacht b5 und b6. Von g8 aus erreicht der Turm die a-Linie auf einem Feld, das der weiße König nicht angreifen kann.
+
+## find
+fen: 4r1k1/1p3pB1/5Pp1/8/2n1b3/R7/5KPP/8 w - - 1 39
+ask: Weiß ist am Zug. Schwarz hat viele Antworten, aber keine hilft. Matt in zwei Zügen.
+line: Rh3 g5 Rh8#
+from: CuCf9
+claim: Rh8# mate
+wrong: Ra8 | Der schwarze Turm schlägt deinen.
+done: Der Läufer auf g7 hat schon f8 bewacht und h8 gedeckt. Frag, was zum Matt fehlt, und bring genau das.
+
+## puzzles
+theme: mateIn2
+rating: 1200-1500
+count: 5

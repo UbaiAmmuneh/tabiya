@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
 import 'analyse/analyse_screen.dart';
@@ -20,6 +21,8 @@ import 'ui/trouble.dart';
 
 void main() {
   registerLicences();
+  // The boards, the moves and all other numbers have the same digits in every language.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
   runApp(const ProviderScope(child: TabiyaApp()));
 }
 
