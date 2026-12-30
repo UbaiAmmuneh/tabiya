@@ -16,6 +16,7 @@ struct Page {
 let pages = [
   Page(words: "Every move with its reason", phone: "lesson_light", tablet: "tablet_upright_line", color: 0xC62A35),
   Page(words: "Openings, line by line", phone: "map_light", tablet: "tablet_upright_course", color: 0x16293D),
+  Page(words: "Know every answer", phone: "replies_idea", tablet: nil, color: 0x7C4A2D),
   Page(words: "Quizzes that make it stay", phone: "quiz_why_answered_light", tablet: nil, color: 0x6B3FA8),
   Page(
     words: "A coach at your side", phone: "game_warning_light", tabletWords: "Twenty levels to play",
@@ -89,7 +90,10 @@ for (number, page) in pages.enumerated() {
   picture(page.words, page, page.phone, "store/apple/iphone-\(number + 1).png", 1320, 2868, unit: 1)
   // The App Store asks for the medium size and takes the large one too.
   picture(page.words, page, page.phone, "store/apple/iphone-medium-\(number + 1).png", 1206, 2622, unit: 1206 / 1320)
-  picture(page.words, page, page.phone, "store/play/phone-\(number + 1).png", 1080, 1920, unit: 0.72)
+  // Google Play shows at most eight.
+  if number < 8 {
+    picture(page.words, page, page.phone, "store/play/phone-\(number + 1).png", 1080, 1920, unit: 0.72)
+  }
 }
 for (number, page) in pages.filter({ $0.tablet != nil }).enumerated() {
   picture(page.tabletWords ?? page.words, page, page.tablet!, "store/apple/ipad-\(number + 1).png", 2064, 2752, unit: 1.2)
