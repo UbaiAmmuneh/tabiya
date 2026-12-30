@@ -35,6 +35,7 @@ What only the owner can do is marked **Owner**. Everything else is a command.
        tools/guard.sh light  bash -c 'cd app && ../../flutter-3.50.4/bin/flutter test'
        tools/guard.sh heavy  tools/android-test.sh integration_test/all_test.dart
        tools/guard.sh heavy  tools/ios-test.sh integration_test/all_test.dart
+       SIM='Tabiya iPad' tools/guard.sh heavy tools/ios-test.sh integration_test/all_test.dart
        tools/guard.sh heavy  tools/release-check.sh android
        tools/guard.sh heavy  tools/release-play.sh
        tools/guard.sh heavy  tools/edge-check.sh

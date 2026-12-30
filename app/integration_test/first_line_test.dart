@@ -8,7 +8,9 @@ import 'package:tabiya/data/content_database.dart';
 import 'package:tabiya/data/database.dart';
 import 'package:tabiya/data/providers.dart';
 import 'package:tabiya/main.dart';
+import 'package:tabiya/openings/named_opening_screen.dart';
 import 'package:tabiya/quiz/quiz_screen.dart';
+import 'package:tabiya/ui/page_list.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../test/support.dart' show answer, answerFirstRun, emptyDatabase, tapMove;
@@ -169,7 +171,14 @@ void main() {
     await tester.enterText(find.byType(EditableText), 'najdorf');
     await waitFor(find.textContaining('Najdorf Variation'));
     await tester.tap(find.textContaining('Najdorf Variation').first);
-    await waitFor(find.text('What people play here'));
+    await waitFor(find.byType(NamedOpeningScreen));
+    await tester.pump(const Duration(seconds: 1));
+    // Under the large board of a tablet, the list has to be moved to get there.
+    await tester.dragUntilVisible(
+      find.text('What people play here'),
+      find.byType(PageList).last,
+      const Offset(0, -60),
+    );
     await shot('9-named-opening');
 
     // The app must be gone first: closing waits for ever while a screen still watches the data.
