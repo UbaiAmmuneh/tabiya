@@ -52,6 +52,8 @@ One choice per term. Use these and no others.
 - take back (recapture) استرداد (استرد بالبيدق) / take back a move (undo) تراجع
 - trade تبادل (بادل) / develop طوّر / open يفتح / close يغلق / push دفع (ادفع) / jump قفز
 - make room أفسح المجال
+- "ask" a piece (attack it so it must decide): never اسأل. هاجم الفيل ليقرر (هاجم الحصان بالنقلة a3 ليقرر); titles and quiz plans just هاجم الفيل; "It asks ..." = لإجبار الفيل على ...
+- "go home" (a piece): أعد الوزير إلى موضعه; "at home": في مكانه، لا في بيته. "line up with": على خط واحد مع، لا يصطف مع.
 
 ## Ideas
 - pin التثبيت (يثبّت) / fork الشوكة / skewer السيخ / discovered attack الهجوم المكشوف

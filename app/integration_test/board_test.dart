@@ -23,7 +23,10 @@ void main() {
     await emptyDatabase(database);
     await answerFirstRun(database);
     final container = ProviderContainer(overrides: [databaseProvider.overrideWithValue(database)]);
-    final groups = await container.read(lessonsProvider.future);
+    // The lessons wait for the language, and the settings stand still while nobody listens. In the app
+    // its first screen always does.
+    final lessons = container.listen(lessonsProvider.future, (_, _) {});
+    final groups = await lessons.read();
     final old = <String>[];
     for (final id in ['rules-board', 'rules-rook', 'first-skills-attacked']) {
       final group = groups.firstWhere((g) => g.lessons.any((l) => l.id == id));
