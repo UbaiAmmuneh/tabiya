@@ -1,0 +1,178 @@
+[CourseId "petrov-defence"]
+[Course "Difesa Petrov"]
+[Side "black"]
+[Order "690"]
+[Summary "Il Bianco attacca e5, e tu in risposta attacchi e4. Il centro si apre presto, i tuoi pezzi escono con facilità e il re arrocca in fretta."]
+[ChapterId "petrov-first-moves"]
+[Chapter "Variante principale: 3. Nxe5 e 5. d4"]
+[Tier "starter"]
+[Idea "Non proteggere e5. Attacca invece e4, scaccia il cavallo bianco con ...d6 e solo allora riprendi il pedone."]
+[Plan "Sostieni d5 con ...c6. || Allora il cavallo in e4 è ben saldo. Se il Bianco lo attacca prima con Re1 o Nbd2, proteggilo con ...Bf5. Se il Bianco gioca Nc3, prima cambia i cavalli."]
+[PlanMoves "c6 Bf5"]
+[NotPlan1 "f5 | Sostieni il cavallo in e4 con il pedone f. | Toglie f5 all’alfiere, e poi c4 attacca il tuo centro."]
+[NotPlan2 "g6 | Fai spazio all’alfiere in g7. | Sta meglio in d6, e la mossa indebolisce f6 e h6."]
+[Structure "Entrambe le parti hanno un pedone d al centro, e la colonna «e» è aperta"]
+
+1. e4 e5 { Prenditi la tua parte di centro. [%claim controls:d4 opens:f8,d8] }
+2. Nf3 Nf6 { Rispondi all’attacco a e5 con un attacco a e4. [%cal Gf6e4] [%claim develops attacks:e4] [%right attacks:e4 | Attacca il pedone in e4.] [%wrong defends:e5 | Protegge il pedone in e5. | Non lo fa. Se il Bianco prende in e5, guadagni il pedone in e4.] [%wrong can-castle:king | Poi puoi arroccare sull’ala di re. | L’alfiere in f8 intralcia ancora.] }
+3. Nxe5 d6 { Prima scaccia il cavallo. || Non prendere subito in e4. Dopo 3...Nxe4 4. Qe2 Nf6 5. Nc6+ il cavallo scopre uno scacco e guadagna la donna. [%cal Gd6e5] [%claim attacks:e5] [%right attacks:e5 | Attacca il cavallo in e5.] [%wrong defends:f6 | Protegge il cavallo in f6. | Ci pensano la donna e il pedone g.] [%wrong opens:f8 | Fa uscire l’alfiere in f8. | L’ha fatto il pedone «e» alla prima mossa.] }
+4. Nf3 Nxe4 { Ora riprendi il pedone. || Se il Bianco cede il cavallo con 4. Nxf7, prendilo con il re. Se il Bianco gioca 4. Nc4, prendi lo stesso in e4. [%claim captures:e4] }
+5. d4 d5 { Proteggi il cavallo in e4. || Muovere due volte questo pedone va bene: il cavallo bianco ha mosso tre volte. Se invece il Bianco gioca 5. Nc3, cambia con 5...Nxc3 6. dxc3 e sviluppa con 6...Be7. Se 5. d3, ritirati con 5...Nf6. [%cal Gd5e4] [%claim defends:e4] [%right defends:e4 | Protegge il cavallo in e4.] [%wrong attacks:d4 | Attacca il pedone in d4. | I due pedoni si bloccano a vicenda.] [%wrong opens:c8 | Fa uscire l’alfiere in c8. | L’ha fatto il pedone quando è andato in d6.] }
+6. Bd3 Bd6 { Sviluppa un pezzo e preparati ad arroccare. [%claim develops can-castle:king attacks:h2] [%right can-castle:king | Poi puoi arroccare sull’ala di re.] [%wrong defends:d5 | Protegge il pedone in d5. | Impedisce alla donna di vedere quel pedone. Guarda h2 e b4.] [%wrong attacks:d3 | Attacca l’alfiere bianco in d3. | I due alfieri sono sulla stessa colonna e non si incontrano mai.] }
+7. O-O O-O { Re al sicuro. [%claim castles] } *
+
+[ChapterId "petrov-qe2"]
+[Chapter "5. Qe2: un cambio di donne precoce"]
+[Tier "club"]
+[Idea "La donna inchioda il tuo cavallo al re. Rispondi mettendo la tua donna in e7, ritirati e cambia."]
+[Plan "Porta l’ultimo cavallo in d7. || Poi arrocca. Le donne sono sparite e non hai pedoni deboli."]
+[PlanMoves "Nbd7 O-O"]
+[NotPlan1 "Nd5 | Offri il cambio dei cavalli in d5. | Il Bianco prende in d5, e ti ritrovi con pedoni d doppiati, difficili da proteggere."]
+[NotPlan2 "c5 | Guadagna spazio con il pedone c. | Il cavallo bianco salta in b5 e attacca d6, che ora è debole."]
+[Structure "La colonna «e» è aperta, ed entrambe le parti hanno un pedone sulla colonna d"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. } 3. Nxe5 d6 { Scaccia via il cavallo. } 4. Nf3 Nxe4 { Riprenditi il pedone. }
+5. Qe2 { [%threat d3 | Il pedone attacca il cavallo, che è inchiodato al re.] } Qe7 { Proteggi il cavallo e metti fine all’inchiodatura. || Con la donna in e7, il cavallo può spostarsi senza perdere niente. [%cal Ge7e4] [%claim defends:e4] [%right defends:e4 | Protegge il cavallo in e4.] [%wrong attacks:e2 | Attacca la donna in e2. | Il tuo cavallo è in mezzo.] [%wrong opens:f8 | Fa uscire l’alfiere in f8. | Per un momento intralcia l’alfiere.] }
+6. d3 { [%threat dxe4 | Il pedone prende il tuo cavallo.] } Nf6 { Ritirati. Ora le donne si guardano. [%claim escapes] }
+7. Bg5 Qxe2+ { Cambia le donne prima che il Bianco possa prendere in f6. || Se il Bianco cambia prima con 7. Qxe7+, riprendi con l’alfiere. [%claim captures:e2 check] [%right captures:e2 | Cambia le donne.] [%wrong defends:f6 | Protegge il cavallo in f6. | La donna ha lasciato e7. Il pedone g protegge f6.] [%wrong opens:c8 | Fa uscire l’alfiere in c8. | L’ha fatto il pedone d. Questa mossa cambia le donne.] }
+8. Bxe2 Be7 { Sviluppa un pezzo e proteggi il cavallo in f6. [%cal Ge7f6] [%claim develops defends:f6 can-castle:king] [%right can-castle:king | Poi puoi arroccare sull’ala di re.] [%wrong attacks:g5 | Attacca l’alfiere in g5. | Il tuo cavallo in f6 è in mezzo.] [%wrong pins:e2-e1 | Inchioda l’alfiere al re. | L’alfiere muove in diagonale. Non può inchiodare lungo una colonna.] }
+9. Nc3 c6 { Tieni il cavallo bianco lontano da d5 e b5. [%claim controls:d5,b5] [%right controls:d5 | Tiene il cavallo lontano da d5.] [%wrong develops | Sviluppa un pezzo. | È una mossa di pedone, ma tiene il cavallo lontano da c7.] [%wrong attacks:c3 | Attacca il cavallo bianco in c3. | Da c6 il pedone guarda b5 e d5.] } *
+
+[ChapterId "petrov-fork-trick"]
+[Chapter "3. Nc3 e 4. Bc4: il trucco della forchetta"]
+[Tier "starter"]
+[Idea "Il Bianco protegge e4 con il cavallo e mette l’alfiere in c4. Dai il cavallo per il pedone e riguadagna un pezzo con ...d5."]
+[Plan "Arrocca sull’ala di donna. || La torre arriva subito sulla colonna d semiaperta, e il Bianco non ha pedoni al centro."]
+[PlanMoves "O-O-O"]
+[NotPlan1 "Bb4 | Prendi di mira il cavallo in c3. | Il Bianco risponde a3, e il tuo re è ancora al centro."]
+[NotPlan2 "Bd6 | Proteggi e5 con l’alfiere. | Il cavallo bianco salta in e4 e attacca l’alfiere. Il tuo re deve prima uscire dal centro."]
+[Structure "Hai un pedone in e5, e il Bianco non ha ancora pedoni al centro"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. }
+3. Nc3 { [%threat Nxe5 | Ora e4 è protetta, quindi prendere in e5 guadagna un pedone.] } Nc6 { Proteggi e5. Entrambe le parti hanno fuori due cavalli. [%claim develops defends:e5] [%right defends:e5 | Protegge il pedone in e5.] [%wrong attacks:e4 | Attacca il pedone in e4. | Ci pensa l’altro cavallo. Questo protegge e5.] [%wrong attacks:c3 | Attacca il cavallo in c3. | Da c6 il cavallo guarda b4, d4 ed e5.] }
+4. Bc4 Nxe4 { Prendi il pedone. Riguadagni il pezzo con una forchetta. || Dopo 5. Nxe4 d5 attacchi due pezzi. Se 5. Bxf7+ Kxf7 6. Nxe4, gioca 6...d5: il re è abbastanza al sicuro, e il centro è tuo. [%claim captures:e4] [%right captures:e4 | Guadagna un pedone per un momento.] [%wrong attacks:c4 | Attacca l’alfiere in c4. | Non ancora. Dopo che il Bianco riprende, ...d5 attacca alfiere e cavallo.] [%wrong defends:e5 | Protegge il pedone in e5. | Ci pensa il cavallo in c6.] }
+5. Nxe4 d5 { Fai una forchetta ad alfiere e cavallo. [%cal Gd5c4,Gd5e4] [%claim forks:c4,e4] [%right forks:c4,e4 | Attacca due pezzi insieme.] [%wrong defends:e5 | Protegge il tuo pedone in e5. | Ci pensa il cavallo in c6.] [%wrong passed:d5 | Ti dà un pedone passato. | Il Bianco ha ancora pedoni in c2 e d2.] }
+6. Bxd5 Qxd5 { Riprendi l’alfiere. || Se invece il Bianco gioca 6. Bd3, prendi in e4, poi gioca ...Bd6 e arrocca. [%claim captures:d5 attacks:e4] [%right attacks:e4 | Colpisce il cavallo in e4.] [%wrong attacks:f3 | Attacca il cavallo in f3. | Il cavallo bianco in e4 intralcia.] [%wrong attacks:c2 | Attacca il pedone in c2. | Da d5 la donna guarda d2, a2 ed e4.] }
+7. Nc3 { [%threat Nxd5 | Il cavallo prende la tua donna.] } Qa5 { Fatti da parte e rimani in gioco. || Da a5 protegge ancora e5. [%claim escapes] [%right escapes | Porta la donna al sicuro.] [%wrong attacks:d2 | Attacca il pedone in d2. | Il cavallo in c3 è in mezzo.] [%wrong pins:c3-e1 | Inchioda il cavallo al re. | Il pedone in d2 è in mezzo.] }
+8. O-O Bg4 { Sviluppa un pezzo e inchioda il cavallo in f3 alla donna. || Si libera anche la strada per arroccare sull’ala di donna. [%cal Gg4f3,Gf3d1] [%claim develops pins:f3-d1 can-castle:queen] [%right pins:f3-d1 | Inchioda il cavallo alla donna.] [%wrong defends:e5 | Protegge il pedone in e5. | Ci pensano il cavallo in c6 e la donna.] [%wrong attacks:c2 | Attacca il pedone bianco in c2. | Da g4 l’alfiere guarda f3 e, all’indietro, c8.] }
+9. h3 { [%threat hxg4 | Il pedone prende il tuo alfiere.] } Bh5 { Ritirati e mantieni l’inchiodatura. || Se il Bianco ti scaccia ancora con 10. g4, va’ in g6. [%cal Gh5f3,Gf3d1] [%claim pins:f3-d1] } *
+
+[ChapterId "petrov-spanish-four"]
+[Chapter "3. Nc3 e 4. Bb5: fai lo stesso"]
+[Tier "starter"]
+[Idea "L’alfiere bianco va in b5. Imita la mossa, arrocca e cambia in c3 quando il Bianco inchioda il tuo cavallo."]
+[Plan "Interroga l’alfiere con ...h6. || Poi porta il cavallo da c6, passando per d8, in e6, una buona casa al centro."]
+[PlanMoves "h6"]
+[NotPlan1 "d5 | Apri il centro con il pedone d. | Il Bianco prende in d5 e attacca il tuo cavallo in c6."]
+[NotPlan2 "h5 | Guadagna spazio con il pedone h. | Il cavallo bianco passa per h4 e va in f5, e la tua ala di re è debole."]
+[Structure "Il Bianco ha i pedoni c doppiati, e i pedoni centrali in e4 ed e5 si bloccano a vicenda"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. } 3. Nc3 Nc6 { Proteggi e5. }
+4. Bb5 Bb4 { Rispondi allo stesso modo e prendi di mira il cavallo in c3. || Se 5. Bxc6 dxc6 6. Nxe5, la mossa 6...Qe7 riguadagna il pedone. [%claim develops attacks:c3 can-castle:king] [%right attacks:c3 | Attacca il cavallo che difende e4.] [%wrong pins:c3-e1 | Inchioda il cavallo al re. | Il pedone in d2 è in mezzo.] [%wrong defends:c6 | Protegge il cavallo in c6. | Ci pensano i pedoni in b7 e d7.] }
+5. O-O O-O { Re al sicuro. [%claim castles] }
+6. d3 d6 { Proteggi e5 e apri la strada all’alfiere in c8. [%claim defends:e5 opens:c8] }
+7. Bg5 { [%threat Nd5 | Il cavallo attacca una seconda volta il tuo cavallo inchiodato in f6.] } Bxc3 { Cambia il cavallo prima che salti in d5. [%claim captures:c3] [%right captures:c3 | Prende il cavallo in c3.] [%wrong defends:d6 | Protegge il pedone in d6. | L’ha fatto da b4. Ora ci pensano la donna e il pedone c.] [%wrong attacks:e4 | Attacca il pedone in e4. | Da c3 l’alfiere guarda b2 e d2.] }
+8. bxc3 Qe7 { Proteggi e5 ancora una volta e libera d8 per il cavallo. [%claim defends:e5,f6] } *
+
+[ChapterId "petrov-scotch-four"]
+[Chapter "3. Nc3 e 4. d4: inchioda e colpisci"]
+[Tier "starter"]
+[Idea "Il Bianco apre il centro. Inchioda il cavallo in c3, lascia che il Bianco cambi in c6 e spingi ...d5."]
+[Plan "Sostieni d5 con ...c6. || Poi porta l’alfiere fuori in e6 o g4 e metti una torre sulla colonna «e» aperta. Se il Bianco attacca l’alfiere con a3, prima ritiralo in d6."]
+[PlanMoves "c6"]
+[NotPlan1 "Ne4 | Salta al centro con il cavallo. | Il Bianco prende due volte in e4 e poi attacca la tua torre in a8."]
+[NotPlan2 "h5 | Guadagna spazio con il pedone h. | Il Bianco inchioda il tuo cavallo con Bg5, e nessun pedone può scacciare l’alfiere."]
+[Structure "I tuoi pedoni in c7 e d5 contro quelli del Bianco in c2, e la colonna «e» è aperta"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. } 3. Nc3 Nc6 { Proteggi e5. }
+4. d4 { [%threat dxe5 | Il Bianco guadagna il pedone e attacca il tuo cavallo.] } exd4 { Prendi, così il Bianco non può spingere né prendere per primo. [%claim captures:d4] }
+5. Nxd4 Bb4 { Inchioda il cavallo. Ora il tuo attacco a e4 è reale. [%cal Gb4c3,Gc3e1] [%claim develops pins:c3-e1 can-castle:king] [%right pins:c3-e1 | Inchioda il cavallo al re.] [%wrong attacks:d4 | Attacca il cavallo in d4. | Da b4 l’alfiere guarda c3, a3 e c5.] [%wrong defends:c6 | Protegge il cavallo in c6. | Ci pensano i pedoni in b7 e d7.] }
+6. Nxc6 bxc6 { Riprendi con il pedone b e sostieni ...d5. [%claim captures:c6 controls:d5] [%right controls:d5 | Prepara la spinta ...d5.] [%wrong attacks:b5 | Attacca un pezzo in b5. | Lì non c’è niente. Il pedone difende b5 e d5.] [%wrong attacks:e4 | Attacca il pedone in e4. | Ci pensa il cavallo in f6. Il pedone sostiene ...d5.] }
+7. Bd3 d5 { Colpisci e4 con il pedone. [%cal Gd5e4] [%claim attacks:e4 opens:c8] [%right attacks:e4 | Attacca il pedone in e4.] [%wrong defends:c6 | Protegge il pedone in c6. | L’ha fatto da d7. Ora niente lo fa.] [%wrong passed:d5 | Ti dà un pedone passato. | Il pedone «e» del Bianco può prenderlo. Il punto è colpire e4.] }
+8. exd5 cxd5 { Riprendi verso il centro. [%claim captures:d5] }
+9. O-O O-O { Re al sicuro. [%claim castles] } *
+
+[ChapterId "petrov-bc4"]
+[Chapter "3. Bc4: prendi in e4"]
+[Tier "starter"]
+[Idea "Il Bianco lascia stare e4. Prendila, colpisci l’alfiere con ...d5 e rispondi a 5. Bb3 con una mossa di donna che attacca due volte."]
+[Plan "Prendi il cavallo in e5. || Se il Bianco gioca d4, d3, f4 o Qe2, oppure sposta il cavallo con Nf3 o Nxf7, prendi invece in g2."]
+[PlanMoves "Qxe5"]
+[NotPlan1 "Be6 | Prima proteggi d5 con l’alfiere. | Il cavallo in e5 si poteva prendere gratis. Ora il Bianco lo salva con d4, che attacca anche la tua donna."]
+[NotPlan2 "Bd6 | Attacca di nuovo il cavallo in e5. | Si poteva già prendere gratis. Ora d3 attacca la tua donna e il cavallo in e4."]
+[Structure "Il tuo pedone in d5 tiene il cavallo in e4, e il Bianco non ha ancora pedoni al centro"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. }
+3. Bc4 Nxe4 { Niente protegge il pedone, quindi prendilo. || Se 4. d3 Nf6 5. Nxe5 d5, la partita è pari. Se 4. Nc3 Nxc3 5. dxc3, proteggi e5 con 5...f6. [%claim captures:e4] [%right captures:e4 | Guadagna il pedone in e4.] [%wrong attacks:c4 | Attacca l’alfiere in c4. | Da e4 il cavallo guarda c3, d2 ed f2.] [%wrong defends:e5 | Protegge il pedone in e5. | Non lo fa. Il Bianco può prendere lì, e tu rispondi ...d5.] }
+4. Nxe5 { [%threat Bxf7+ | L’alfiere prende con scacco, e il tuo re deve muoversi.] } d5 { Colpisci l’alfiere e chiudi la sua diagonale verso f7. || Se 5. Qf3, gioca 5...Be6. Allora f7 è al sicuro. [%cal Gd5c4] [%claim attacks:c4 defends:e4 blocks:c4-f7] [%right attacks:c4 | Attacca l’alfiere in c4.] [%wrong attacks:e5 | Attacca il cavallo in e5. | Ci penserebbe un pedone in d6. Questo colpisce l’alfiere.] [%wrong passed:d5 | Ti dà un pedone passato. | I pedoni bianchi in c2 e d2 gli sbarrano la strada.] }
+5. Bb3 Qg5 { Attacca insieme il cavallo e il pedone in g2. || Il Bianco non può salvarli entrambi. Se 6. Nf3 Qxg2 7. Rg1, dai matto con 7...Qxf2#. [%cal Gg5e5,Gg5g2] [%claim attacks:e5,g2 forks:e5,g2] [%right forks:e5,g2 | Attacca insieme e5 e g2.] [%wrong attacks:f2 | Attacca il pedone in f2. | Da g5 la donna guarda g2, d2 ed e5.] [%wrong check | Dà scacco. | Il re bianco non è attaccato, ma un cavallo e un pedone sì.] } *
+
+[ChapterId "petrov-3d4"]
+[Chapter "3. d4: prendi e sostieni"]
+[Tier "club"]
+[Idea "Il Bianco attacca e5 una seconda volta. Prendi in e4, proteggi il cavallo con ...d5 e cambia il cavallo bianco in e5."]
+[Plan "Arrocca e metti una torre sulla colonna «e» aperta. || Se il Bianco prende in d5, riprendi con il pedone c. Il Bianco può poi guadagnare quel pedone con Qh5, ma in cambio i tuoi alfieri e le torri entrano presto in gioco."]
+[PlanMoves "O-O Re8"]
+[NotPlan1 "b6 | Prepara ...c5 con il pedone b. | Indebolisce c6, e il tuo re è ancora al centro."]
+[NotPlan2 "h5 | Inizia un attacco con il pedone h. | Indebolisce il lato dove il tuo re sta per arroccare."]
+[Structure "I tuoi pedoni in c6 e d5 contro quelli del Bianco in c4 e d4, e la colonna «e» è aperta"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. }
+3. d4 { [%threat dxe5 | Il Bianco guadagna il pedone e attacca il tuo cavallo.] } Nxe4 { Prendi il pedone. || Se 4. dxe5, gioca 4...d5. Allora 5. exd6 Bxd6 ti dà uno sviluppo rapido. [%claim captures:e4] [%right captures:e4 | Guadagna il pedone in e4.] [%wrong defends:e5 | Protegge il pedone in e5. | Non lo fa. Il Bianco riguadagna quel pedone, e tu giochi ...d5.] [%wrong attacks:d4 | Attacca il pedone in d4. | Da e4 il cavallo guarda c3, d2 ed f2. Il pedone «e» attacca d4.] }
+4. Bd3 { [%threat Bxe4 | L’alfiere prende il tuo cavallo.] } d5 { Proteggi il cavallo. [%cal Gd5e4] [%claim defends:e4 opens:c8] [%right defends:e4 | Protegge il cavallo in e4.] [%wrong attacks:d3 | Attacca l’alfiere in d3. | Da d5 il pedone guarda c4 ed e4.] [%wrong defends:e5 | Protegge il pedone in e5. | Ora il Bianco può prendere lì. La tua prossima mossa attacca il cavallo.] }
+5. Nxe5 Nd7 { Attacca subito il forte cavallo bianco. [%cal Gd7e5] [%claim develops attacks:e5] [%right attacks:e5 | Attacca il cavallo in e5.] [%wrong defends:d5 | Protegge il pedone in d5. | Impedisce alla donna di vedere d5. Il punto è attaccare e5.] [%wrong opens:c8 | Fa uscire l’alfiere in c8. | Per un momento blocca quell’alfiere. Il cambio in d7 lo libera.] }
+6. Nxd7 Bxd7 { Riprendi e sviluppati. [%claim captures:d7 develops] }
+7. O-O Bd6 { Prendi di mira h2 e preparati ad arroccare. [%claim develops attacks:h2 can-castle:king] [%right can-castle:king | Poi puoi arroccare sull’ala di re.] [%wrong defends:e4 | Protegge il cavallo in e4. | Ci pensa il pedone in d5. L’alfiere guarda h2 e b4.] [%wrong attacks:d3 | Attacca l’alfiere in d3. | I due alfieri sono sulla stessa colonna e non si incontrano mai.] }
+8. c4 { [%threat cxd5 | Il pedone prende, e il cavallo in e4 si indebolisce.] } c6 { Sostieni d5. [%claim defends:d5] [%right defends:d5 | Protegge il pedone in d5.] [%wrong attacks:c4 | Attacca il pedone in c4. | Ci pensa il pedone d. Questo protegge d5.] [%wrong defends:e4 | Protegge il cavallo in e4. | Ci pensa il pedone d. Questo tiene il pedone d.] } *
+
+[ChapterId "petrov-bishops-opening"]
+[Chapter "La partita d’alfiere: 2. Bc4"]
+[Tier "starter"]
+[Idea "Il Bianco non attacca e5, quindi hai il tempo per ...c6 e ...d5. Ottieni un centro ampio."]
+[Plan "Proteggi d5 con ...Be6, poi arrocca. || Allora entrambi i pedoni centrali sono al sicuro, e guadagnano spazio a spese del Bianco."]
+[PlanMoves "Be6 O-O"]
+[NotPlan1 "d4 | Avanza oltre con il pedone d. | Apre la linea dell’alfiere bianco verso f7 e lascia e4 ai cavalli bianchi."]
+[NotPlan2 "a6 | Fai una mossa tranquilla con il pedone a. | Il Bianco gioca Bg5 e attacca il cavallo che protegge d5."]
+[Structure "I tuoi pedoni in d5 ed e5 contro quello del Bianco in d3: hai più spazio"]
+
+1. e4 e5 { Prenditi la tua parte di centro. }
+2. Bc4 Nf6 { Attacca subito e4. || Questa è la tua mossa solita. Il Bianco non ha attaccato e5, quindi non ti serve ancora il secondo cavallo. Se 3. Nc3, usa il trucco della forchetta: 3...Nxe4 4. Nxe4 d5. Dopo 4. Bxf7+ Kxf7 5. Nxe4 giochi ugualmente 5...d5. Se 4. Qh5, ritirati con 4...Nd6. [%cal Gf6e4] [%claim develops attacks:e4] }
+3. d3 c6 { Prepara ...d5 per scacciare l’alfiere. || Se qui il Bianco avesse giocato Nf3, prenderesti in e4. [%cal Gd7d5,Gc6d5] [%claim controls:d5] [%right controls:d5 | Si prepara a spingere il pedone d.] [%wrong attacks:c4 | Attacca l’alfiere in c4. | Non ancora. Lo farà la prossima mossa di pedone.] [%wrong develops | Sviluppa un pezzo. | È una mossa di pedone. Il motivo è ...d5.] }
+4. Nf3 d5 { Colpisci insieme l’alfiere ed e4. || Se 5. Nxe5, prendi l’alfiere: 5...dxc4. [%cal Gd5c4,Gd5e4] [%claim attacks:c4,e4 opens:c8] [%right attacks:c4 | Attacca l’alfiere in c4.] [%wrong defends:e5 | Protegge il pedone in e5. | Non lo fa. Il Bianco non ha il tempo di prendere, perché l’alfiere è attaccato.] [%wrong passed:d5 | Ti dà un pedone passato. | Può prenderlo il pedone «e» del Bianco. Conta attaccare due cose.] }
+5. exd5 cxd5 { Riprendi e tieni due pedoni al centro. || Se il Bianco dà scacco con 6. Bb5+, copri con 6...Bd7. [%claim captures:d5 attacks:c4] [%right attacks:c4 | Colpisce di nuovo l’alfiere.] [%wrong passed:d5 | Ti dà un pedone passato. | I pedoni bianchi in c2 e d3 gli sbarrano la strada.] [%wrong attacks:e4 | Attacca un pezzo in e4. | Ora lì non c’è niente. Il pedone colpisce l’alfiere.] }
+6. Bb3 Bd6 { Proteggi e5 e preparati ad arroccare. [%claim develops defends:e5 can-castle:king] [%right defends:e5 | Protegge il pedone in e5.] [%wrong defends:d5 | Protegge il pedone in d5. | Ci pensa il cavallo in f6. L’alfiere intralcia la tua donna.] [%wrong attacks:h2 | Attacca il pedone in h2. | Il tuo pedone in e5 intralcia.] }
+7. O-O Nc6 { Sviluppa un pezzo e proteggi e5 una seconda volta. [%claim develops defends:e5] } *
+
+[ChapterId "petrov-3d3"]
+[Chapter "3. d3: prendi il centro"]
+[Tier "starter"]
+[Idea "Il Bianco gioca tranquillo. Proteggi e5, poi prendi il centro con ...d5."]
+[Plan "Arrocca. || Poi fai uscire l’alfiere in c8 in f5 o e6. Hai più spazio del Bianco. Se il Bianco gioca prima Nc3, prendi il cavallo."]
+[PlanMoves "O-O"]
+[NotPlan1 "Na5 | Va’ sul bordo con il cavallo e guarda c4. | Il Bianco gioca c4 e poi b4, ed entrambi i tuoi cavalli devono muoversi."]
+[NotPlan2 "h5 | Inizia un attacco con il pedone h. | Indebolisce il lato dove il tuo re sta per arroccare."]
+[Structure "Il tuo pedone in e5 contro quello del Bianco in d3: hai più spazio"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. }
+3. d3 { [%threat Nxe5 | Ora e4 è protetta, quindi prendere in e5 guadagna un pedone.] } Nc6 { Proteggi e5. [%claim develops defends:e5] }
+4. Be2 d5 { Guadagna spazio al centro. || Il Bianco ha mosso il pedone d di un solo passo, quindi puoi prenderti lo spazio. [%cal Gd5e4] [%claim attacks:e4 opens:c8] [%right attacks:e4 | Attacca il pedone in e4.] [%wrong defends:e5 | Protegge il pedone in e5. | Ci pensa il cavallo in c6.] [%wrong opens:f8 | Fa uscire l’alfiere in f8. | L’ha fatto il pedone «e» alla prima mossa.] }
+5. exd5 Nxd5 { Riprendi con il cavallo. [%claim captures:d5] }
+6. O-O Bd6 { Proteggi e5 e preparati ad arroccare. [%claim develops defends:e5 can-castle:king] [%right defends:e5 | Protegge il pedone in e5.] [%wrong defends:d5 | Protegge il cavallo in d5. | Ora l’alfiere è tra la donna e il cavallo.] [%wrong attacks:h2 | Attacca il pedone in h2. | Il tuo pedone in e5 intralcia.] } *
+
+[ChapterId "petrov-main-c4"]
+[Chapter "Variante principale: 8. c4 attacca d5"]
+[Tier "advanced"]
+[Idea "Il Bianco attacca d5 con il pedone c. Tienila con ...c6, cambia in c3 e inchioda il cavallo bianco."]
+[Plan "Salta in b6 con il cavallo. || Chiude la colonna b e difende d5. Anche se il Bianco prende con Rxb7, gioca ...Nb6, e la torre fa fatica a uscire. Se il Bianco gioca g4, ritirati prima in g6."]
+[PlanMoves "Nb6"]
+[NotPlan1 "a6 | Difendi b5 con il pedone a. | Il Bianco prende semplicemente il pedone in b7 con la torre."]
+[NotPlan2 "Qf6 | Attacca il cavallo in f3 una seconda volta. | Il Bianco gioca g4 e poi Bg5, che attacca la donna."]
+[Structure "Il tuo pedone in d5 contro i pedoni bianchi in c3 e d4"]
+
+1. e4 e5 { Prenditi la tua parte di centro. } 2. Nf3 Nf6 { Attacca e4 in risposta. } 3. Nxe5 d6 { Scaccia via il cavallo. } 4. Nf3 Nxe4 { Riprenditi il pedone. } 5. d4 d5 { Proteggi il cavallo. } 6. Bd3 Bd6 { Sviluppa un pezzo. } 7. O-O O-O { Re al sicuro. }
+8. c4 { [%threat cxd5 | Il pedone prende, e il cavallo in e4 perde il suo sostegno.] } c6 { Sostieni d5. || Se 9. Re1, proteggi di nuovo il cavallo con 9...Bf5. [%claim defends:d5] [%right defends:d5 | Protegge il pedone in d5.] [%wrong attacks:c4 | Attacca il pedone in c4. | Ci pensa il pedone d. Questo protegge d5.] [%wrong defends:e4 | Protegge il cavallo in e4. | Ci pensa il pedone d. Questo tiene il pedone d.] }
+9. cxd5 cxd5 { Riprendi e tieni protetto il cavallo. [%claim captures:d5 defends:e4] }
+10. Nc3 { [%threat Nxe4 | Il Bianco prende il tuo cavallo e guadagna un pedone.] } Nxc3 { Cambia il cavallo che attacca d5 ed e4. [%claim captures:c3] }
+11. bxc3 Bg4 { Sviluppa un pezzo e inchioda il cavallo in f3. [%cal Gg4f3,Gf3d1] [%claim develops pins:f3-d1] }
+12. Rb1 Nd7 { Completa lo sviluppo. Se 13. Rxb7 Nb6, la torre bianca fa fatica a uscire. [%claim develops] }
+13. h3 Bh5 { Mantieni l’inchiodatura. [%claim escapes pins:f3-d1] } *

@@ -1,0 +1,254 @@
+group: vision | Visión del tablero | Ejercicios cortos para ver casillas, líneas y saltos sin esfuerzo.
+
+# vision-names | Nombres de las casillas
+goal: Encuentra cualquier casilla al instante, desde el lado blanco y desde el negro.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Si conoces las casillas por su nombre, puedes seguir una partida sin contar. Empieza con unos puntos fijos: las cuatro esquinas, a1, h1, a8 y h8, y las cuatro casillas del centro, d4, e4, d5 y e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toca c3, f3, c6 y f6.
+squares: square c3 f3 c6 f6
+done: Cada una toca una esquina del centro. Los caballos suelen ir ahí con su primera jugada.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toca todas las casillas de la quinta fila.
+squares: rank 5
+done: De a5 a h5. La mitad blanca del tablero termina justo debajo, con la cuarta fila.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Empieza en e4. Sube dos casillas y avanza una a la derecha. ¿Dónde estás?
+right: En f6 | dark:f6
+wrong: En f5 | dark:f5 | Eso es solo una casilla arriba y una a la derecha.
+wrong: En e6 | dark:e6 | Eso es dos casillas arriba, pero falta el paso a la derecha.
+done: Al subir cambia el número, y hacia la derecha cambia la letra. Así también salta el caballo.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Lleva la torre a las tres estrellas. Di el nombre de cada casilla antes de ir.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. Cada jugada cambió la letra o el número, nunca los dos.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Ahora juegas con negras y el tablero está girado. Mueve la torre a f5.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Esa es la columna c, un paso hacia las blancas. Tiene que cambiar la letra, no el número.
+done: Los nombres no cambian, pero desde aquí la columna h está a la izquierda y la primera fila está arriba.
+
+# vision-colours | Clara u oscura
+goal: Sabe de qué color es una casilla sin mirarla.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Las esquinas a1 y h8 son oscuras, h1 y a8 son claras. Desde ahí puedes deducir el resto: un paso arriba, abajo o al lado cambia el color, y un paso en diagonal lo mantiene.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toca todas las casillas claras de la primera fila.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Claras y oscuras se turnan, así que es una casilla sí y otra no, empezando por b1.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Un truco para cuando no hay tablero a la vista. Convierte la letra en un número, de a como 1 a h como 8, y suma la fila. Una suma par es una casilla oscura, una impar es clara. Para c5 es 3 más 5, o sea 8: oscura.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Aparta la vista del tablero y calcúlalo. ¿De qué color es g4?
+right: Clara | light:g4
+wrong: Oscura | dark:g4 | La columna g es el número 7, y 7 más 4 son 11. Una suma impar es una casilla clara.
+done: 7 más 4 son 11, una suma impar, así que g4 es clara.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Este caballo está en una casilla oscura. ¿Y las casillas a las que puede saltar?
+right: Todas son claras | light:g6
+wrong: Todas son oscuras | dark:g6 | Prueba con una: g6 es una casilla clara.
+wrong: Hay de las dos clases | dark:c4 | Prueba c4 y g6. Las dos son claras, y las otras seis también.
+done: El caballo cambia de color con cada salto. El alfil, nunca.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: ¿A cuál de estas casillas puede llegar algún día este alfil?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 más 4 es par, así que h4 es oscura. Este alfil empezó en una casilla clara.
+wrong: a3 | light:a3 | 1 más 3 es par, así que a3 es oscura. Este alfil empezó en una casilla clara.
+done: b1 es clara, así que el alfil se queda en casillas claras toda la partida.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Ahora llega hasta allí. ¿Cuántas jugadas necesitas como mínimo?
+piece: b1
+stars: h5
+moves: 2
+done: En un tablero vacío, un alfil necesita como máximo dos jugadas para llegar a cualquier casilla de su color.
+
+# vision-diagonals | Ver las diagonales
+goal: Recorre con la vista una diagonal de un borde del tablero al otro.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Las columnas y las filas se ven fácil; las diagonales, no tanto. Las dos más largas van de esquina a esquina: de a1 a h8 en casillas oscuras, y de h1 a a8 en claras. Una pieza lejana en una de estas líneas se pasa por alto fácilmente.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Toca todas las casillas que ataca este alfil.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: Una línea corta hacia a3 y una larga hacia h6. Sigue las dos hasta el borde.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Una pieza negra ataca al peón de g2. Tócala.
+squares: attackers g2 black
+expect: b7
+done: El alfil de b7 cruza con la mirada todo el tablero. La dama de d6 también tiene una diagonal larga, pero termina en h2.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: ¿Dónde se cruza la diagonal de este alfil con la columna a?
+right: En a6 | attacks:f1-a6
+wrong: En a5 | attacks:f1-a5 | Ve paso a paso: e2, d3, c4, b5 y luego a6.
+wrong: En a7 | attacks:f1-a7 | Ve paso a paso: e2, d3, c4, b5 y luego a6.
+done: Cinco columnas a la izquierda y cinco filas arriba. En una diagonal los dos números son siempre iguales.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: Dos alfiles, cuatro diagonales. Toca las dos casillas que los dos alfiles atacan a la vez.
+squares: square b2 h6
+expect: b2 h6
+done: Una está cerca del alfil blanco, la otra cerca del negro. Sigue cada línea hasta el final, también las cortas.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: El peón bloquea el camino corto. Lleva el alfil a la estrella en las menos jugadas posibles.
+piece: c1
+stars: a3
+moves: 3
+done: Sales por la diagonal larga, cruzas y vuelves. Si una diagonal está cerrada, busca la que la cruza.
+
+# vision-knight-routes | Rutas del caballo
+goal: Mira cuántos saltos necesita un caballo y por dónde va.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: El caballo es torpe en distancias cortas. No cubre ninguna de las casillas que lo tocan, y a algunas casillas cercanas tarda más que a otras lejanas. En esta lección descubres cuáles son.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: La estrella está justo al lado del caballo. ¿Cuántas jugadas necesitas como mínimo?
+piece: d4
+stars: d5
+moves: 3
+done: Tres saltos para un solo paso adelante. No pueden ser dos, porque tras dos saltos el caballo vuelve a su primer color.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Ahora la estrella está a dos pasos en diagonal. ¿Cuántas jugadas necesitas como mínimo?
+piece: d4
+stars: f6
+moves: 4
+done: Cuatro saltos, más que a casi todas las casillas del tablero. Un rey a dos pasos en diagonal está a salvo del caballo por un rato.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: El caballo quiere ir a f4 en dos jugadas. Toca las dos casillas donde puede parar por el camino.
+squares: square e2 h3
+expect: e2 h3
+done: Piensa al revés: ¿qué casillas cubre un caballo en f4, y a cuáles de ellas puede llegar desde g1?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Lleva el caballo a las tres estrellas en las menos jugadas posibles.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: De b1 a c3, a d5 y a f6, un salto cada vez. Así va un caballo camino del rey rival.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: Desde una casilla, un caballo atacaría a la vez al rey y a la torre. Tócala.
+squares: square c7
+expect: c7
+done: El caballo de d5 puede ir allí ya mismo. Busca primero la casilla y después el camino hasta ella.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: El caballo quiere ir de b1 a b8. ¿Puede hacerlo en un número par de jugadas?
+right: No, siempre un número impar | dark:b8
+wrong: Sí, por ejemplo en cuatro | light:b8 | b1 es clara y b8 es oscura. Tras cuatro saltos el caballo está otra vez en una casilla clara.
+done: El color cambia con cada salto, así que de clara a oscura hace falta un número impar. El camino más rápido son cinco.
+
+# vision-without-board | Sin el tablero
+goal: Imagina piezas que solo se describen y responde preguntas sobre ellas.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Para pensar por adelantado, tienes que ver piezas en casillas donde aún no están. Eso se puede practicar. A partir de ahora las piezas solo se describen. Imagínalas en el tablero vacío y luego responde.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagina un caballo en f3. Toca todas las casillas a las que puede saltar.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Ocho casillas, como un círculo alrededor de f3. En una partida real, un caballo suele estar ahí.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagina un alfil blanco en g2 y un peón negro en c6. Toca todas las casillas a las que puede ir el alfil.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: Puede capturar en c6, pero no puede seguir más allá del peón. Los tres pasos cortos a f1, h1 y h3 se olvidan con facilidad.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Solo se ven los reyes. Las blancas tienen un alfil en d3, las negras un peón en g6. ¿Ataca el alfil la casilla h7?
+right: No, el peón está en medio | light:g6
+wrong: Sí, la diagonal está abierta | dark:g6 | La diagonal pasa por e4, f5 y g6. El peón está justo en ella.
+done: d3, e4, f5, g6, h7: recorre la línea en tu mente y detente en la primera pieza.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Una posición nueva: las negras tienen peones en f7, g7 y h6, y una torre blanca da jaque en a8. ¿Adónde puede ir el rey?
+squares: square h7
+expect: h7
+done: La torre cubre f8 y h8, y los peones bloquean f7 y g7. El peón de h6 ha dejado una salida.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagina una torre en e1 y un alfil en b2, los dos blancos. Toca todas las casillas que atacan los dos.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5 es fácil de encontrar. a1 y c1 están en la primera fila, por donde también mira la torre.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Una partida empieza 1. e4 e5 2. Nf3. Toca la casilla donde ahora se ataca a un peón negro.
+squares: square e5
+expect: e5
+done: El peón fue a e5, y el caballo de f3 lo ataca. Sigue así las jugadas de una partida, cada vez un poco más lejos.

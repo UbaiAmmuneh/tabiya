@@ -1,0 +1,185 @@
+[CourseId "smith-morra"]
+[Course "Gambetto Smith-Morra"]
+[Side "white"]
+[Order "440"]
+[Summary "Cedi un pedone alla terza mossa e fai uscire i pezzi più in fretta del Nero. Sette varianti in cui il Nero lo prende o lo restituisce, e tre in cui dice di no."]
+[ChapterId "morra-main-starter"]
+[Chapter "Morra accettato: lo schieramento base"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Dai un pedone. In cambio i tuoi pezzi escono per primi, e la colonna c e la colonna d sono delle tue torri."]
+[Plan "Metti la donna in e2 e una torre in d1. || Poi la torre guarda d6 e la donna nera dietro."]
+[PlanMoves "Qe2 Rd1"]
+[NotPlan1 "Nd5 | Salta al centro con il cavallo. | Il pedone nero in e6 lo prende. Un pedone è troppo poco per un cavallo."]
+[NotPlan2 "Ng5 | Attacca f7 con cavallo e alfiere. | Il pedone in e6 blocca il tuo alfiere. Il Nero gioca ...h6, e il cavallo deve tornare indietro."]
+[Structure "Hai un pedone in meno, ma più pezzi fuori e linee aperte"]
+
+1. e4 { Un pedone al centro, e ora possono uscire il tuo alfiere e la donna. || Con una sola mossa guadagni spazio, difendi d5 e apri due linee. [%cal Ge4d5,Gf1a6] [%claim controls:d5 opens:f1,d1] } c5
+2. d4 { Apri subito il centro. || Non riprendere in d4 con la donna. Un cavallo in c6 la attaccherebbe. [%cal Gd4c5] [%claim attacks:c5 opens:c1] [%right attacks:c5 | Attacca il pedone in c5.] [%wrong defends:e4 | Protegge il pedone in e4. | Il pedone difende c5 ed e5. Niente protegge ancora e4.] [%wrong passed:d4 | Ti dà un pedone passato. | Il Nero ha pedoni in c5, d7 ed e7 che possono fermarlo.] } cxd4
+3. c3 { Offri un pedone. Se il Nero lo prende, il tuo cavallo riprende ed esce. || Costa un pedone, e il Nero può tenerlo. In cambio ottieni tempo e linee aperte. [%cal Gc3d4,Gb1c3] [%claim attacks:d4] [%right attacks:d4 | Attacca il pedone in d4.] [%wrong develops | Mette in gioco un pezzo nuovo. | È una mossa di pedone. Il cavallo esce quando il Nero prende.] [%wrong defends:e4 | Protegge il pedone in e4. | Un pedone in c3 difende b4 e d4.] } dxc3
+4. Nxc3 { Riprendi e sviluppati. || Conta i pezzi. Tu hai un cavallo fuori, e il Nero nessuno. [%cal Gc3d5] [%claim develops captures:c3 defends:e4 controls:d5] [%right develops | Mette in gioco il cavallo.] [%wrong attacks:c8 | Attacca l’alfiere nero in c8. | Da c3 il cavallo guarda b5, d5 ed e4.] [%wrong captures:c5 | Riguadagna il tuo pedone. | Hai ancora un pedone in meno. È il prezzo del gambetto.] } Nc6
+5. Nf3 { Sviluppa un pezzo e difendi e5 e d4. [%claim develops controls:e5,d4] } d6
+6. Bc4 { Sviluppa un pezzo e mira a f7. || È la casa migliore per l’alfiere nel gambetto. Guarda anche d5. [%cal Gc4f7] [%claim develops attacks:f7 can-castle:king] [%right attacks:f7 | Attacca il pedone in f7.] [%wrong pins:c6-e8 | Inchioda il cavallo in c6. | Da b5 lo farebbe. Qui guarda d5, e6 ed f7.] [%wrong attacks:d6 | Attacca il pedone in d6. | L’alfiere muove sulle case chiare, e d6 è scura.] } e6
+7. O-O { Re al sicuro, e la torre è pronta ad andare in d1. [%claim castles] } *
+
+[ChapterId "morra-d3"]
+[Chapter "3...d3: il Nero restituisce il pedone"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Il Nero non prende in c3. Riguadagna il pedone e metti pedoni in c4 ed e4. Difendono d5, così il Nero ha poco spazio."]
+[Plan "Arrocca e tieni i pezzi lontani da g4 con h3. || Poi metti l’alfiere in e3."]
+[PlanMoves "O-O h3 Be3"]
+[NotPlan1 "c5 | Spingi il pedone c fino a c5. | Il Nero lo prende e basta, e hai un pedone in meno."]
+[NotPlan2 "b4 | Guadagna spazio sull’ala di donna con il pedone b. | Il cavallo nero in c6 lo prende gratis."]
+[Structure "I tuoi pedoni in c4 ed e4 difendono d5, e il Nero ha un pedone in d6"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } d3
+4. Bxd3 { Riprendi il pedone e sviluppati. [%claim captures:d3 develops defends:e4] [%right captures:d3 | Riguadagna il pedone.] [%wrong attacks:h7 | Attacca il pedone in h7. | Il tuo pedone in e4 è in mezzo.] [%wrong can-castle:king | Puoi arroccare alla prossima mossa. | Il cavallo in g1 deve ancora muoversi.] } Nc6
+5. c4 { Difendi d5 una seconda volta, così il Nero non può liberare il gioco con ...d5. || Il Nero non ha preso il tuo pedone c, quindi puoi usarlo al centro. Fa anche spazio al cavallo in c3. [%cal Gc4d5,Ge4d5] [%claim controls:d5] [%right controls:d5 | Prende il controllo di d5.] [%wrong attacks:c6 | Attacca il cavallo in c6. | Il pedone difende b5 e d5.] [%wrong defends:e4 | Protegge il pedone in e4. | Ci pensa l’alfiere in d3.] } d6
+6. Nc3 { Sviluppa un pezzo e difendi ancora d5. [%claim develops controls:d5] } g6
+7. Nge2 { Sviluppa un pezzo e preparati ad arroccare. || In e2 il cavallo non può restare a lungo inchiodato da un alfiere in g4, perché f3 è libera per il pedone. [%cal Gf2f3] [%claim develops can-castle:king] [%right can-castle:king | Puoi arroccare alla prossima mossa.] [%wrong attacks:d4 | Attacca un pedone in d4. | Quella casa è vuota. Il cavallo la difende.] [%wrong controls:e5 | Prende il controllo della casa e5. | Ci penserebbe un cavallo in f3.] } *
+
+[ChapterId "morra-nc6"]
+[Chapter "3...Nc6: il Nero dice di no"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Il Nero lascia il pedone e fa uscire un cavallo. Riprendi in d4, e il centro è tuo gratis. A ...Bg4 rispondi con Be2."]
+[Plan "Porta l’altro cavallo in c3. || Lì attacca la donna. Poi arrocca e interroga l’alfiere con h3."]
+[PlanMoves "Nc3 O-O h3"]
+[NotPlan1 "Ne5 | Salta al centro con il cavallo. | Il Nero prende l’alfiere in e2. Se riprendi con la donna, ...Nxd4 la attacca."]
+[NotPlan2 "Nbd2 | Porta l’altro cavallo in d2. | Lì non attacca niente. Da c3 attacca la donna."]
+[Structure "Hai un pedone isolato in d4, e i tuoi pezzi hanno linee aperte"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } Nc6
+4. cxd4 { Riprendi con il pedone. Ora il centro è tuo. || Il Nero non ha voluto il pedone, quindi ora nessuno ha un pedone in meno, e c3 è libera per il cavallo. [%cal Gb1c3] [%claim captures:d4] [%right captures:d4 | Riguadagna il tuo pedone.] [%wrong attacks:c6 | Attacca il cavallo in c6. | Non ancora. Per questo il pedone dovrebbe avanzare fino a d5.] [%wrong defends:e4 | Protegge il pedone in e4. | Il pedone difende c5 ed e5.] } d5
+5. exd5 { Prendi. La donna nera deve uscire presto per riprendere. [%claim captures:d5 attacks:c6] } Qxd5 { [%threat Qxd4 | Il Nero guadagna il pedone, perché lo attaccano cavallo e donna.] }
+6. Nf3 { Sviluppa un pezzo e proteggi d4. [%claim develops defends:d4] } Bg4 { [%threat Bxf3 | Toglie il cavallo che protegge d4, e poi d4 cade.] }
+7. Be2 { Sviluppa un pezzo e rompi l’inchiodatura. Ora la donna e il cavallo sono al sicuro. || Se il Nero prende in f3, il tuo alfiere riprende e attacca la donna. [%cal Ge2f3] [%claim develops can-castle:king] [%right can-castle:king | Puoi arroccare alla prossima mossa.] [%wrong defends:d4 | Protegge il pedone in d4. | L’alfiere muove sulle case chiare, e d4 è scura.] [%wrong attacks:g4 | Guadagna l’alfiere in g4. | Il tuo cavallo in f3 sta in mezzo. Un pedone in h3 lo interrogherà.] } *
+
+[ChapterId "morra-d5"]
+[Chapter "3...d5: il Nero colpisce il centro"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Il Nero attacca e4 invece di prendere. Cambia lì, prendi in d4 e scaccia la donna con il cavallo."]
+[Plan "Metti l’alfiere in c4 e arrocca. || Poi la donna va in e2 e una torre in d1, dietro il pedone d. Se ...Be6 o ...Qc7 difende prima c4, dai invece scacco in b5. Se viene prima ...Nc6, spingi d5 e scaccia il cavallo."]
+[PlanMoves "Bc4 O-O Qe2"]
+[NotPlan1 "Ne4 | Offri il cambio dei cavalli in e4. | Il cavallo nero in f6 prende il tuo, e niente riprende."]
+[NotPlan2 "Nb5 | Salta in b5 e guarda c7. | Il Nero gioca ...a6, e il cavallo deve tornare indietro."]
+[Structure "Hai un pedone isolato in d4, e il Nero ha pedoni in e7 ed f7 per tenerlo a freno"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } d5 { [%threat dxe4 | Il Nero guadagna un pedone.] }
+4. exd5 { Cambia. La donna nera riprende ed esce presto. [%claim captures:d5] [%right captures:d5 | Prende il pedone che attacca e4.] [%wrong attacks:d8 | Attacca subito la donna nera in d8. | Il pedone difende c6 ed e6.] [%wrong passed:d5 | Ti dà un pedone passato. | Il pedone nero in e7 può fermarlo, e la donna prende in d5.] } Qxd5
+5. cxd4 { Riprenditi il pedone. || La donna nera ora sta in mezzo, e c3 è libera per il cavallo. [%cal Gb1c3] [%claim captures:d4] } Nf6
+6. Nc3 { Sviluppa un pezzo e attacca la donna. || Ecco perché far uscire presto la donna è un problema. Fai uscire un pezzo, e il Nero deve muovere di nuovo lo stesso. [%cal Gc3d5] [%claim develops attacks:d5] [%right attacks:d5 | Attacca la donna in d5.] [%wrong defends:d4 | Protegge il pedone in d4. | Ci pensa la donna in d1. Il cavallo in c3 guarda d5, b5 ed e4.] [%wrong can-castle:king | Puoi arroccare alla prossima mossa. | L’alfiere in f1 e il cavallo in g1 devono ancora muoversi.] } Qd8
+7. Nf3 { Sviluppa un pezzo e proteggi di nuovo d4. [%claim develops defends:d4] } *
+
+[ChapterId "morra-nf6-trap"]
+[Chapter "Un ...Nf6 precoce: spingi e5"]
+[Tier "club"]
+[Kind "punish"]
+[Risky "yes"]
+[Idea "Il Nero si sviluppa come al solito, ma un cavallo in f6 si può scacciare. Dopo ...dxe5 cambia le donne e salta in c7 con il matto in mente."]
+[Plan "Salta in c7. || Il cavallo in e5 difende d7, quindi è scacco matto. Se ...Ne6 o ...Nd5 difende c7, prendi quel cavallo con l’alfiere. Dopo ...e6 il re può andare in e7, quindi arrocca e continua ad attaccare."]
+[PlanMoves "Nc7#"]
+[NotPlan1 "O-O | Prima arrocca. | Il Nero gioca ...e6, e il re può uscire in e7."]
+[NotPlan2 "Nd6+ | Dai scacco in d6 con il cavallo. | Il Nero prende il cavallo e basta, e il matto è sparito."]
+[Structure "Le donne sono sparite, ma il re nero sta ancora al centro"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } dxc3 4. Nxc3 { Riprendi e sviluppati. } d6
+5. Nf3 { Sviluppa un pezzo. [%claim develops controls:e5] } Nf6
+6. Bc4 { Sviluppa un pezzo e mira a f7. || Non preoccuparti del pedone in e4. Il cavallo in c3 lo protegge. [%cal Gc4f7] [%claim develops attacks:f7] } Nc6
+7. e5 { Attacca il cavallo in f6. || Se il cavallo va in g4, prendi in d6 e arrocca. Se il Nero prende in e5, cambia le donne. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | Attacca il cavallo in f6.] [%wrong attacks:c6 | Attacca il cavallo in c6. | Il pedone attacca d6 ed f6.] [%wrong passed:e5 | Ti dà un pedone passato. | Il Nero ha pedoni in d6, e7 ed f7 che possono fermarlo.] } dxe5
+8. Qxd8+ { Cambia le donne. Il Nero riprende con il re o il cavallo. || Dopo 8...Kxd8 9. Ng5 attacchi f7. Il salto in b5 funziona solo quando il cavallo ha lasciato c6. [%claim captures:d8 check] } Nxd8
+9. Nb5 { Salta verso c7. Da lì il cavallo attacca il re e la torre. || Il cavallo nero in d8 ora non protegge né c7 né e5. [%cal Gb5c7] [%claim threatens:Nc7+] [%right threatens:Nc7+ | Si prepara alla forchetta in c7.] [%wrong attacks:d8 | Attacca il cavallo in d8. | Da b5 il cavallo guarda a7, c7, d6 e d4.] [%wrong attacks:e5 | Attacca il pedone in e5. | Ci pensa il cavallo in f3.] } Rb8
+10. Nxe5 { Riprendi il pedone e difendi d7. || Ora Nc7 è scacco matto, perché il re non può andare in d7. [%cal Gb5c7,Ge5d7] [%claim captures:e5 threatens:Nc7#] [%right threatens:Nc7# | Minaccia scacco matto in c7.] [%wrong attacks:d8 | Attacca il cavallo in d8. | Da e5 il cavallo guarda d7, c6, f7 e g6.] [%wrong attacks:b8 | Attacca la torre in b8. | Ora niente attacca quella torre.] } *
+
+[ChapterId "morra-b5"]
+[Chapter "...e6, ...a6 e ...b5"]
+[Tier "club"]
+[Risky "yes"]
+[Idea "Il Nero scaccia l’alfiere con i pedoni. Ritiralo in b3, arrocca e metti la donna in e2. I tuoi pezzi sono fuori, e il re nero non è ancora al sicuro."]
+[Plan "Metti la torre in d1 e l’alfiere in f4. || Poi la torre guarda d7 e l’alfiere d6, dove il Nero è debole. Se prima ...b4 attacca il cavallo, salta in d5. Se ...Qc7 o ...Qb8 difende f4, o lo fa un cavallo in g6, gioca invece Bg5."]
+[PlanMoves "Rd1 Bf4"]
+[NotPlan1 "Nxb5 | Prendi in b5 con il cavallo e apri la colonna a. | Il pedone «a» riprende. Hai perso un cavallo per un pedone."]
+[NotPlan2 "Ng5 | Vai in g5 e attacca f7 ed e6. | Il cavallo nero salta in d4 e attacca la donna e l’alfiere."]
+[Structure "Il Nero ha spazio sull’ala di donna, e tu sei avanti nello sviluppo"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } dxc3 4. Nxc3 { Riprendi e sviluppati. } e6
+5. Nf3 { Sviluppa un pezzo. } a6 6. Bc4 { Sviluppa un pezzo e difendi d5. || La prossima mossa del Nero scaccia l’alfiere. Va bene, perché b3 è una buona casa. [%cal Gc4b3] [%claim develops controls:d5] } b5
+7. Bb3 { Ritirati. L’alfiere difende ancora d5 e guarda e6. [%cal Gb3e6] [%claim safe controls:d5 attacks:e6] [%right controls:d5 | Difende ancora d5.] [%wrong attacks:b5 | Attacca il pedone in b5. | Ci pensa il cavallo in c3.] [%wrong defends:e4 | Protegge il pedone in e4. | Ci pensa il cavallo in c3.] } Bb7
+8. O-O { Re al sicuro prima di attaccare. || Il pedone in e4 è protetto dal cavallo. Se ...b4 scaccia il cavallo, salta in d5. [%cal Gc3d5] [%claim castles] [%right castles | Mette il tuo re al sicuro.] [%wrong defends:e4 | Protegge il pedone in e4. | Ci pensa il cavallo in c3.] [%wrong attacks:b7 | Attacca l’alfiere in b7. | Nessuno dei tuoi guarda b7.] } Nc6
+9. Qe2 { Fai spazio alla torre in d1 e proteggi di nuovo e4. [%cal Gf1d1] [%claim defends:e4] [%right defends:e4 | Protegge il pedone in e4.] [%wrong attacks:b7 | Attacca l’alfiere in b7. | Da e2 la donna guarda b5 ed e4, non b7.] [%wrong attacks:e6 | Attacca il pedone in e6. | Il tuo pedone in e4 è in mezzo.] } *
+
+[ChapterId "morra-bb4"]
+[Chapter "...e6 e ...Bb4: l’alfiere va in a3"]
+[Tier "club"]
+[Risky "yes"]
+[Idea "Il Nero cede l’alfiere delle case scure per il cavallo. Riprendi con il pedone b e metti il tuo alfiere in a3."]
+[Plan "Metti la donna in d6 e una torre in d1. || Il Nero non ha un alfiere per contendere quella casa. Se prima ...Na5 attacca il tuo alfiere, ritiralo in d3. Se arriva ...d5, prendilo."]
+[PlanMoves "Qd6 Rad1"]
+[NotPlan1 "Bxe7 | Prendi il cavallo in e7. | La donna nera riprende, e il tuo pezzo migliore è sparito."]
+[NotPlan2 "Ng5 | Vai in g5 con il cavallo e attacca f7. | La donna nera va in a5 e attacca a3 e c3."]
+[Structure "Il Nero non ha l’alfiere delle case scure, e d6 è debole"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } dxc3 4. Nxc3 { Riprendi e sviluppati. } Nc6 5. Nf3 { Sviluppa un pezzo. } e6
+6. Bc4 { Sviluppa un pezzo e difendi d5. [%claim develops controls:d5] } Bb4 { Il Nero inchioda il cavallo in c3. }
+7. O-O { Re al sicuro. Ora il cavallo in c3 non è più inchiodato. || Se il Nero prende in c3, il pedone b riprende, e la casa a3 è libera per l’alfiere. [%cal Gb2c3,Gc1a3] [%claim castles] [%right castles | Mette fine all’inchiodatura del tuo cavallo.] [%wrong defends:c3 | Protegge il cavallo in c3. | Ci pensa il pedone b. La torre va in f1.] [%wrong attacks:b4 | Attacca l’alfiere in b4. | Nessuno dei tuoi guarda ancora b4.] } Bxc3
+8. bxc3 { Riprendi con il pedone. L’alfiere in c1 ora può andare in a3. [%claim captures:c3 opens:c1 controls:d4] [%right opens:c1 | Fa strada all’altro alfiere.] [%wrong passed:c3 | Ti dà un pedone passato. | I pedoni neri in b7 e d7 possono fermarlo.] [%wrong attacks:c6 | Attacca il cavallo in c6. | Il pedone in c3 difende b4 e d4.] } Nge7
+9. Ba3 { Prendi la diagonale verso f8. L’alfiere delle case scure del Nero non c’è più e non può contenderla. || La casa d6 ora è un buco. Nessun pedone nero può difenderla. [%cal Ga3d6,Gd1d6] [%claim controls:d6 attacks:e7] [%right controls:d6 | Prende il controllo di d6.] [%wrong pins:e7-e8 | Inchioda il cavallo in e7. | Il re in e8 sta accanto a quella linea, non sopra.] [%wrong defends:c4 | Protegge l’alfiere in c4. | Niente protegge quell’alfiere, ma niente lo attacca.] } *
+
+[ChapterId "morra-nf6"]
+[Chapter "3...Nf6: spingi e5"]
+[Tier "club"]
+[Risky "yes"]
+[Idea "Il Nero attacca e4 invece di prendere. Avanza oltre, riprendi in d4 con il pedone e metti l’alfiere in b5."]
+[Plan "Porta l’ultimo cavallo in c3 e arrocca. || Se ...a6 attacca l’alfiere, prendi in c6. Se ...Bg4 inchioda il cavallo, spingi d5 e attacca l’altro."]
+[PlanMoves "Nc3 O-O"]
+[NotPlan1 "e6 | Apri il re spingendo il pedone e. | L’alfiere nero in c8 lo prende e basta."]
+[NotPlan2 "Bc4 | Torna in c4 e mira a f7. | Il cavallo nero in b6 prende l’alfiere."]
+[Structure "I tuoi pedoni in d4 ed e5 contro quelli neri in d6 ed e7"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } Nf6 { [%threat Nxe4 | Il Nero guadagna un pedone.] }
+4. e5 { Avanza oltre il cavallo e attaccalo. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | Attacca il cavallo in f6.] [%wrong defends:d4 | Protegge il pedone in d4. | Il pedone difende d6 ed f6. Quel pedone in d4 è comunque del Nero.] [%wrong passed:e5 | Ti dà un pedone passato. | Il Nero ha pedoni in d7, e7 ed f7 che possono fermarlo.] } Nd5
+5. Nf3 { Sviluppa un pezzo e attacca ancora d4. || Non c’è fretta di riprendere in d4. Se il pedone va in d3, il tuo alfiere lo prende. [%cal Gf3d4,Gc3d4] [%claim develops attacks:d4] [%right attacks:d4 | Attacca il pedone in d4.] [%wrong defends:c3 | Protegge il pedone in c3. | Ci pensano il cavallo in b1 e il pedone b.] [%wrong attacks:d5 | Attacca il cavallo in d5. | Da f3 il cavallo guarda d4, e5 e g5.] } Nc6
+6. cxd4 { Riprendi il pedone. Il centro è tuo. [%claim captures:d4 defends:e5] } d6
+7. Bc4 { Sviluppa un pezzo e attacca il cavallo in d5. [%cal Gc4d5] [%claim develops attacks:d5] } Nb6 { [%threat Nxc4 | Il Nero guadagna l’alfiere.] }
+8. Bb5 { Allontanati dal cavallo e inchioda l’altro. || Il cavallo in c6 attacca d4 ed e5. Ora non può muoversi. [%cal Gb5e8] [%claim safe pins:c6-e8 can-castle:king] [%right pins:c6-e8 | Inchioda il cavallo in c6.] [%wrong attacks:b6 | Attacca il cavallo in b6. | Da b5 l’alfiere guarda c6 e a6.] [%wrong defends:e5 | Protegge il pedone in e5. | Ci pensano il cavallo in f3 e il pedone d.] } *
+
+[ChapterId "morra-g6"]
+[Chapter "...g6 e ...Bg7: il colpo in e5"]
+[Tier "advanced"]
+[Risky "yes"]
+[Idea "L’alfiere nero va in g7. Spingi subito e5. Se il Nero prende due volte, uno scacco in f7 riguadagna l’alfiere e trascina fuori il re."]
+[Plan "Metti una torre in e1 e l’alfiere in g5. || La torre guarda il pedone in e7, e l’alfiere attacca il cavallo che difende il re. Se viene prima ...h6, l’alfiere va in e3. Se ...Nh5 attacca la donna, portala in e3."]
+[PlanMoves "Re1 Bg5"]
+[NotPlan1 "Bh6+ | Dai scacco con l’alfiere in h6. | Il re lo prende e basta. Niente protegge h6."]
+[NotPlan2 "Nd5 | Salta in d5 e cambia il cavallo in f6. | Il cavallo nero prende il tuo, e niente riprende."]
+[Structure "Hai un pedone in meno, ma il re nero ha perso la sua protezione in f7"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } dxc3 4. Nxc3 { Riprendi e sviluppati. } Nc6 5. Nf3 { Sviluppa un pezzo. } g6
+6. Bc4 { Sviluppa un pezzo e mira a f7. [%claim develops attacks:f7] } Bg7
+7. e5 { Chiudi dentro l’alfiere in g7. || Se il Nero non prende, arrocca e porta una torre in e1. Se il Nero prende due volte, guarda f7. [%cal Gc4f7] [%claim blocks:g7-c3] [%right blocks:g7-c3 | Blocca l’alfiere in g7.] [%wrong attacks:c6 | Attacca il cavallo in c6. | Il pedone difende d6 ed f6.] [%wrong passed:e5 | Ti dà un pedone passato. | Il Nero ha pedoni in d7, e7 ed f7 che possono fermarlo.] } Nxe5
+8. Nxe5 { Riprendi. Ora solo l’alfiere può prenderti. || Cavallo e alfiere ora guardano tutti e due f7. [%cal Ge5f7,Gc4f7] [%claim captures:e5 attacks:f7] } Bxe5
+9. Bxf7+ { Cedi l’alfiere per un momento. Se il re lo prende, la donna dà scacco in d5. || Senza il pedone f la diagonale da d5 a g8 è aperta. La donna la usa subito. [%cal Gd1d5,Gd5e5] [%claim captures:f7 check] [%right check | Tira fuori il re in f7.] [%wrong mate | È scacco matto. | Il re può prendere l’alfiere.] [%wrong safe | Il Nero non può prendere l’alfiere. | Il re può. Poi la donna dà scacco e riguadagna un pezzo.] } Kxf7
+10. Qd5+ { Scacco, e la donna attacca anche l’alfiere in e5. [%cal Gd5f7,Gd5e5] [%claim forks:f7,e5] [%right forks:f7,e5 | Attacca re e alfiere.] [%wrong mate | È scacco matto. | Il re può andare in e8, f8 o g7.] [%wrong pins:e5-e8 | Inchioda l’alfiere in e5. | Il re sta in f7. Donna e re condividono una diagonale, non la colonna e.] } Kg7
+11. Qxe5+ { Riguadagna il pezzo con scacco. [%claim captures:e5 check] } Nf6
+12. O-O { Re al sicuro. Ora le torri possono venire in d1 ed e1. [%claim castles] } d6 { [%threat dxe5 | Il Nero guadagna la tua donna.] }
+13. Qg3 { Esci dall’attacco. Da qui la donna aiuta l’alfiere a venire in g5. || Il Nero ha un pedone in più, ma il re in g7 non ha il pedone f davanti. Poi arrivano le torri. [%cal Gc1g5,Gf1e1] [%claim safe attacks:d6] [%right attacks:d6 | Attacca il pedone in d6.] [%wrong attacks:f6 | Attacca il cavallo in f6. | Da g3 guarda lungo la colonna g e verso d6.] [%wrong attacks:e7 | Attacca il pedone in e7. | Lo farà una torre in e1.] } *
+
+[ChapterId "morra-main"]
+[Chapter "Variante principale: ...Be7 ed ...e5"]
+[Tier "advanced"]
+[Risky "yes"]
+[Idea "Il Nero costruisce un muro solido con d6 ed e6 e poi e5. Le tue torri prendono la colonna c e la colonna d, e il pedone b scaccia il cavallo."]
+[Plan "Cambia gli alfieri in e6, poi spingi b5. || Il cavallo deve lasciare c6, ed e5 perde un difensore. Se viene prima ...Nxb4, cambia e poi prendi in e5. Se ...Bg4 o ...Bd7 evita il cambio, spingi subito b5."]
+[PlanMoves "Bxe6 b5"]
+[NotPlan1 "Bxa7 | Prendi il pedone in a7. | La torre in a8 prende l’alfiere. Un pedone è troppo poco."]
+[NotPlan2 "Bb5 | Attacca invece il cavallo con l’alfiere. | Blocca il tuo pedone b, e il Nero prende in b4."]
+[Structure "Hai un pedone in meno, ma il pedone nero in d6 è debole e le tue torri hanno linee aperte"]
+
+1. e4 { Prendi il centro. } c5 2. d4 { Apri il centro. } cxd4 3. c3 { Offri un pedone. } dxc3 4. Nxc3 { Riprendi e sviluppati. } Nc6 5. Nf3 { Sviluppa un pezzo. } d6 6. Bc4 { Sviluppa un pezzo e mira a f7. } e6 7. O-O { Re al sicuro. } Nf6
+8. Qe2 { Fai spazio alla torre in d1 e proteggi di nuovo e4. || La torre starà di fronte alla donna nera, e poi è possibile e5. [%cal Gf1d1,Ge4e5] [%claim defends:e4] [%right defends:e4 | Protegge il pedone in e4.] [%wrong attacks:e6 | Attacca il pedone in e6. | Il tuo pedone in e4 è in mezzo.] [%wrong attacks:d6 | Attacca il pedone in d6. | Da e2 la donna non vede d6. La torre in d1 sì.] } Be7
+9. Rd1 { Metti la torre sulla colonna d semiaperta, di fronte alla donna nera. [%cal Gd1d8] [%claim attacks:d6] [%right attacks:d6 | Attacca il pedone in d6.] [%wrong defends:c4 | Protegge l’alfiere in c4. | Ci pensa la donna in e2.] [%wrong pins:e7-e8 | Inchioda l’alfiere in e7. | La torre controlla la colonna d. Quell’alfiere sta sulla colonna e.] } e5
+10. Be3 { Sviluppa un pezzo. L’alfiere difende d4 e c5. || Il pedone nero ha lasciato e6, quindi nessun pedone difende più d5. [%cal Ge3c5,Gc3d5] [%claim develops controls:d4,c5] } O-O
+11. Rac1 { Porta l’ultima torre sulla colonna c, dietro il cavallo. || Ora tutti i tuoi pezzi sono fuori. Le due torri stanno su colonne senza tuoi pedoni. [%cal Gc1c8,Gd1d8] [%claim defends:c3] } Be6
+12. b4 { Preparati a scacciare il cavallo con b5. || Se il cavallo prende il pedone, cambia in e6 e prendi in e5. Così riguadagni un pedone. [%cal Gb4b5] [%claim controls:c5,a5] [%right controls:c5 | Prende il controllo di c5 e a5.] [%wrong attacks:c6 | Attacca il cavallo nero in c6. | Non ancora. Da b5 lo farà.] [%wrong passed:b4 | Ti dà un pedone passato. | I pedoni neri in a7 e b7 possono fermarlo.] } *

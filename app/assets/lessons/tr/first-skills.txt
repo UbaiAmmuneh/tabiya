@@ -1,0 +1,363 @@
+group: first-skills | İlk beceriler | Neyin saldırı altında olduğunu gör, iyi takas yap ve bir vezir ya da iki kale ile kazan.
+
+# first-skills-attacked | Saldırı ve savunma
+goal: Hangi taşların bedavaya alınabileceğini bir bakışta gör.
+
+## say
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+text: Kale ata saldırıyor ve hiçbir siyah taş onu savunmuyor. Beyaz onu alır ve hiçbir şey kaybetmez. Oyuncular böyle bir taş için havada der.
+fact: loose:d5
+draw: Rd1d5
+
+## say
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+text: Şimdi atı bir piyon savunuyor. Kale alırsa piyon geri alır ve Beyaz bir ata karşılık bir kale vermiş olur.
+fact: defended:d5
+draw: Rd1d5 Gc6d5
+
+## tap
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Hamle Beyaz’da. Havada kalan her siyah taşa dokun.
+squares: loose black
+expect: d5 h4
+done: Fil ve kale saldırı altında ve savunucuları yok. b7’deki piyon atı savunuyor.
+
+## tap
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Şimdi Beyaz olarak kendi tarafına bak. Havada kalana dokun.
+squares: loose white
+expect: b4
+done: Fil b4’e saldırıyor ve o piyonu kimse savunmuyor. Atın arkasında ise e3’teki piyon var.
+
+## choose
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+ask: Kale atı almalı mı?
+right: Hayır, piyon geri alır | defended:d5
+wrong: Evet, at havada | loose:d5 | c6’ya bak. O piyon çapraz alır, tam d5’teki taşı.
+done: Saldırı altında olmak havada olmak demek değildir. Her zaman savunucuya bak.
+
+# first-skills-free | Bedava olanı al
+goal: Her almadan önce karşı tarafın geri alıp alamayacağını sor.
+
+## say
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+text: Beyaz burada iki taş alabilir. Almadan önce tek bir soru sor: Geri alabilirler mi?
+fact: defended:c6
+fact: loose:d5
+draw: Yc1c6 Yb3d5
+
+## find
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+ask: Hamle Beyaz’da. Bedava olan taşı al.
+line: Bxd5
+claim: captures:d5
+wrong: Rxc6 | b7’deki piyon geri alır. Bir at kazanır, bir kale kaybedersin.
+done: Kaleyi hiçbir şey savunmuyordu. Karşılıksız beş piyon değerinde kazandın.
+
+## find
+fen: 3qk3/8/8/8/3N3B/2P5/8/4K3 b - - 0 1
+ask: Şimdi Siyah sende. Bedava olan taşı al.
+line: Qxh4+
+claim: captures:h4
+wrong: Qxd4 | c3’teki piyon vezirini alır. Bir at buna değmez.
+done: Fil vezirine saldırıyordu ama ilk hamle sendeydi ve onu kimse savunmuyordu.
+
+## choose
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: İki siyah taş havada. Hangisi daha değerli?
+right: h4’teki kale | value:rook=5
+wrong: d5’teki fil | value:bishop=5 | Bir fil yaklaşık üç, bir kale ise yaklaşık beş piyon değerindedir.
+done: Seçebiliyorsan önce en değerli taşa bak.
+
+## puzzles
+theme: hangingPiece
+rating: 400-700
+count: 4
+
+# first-skills-save | Taşını kurtar
+goal: Bir taşına saldırıldığında dört yanıtı bil.
+
+## say
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+text: Siyah kale atına saldırıyor. Aranacak dört yanıt var: taşı kaçır, savun, araya bir şey koy ya da saldıranı al. Her seferinde hepsi mümkün olmaz.
+fact: loose:d4
+draw: Rd8d4
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Atı bir piyonla savun.
+claim: defends:d4
+claim: moves:pawn
+done: Kale şimdi alırsa piyonun geri alır ve Siyah bir ata karşılık bir kale kaybeder.
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Aynı konum. Bu kez atı saldırı altında olmayan bir kareye götür.
+claim: moves:knight
+claim: safe
+done: Yeni kare güvenliyse ve taşın arkasında daha değerli bir şey yoksa kaçmak işe yarar. Taşı bırakmadan önce ikisine de bak.
+
+## do
+fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Şimdi bir filin de var. Saldırandan kurtul.
+claim: captures:d8
+done: En iyi savunma bu. Kale havadaydı ve atın yine güvende.
+
+## choose
+fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
+ask: Bir piyon atına saldırıyor, kendi piyonun da onu savunuyor. Bu yeterli mi?
+right: Hayır, piyona karşı at kaybederim | value:pawn=1
+wrong: Evet, piyonu geri alabilirim | value:pawn=3 | Üç değerindeki ata karşılık tek piyon alırdın. Atı kaçır.
+done: Saldıran taş senin taşından az değerliyse savunmak işe yaramaz.
+
+# first-skills-trades | İyi ve kötü takaslar
+goal: Ne verdiğini ve ne aldığını say.
+
+## say
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+text: Takas, iki tarafın da bir şey alması demektir. Değerleri karşılaştır: piyon 1, at ya da fil 3, kale 5, vezir 9.
+fact: value:pawn=1
+fact: value:knight=3
+fact: value:bishop=3
+fact: value:rook=5
+fact: value:queen=9
+draw: Yb4e1
+
+## find
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+ask: Hamle Siyah’ta. İyi bir takas yap.
+line: Bxe1
+claim: captures:e1
+done: Diğer kale geri alır ama sen üç verip beş aldın. Bir fil ya da ata karşılık kale kazanmaya kalite kazanmak denir.
+
+## choose
+ask: Bir kale verip bir at ve bir piyon alabilirsin. Bu iyi bir takas mı?
+right: Hayır, 5 verip 4 alırsın | value:rook=5
+wrong: Evet, bire karşı iki taş | value:rook=3 | Taş sayısı önemli değil. Değerlerini topla.
+done: 3 ile 1, 4 eder; 5’ten biraz az. Sayılar yasa değil, yol gösterir, ama iyi gösterir.
+
+## choose
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+ask: İki tarafta da üç piyon ve bir at var. Kim önde?
+right: Beyaz, bir kale fazla | ahead:white=5
+wrong: Kimse, durum eşit | ahead:white=0 | Yine say: Beyaz’ın d2’de bir kalesi var, Siyah’ın ise yok.
+done: Önde olan taraf takas etmeyi sever. Tahtada az taş kalınca fazladan bir kale daha çok iş görür.
+
+## say
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+text: Yani iki şeyi unutma. Verdiğinden fazlasını alıyorsan takas et. Öndeysen eşit takas da işine yarar.
+fact: ahead:white=5
+
+# first-skills-count | Almadan önce say
+goal: Birkaç taş tek bir kare için savaşınca kimin kazanacağını bil.
+
+## say
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+text: Çoğu zaman aynı kareye birkaç taş saldırır ve onu birkaç taş savunur. O zaman say. Saldıranların savunanlardan fazlaysa alış genellikle işe yarar.
+fact: attacks:d4-e5
+fact: attacks:f3-e5
+fact: attacks:d6-e5
+draw: Gd4e5 Gf3e5 Rd6e5
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: e5’teki piyona saldıran her beyaz taşa dokun.
+squares: attackers e5 white
+done: İki saldıran: bir piyon ve bir at.
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Şimdi onu savunan her siyah taşa dokun.
+squares: attackers e5 black
+done: Tek savunucu var, d6’daki piyon. İkiye karşı bir, yani Beyaz bir piyon kazanabilir.
+
+## find
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Hamle Beyaz’da. Piyonu kazan.
+line: dxe5
+margin: 60
+claim: captures:e5
+wrong: Nxe5 | d6’daki piyon geri alır ve bir at iki piyondan daha değerlidir.
+done: En az değerli taşla başla. Karşı taraf geri alırsa en az şeyi kaybedersin.
+
+## choose
+fen: 4r1k1/p1p2pp1/2np3p/4p3/8/2PP1N1P/PP3PP1/4R1K1 w - - 0 1
+ask: Kalen ve atın e5’e saldırıyor. At piyonu alabilir mi?
+right: Hayır, onu çok taş savunuyor | loses:Nxe5
+wrong: Evet, ona iki taş saldırıyor | not loses:Nxe5 | Onu bir piyon, bir at ve bir kale savunuyor. Bir piyona karşılık at kaybederdin.
+done: İki saldırana karşı üç savunucu. Üstelik biri piyon; piyon bir atı almaya her zaman hazırdır.
+
+# first-skills-opening | İlk on hamle
+goal: Hiç açılış bilmesen de her oyuna bir planla başla.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Başlangıçta üç şey önemli: merkeze bir piyon koy, atlarını ve fillerini çıkar ve rok at. Merkez, ortadaki dört karedir.
+draw: Ge4 Gd4 Ge5 Gd5
+
+## do
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Şahının önündeki piyonla merkezi al. Onu iki kare sür.
+claim: lands:e4
+done: Piyon bir merkez karesini tutuyor, vezir ile bir fil de artık çıkabilir.
+
+## do
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+ask: Siyah da aynısını yaptı. e5’teki piyona saldıran bir at çıkar.
+claim: moves:knight
+claim: attacks:e5
+done: Hem taş çıkaran hem de bir şeye saldıran hamle iki iş görür. Taşları oyuna çıkarmaya gelişim denir.
+
+## do
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+ask: Siyah savunuyor. Fili çıkar ve f7’deki piyona nişan al.
+claim: moves:bishop
+claim: attacks:f7
+done: Şahlar rok atmadan önce f7 ve f2 zayıftır, çünkü onları yalnız şah savunur.
+
+## do
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+ask: Artık şahınla kalen arasında hiçbir şey yok. Şahı güvene al.
+claim: castles
+done: Dört iyi hamle. Sebepsiz yere aynı taşı iki kez oynama ve veziri şimdilik evde tut.
+
+## say
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+text: Vezirle bekle. Daha zayıf her taş onu kovalayabilir ve her seferinde sen bir hamle kaybederken karşı taraf yeni bir taş çıkarır.
+
+# first-skills-four-moves | Dört hamlede mat
+goal: Yeni başlayanlara karşı en sık kurulan tuzağı önle.
+
+## say
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+text: Vezir de fil de f7’ye bakıyor. Siyah bunu görmezse Beyaz Qxf7# oynar ve oyun dört hamlede biter.
+fact: attacks:h5-f7
+fact: attacks:c4-f7
+draw: Rh5f7 Rc4f7
+
+## tap
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: f7’yi savunan tek siyah taşa dokun.
+squares: attackers f7 black
+done: Yalnız şah. O da f7’deki veziri alamaz, çünkü o kareyi fil savunuyor.
+
+## find
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Hamle Siyah’ta. Matı önle.
+line: g6
+also: Qe7 Qf6 Nh6
+wrong: Nf6 | Vezire saldırıyor ama Beyaz aldırmaz: 4. Qxf7# mattır.
+wrong: d6 | f7’yi hâlâ yalnız şah savunuyor, yani 4. Qxf7# mattır.
+done: En basiti piyonu g6’ya sürmek: veziri kapatır ve ona saldırır. f7’yi ikinci kez savunmak da işe yarar. Dikkatli ol: vezir f3’ten yine f7’ye bakardı.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+ask: Şimdi Beyaz sende ve Siyah onun yerine vezirine saldırdı. Oyunu bitir.
+line: Qxf7#
+claim: mate
+done: Bu tuzağı bil ama ona güvenme. Onu gören birine karşı vezir çok erken çıkmış olur.
+
+# first-skills-two-rooks | İki kale ile mat
+goal: Şahı her seferinde bir sıra iterek kenara sür.
+
+## say
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+text: h4’teki kale tüm dördüncü yatayı tutuyor, bu yüzden şah aşağı inemez. Diğer kale bir sonraki yatayı ondan alacak. Böylece şah adım adım yukarı itilir.
+fact: attacks:h4-e4,d4,c4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+ask: Şahı geri it. Dördüncü yatayı tutmayan kaleyle şah çek.
+claim: check
+claim: lands:g5
+wrong: Rd1+ | Bu da şah ama şahı yalnız yana sürer, tahtada yukarı değil.
+wrong: Rh5+ | Bu kale dördüncü yatayda kalmalı, yoksa şah yine aşağı iner.
+done: Şah yukarı gitmek zorunda. Bir dahaki sefere şahı diğer kale çeker.
+
+## find
+fen: 8/2k5/7R/6R1/8/8/8/K7 w - - 0 1
+ask: Şah neredeyse kenarda. İki hamlede mat et.
+line: Rg7+ Kd8 Rh8#
+claim: Rh8# mate
+done: Bir kale yedinci yatayı kapatır, diğeri sekizincide mat eder.
+
+## say
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
+text: Şah bir kaleye yaklaşırsa ona saldırabilir. O zaman kaleyi aynı yatayda tahtanın uzak tarafına götür ve devam et.
+draw: Gh6a6
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+ask: Şimdi sonuna kadar oyna. Yalnız kalan şahı mat et.
+goal: win
+done: İki kalenin kendi şahından yardıma ihtiyacı yok. Böyle çok oyun kazanacaksın.
+
+# first-skills-queen | Vezir ile mat
+goal: Şah ve vezirle yalnız şaha karşı pat yapmadan kazan.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Vezir tek başına mat edemez, bu yüzden şahın gelip yardım etmeli. Önce vezir siyah şahın alanını daraltır. Sonra şahın yukarı yürür.
+draw: Gd4d8 Gd4h4
+
+## tap
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+ask: Siyah şahın hâlâ gidebileceği her kareye dokun.
+squares: moves e6
+done: Vezir tahtanın büyük kısmını şimdiden aldı.
+
+## find
+fen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1
+ask: Şahın yetişti. Tek hamlede mat et.
+line: Qa8#
+claim: mate
+wrong: Qe6 | Şimdi Siyah’ın hamlesi yok ve şah altında değil. Bu pattır, yalnızca beraberlik.
+wrong: Qc6 | Şimdi Siyah’ın hamlesi yok ve şah altında değil. Bu pattır, yalnızca beraberlik.
+done: Şahın öndeki kareleri tutuyor, vezir de tüm son yatayı alıyor.
+
+## say
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+text: Tehlike pattır. Şah kenardayken şah çekmiyorsan son karesini elinden alma.
+fact: stalemate
+
+## play
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+ask: Şimdi sonuna kadar oyna. Yalnız kalan şahı mat et.
+goal: win
+done: En çok ihtiyaç duyacağın oyun sonu bu. Vezire dönüşen bir piyon oyunu böyle kazanır.
+
+# first-skills-look | Oynamadan önce bak
+goal: Her açılıştan daha çok oyun kurtaran üç soruyu alışkanlık edin.
+
+## say
+fen: 3r2k1/5ppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1
+text: Her hamleden önce sor: Rakibimin son hamlesi ne yaptı? Sırada neye şah çekebilir, neyi alabilir ya da neye saldırabilir? Gideceğim kare güvenli mi?
+
+## find
+fen: 6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w - - 0 1
+ask: Önce Siyah’ın şahına bak. Hamle Beyaz’da.
+line: Rb8#
+claim: mate
+done: Unutulmuş bir son yatay. Aynısı senin de başına gelebilir, bu yüzden kendi şahına da bak.
+
+## choose
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Siyah kale seninkine saldırıyor. Kaleni a2’ye götürürsen ne olur?
+right: Siyah d1’de mat eder | loses:Ra2
+wrong: Hiçbir şey, her şey güvende | not loses:Ra2 | Üç piyon şahını içeri kapatıyor, bu yüzden d1’e gelen kale mat eder.
+done: Bir kare kale için güvenli olsa da oyunu kaybettirebilir. Sakin bir anda h piyonunu bir kare sür ki şahın nefes alsın.
+
+## find
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Peki ne oynarsın?
+line: Rxd8#
+claim: captures:d8
+claim: mate
+done: Siyah kale havadaydı ve onu almak aynı zamanda mattı. Geri çekilmeden önce her zaman alışlara bak.
+
+## puzzles
+theme: mateIn1
+rating: 400-600
+count: 5

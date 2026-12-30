@@ -1,0 +1,1162 @@
+group: strategy | Estratégia | Ache um bom plano quando não há nada para capturar.
+
+# strategy-activity | Peças ativas
+goal: Compare o que as peças fazem e melhore a que faz menos.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: Os dois lados têm uma torre e cinco peões, mas as torres não são igualmente boas. A torre preta ataca dois peões. A torre branca está no canto e protege um. Uma peça que faz muito se chama ativa, uma que faz pouco, passiva.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Toque em todas as casas para onde a torre preta pode ir.
+squares: moves d2
+done: Doze casas, e duas delas são capturas. A torre branca tem só cinco.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Não há nada para ganhar na hora. Qual peça branca faz menos?
+right: O cavalo em b1 | not attacks:b1-d5
+wrong: A torre em d1 | not attacks:d1-d6 | Mira pela coluna d e ataca o bispo em d6.
+wrong: O bispo em b3 | not attacks:b3-f7 | Ataca o peão em f7, bem ao lado do rei preto.
+done: O cavalo continua onde começou. Quando não souber o que jogar, procure a sua peça menos ativa.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Agora leve esse cavalo para mais perto do centro.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | Na borda, um cavalo alcança poucas casas, e em a3 o bispo preto pode capturá-lo.
+done: Daqui o cavalo ajuda a controlar e4 e pode ir mais longe da próxima vez. Um lance tranquilo, e uma peça inteira entrou no jogo.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: A última parte de uma partida, com poucas peças, é o final. Leve o seu rei em direção ao meio.
+claim: moves:king
+claim: controls:e5
+done: No começo da partida, o rei se esconde. No final, resta pouca coisa para atacá-lo, então faça dele uma peça ativa.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: O seu cavalo poderia saltar para g5 e atacar h7 junto com o bispo. O que acontece?
+right: As pretas dão mate em h2 | loses:Ng5
+wrong: As brancas ganham um peão em h7 | not loses:Ng5 | O cavalo protegia h2. Agora a dama captura ali, e o bispo em c7 a protege.
+done: Uma casa ativa não vale nada se a peça tinha um trabalho mais importante. Antes de mover uma peça, pergunte o que ela protege.
+
+# strategy-centre | O centro
+goal: Use dois peões centrais para ganhar espaço e tempo.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: As brancas têm peões em d4 e e4, lado a lado no centro. Eles tiram quatro casas das peças pretas, e as peças brancas se movem livremente atrás deles.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Aqui estão só os dois peões. Toque em todas as casas que eles atacam.
+squares: attacked white
+done: Quatro casas em fila. Um cavalo ou um bispo que pousar numa delas pode ser capturado por um peão.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: O cavalo preto está no centro. Avance um peão para que ele ataque o cavalo.
+claim: moves:pawn
+claim: attacks:d5
+done: O cavalo precisa se mover de novo, e você tem dois peões no centro. Melhorar a sua posição com uma ameaça se chama ganhar tempo.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: As pretas acabaram de colocar o bispo em d6. Deixe o seu centro responder.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | Um bom lance de desenvolvimento, mas perde a chance. As pretas recuam com ...Be7, e o garfo desaparece.
+done: O peão ataca duas peças ao mesmo tempo, e as pretas só podem salvar uma delas. O peão em d4 e o cavalo o protegem.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: A dama preta e o cavalo atacam o seu peão em d4. Toque em todas as peças brancas que o defendem.
+squares: attackers d4 white
+done: O cavalo e a dama, então são dois contra dois. Um centro amplo só é forte enquanto as suas peças puderem apoiá-lo.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Aqui as brancas avançaram o peão-e cedo. O que isso mudou para o cavalo em d5?
+right: Nenhum peão branco pode mais afugentá-lo | outpost:d5=black
+wrong: Um peão branco ainda pode afugentá-lo | not outpost:d5=black | O peão-c não existe mais, e o peão-e já passou.
+done: Em e4, o peão controlava d5. Em e5, não controla, e os peões nunca voltam. Mantenha os dois lado a lado até que um avanço ganhe algo.
+
+# strategy-development | Vantagem de desenvolvimento
+goal: Perceba quando você tem mais peças fora e abra o jogo a tempo.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Você joga de pretas. Você saiu com um cavalo e um bispo e já fez o roque. As brancas só moveram peões. Diz-se que as pretas estão à frente no desenvolvimento.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Toque em cada cavalo e bispo branco que ainda está na casa inicial.
+squares: square b1 c1 f1 g1
+done: Todos os quatro. Se a luta começar agora, as pretas têm mais peças prontas que as brancas.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Abra o centro enquanto você está à frente. Ataque o peão em e4 com um peão.
+claim: moves:pawn
+claim: attacks:e4
+done: Se os peões forem trocados agora, abrem-se linhas no meio. Isso ajuda o lado cujas peças estão prontas, e o rei branco ainda está ali.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: As brancas têm um peão a mais, mas só saíram com a dama. O rei branco está seguro?
+right: Não, não há nenhum peão na coluna dele | open:e
+wrong: Sim, um peão na coluna dele o protege | not open:e | Olhe a coluna e de cima a baixo. Não há nenhum peão ali, e a dama preta mira por ela.
+done: Uma coluna assim, sem peões, funciona como uma estrada. A dama preta já está nela, com só um bispo no caminho.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: O bispo em e6 está entre a sua dama e o rei branco. Aproveite isso.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | Seguro na maioria das partidas, mas aqui Ba3 ataca a sua dama, com a torre atrás na mesma diagonal.
+done: O bispo saiu do caminho dando xeque com a dama e depois capturou a dama branca. Estar à frente dá chances assim quando as linhas estão abertas.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: A vantagem de desenvolvimento não dura. A cada lance tranquilo o outro lado se aproxima, então use-a logo. E se é você quem está atrás, faça o contrário: mantenha o centro fechado e ponha as suas peças em jogo primeiro.
+
+# strategy-king-safety | Os peões na frente do rei
+goal: Mantenha a proteção de peões do seu rei e use os buracos na do outro.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: Depois do roque, três peões ficam na frente do rei. Enquanto não se movem, eles controlam as casas logo à frente, e é difícil para as peças inimigas se instalarem ali.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: O peão-g avançou uma casa. Toque nas duas casas que ele controlava.
+squares: square f6 h6
+done: Agora nenhum peão preto controla f6 ou h6, e o peão não pode voltar. Casas assim se chamam buracos.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: O seu bispo já está em um buraco. Traga uma segunda peça.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Quase, mas daqui a dama ainda não ameaça mate, e as pretas ganham tempo para afugentar o bispo com ...Nd7.
+done: Agora vem Qg7#, e as pretas só podem adiar. Com o peão ainda em g7, nenhuma das duas peças poderia estar ali em segurança.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: O peão em g2 poderia ir a g4 e atacar o bispo. É uma boa ideia?
+right: Não, abre o seu próprio rei | loses:g4
+wrong: Sim, o bispo precisa recuar | not loses:g4 | O bispo captura em g4. Se o peão-h retomar, a dama preta também captura, com xeque.
+done: Cada lance de peão na frente do seu rei abre mão do controle de uma casa, e o peão não pode voltar. Só faça um por um bom motivo.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: Um passo com o peão-h muitas vezes tem esse motivo. Dá ar ao rei contra o mate na última fileira. E depois que as damas são trocadas, um rei aberto corre muito menos perigo. Então ele pode até sair e ajudar.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Colunas abertas
+goal: Coloque uma torre numa coluna sem peões e use-a para entrar no campo inimigo.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: Não há nenhum peão na coluna c, nem branco nem preto. Essa coluna se chama aberta. As torres precisam de colunas abertas, porque atrás dos próprios peões mal se movem.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Qual coluna está aberta aqui?
+right: A coluna d | open:d
+wrong: A coluna e | open:e | Os peões em e4 e e5 estão os dois nela.
+wrong: A coluna c | open:c | Há um peão branco em c2 e um preto em c7.
+done: Só a coluna d não tem nenhum peão. Procure uma coluna assim sempre que peões forem trocados.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Coloque uma torre na coluna aberta.
+claim: moves:rook
+claim: lands:d1
+done: As pretas querem a mesma coluna, então importa quem chega primeiro. A torre em d1 agora ataca todas as casas até d8.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: Os dois lados querem a coluna c, e a sua torre está sendo atacada. Coloque a outra torre atrás dela.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | Isso também protege a torre, mas de lado. Em c1, a segunda torre também age pela coluna c.
+done: Duas torres na mesma coluna se chamam dobradas. Se as pretas trocarem em c2, a sua segunda torre retoma e a coluna continua sua.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: A coluna aberta é uma porta de entrada. Use-a antes que a torre preta chegue a c8.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Útil num final, mas as pretas respondem com ...Rc8 e dividem a coluna.
+done: A torre ataca o bispo e o peão em f7. As pretas conseguem defender, mas daqui em diante a torre preta precisa cuidar do bispo.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Aqui a coluna e está aberta. Toque nas casas dela, de e5 a e8, que as pretas controlam.
+squares: square e5 e6 e7 e8
+done: Todas as quatro, então a torre não tem por onde entrar. Uma coluna aberta só ajuda se a sua torre puder chegar a uma boa casa nela.
+
+# strategy-seventh | A sétima fileira
+goal: Leve uma torre à fileira onde os peões inimigos começaram.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: Você joga de pretas. A sua torre está na fileira onde os peões brancos começaram. Vista do seu lado, é a sétima, por isso se diz que a torre está na sétima fileira. Uma torre branca na fileira dos seus peões seria a mesma coisa.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Toque em cada peão branco que a sua torre ataca.
+squares: square a2 f2
+done: Dois de uma vez, de lado, onde os peões não se protegem. A torre e o rei brancos precisam ficar e protegê-los.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: A coluna d está aberta. Leve a sua torre à sétima fileira.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | Um xeque, mas a torre branca simplesmente captura a sua.
+done: A torre ataca a2 e f2. Isso ainda não ganha um peão, mas daqui em diante as brancas precisam cuidar dos dois.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: A torre branca deixou a coluna c para você. Aproveite.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | Em si não é ruim, mas as brancas ganham tempo para Ne1. De lá, o cavalo protege c2, e a sua torre não consegue entrar.
+done: A torre ataca b2 e f2, e o seu cavalo pode saltar para e4 e atacar f2 de novo. As brancas não conseguem proteger tudo.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Aqui o rei branco está em d1. A sua torre deve ir para c2?
+right: Não, o rei a capturaria | loses:Rc2
+wrong: Sim, ataca b2 e f2 | not loses:Rc2 | De d1, o rei controla c2, e nada protege a sua torre ali.
+done: Um rei por perto tira muito da força da torre nesta fileira. Ela funciona melhor quando o rei está preso do outro lado do tabuleiro.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: As brancas precisam proteger f2 da sua torre, e você tem um peão na coluna a. Vença a partida.
+goal: win
+done: A torre na sétima manteve as brancas ocupadas, e o peão pôde seguir. Por isso, quem chega lá primeiro costuma estar melhor.
+
+# strategy-half-open | Colunas semiabertas
+goal: Ataque um peão por uma coluna em que você não tem peão.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: Você joga de pretas. Na coluna c você não tem peão, mas as brancas têm um. Para você, essa coluna é semiaberta. De c8, a sua torre miraria direto o peão em c3, então esse peão é o seu alvo.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: As brancas também têm uma coluna semiaberta. Qual?
+right: A coluna b | half-open:b=white
+wrong: A coluna a | half-open:a=white | Os dois lados ainda têm um peão ali.
+wrong: A coluna e | half-open:e=white | O próprio peão branco em e3 está no caminho.
+done: As brancas não têm peão-b, e o seu está em b7. Procure as colunas semiabertas dos dois lados.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Agora ataque o peão em c3 com uma das suas peças.
+claim: attacks:c3
+wrong: b5 | Controla c4 mais uma vez, mas não ataca nada. As brancas ganham tempo para defender c3.
+done: Nenhum peão branco pode proteger c3, porque o peão-b não existe mais. Então uma peça branca precisa ficar por perto e protegê-lo.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: As brancas defendem uma vez. Ataque pela segunda vez.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | As brancas ganham tempo para levar o cavalo a d2. De lá, ele controla e4, e o seu cavalo não consegue participar.
+done: Dois atacantes contra um defensor. Esse é o plano habitual numa coluna semiaberta: primeiro a torre, depois uma peça a mais do que o outro lado consegue trazer.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: Olhe o seu peão em d5. Ele controla c4, então o peão branco não pode avançar sem ser capturado. É isso que torna c3 fraco. Se um peão pode avançar em segurança ou ser trocado, a pressão pela coluna rende pouco.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | Postos avançados para o cavalo
+goal: Ache uma casa de onde nenhum peão possa afugentar o seu cavalo e leve-o até lá.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: Olhe para d5. O seu peão em e4 controla essa casa. O peão-c das pretas não existe mais e o peão-e já passou, então nenhum peão pode mais atacá-la. Uma casa assim, perto do campo inimigo, se chama posto avançado.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: Toque em todas as casas que um cavalo em d5 ataca.
+squares: attacks d5
+done: Oito casas, e quatro delas ficam bem dentro da metade das pretas. De c3, ele alcançaria só duas casas nessa metade.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Coloque o seu cavalo no posto avançado.
+claim: moves:knight
+claim: lands:d5
+done: Um peão o protege, e nenhum peão pode expulsá-lo. O bispo preto nem consegue chegar a d5, porque anda em casas escuras.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: O peão em e4 também controla f5. f5 também é um posto avançado?
+right: Não, um peão preto pode atacá-la | not outpost:f5=white
+wrong: Sim, nenhum peão preto pode atacá-la | outpost:f5=white | Olhe para g7. Esse peão pode avançar para g6 e atacar um cavalo em f5.
+done: Sempre olhe as colunas dos dois lados da casa. Se um peão inimigo ainda puder chegar ali, o cavalo talvez tenha que sair.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: O cavalo preto controla d5, e um peão ataca o seu bispo. E agora?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | O bispo fica seguro por um momento, mas o cavalo em f6 continua controlando d5.
+done: Troque a peça que controla a casa. Quando o bispo preto retomar, só a dama e as torres ainda podem controlar d5, e o seu cavalo vai para lá em seguida.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: Às vezes um cavalo é trocado no posto avançado. Retome de um jeito que a casa continue sua.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Agora o seu próprio peão bloqueia a casa e a coluna d, e o peão fraco em d6 fica seguro atrás dele.
+done: Retome com uma peça, se puder. Uma peça mantém a casa em uso, um peão a ocupa de vez.
+
+# strategy-bishop | Bispos bons e maus
+goal: Diferencie um bispo livre de um preso pelos próprios peões.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Compare os bispos. O branco está numa casa escura, e os peões brancos em c3 e e3 também, bem no caminho dele. Os peões pretos estão todos em casas claras, então o bispo preto se move livremente. O primeiro se chama mau e o segundo, bom.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Toque em todos os peões brancos em casas escuras, a cor do bispo branco.
+squares: square b2 c3 d4 e3 f4 h2
+done: Seis de oito. Cada um deles tira uma casa do bispo.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Se ainda pudesse escolher, em que cor você colocaria os seus peões aqui?
+right: Em casas claras | dark:d2
+wrong: Em casas escuras | light:d2 | O seu bispo precisa das casas escuras para ele. Peões ali o bloqueiam, como agora.
+done: Assim o bispo pode se mover entre eles, e juntos controlam casas das duas cores. É uma boa regra quando resta um só bispo.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Os peões não podem voltar, mas o bispo pode se mover. Ache o caminho que sai até h4.
+claim: moves:bishop
+claim: controls:h4
+done: De e1, ele pode sair para a frente dos próprios peões. Um bispo mau fora dos peões já não é tão ruim. Outro remédio é trocá-lo.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Agora você joga de pretas. Os dois bispos andam em casas claras, mas só o seu está livre. Use-o.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | Ataca c4, mas o peão em b3 protege esse. Ataque o próprio b3.
+done: O rei e o bispo atacam b3, e só o rei o defende. O bispo branco não pode ajudar, porque os próprios peões em c4 e e4 o deixam de fora.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: A cor dos peões não é tudo. Este bispo preto também tem peões na própria cor, mas está na frente deles e mira longe no lado das brancas. Sempre pergunte o que o bispo realmente alcança.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | O par de bispos
+goal: Saiba quando dois bispos são mais fortes que dois cavalos, ou que um bispo e um cavalo.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: As brancas têm os dois bispos, as pretas têm dois cavalos. Um bispo vê só as casas claras, o outro só as escuras, então juntos alcançam tudo. Isso se chama par de bispos. Num tabuleiro aberto, é uma pequena vantagem que dura.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: As brancas também têm o par de bispos aqui. Isso ajuda muito?
+right: Não, os peões estão no caminho | not attacks:e2-b5
+wrong: Sim, dois bispos sempre ajudam | attacks:e2-b5 | Olhe o bispo em e2. Os próprios peões em c4 e f3 o param dos dois lados.
+done: Os bispos precisam de linhas abertas. Quando os peões estão travados assim, os cavalos são pelo menos tão bons, porque podem saltar sobre eles.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: Você tem o par de bispos, então quer linhas abertas. Troque um par de peões.
+claim: captures:d5
+done: O seu peão em e4 saiu, e o bispo em d3 agora mira até h7. Com dois bispos, procure trocas de peões no centro.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: O bispo em f1 agora pode usar uma linha longa e aberta. Ganhe o cavalo.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | Ataca o cavalo, mas o cavalo pode sair, por exemplo para f2 ou e5.
+done: O cavalo não podia se mover, porque o rei estava atrás dele. Um bispo ataca de um lado a outro do tabuleiro, e com dois deles cada linha conta.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Então não dê um bispo por um cavalo sem motivo. Bons motivos são um peão, uma estrutura de peões danificada ou a troca de um defensor importante. E quando o outro lado tiver o par, tente trocar um dos dois.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: Você tem o par de bispos, linhas abertas e um peão a mais. Vença a partida.
+goal: win
+done: Dois bispos podem atacar peões nos dois lados do tabuleiro, e os cavalos são lentos demais para estar em todo lugar.
+
+# strategy-knight-or-bishop | Cavalo ou bispo?
+goal: Olhe os peões e decida qual dos dois você quer.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: Um cavalo e um bispo valem mais ou menos o mesmo, mas depende da posição. O bispo é rápido e vigia os dois lados de um tabuleiro aberto de uma vez. O cavalo é lento, mas salta sobre peões e alcança casas das duas cores.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: Você tem o bispo. Toque em todas as casas para onde o cavalo branco pode saltar.
+squares: moves a4
+done: Só três, e o seu bispo controla todas. Num tabuleiro aberto, um bispo pode prender um cavalo que está na borda.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Aqui você tem o cavalo, e os peões do centro estão travados. Quão bom é o bispo branco?
+right: Os próprios peões o atrapalham | not attacks:d3-h7
+wrong: Mira longe pelo tabuleiro | attacks:d3-h7 | Os peões brancos em c4 e e4 estão bem na frente dele.
+done: Os peões do centro bloqueiam uns aos outros, então o bispo fica sem casas. Nessas posições fechadas, o cavalo muitas vezes é a peça melhor.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Nenhum peão branco pode afugentar um cavalo de f4. Leve o seu até lá. Enquanto isso, as brancas não se movem.
+piece: e8
+stars: f4
+moves: 3
+done: Um bom caminho é f6, h5, f4, onde nenhum peão branco pode capturá-lo. O bispo branco também não pode atacar f4, porque é uma casa escura. Numa posição travada, muitas vezes há tempo para uma caminhada assim.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: O peão fraco das brancas está em h4, uma casa escura. O bispo branco só vê as claras. O que você joga?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | De lá, o cavalo não ataca nenhum peão branco. Leve-o para mais perto de h4.
+done: O bispo não consegue proteger h4. Se ele capturar o seu cavalo, retome com o rei, que então vai atrás do peão. Um cavalo muda a cor que ataca a cada lance, um bispo nunca.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Agora você tem o bispo, peões dos dois lados e um peão a mais. Vença a partida.
+goal: win
+done: Com peões dos dois lados, o bispo ajuda em dois lugares de uma vez. Antes de trocar um pelo outro, olhe os peões: abertos para o bispo, travados para o cavalo.
+
+# strategy-isolated | Peões isolados
+goal: Encontre peões sem vizinhos e saiba jogar contra eles.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: Olhe o peão preto em d5. As pretas não têm peão na coluna c nem na coluna e, então nenhum peão pode protegê-lo. Ele está isolado. As peças precisam protegê-lo, e isso as mantém ocupadas.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Toque em cada peão isolado neste tabuleiro.
+squares: square a3 c4
+done: As brancas não têm peão-b nem peão-d, então a3 e c4 estão sozinhos. O peão em e4 tem um vizinho em f3, e todos os peões pretos também têm um.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Primeiro pare o peão. Coloque o seu cavalo na casa bem na frente dele.
+claim: moves:knight
+claim: lands:d4
+done: Agora o peão não pode se mover, e nenhum peão preto pode afugentar o cavalo. Primeiro pare um peão isolado, depois ataque-o.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: Um peão isolado também tem um lado bom. O que as pretas ganham aqui?
+right: Uma coluna e semiaberta para uma torre | half-open:e=black
+wrong: Um peão ao lado para apoiá-lo | not isolated:d5 | Não há peão preto na coluna c nem na coluna e.
+done: Com muitas peças no tabuleiro, linhas abertas e casas livres podem compensar o peão fraco. Então não espere ganhá-lo de imediato.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Agora você joga de pretas, e restam poucas peças. O peão branco em d4 está isolado. Como ganhá-lo?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | Nada acontece. O rei branco ganha tempo para se aproximar de d4.
+done: Os bispos saem, e o seu rei captura d4 em seguida. Nenhum peão branco pode protegê-lo. Quanto menos peças, mais fraco fica um peão isolado.
+
+# strategy-backward | Peões atrasados
+goal: Perceba um peão que ficou para trás e pressione-o.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: Você joga de pretas. Os peões brancos em c4 e e4 foram adiante, e o peão em d3 ficou para trás. Eles não podem mais protegê-lo, e os seus peões o impedem de subir. Um peão assim se chama atrasado.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Por que o peão em c4 não é atrasado?
+right: Os peões brancos podem protegê-lo | not backward:c4
+wrong: Nenhum peão preto pode pará-lo | passed:c4 | Olhe para c5. O seu peão ali está bem no caminho dele.
+done: O peão em d3 já o protege, e o de b2 pode ir para b3. O próprio peão em d3 não tem um ajudante assim.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: O peão em d3 gostaria de ir a d4. Toque em tudo o que é seu e controla d4.
+squares: attackers d4 black
+done: Dois peões, o cavalo e a torre em d8. As brancas não podem avançar o peão sem perdê-lo, então ele continua sendo um alvo.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Suba a torre pela coluna d até uma casa segura, para que a outra torre possa vir para d8 atrás dela.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Em seguida vem a segunda torre. As peças brancas precisam ficar perto de d3 para defendê-lo, e as suas podem escolher outro alvo a qualquer momento.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: As brancas defenderam bem d3. Então use a casa na frente dele.
+claim: moves:knight
+claim: lands:d4
+done: Em d4, nenhum peão branco pode afugentar o cavalo, e o peão atrás dele fica preso. A casa na frente de um peão atrasado muitas vezes vale mais que o peão.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: Desta vez o peão atrasado é seu, em d6. Livre-se do problema.
+claim: moves:pawn
+claim: lands:d5
+done: O melhor remédio é avançar o peão assim que for seguro. Conte primeiro quem controla d5: aqui você tem o bastante, e o peão fraco é trocado.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: De novo, o peão branco em d3 está atrasado. A sua torre em d8 pode atacá-lo?
+right: Não, o seu próprio peão está no caminho | not half-open:d=black
+wrong: Sim, direto pela coluna d | half-open:d=black | O seu próprio peão em d6 está nessa coluna.
+done: Um peão atrasado só é uma fraqueza se você conseguir chegar até ele. Sem uma coluna semiaberta, as brancas convivem bem com ele.
+
+# strategy-doubled | Peões dobrados
+goal: Veja quando dois peões na mesma coluna são fracos e o que você ganha em troca.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: As brancas capturaram um cavalo em c6, e as pretas retomaram com o peão-d. Agora há dois peões pretos na coluna c. Eles se chamam dobrados. Peões dobrados não se protegem, e o da frente bloqueia o de trás.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Toque em cada peão dobrado neste tabuleiro.
+squares: square c3 c4 f6 f7
+done: Os das brancas são mais fracos aqui. Não têm vizinho na coluna b nem na coluna d, enquanto os peões pretos na coluna f têm um em e6.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: Os peões-c das brancas estão dobrados, porque o peão-b capturou um bispo em c3. O que as brancas ganharam com isso?
+right: Uma coluna b semiaberta para uma torre | half-open:b=white
+wrong: Um peão-c que nada consegue parar | passed:c3 | As pretas ainda têm peões em b7, c7 e d6 que podem pará-lo.
+done: As brancas também têm os dois bispos, e o peão em c3 controla d4. Com peças no tabuleiro, isso pode valer tanto quanto o dano.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: Os seus peões-c estão dobrados. Livre-se de um deles.
+claim: captures:d5
+done: Um peão dobrado é trocado por um peão preto saudável, e o outro agora pode ir ele mesmo para c4. Procure uma troca assim quando tiver peões dobrados.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Os peões-c das pretas estão dobrados, e nenhum peão preto pode protegê-los. Ataque o de trás.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | De lá, o bispo controla d4, mas não ataca nada. As pretas ganham tempo para levar o rei até os peões-c.
+done: O peão em c7 não podia avançar, porque o outro peão-c estava no caminho. No final, peões dobrados costumam ser alvos fáceis.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Os dois lados têm seis peões, mas dois das pretas estão dobrados. Vença a partida.
+goal: win
+done: Os seus três peões à esquerda seguram os quatro das pretas, por causa dos dobrados. Então, do outro lado, você na verdade tinha um peão a mais.
+
+# strategy-passed | Peões passados
+goal: Reconheça um peão que nenhum peão inimigo pode parar e ajude-o a avançar.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: Olhe para d5. As pretas não têm peão na frente dele na coluna d, nem na coluna c ou na coluna e que possa capturá-lo no caminho. É um peão passado. As pretas precisam de uma peça para pará-lo. Este também é protegido por um peão, o que o torna ainda mais forte.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Toque em cada peão passado, branco e preto.
+squares: square c5 e5
+done: O peão branco em e5 e o preto em c5. Para cada um, olhe a própria coluna e as colunas dos dois lados.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: O seu peão passado tem uma torre atrás. Use bem o seu lance.
+line: c5
+from: GHk3b
+wrong: g3 | Dá ar ao seu rei, mas as pretas ganham tempo para colocar o rei ou a torre na frente do peão.
+done: O peão avança, e a cada passo a torre atrás dele ganha mais espaço. Por isso o lugar da torre é atrás dos peões passados.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: O que a torre em b1 faz pelo peão passado em b4?
+right: Protege o peão por trás | attacks:b1-b4
+wrong: Controla a última casa, b8 | attacks:b1-b8 | O peão está no caminho. De b1, a torre só vê até b4.
+done: Se o peão avançar, a torre continua a protegê-lo. Uma torre na frente do próprio peão teria que sair do caminho no fim.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: As pretas atacam o seu peão em f5. Você poderia capturar em g6. Há algo melhor?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | As pretas retomam com o peão-h, e você fica sem peão passado.
+done: Agora o peão é passado, e o rei preto está longe demais. Um peão que passa pelos outros pode valer mais que uma captura.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: Um peão passado também pode avançar cedo demais. Se este for para d6 agora, o rei preto vai para d7 e logo o ganha. Avance um peão passado quando as suas peças puderem apoiá-lo, ou quando o rei e as peças inimigas estiverem longe demais.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | Maioria de peões
+goal: Transforme três peões contra dois em um peão passado.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Conte os peões de cada lado do tabuleiro. À esquerda, as brancas têm três contra dois; à direita, as pretas têm quatro contra três. Isso se chama maioria de peões. Se a maioria avançar do jeito certo, pode criar um peão passado.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Um dos três peões brancos à esquerda deve ir na frente. Qual?
+right: O peão-c | half-open:c=black
+wrong: O peão-b | half-open:b=black | As pretas têm um peão em b7, bem na frente dele.
+wrong: O peão-a | half-open:a=black | As pretas têm um peão em a7, bem na frente dele.
+done: As pretas não têm peão na coluna c. O peão com a coluna livre à frente vai primeiro, e os outros o ajudam.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: O peão-c foi adiante, e o rei preto está longe. Como criar um peão passado mais rápido?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | Ainda vence, mas mais devagar. O peão-a era necessário para retomar em b5.
+wrong: c6 | Cedo demais. As pretas capturam com o peão-b, e a sua maioria acaba.
+done: Se as pretas capturarem, o seu peão-a retoma, e então vem c6. Se as pretas capturarem ali também, não retome. Avance o peão-b para b6, e ele passa, porque o rei preto está longe demais.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: À esquerda, as pretas têm quatro peões contra três. Por que é difícil criar um peão passado ali?
+right: Dois deles estão dobrados | doubled:c6
+wrong: Um deles está isolado | isolated:b7 | O peão em b7 tem vizinhos dos dois lados.
+done: O segundo peão de um par dobrado acrescenta pouco. Então olhe quais peões podem realmente avançar, não só quantos são.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: A maioria conta mais no final, sobretudo no lado onde o rei inimigo não está. Com damas no tabuleiro, não se apresse. Peões que correm na frente deixam buracos atrás, e um ataque ao seu rei pode chegar primeiro.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Três contra dois à esquerda e o mesmo número à direita. Vença a partida.
+goal: win
+done: Nesses finais, o peão passado mantém o rei inimigo ocupado de um lado, e o seu rei fica livre para ir ao outro.
+
+# strategy-chain | Atacar uma cadeia de peões
+goal: Ache o peão que sustenta a cadeia e ataque esse.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: Você joga de pretas na Defesa Francesa. Os peões brancos em d4 e e5 estão na mesma diagonal, e um protege o outro. Isso é uma cadeia de peões. O peão da frente tira a casa f6 do seu cavalo.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Qual peão sustenta a cadeia?
+right: O de d4, porque protege e5 | attacks:d4-e5
+wrong: O de e5, porque protege d4 | attacks:e5-d4 | Os peões só controlam as casas à sua frente, nunca as de trás.
+done: O peão de trás é a base da cadeia. Se a base cai, o peão da frente perde o apoio.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Ataque a base com um peão.
+claim: moves:pawn
+claim: attacks:d4
+done: Esta é a ideia principal da Defesa Francesa. As brancas costumam proteger d4 com o peão-c, e então as suas peças entram no ataque.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: A sua dama e um cavalo já atacam d4. Traga o outro cavalo.
+claim: moves:knight
+claim: attacks:d4
+done: Agora três peças atacam a base, e as brancas precisam manter defensores suficientes por perto. Por isso esse cavalo foi primeiro para e7.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Outra ordem de lances. Você ataca d4 duas vezes, e só o cavalo o protege. Dá para capturar agora?
+right: Não, isso custaria a dama | loses:Nxd4
+wrong: Sim, ganha um peão em segurança | not loses:Nxd4 | Depois das trocas em d4, o bispo branco dá xeque em b5, e a dama branca captura a sua.
+done: Primeiro leve o bispo para d7. Assim não há xeque em b5, e a ameaça contra d4 é real. Contar os atacantes não basta, procure também os xeques.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Aqui a cadeia vai de c3 a e5. Vá na base dela.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | Isso ataca d4, mas o peão em c3 protege esse.
+done: Só a torre branca protege c3. Se ela capturar em b3, o seu peão-c retoma e corre até b1. Se não capturar, você captura em c3, e então d4 também fica fraco.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Aqui os dois lados têm uma cadeia. A das brancas vai de e4 a d5, então você a ataca com ...f5. A sua vai de c7 a e5, e as brancas vão jogar c5. Mas olhe primeiro o seu próprio rei. Um ataque com ...f5 também abre linhas perto dele.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | O peão da dama isolado
+goal: Jogue por atividade com ele e por trocas contra ele.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: O peão branco em d4 não tem vizinhos, então está isolado. Um peão assim no meio aparece em muitas aberturas, e tem dois lados. Ele dá às peças brancas espaço e linhas abertas, mas nenhum outro peão pode protegê-lo.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Primeiro o lado bom. Toque nas duas casas na metade das pretas que este peão controla.
+squares: attacks d4
+done: Essas casas são bons lugares para as suas peças. Um cavalo em e5 é o mais comum, quando o peão em d4 está bem protegido.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Você também tem uma coluna semiaberta. Coloque uma torre nela.
+claim: moves:rook
+claim: lands:e1
+done: De e1, a torre apoia um cavalo em e5. E se o peão preto um dia sair de e6, ela mira direto na posição das pretas.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: A sua dama e o seu bispo miram h7, e há uma torre na coluna e. Use o peão para abrir linhas.
+claim: moves:pawn
+claim: lands:d5
+done: Este avanço é a ideia principal com um peão da dama isolado. Se as pretas capturarem, a coluna e se abre e o peão fraco some. Depois o seu outro bispo vai para g5, contra o cavalo que protege h7.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Agora a maioria das peças foi trocada. O que é o peão em d4 aqui?
+right: Uma fraqueza, nenhum peão pode protegê-lo | isolated:d4
+wrong: Uma força, é um peão passado | passed:d4 | O peão preto em e6 controla d5, então ele não é passado.
+done: Com tão poucas peças, as brancas mal conseguem atacar e precisam vigiar o peão. Então mantenha peças no tabuleiro enquanto você tiver um.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Agora são as pretas que têm o peão isolado, em d5. Que casa as suas peças devem ocupar?
+right: d4, bem na frente do peão | outpost:d4=white
+wrong: c5, na coluna ao lado | outpost:c5=white | As pretas podem jogar o peão de b7 para b6 e afugentar a sua peça.
+done: Uma peça em d4 para o peão, e nenhum peão preto pode atacá-la ali. Contra um peão isolado, primeiro pare-o, depois troque peças e então ataque-o.
+
+# strategy-weak-squares | Casas fracas
+goal: Veja quais casas nenhum peão pode mais controlar e coloque as suas peças lá.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: Olhe para e5. Os peões pretos em d5 e f5 estão na mesma altura, e os peões nunca voltam, então nunca mais poderão controlá-la. Isso faz dela uma casa fraca.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Toque em cada peão preto que está numa casa clara.
+squares: square c6 d5 e6 f5 h7
+done: Cinco de oito, com os quatro no centro. Eles controlam só casas claras, então as escuras ficam para as peças, sobretudo para o bispo em d6.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Esse bispo é o melhor guardião das casas escuras. Ofereça uma troca, numa casa que o seu peão protege.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: Se as pretas capturarem em f4, o seu peão-g retoma e também controla e5. Trocar o defensor deixa uma casa fraca mais fraca.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: Os bispos de casas escuras foram trocados. Agora use a casa fraca.
+claim: moves:knight
+claim: lands:e5
+done: Nenhum peão pode afugentar o cavalo, e o último bispo preto anda em casas claras. Para se livrar dele, as pretas precisam trocar o próprio cavalo.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Os seus lances de peão também deixam casas fracas. Quais duas perdem um defensor se você jogar g4?
+right: f3 e h3 | attacks:g2-f3,h3
+wrong: f4 e h4 | attacks:g2-f4,h4 | O peão em g2 não controla essas. Ele controla só um passo à frente, à esquerda e à direita.
+done: Um peão em g2 controla f3 e h3, perto do seu rei. Antes de cada lance de peão, pergunte o que ele deixa de controlar.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: O peão-g das pretas está em g6, então f6 e h6 são fracas. A sua dama já está em h6. O que vem agora?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | Não há tempo para isso. As pretas podem trazer uma peça de volta para defender o rei.
+done: Se o cavalo capturar o bispo, o seu peão-e retoma, e Qg7 continua sendo mate. Casas fracas ao lado do rei são as mais perigosas.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: Uma casa fraca só importa se uma peça puder usá-la. Aqui as pretas têm buracos em f6 e h6, mas as brancas não têm mais peça para ir até lá. Então pergunte primeiro qual das suas peças pode chegar à casa e quem ainda pode controlá-la.
+
+# strategy-blockade | O bloqueio
+goal: Pare um peão passado com uma peça bem na frente dele.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Você joga de pretas. O peão branco em d5 é passado, então nenhum peão preto pode pará-lo. Uma peça pode. Ela precisa ficar bem na frente do peão, em d6. Isso se chama bloqueio.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Monte o bloqueio com o cavalo.
+claim: moves:knight
+claim: lands:d6
+done: O peão parou e até ajuda você. Ele fica na frente do cavalo como um escudo, então a torre branca não pode atacá-lo pela coluna d.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: O cavalo bloqueia o peão. Toque em todas as casas para onde ele ainda pode saltar.
+squares: moves d6
+done: Seis casas. Um cavalo salta por cima do peão, então continua ativo enquanto faz o seu trabalho.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Qual peça seria a pior para esse trabalho?
+right: A dama, porque vale muito | value:queen=9
+wrong: O cavalo, porque fica preso ali | not attacks:d6-b5 | Ele salta por cima do peão. Você acabou de tocar em seis casas para ele.
+done: Qualquer peça menor pode afugentar a dama, e então o peão avança. Bons bloqueadores são um cavalo, um bispo e, no final, o rei.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: O peão-e dá xeque, e o peão-f quer vir atrás. Onde o seu rei deve ficar?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | Então vem f5, e os peões brancos avançam lado a lado.
+wrong: Kd7 | Então vem f5, e os peões brancos avançam lado a lado.
+done: O seu rei fica na frente do peão passado, e f5 também está controlada. Dois peões lado a lado precisam ser parados antes que avancem.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: A sua torre segura o peão em d7. Ela pode ir para outra coluna agora?
+right: Não, o peão seria promovido | loses:Rb8
+wrong: Sim, o peão pode esperar | not loses:Rb8 | Depois de ...Rb8, o peão é promovido com xeque, e a torre branca dá mate em d8 após a troca.
+done: Um bloqueador não está livre para sair. Traga o rei com ...Kf8 e ...Ke7, e o peão cai.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Um bloqueio só dura enquanto o bloqueador não puder ser afugentado. Aqui as brancas podem atacá-lo com o cavalo, então mantenha-o protegido. E parar o peão é só metade. A outra é atacá-lo e ganhá-lo.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | O ataque de minoria
+goal: Ataque três peões com dois e deixe o outro lado com um peão fraco.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: À esquerda, as brancas têm dois peões e as pretas têm três. Mesmo assim, as brancas podem atacar ali, com o peão-b. Ele vai a b4 e b5 para ser trocado, e o que sobra em c6 é um peão fraco. Isso se chama ataque de minoria.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: É isso que as brancas esperam depois das trocas. O que há de errado com o peão em c6?
+right: Nenhum peão pode protegê-lo | backward:c6
+wrong: É um peão dobrado | doubled:c6 | É o único peão preto na coluna c.
+done: O peão-a e o peão-b saíram, e d5 já está mais à frente. As suas peças podem atacar c6 pela coluna c por muito tempo.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Comece o ataque com o peão-b.
+claim: moves:pawn
+claim: lands:b4
+done: É para isso que a torre em b1 está ali. Se as pretas pararem o peão-b com ...a6, você joga a4 primeiro e depois b5.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Tudo está pronto. Ataque c6.
+claim: moves:pawn
+claim: attacks:c6
+done: Se o peão-c um dia capturar em b5, o peão em d5 perde o apoio. Se as pretas deixarem, quem captura em c6 é você, e o peão fraco fica ali.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Mais tarde numa partida assim. A casa c5 também é fraca. Mande o seu cavalo para onde ele possa saltar para c5 em seguida.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: Em c5, o cavalo pararia o peão, e nenhum peão preto poderia afugentá-lo. Um peão fraco muitas vezes tem uma casa fraca na frente.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: O peão em c6 parece controlar d5. Controla mesmo?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | Um bom plano em geral, mas aqui você pode ganhar um peão na hora.
+done: Se o peão-c capturar o seu cavalo, a sua torre captura em c8 com xeque. A pressão sobre um peão fraco torna possíveis chances assim.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: O plano serve quando as pretas têm peões em b7, c6 e d5 e você não tem peão-c. É lento. Enquanto isso, as pretas usam a coluna e semiaberta e atacam à direita, então pare para defender o rei quando for preciso.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | Mais espaço, menos espaço
+goal: Saiba o que fazer quando as suas peças têm pouco espaço e quando têm muito.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Você joga de pretas. Os peões brancos estão em c4 e e4, os seus em d6 e e7. As peças brancas têm mais lugar atrás dos peões. Diz-se que as brancas têm mais espaço e que a sua posição está um pouco apertada.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Toque nas casas da sua metade que os peões em c4 e e4 controlam.
+squares: square b5 d5 f5
+done: Três casas, e d5 é controlada duas vezes. Isso dificulta você jogar ...d5 e libertar o jogo.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: As suas peças atrapalham umas às outras. Troque um par delas.
+claim: captures:d4
+done: As brancas retomam, e o seu bispo pode ir para d7 e c6. Com menos espaço, procure trocas. Com mais espaço, evite-as.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Outra saída é um lance de peão contra o centro. Ataque e4.
+claim: moves:pawn
+claim: attacks:e4
+done: A sua torre em f8 começa a trabalhar, e os seus peões recuperam um pouco de espaço. Com pouco lugar, não apenas espere. Procure o lance de peão que abre a posição para você.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: O espaço tem o seu preço. Que casa os peões brancos deixaram para trás para você?
+right: d4, nenhum peão branco pode controlá-la | outpost:d4=black
+wrong: f4, nenhum peão branco pode controlá-la | outpost:f4=black | O peão-g das brancas ainda pode ir a g3 e controlá-la.
+done: O peão-c e o peão-e já passaram de d4. Quanto mais espaço você ocupa, mais casas atrás dos peões precisa controlar com peças.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Aqui você tem mais espaço à esquerda, e o bispo em b3 está sem lugar. Use os seus peões.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | Um bom lance de desenvolvimento, mas as brancas ganham tempo para abrir espaço para o bispo.
+done: O bispo não tem mais casa segura. É uma velha armadilha de abertura, chamada armadilha da Arca de Noé. Peões que ganham espaço também podem prender uma peça.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Então, com menos espaço, troque peças ou ataque o centro com um peão. Com mais espaço, mantenha as peças e não se apresse. Mas não avance os peões além do que as suas peças podem protegê-los, ou eles viram alvos.
+
+# strategy-trades | Quais trocas ajudam você
+goal: Antes de cada troca, decida quem vai ficar mais feliz depois.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: Você tem um cavalo a mais. Se as torres forem trocadas, as pretas ficam sem peça para combatê-lo, então o cavalo conta ainda mais. Quando estiver à frente, troque peças. Mas fique com alguns peões, porque um cavalo sozinho não dá mate.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Agora é você quem tem um cavalo a menos. O que você gostaria de trocar?
+right: Peões, para que sobrem poucos | ahead:white=-3
+wrong: Torres, para que fique simples | ahead:white=0 | Não há igualdade, você tem um cavalo a menos. Sem as torres, isso pesa ainda mais.
+done: Se todos os peões sumirem, um cavalo sozinho não consegue vencer. Então o lado que está atrás troca peões e mantém as peças.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: Os peões estão empatados em número, e os bispos podem ser trocados. Olhe os reis antes de decidir.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | O bispo preto fica e pode controlar as casas por onde o seu rei quer entrar.
+done: O seu rei vai para f5 em seguida, e de lá para g6 ou para e5. O rei preto não consegue defender os dois lados. Uma troca é boa se o que sobra é bom para você.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Torre contra torre, e as pretas têm um peão a mais. Você deve trocar?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | Ataca e6, mas as torres ficam, e a torre preta pode parar o seu peão.
+done: Para retomar, o rei preto teve que ir para d4. De lá, ele chega tarde demais, porque o seu rei ajuda o peão-g. Conte os passos antes de trocar.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: O seu bispo está preso atrás de c3 e d4. O das pretas está livre. Ofereça a troca.
+claim: moves:bishop
+claim: attacks:e7
+done: Os pontos são iguais, mas você dá a sua pior peça e leva uma melhor. Troque o que faz pouco e fique com o que faz muito.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: Mais regras desse tipo. Se você ataca o rei, mantenha as damas. Se o seu rei está em perigo, troque-as. Se você tem pouco espaço, troque. E não capture só porque pode, veja primeiro qual peça retoma.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: De novo você tem um cavalo a mais. Troque as torres se tiver a chance e vença a partida.
+goal: win
+done: Com uma peça a mais, você pode atacar um peão com uma peça a mais do que as pretas têm para defendê-lo. Menos peças tornam isso mais fácil.
+
+# strategy-prophylaxis | O que o outro lado quer?
+goal: Pergunte o que o adversário planeja e impeça a tempo.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: As brancas acabaram de levar um peão a h4. Antes de pensar no seu lance, pergunte o que as brancas fariam em seguida se você não fizesse nada. Aqui é h5, contra o seu bispo. Impedir um plano antes que aconteça se chama profilaxia.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Isso é um perigo? Toque em todas as casas para onde o seu bispo em g6 pode ir agora.
+squares: moves g6
+done: Cinco casas, e as brancas podem capturar o bispo em todas elas. Depois de h5, ele estaria em sérios apuros.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Avance o peão-h uma casa, para que o bispo ganhe a casa h7.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | Um lance normal, mas as brancas jogam h5, e o bispo fica sem uma boa casa.
+done: Se h5 vier agora, o seu bispo vai para h7 e fica seguro. Um pequeno lance, e o plano das brancas perdeu o sentido.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: Um cavalo em c5 seria bom para você, mas as brancas poderiam afugentá-lo com b4. Use o peão-a para dificultar isso.
+claim: moves:pawn
+claim: lands:a5
+done: Agora um peão branco em b4 pode ser capturado. As brancas precisam se preparar por mais tempo, e o seu cavalo pode ir a a6 e depois a c5.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: O peão em a2 é fraco. A sua torre pode ir a a3 e atacá-lo agora mesmo?
+right: Não, as brancas dão mate em d8 | loses:Ra3
+wrong: Sim, as brancas não ameaçam nada | not loses:Ra3 | Pergunte o que as brancas querem. A torre vem para d8, e o seu rei não tem saída.
+done: Primeiro dê uma casa ao rei, por exemplo com ...g6, e depois vá atrás do peão. Um bom plano pode esperar um lance.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: As brancas gostariam de jogar b4 e parar os seus peões à esquerda. O que você joga?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | As brancas jogam b4, e os seus peões à esquerda ficam presos.
+done: Em seguida vem ...a4, e você ganha um peão passado longe do rei branco. Os melhores lances desse tipo impedem um plano e ajudam o seu.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: Não exagere. Se o plano das brancas é lento ou não faz mal, siga com o seu. Se puder ganhar algo à força, faça isso primeiro. A pergunta custa poucos segundos, e você pode fazê-la antes de cada lance.
+
+# strategy-plan | Dos peões ao plano
+goal: Leia os peões, escolha um alvo e leve as suas peças até ele.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Não dá para ganhar nada na hora, então você precisa de um plano. Comece pelos peões, porque mudam devagar. Faça três perguntas. Quais peões são fracos? Quais colunas estão abertas para as minhas torres? Quais casas as minhas peças podem usar?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Primeira pergunta. Toque nos dois peões pretos sem vizinho.
+squares: square a7 c6
+done: Os dois estão isolados. O de c6 está numa coluna em que você tem uma torre e nenhum peão, então é o melhor alvo.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Depois, uma casa para o cavalo. Onde nenhum peão preto pode atacá-lo?
+right: Em c5, na frente do peão fraco | outpost:c5=white
+wrong: Em e5, no meio do tabuleiro | outpost:e5=white | As pretas podem jogar o peão de f7 para f6 e afugentá-lo.
+done: O seu peão em d4 controla c5. Esse peão também está isolado, então as pretas também têm um alvo. Poucos planos saem de graça.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Leve o cavalo a uma casa onde nada o ataque e de onde possa ir para c5.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | Protegido pelo seu peão-f, mas as pretas podem trocá-lo ali com ...Nxe4. Você quer guardar este cavalo para c5.
+done: O cavalo também saiu da coluna c, então a sua torre agora mira c6. Um lance que serve ao plano duas vezes.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Terceiro passo. Suba a torre de c1 pela coluna até uma casa segura, para que a outra possa ficar atrás dela.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Em seguida a outra torre vem para c1. As pretas ainda podem defender, mas precisam manter peças perto de c6. Então você pode procurar um segundo alvo.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: Outros peões, outro plano. O centro está travado, e você tem mais espaço à esquerda. Prepare c5.
+claim: moves:pawn
+claim: controls:c5
+done: O objetivo é c5, contra o peão em d6. Pode levar mais alguns lances. Quando o centro está travado, jogue no lado onde os seus peões estão mais avançados.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: As pretas também têm um plano aqui. O cavalo em f6 vai sair, e então o peão-f ataca e4. Por isso, antes de cada lance, veja se algo está atacado ou prestes a ser. O plano diz o que fazer quando nada urgente acontece. Ele não substitui olhar o tabuleiro.

@@ -1,0 +1,905 @@
+group: endgames | Finales | Gana lo que está ganado y salva lo que se pueda salvar cuando quedan pocas piezas.
+
+# endgames-rook-mate | Mate con una torre
+goal: Gana con rey y torre contra un rey solo.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: La torre es un muro. Desde h4 defiende toda la cuarta fila, así que el rey negro no puede bajar. Pero un jaque en h5 solo dejaría que el rey pasara de largo hacia abajo. Una torre no puede dar mate sin ayuda. Tu rey tiene que venir a ayudar.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Ahora los reyes están frente a frente. Haz retroceder una fila al rey negro con un jaque.
+claim: lands:h5
+wrong: Re4+ | Ahí la torre está a salvo, pero el rey negro va a d5 o f5 y se queda en la misma fila.
+done: Tu rey defiende d4, e4 y f4, así que el rey negro no puede avanzar. Tiene que volver a la sexta fila, y el muro sube.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: Los reyes todavía no están frente a frente. Haz una jugada de espera con la torre: baja por la columna b.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | Eso también lleva al mate: 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. Pero aquí practica la jugada de espera y deja la torre en la columna b.
+done: Las negras tienen que ponerse delante de tu rey: 1. Rb1 Ka6 2. Ra1# es mate, y también 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1#. El jaque funciona cuando los reyes están frente a frente.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: El rey negro ataca a tu torre. Mantén el muro en la tercera fila, pero ve adonde el rey no pueda alcanzarte.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | Ahí la torre está a salvo, pero el muro desaparece y el rey negro puede bajar.
+done: El muro sigue en pie. Cuanto más lejos está la torre, más tarda el rey en volver a atacarla.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: El rey está en la esquina. Mate en dos jugadas.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Ahora las negras no están en jaque y no tienen jugada. Eso es ahogado, solo tablas.
+done: Las negras tenían una sola jugada, y llevaba a la casilla frente a tu rey. Entonces el jaque en la última fila fue mate.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: Rey y torre contra rey. Reduce su espacio, acerca tu rey y da mate.
+goal: win
+done: Muro, rey, jaque. Cuando aún no es el momento del jaque, una jugada tranquila de torre les pasa el turno a las negras.
+
+# endgames-bishops-mate | Mate con dos alfiles
+goal: Lleva al rey solo a una esquina con dos alfiles y tu rey.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Dos alfiles juntos defienden diagonales vecinas. El rey negro no puede cruzar un muro así. Un solo alfil le dejaría todas las casillas del otro color.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Toca todas las casillas adonde podría ir el rey negro.
+squares: moves e6
+done: Cuatro casillas, y ninguna lleva afuera. Pero los alfiles no pueden hacer el resto sin ayuda, así que el rey blanco se acerca.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: Esto es lo que buscas. El rey está en una esquina. Un alfil da jaque, el otro defiende b8 y tu rey defiende a7 y b7. Cualquier esquina sirve, porque tienes un alfil para cada color.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: El alfil de c5 ya defiende f8. Mate en dos jugadas.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Ahora nadie defiende f8, y el rey negro se escapa por ahí.
+done: Primero un alfil lleva al rey a la esquina, y luego el otro da mate.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: El rey ya está en la esquina. ¿A qué lleva la jugada tranquila Bc4?
+right: Son tablas al momento | loses:Bc4
+wrong: Es jaque mate | mate | El alfil de c4 defiende g8, pero nadie ataca al rey de h8.
+wrong: Las negras están perdidas, llega el mate | not loses:Bc4 | Ahora las negras no pueden hacer ninguna jugada y no están en jaque. Eso es ahogado.
+done: g7, h7 y g8 están defendidas, y h8 no está atacada. En la esquina, déjale siempre una casilla al rey o da jaque.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Rey y dos alfiles contra rey. Mantén el muro, acerca tu rey y lleva al rey negro a una esquina.
+goal: win
+done: Primero el muro, luego el rey, luego la esquina. Con un alfil para cada color, ninguna casilla queda fuera de alcance.
+
+# endgames-square | El cuadrado del peón
+goal: Ve de un vistazo si un rey puede alcanzar a un peón solitario.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: Este peón corre sin ayuda, y es el turno de las negras. Dibuja un cuadrado desde el peón hasta la última fila, y otro tanto hacia el lado: b4, b8, f8, f4. Un rey que pueda entrar ahora en el cuadrado alcanza al peón. Aquí puede, en f4.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: A este peón le faltan tres pasos. Toca las cuatro esquinas de su cuadrado, trazado hacia la derecha.
+squares: square c5 c8 f8 f5
+done: Tres filas hacia arriba, así que tres columnas hacia el lado. Cuando el peón avanza, el cuadrado se encoge.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: Llevas las negras. Alcanza al peón.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Sigue fuera. Después de 2. b6 Kd5 3. b7 Kc6 4. b8=Q, el rey llega un paso tarde.
+wrong: Kf5 | Sigue fuera. Después de 2. b6 Ke6 3. b7 Kd7 4. b8=Q, el rey llega un paso tarde.
+done: El cuadrado es b5, b8, e8, e5. Después de 1...Ke5 2. b6 Kd6 3. b7 Kc7, el rey llega a tiempo.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: Llevas las blancas. El peón sigue en su primera casilla. Gana la carrera.
+line: b4
+claim: lands:b4
+wrong: b3 | Después de 1. b3 Kg5, el rey negro está dentro del cuadrado y alcanza al peón.
+done: Un peón en la segunda fila puede avanzar dos pasos de una vez. Así que dibuja su cuadrado desde la tercera fila: b3, b8, g8, g3. El rey de h5 está fuera.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Mira también el camino. El rey de d5 está dentro del cuadrado a5, a8, d8, d5. Pero su propio peón de c6 estorba. Después de 1. a6 Kd6 2. a7 Kc7 3. a8=Q, llega demasiado tarde.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: Tu peón va a caer, y el peón negro se escapa. Una idea todavía salva las tablas.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Por el borde, tu rey solo corre detrás del peón de h y nunca lo alcanza. Además, tu propio peón lo necesita.
+done: El rey camina con dos objetivos. Si las negras toman con ...Kxc6, entonces Kf4 alcanza al peón. Si el peón sigue con ...h3, entonces Kd6 lleva tu peón a la meta. Una diagonal es tan rápida como una línea recta.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: Rey y peón contra rey, llevas las negras. El rey blanco está fuera del cuadrado: corona una dama y da mate.
+goal: win
+done: Primero mira el cuadrado, luego corre. El mate con rey y dama ya lo conoces.
+
+# endgames-opposition | La oposición
+goal: Usa el arma más fuerte del rey: ponerse frente a frente.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: Los reyes están frente a frente con una casilla en medio. Ninguno puede acercarse más. El bando al que le toca mover tiene que ceder, y se dice que el otro tiene la oposición. Aquí es el turno de las negras, así que la tienen las blancas.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Mueven las negras. Toca todas las casillas adonde puede ir el rey negro.
+squares: moves e8
+done: En los dos casos, tu rey pasa por el otro lado: 1...Kd8 2. Kf7 o 1...Kf8 2. Kd7. Después, nada puede detener al peón.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: Llevas las blancas. Pon tu rey delante del peón y toma la oposición una y otra vez.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | Después de 1. g4 Kf6, el rey negro se pone delante del peón, y son tablas.
+wrong: Ke3 | Después de 1. Ke3 Ke5, las negras tienen la oposición, y ahora te toca ceder.
+done: Cada vez las negras tenían que mover y ceder. Tu rey va delante y el peón lo sigue.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Ahora llevas las negras y quieres tablas. Encuentra la única casilla para tu rey.
+line: Ke7
+wrong: Kd8 | Las blancas responden 2. Kd6 y tienen la oposición. Tu rey tiene que ceder.
+wrong: Kc7 | Las blancas responden 2. Ke6, y el rey escolta al peón hasta d8.
+done: Ahora les toca mover a las blancas. Después de 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8, vuelves a estar frente al rey.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: Los reyes también pueden estar frente a frente de lejos, con tres casillas en medio. Llevas las blancas y quieres ganar.
+line: Ke4
+wrong: Ke3 | Las negras responden 1...Ke7, y vuelve a haber tres casillas entre los reyes. Ahora te toca mover.
+done: Esta es la oposición distante. Con una, tres o cinco casillas entre los reyes, la tiene el bando que no está obligado a mover.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: Rey y peón contra rey. Toma la oposición, deja que tu rey vaya delante y convierte el peón en dama.
+goal: win
+done: Pregúntalo antes de cada jugada de rey en estos finales: cuando los reyes están frente a frente, ¿a quién le toca mover?
+
+# endgames-key-squares | Casillas clave
+goal: Aprende adónde tiene que ir tu rey para que el peón corone con seguridad.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Todo peón tiene casillas clave. Si tu rey llega a una de ellas, el peón se convierte en dama, le toque mover a quien le toque. Un peón en la segunda, tercera o cuarta fila tiene tres. Están dos filas por delante de él.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Toca las tres casillas clave de este peón.
+squares: square b5 c5 d5
+done: Dos filas por delante: la casilla de su columna y las de ambos lados. Solo una cosa va antes: si el rey negro está a punto de tomar el peón, sálvalo.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: Tu rey está en una casilla clave de este peón. ¿Debe ir el peón a e4 ahora?
+right: No, así se escapa la victoria | loses:e4
+wrong: Sí, así se acerca más a e8 | not loses:e4 | Después de 1. e4 Ke7, las casillas clave han subido a d6, e6 y f6, y las negras las defienden todas.
+done: Cuando el peón avanza, sus casillas clave avanzan con él. Primero el rey, luego el peón. Vale la pena guardar una jugada de peón de reserva.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: Las casillas clave son b6, c6 y d6. Ve por el lado que está lejos del rey negro.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | Después de 1. Kd3 Ke6, el rey negro es igual de rápido por este lado y defiende las casillas clave.
+wrong: c5 | Después de 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6, el rey negro está delante del peón, y son tablas.
+done: Las negras tienen que ceder. Después de ...Kd7 juegas Kb6, después de ...Kb7 juegas Kd6, y tu rey queda en una casilla clave.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: En la quinta fila, un peón tiene seis casillas clave: la fila justo delante también cuenta. Lo mismo pasa en la sexta fila. Los peones de las columnas a y h siguen otras reglas y tienen su propia lección.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: Rey y peón contra rey. Lleva tu rey a una casilla clave del peón de f, luego corona y gana.
+goal: win
+done: Con las casillas clave no hace falta contar jugadas. Solo preguntas qué rey llega antes.
+
+# endgames-pawn-draw | Aguantar con rey contra rey y peón
+goal: Salva las tablas cuando tu rival tiene el último peón.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: Tienes un peón menos, pero un rey solo puede aguantar esto. Quédate delante del peón todo lo que puedas. Si tienes que retroceder, ve recto hacia atrás por la columna del peón. Así podrás ponerte frente al rey blanco por donde aparezca.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: Llevas las negras. El rey blanco quiere avanzar. Aguanta las tablas.
+line: Kf7
+wrong: Ke8 | Recto hacia atrás, pero demasiado pronto. Después de 2. Ke6, las blancas tienen la oposición y ganan.
+wrong: Kd7 | Después de 2. Kf6, el rey blanco se pone al lado del camino del peón y lo lleva a la meta.
+done: Ahora los reyes están frente a frente, y les toca mover a las blancas. Después de 1...Kf7 2. e6+ Ke7 3. Ke5, llega la siguiente pregunta.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Ahora tienes que retroceder. Hay tres casillas, y solo una aguanta.
+line: Ke8
+wrong: Kd8 | Después de 2. Kd6 Ke8 3. e7 Kf7 4. Kd7, el peón pasa.
+wrong: Kf8 | Después de 2. Kf6 Ke8 3. e7 Kd7 4. Kf7, el peón pasa.
+done: Recto hacia atrás. Después de 1...Ke8 2. Kd6 Kd8 o 1...Ke8 2. Kf6 Kf8, te pones a tiempo frente al rey blanco.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: El rey blanco ha elegido un lado. Respóndele.
+line: Kd8
+wrong: Kf8 | Después de 2. Kd7, el rey blanco defiende e8, y el peón sigue adelante.
+done: Después de 1...Kd8 2. e7+ Ke8, las blancas solo pueden conservar el peón con 3. Ke6, y eso es ahogado.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: La misma posición, pero esta vez es el turno de las blancas. ¿Pueden aguantar todavía las negras?
+right: No, el peón consigue pasar | not loses:e7
+wrong: Sí, exactamente como antes | loses:e7 | Después de 1. e7 Kf7 2. Kd7, el peón corona. Las negras tuvieron que dejar la casilla delante de él.
+done: Una buena señal cuando el rey blanco está al lado de su peón: si el peón llega a la séptima fila con jaque, son tablas. Si llega sin jaque, gana.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: Rey contra rey y peón, llevas las negras. Quédate delante del peón y aguanta las tablas.
+goal: draw
+done: Delante del peón, recto hacia atrás y luego frente al rey. Tres reglas que salvan las tablas una y otra vez.
+
+# endgames-rook-pawn | El peón de torre
+goal: Entiende por qué un peón en el borde gana tan pocas veces.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: Los peones de las columnas a y h se llaman peones de torre. A su lado se acaba el tablero, así que el rey atacante no puede rodear por el otro lado. Si el rey defensor llega a la esquina delante del peón, son tablas. Aquí es ahogado.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: Llevas las negras. Corre hacia la esquina antes de que el rey blanco te cierre el paso.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Fuera del cuadrado del peón. Después de 2. a6 Kd7 3. a7 Kc7 4. a8=Q, llegas demasiado tarde.
+wrong: Kd5 | Después de 2. Kb5, el rey blanco te estorba y sigue hacia b6 y b7.
+done: Desde d7 o d6 llegas a la esquina a tiempo. Y si el rey blanco camina delante de su propio peón, lo encierras desde c7.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: Este es el otro camino a las tablas. El rey blanco entró él mismo en la esquina, delante de su propio peón, y el rey negro cerró la puerta en c7. Las blancas no tienen jugadas. Esto también es ahogado.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Ahora llevas las blancas. Mantén al rey negro fuera de la esquina.
+line: Kb7
+also: Kb6
+wrong: Ka7 | Después de 1. Ka7 Kc7, tu propio rey queda encerrado delante del peón, y son tablas.
+wrong: Kb5 | Después de 1. Kb5 Kc7, el rey negro llega a b8 o a8.
+done: Un peón de torre tiene solo dos casillas clave, aquí b7 y b8. Desde ellas el rey defiende a8, y el peón puede avanzar.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: Llevas las negras y ganas un peón. Después mantén al rey blanco lejos de la esquina a1.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | Las blancas capturan al paso: 1...a5 2. bxa6 Kb6 3. a7 Kxa7, y solo quedan los reyes.
+done: El rey va primero, bajando por la columna de al lado del peón. Desde b2 defiende a1, y el peón puede avanzar.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: Rey contra rey y peón de torre, llevas las negras. Corre a la esquina delante del peón y aguanta las tablas.
+goal: draw
+done: Dos caminos a las tablas: llega tú a la esquina, o encierra al rey blanco delante de su propio peón.
+
+# endgames-outside | El peón pasado alejado
+goal: Usa un peón lejos de los demás para ganar en el otro lado.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Un peón pasado no tiene ningún peón enemigo delante, ni en su columna ni en las de al lado. El peón de a5 es pasado y está lejos de todos los demás. Eso es un peón pasado alejado.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Aquí los dos bandos tienen un peón pasado. Toca el que está más lejos de los otros peones.
+squares: square a7
+done: El peón de a7. Un rey que tenga que detenerlo queda muy lejos de los peones del otro lado.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: El peón no tiene que convertirse en dama. Es un señuelo. Después de 1. a6 Kc6, el rey negro tiene que ir hasta la columna a. Tu rey va hacia el otro lado, a por los peones que ya nadie defiende.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Las negras están a punto de tomar el peón de a. Déjalo. Avanza con tu rey hacia los peones negros.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | Esto todavía gana, pero va en la dirección equivocada. El peón de a ya hizo su trabajo, y los peones negros están al otro lado.
+done: Mientras las negras toman el peón, tú te acercas: 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7, y luego cae el peón de g6.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: Llevas las negras, y las blancas quieren tomar en a5. Usa el peón como señuelo.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | Después de 1...axb4 2. Kxb4, tu señuelo desaparece, y el rey blanco avanza por el medio.
+done: Cuenta los pasos: el rey blanco está en a3, el tuyo en b5. Tú llegas antes a los peones de e4 y g3.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Final de peones con un peón pasado alejado. Atrae lejos al rey negro, toma los otros peones y corona.
+goal: win
+done: Un señuelo en un lado, una cosecha en el otro. Por eso vale tanto un peón pasado lejano.
+
+# endgames-breakthrough | La ruptura
+goal: Entrega dos peones para que el tercero se convierta en dama.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Tres peones contra tres, y ninguno es pasado. Pero los peones blancos están muy avanzados y el rey negro está muy lejos. Si dos peones se sacrifican, el tercero pasa. Esto se llama ruptura.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: Mueven las blancas. ¿Qué peón tiene que ir primero? Sigue la línea hasta el final.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | Después de 1. a6 bxa6 2. bxa6, tus peones quedan atascados, y el rey negro viene a recogerlos.
+wrong: c6 | Después de 1. c6 bxc6 2. bxc6, tus peones quedan atascados, y el rey negro viene a recogerlos.
+done: El peón negro de a7 dejó su columna al capturar, y por esa columna corre tu peón. El rey de g7 está fuera del cuadrado.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: Esta vez las negras tomaron en b6 con el peón de c. ¿Qué peón pasa ahora?
+line: a6 bxa6 c6
+wrong: axb6 | Después de 1. axb6 axb6 2. cxb6, tu último peón queda atascado delante de b7.
+done: Ahora la columna c quedó vacía, así que el peón de c corre. Entrega primero el peón del otro lado.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Ahora llevas las negras, y las blancas están más cerca de tus peones que tú. Rompe.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | Después de 1...a3 2. b3, los peones blancos aguantan, y el rey vuelve a recoger los tuyos.
+done: El mismo patrón desde el otro lado. Un peón a tres pasos de coronar vale dos sacrificios.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: Llevas las negras, pero esta vez te toca defender. Detén la ruptura.
+line: b6
+wrong: a6 | Después de 2. c6, uno de los peones blancos consigue pasar.
+wrong: c6 | Después de 2. a6, uno de los peones blancos consigue pasar.
+done: La ruptura empieza en b6, así que pon ahí antes tu propio peón. Luego retoma con el peón de la misma columna: 1...b6 2. axb6 axb6 o 1...b6 2. cxb6 cxb6. Con el otro peón dejarías pasar a las blancas.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Mira al rey enemigo antes de empezar. Aquí está cerca, y la idea falla: después de 1. b6 cxb6 2. a6 bxa6 3. c6 Kd6, el rey toma luego el último peón, y a las negras les quedan tres peones.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Tres peones contra tres, llevas las negras. Rompe, corona una dama y gana.
+goal: win
+done: Primero el peón del medio, luego mira qué columna quedó abierta. Si conoces el patrón, lo encuentras en segundos.
+
+# endgames-triangulation | Perder una jugada a propósito
+goal: Llega otra vez a la misma posición, pero con turno para tu rival.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Mueven las negras, y preferirían pasar. Después de 1...Kc7 2. Kc5, las blancas van a b6 y toman el peón de a. Después de 1...Kd8 o 1...Kb8 2. Kd6 Kc8 3. c7, el peón de c gana. Cuando cualquier jugada empeora las cosas, se llama zugzwang.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: La misma posición, pero mueven las blancas. Los caminos directos fallan: 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 es ahogado, y después de 1. Kc5 Kc7, las blancas tienen que volver. Ojalá fuera el turno de las negras.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Da un rodeo. Retrocede a una casilla desde la que tanto c5 como d5 estén a un paso.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | Después de 1. c7 Kxc7, el peón desaparece, y la victoria con él.
+done: Si el rey negro va ahora a c7, Kc5 es fuerte enseguida. Así que solo puede esperar en la última fila.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: El rey blanco está en c4, el negro en d8. No vuelvas todavía a d5: traza el segundo lado de un triángulo.
+claim: lands:d4
+wrong: Kd5 | Después de 1. Kd5 Kc8, vuelve a ser tu turno, y no has ganado nada.
+done: Desde d4 todavía llegas a c5 y d5. Las negras tienen que mover otra vez, y solo la última fila es segura.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: El rey negro ha vuelto a c8. Completa el triángulo.
+claim: lands:d5
+wrong: Kc5 | Después de 1. Kc5 Kc7, el rey negro te frena, y tienes que empezar otra vez.
+done: La posición del principio, pero ahora es el turno de las negras. Hiciste tres jugadas para volver a d5, y el rey negro necesitó dos. Esto se llama triangulación.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Final de peones, llevas las negras y es tu turno. Pierde una jugada con un triángulo y luego gana.
+goal: win
+done: Funciona cuando tu rey tiene más casillas donde moverse que el otro. Cuéntalas antes de intentarlo.
+
+# endgames-queen-pawn | Dama contra un peón en la séptima
+goal: Detén un peón a un paso de coronar, y aprende cuándo no se puede.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: El peón negro está en su séptima fila, a un paso de coronar, y su rey lo protege. Las blancas ganan con una idea sencilla: dar jaques hasta que el rey negro tenga que ponerse delante de su propio peón. Entonces el peón no puede avanzar, y tu rey puede acercarse.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Encuentra el jaque tras el que el rey negro tiene que bloquear su peón o perderlo.
+claim: lands:f3
+wrong: Qxe2+ | El rey toma la dama, y solo quedan los dos reyes.
+wrong: Qf4+ | Ese jaque deja g2 libre. El rey sale por ahí, y tienes que empezar otra vez.
+done: En e1 el rey bloquea su propio peón. Si en cambio va a g1, tu dama toma el peón gratis.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: El peón está bloqueado, así que tienes una jugada libre. Acerca tu rey al peón.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | El rey toma la dama, y solo quedan los dos reyes.
+done: Luego todo se repite: el rey negro sale, la dama lo devuelve a e1 y tu rey da otro paso. Al final, rey y dama ganan el peón o dan mate.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: Llevas las negras con un peón de c, y la dama blanca da jaque. Salva las tablas.
+line: Ka1
+wrong: Kc1 | Esto es lo que esperan las blancas. El rey bloquea el peón, y el rey blanco tiene tiempo de acercarse.
+done: Deja el peón. Después de 1...Ka1 2. Qxc2, las negras no tienen jugada y no están en jaque: ahogado. Si no, las blancas tienen que seguir dando jaques, y su rey nunca tiene tiempo de acercarse.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: Un peón de torre también hace tablas. El rey negro se queda en la esquina sin jugadas, así que las blancas tienen que dejarlo salir enseguida y nunca tienen tiempo para el rey. Los peones de a, c, f y h hacen tablas así si el rey blanco está lejos.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Ahora el peón está en la columna b, y el rey negro vuelve a esconderse en la esquina. ¿Esto también son tablas?
+right: No, las blancas siguen con Qa4+ | not loses:Qa4+
+wrong: Sí, es el mismo truco | loses:Qa4+ | Aquí no hay ahogado, porque el rey siempre puede ir a b1.
+done: Después de 1. Qa4+ Kb1, el rey está delante de su peón, y 2. Kg2 se acerca un paso. Por regla general, los peones de b, d, e y g pierden.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: Dama contra un peón en la séptima. Da jaque al rey delante de su peón, acércate un paso y repite.
+goal: win
+done: Jaque, bloqueo, un paso con el rey. Mira primero la columna del peón y ya sabes el resultado.
+
+# endgames-lucena | Construir un puente
+goal: Gana con torre y peón contra torre cuando tu rey está delante del peón.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: El peón está a un paso de coronar, pero tu propio rey le estorba. La torre negra defiende la columna a y el rey negro defiende c7 y c8, así que no puede salir. Esta es la posición de Lucena, y las blancas la ganan con un plan que vale la pena saber de memoria.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: Primero aleja una columna más al rey negro.
+claim: lands:d1
+wrong: Rc8+ | Después de 1. Rc8+ Kd7, el rey negro está tan cerca como antes.
+done: El rey negro tiene que ir a e7 o e8. Ahora c7 está libre, y tu rey puede salir.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: Pero no te apresures. Si el rey sale enseguida, la torre negra lo persigue: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, y no hay refugio en ninguna parte. Así que tu torre tiene que preparar uno.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Prepara el refugio. Pon tu torre en la cuarta fila.
+claim: lands:d4
+done: Parece modesta, pero es la jugada clave. Este plan se llama construir un puente. Enseguida verás lo que hace la torre ahí.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Ahora el rey sale y empiezan los jaques: 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Paso a paso, el rey ha bajado hacia su propia torre.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: La torre negra da un jaque más. Acaba con eso.
+claim: blocks:b1-b5
+wrong: Kc6 | No es un error, pero los jaques siguen. Hay algo mejor.
+done: El puente está terminado. Después de 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q, el peón ha pasado. Con un peón de a o de h el plan suele fallar, porque el rey solo puede salir por un lado.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Torre y peón contra torre, el rey delante del peón. Construye el puente, corona y gana.
+goal: win
+done: Aísla al rey rival, torre a la cuarta fila, sale el rey y bloquea el último jaque.
+
+# endgames-philidor | El muro de Philidor
+goal: Aguanta torre contra torre y peón cuando tu rey está delante del peón.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: Las negras tienen un peón menos, pero no pierden. El rey negro está delante del peón, y la torre defiende toda la sexta fila, así que el rey blanco no puede avanzar. El esquema lleva el nombre de Philidor, un maestro del siglo 18.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: Llevas las negras. Levanta el muro antes de que el rey blanco avance.
+claim: lands:a6
+wrong: Ra8 | Ahí la torre no está a salvo. Después de 2. Rh8+ Ke7 3. Rxa8, la pierdes.
+done: Mientras el peón siga en e5, solo mueves la torre por la sexta fila, fuera del alcance del rey. Las blancas no consiguen nada.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: Las blancas han avanzado el peón. Ahora ponte detrás: baja tu torre por la columna a todo lo que se pueda.
+claim: lands:a1
+wrong: Rxe6 | El rey simplemente toma la torre.
+done: Con el peón en e6, al rey blanco no le queda nada tras lo que esconderse. Por eso esperas este momento antes de poner la torre detrás.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: Las blancas amenazan mate en h8. ¿Qué haces?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | Después de 2. e7+ Kg8 3. e8=Q+ Kxh7, las blancas tienen una dama contra tu torre, y eso está perdido.
+wrong: Kd8 | Después de 2. Rh8#, es mate al momento.
+done: Jaque y otra vez jaque. El rey blanco no encuentra refugio: si se aleja, ganas el peón de e6.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: Esta vez olvidaste el muro. El rey blanco está en e6 y hay amenaza de mate en a8. Sálvate.
+line: Rc6+
+wrong: Rc8 | Eso impide el mate, pero tu torre queda atada a la última fila, y el rey y el peón blancos avanzan.
+wrong: Kd8 | Después de 2. Ra8+ Kc7 3. Kf7, tu rey ha sido expulsado de delante del peón.
+done: El jaque aleja al rey de e6, y el muro en la sexta fila vuelve a estar en pie. Sin este jaque las negras estarían perdidas.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Torre contra torre y peón, llevas las negras. Levanta el muro, espera y luego da jaque desde atrás. Aguanta las tablas.
+goal: draw
+done: Muro en la sexta fila hasta que el peón llegue ahí. Entonces la torre va detrás y da jaques.
+
+# endgames-rook-behind | Las torres van detrás de los peones pasados
+goal: Coloca tu torre donde cada paso del peón la ayude.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: La torre blanca está detrás de su peón pasado. Con cada paso del peón gana más espacio. La torre negra está delante, y con cada paso tiene menos. Por eso las torres van detrás de los peones pasados.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: Mueven las blancas. Sigue la regla: pon tu torre detrás de tu peón pasado.
+claim: lands:a1
+done: Detrás del peón. Desde aquí defiende todas las casillas que el peón vaya a pisar.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: La regla vale igual contra los peones enemigos. Llevas las blancas. Gana el peón de h.
+line: Rh7
+wrong: Kd4 | Después de 1. Kd4 h3 2. Ke3 h2, el rey negro protege al peón, y tu torre llega demasiado tarde.
+wrong: Rf4 | Después de 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2, el rey negro apoya al peón, y al final tienes que dar tu torre por él.
+done: Desde atrás, la torre no pierde de vista al peón en todo el camino: 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Ahora llevas las negras. Ponte detrás del peón pasado blanco.
+claim: lands:a2
+done: Tu torre ataca al peón y lo sigue adonde vaya. La torre blanca tiene que defenderlo y no está libre.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: Mira lo que pasa al revés. La torre blanca está enterrada delante de su propio peón. Si se va, el peón cae. Si el rey viene a ayudar, la torre negra da jaques desde atrás. Las blancas no pueden ganar esto.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Torre y peón contra torre, tu torre detrás del peón. Lleva el rey hasta el peón, corona y gana.
+goal: win
+done: La torre trabaja desde atrás y el rey despeja el camino por delante. Hasta un peón de torre gana así.
+
+# endgames-rook-cut | Aislar al rey
+goal: Usa tu torre como un muro que mantiene al rey enemigo lejos de tu peón.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: La torre de f1 defiende toda la columna f. El rey negro no puede cruzarla, así que nunca se pone delante del peón. Esto se llama aislar al rey, y en los finales de torres suele decidir la partida.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: El rey negro quiere ponerse delante de tu peón. ¿Qué jugada de torre lo impide?
+line: Re1
+wrong: Kc6 | Después de 1. Kc6 Ke7, el rey negro llega justo a tiempo.
+wrong: Rf1+ | Después de 1. Rf1+ Ke7, el jaque solo ha llevado al rey adonde quiere ir.
+done: El muro está ahora en la columna e, justo entre el rey y el peón. Una jugada tranquila fue más fuerte que un jaque.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: Es el turno de las negras. Toca todas las casillas adonde puede ir el rey negro.
+squares: moves f7
+done: Ninguna está en la columna e. El rey tiene que mirar desde el lado malo del muro.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Ahora llevas las negras, y el muro aún no está levantado. ¿Qué tienes que hacer enseguida?
+line: Ke7
+wrong: Kf5 | Después de 2. Re1, el muro está en pie, y tu rey queda del lado malo.
+wrong: Rc2+ | Después de 2. Kd6, el rey blanco apoya a su peón, y tu rey sigue fuera.
+done: Delante del peón, tu rey aguanta las tablas, como sabes por el muro de Philidor.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: Un muro también puede ir a lo largo de una fila. El rey negro queda atascado detrás del peón, y las blancas ganan. Recuerda algo más: si a tu peón aún le queda mucho camino, un rey aislado por una sola columna suele aguantar. Dos o tres columnas son mejores.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Torre y peón contra torre, y el rey negro está aislado. Avanza el peón, construye un puente y gana.
+goal: win
+done: Primero el muro, luego el peón, luego el puente. Muchos finales de torres ganados con un peón siguen este orden.
+
+# endgames-vancura | Aguantar ante un peón de torre por el lado
+goal: Haz tablas con torre contra torre y peón de torre atacando al peón por el lado.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: La torre blanca está delante de su propio peón. La torre negra ataca al peón por el lado, así que la torre blanca no puede irse. El rey negro espera en g7 o h7. Esta es la posición de Vancura, y son tablas.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: Llevas las negras. El rey blanco va de camino al peón. ¿Dónde debe estar tu torre?
+line: Re6
+wrong: Ra1 | Después de 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7, el rey se esconde delante de su peón, y luego la torre blanca sale.
+wrong: Rd1+ | Después de 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7, el rey se esconde delante de su peón, y ya no tienes jaques.
+done: Desde el lado, la torre ataca al peón todo el tiempo. La torre blanca tiene que quedarse en a8 y defenderlo.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: Ahora el rey blanco defiende al peón, así que la torre de a8 puede irse. ¿Qué haces?
+line: Rf5+
+wrong: Kh7 | Después de 2. Rb8, la torre blanca ha salido, y ya nada detiene al peón.
+done: Después de 1...Rf5+ 2. Kb6 Rf6+, los jaques siguen. Llegan desde el lado, así que el peón no le da refugio al rey. Si el rey se aleja, vuelves a atacar al peón.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: Esta vez el peón ha llegado a a7. ¿Dónde debe estar ahora tu torre?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | Después de 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8, las blancas tienen una torre de más.
+done: Ahora la torre va detrás del peón. El peón está en a7, así que el rey blanco no puede esconderse ahí, y tus jaques desde atrás no se acaban nunca.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: Las negras tienen que mover. ¿Es f7 una buena casilla para el rey?
+right: No, cae en una trampa | loses:Kf7
+wrong: Sí, así se acerca | not loses:Kf7 | Después de 1...Kf7 2. Rh8 Rxa7 3. Rh7+, las blancas ganan la torre.
+done: Rh8 amenaza coronar, y si la torre toma el peón, un jaque por la séptima fila la gana. En g7 o h7 el rey defiende h8, y la trampa desaparece.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Torre contra torre y peón de a, llevas las negras. Ataca el peón por el lado, da jaques y aguanta las tablas.
+goal: draw
+done: Torre al lado, rey en g7 o h7, y un jaque siempre que el rey blanco defienda al peón.
+
+# endgames-opposite-bishops | Alfiles que nunca se cruzan
+goal: Aguanta las tablas con dos peones menos, porque tu alfil domina el otro color.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: Un alfil va por casillas claras, el otro por oscuras. Son alfiles de distinto color y nunca pueden cruzarse. Las negras tienen dos peones de más, pero nada puede echar a las blancas de d3 y e4, que son casillas claras. Son tablas.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Toca todas las casillas adonde puede ir el alfil negro.
+squares: moves f8
+done: Todas son oscuras, y eso nunca cambia. Las casillas claras son de las blancas.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: Los peones negros quieren avanzar juntos. ¿Dónde los frena tu alfil?
+line: Bf5
+wrong: Kd3 | Después de 1. Kd3 e4+, el peón de d defiende al de e, y los dos siguen por las casillas oscuras, donde tu alfil no puede detenerlos.
+done: El alfil defiende e4. Después de 1. Bf5 d4+ 2. Kd3, tu rey y tu alfil dominan las casillas claras delante de los peones, como antes.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: A las negras les queda un solo peón. Acaba con todo peligro de una vez.
+claim: captures:d3
+done: Rey y alfil sin más piezas no pueden dar mate. Si a tu rival solo le quedan un alfil y un peón, vale la pena dar tu alfil por ese peón.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: Pero ten cuidado. Aquí los dos peones están muy separados, y rey y alfil no pueden detener los dos. Las blancas pierden. Además, mientras haya damas o torres en el tablero, los alfiles de distinto color ayudan al atacante, porque el alfil defensor no puede defender las mismas casillas.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Alfiles de distinto color, y las negras tienen dos peones de más. Deja rey y alfil en las casillas claras y aguanta las tablas.
+goal: draw
+done: Los peones negros nunca pasaron de las casillas claras. Dos peones juntos no siempre bastan.
+
+# endgames-wrong-bishop | El alfil equivocado
+goal: Aprende cuándo un alfil y un peón de torre no pueden ganar.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: Las blancas tienen un alfil y un peón de más, y aun así son tablas. El peón tiene que coronar en h8. Es una casilla oscura, y el alfil va por las claras, así que nunca puede echar al rey de la esquina. Es el alfil equivocado.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: ¿Qué alfil necesitarían las blancas para ganar con este peón?
+right: Uno de casillas oscuras | dark:h8
+wrong: Uno de casillas claras | light:h8 | Nunca ataca h8, y el rey negro simplemente se queda en la esquina.
+done: El alfil tiene que defender la esquina donde corona el peón. Esto solo importa con los peones de a y de h. Con otros peones, un alfil de más gana casi siempre.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: Llevas las negras. Las blancas tienen el alfil equivocado, pero todavía no estás en la esquina. ¿Qué juegas?
+line: Kg7
+also: Kf7
+wrong: Ke7 | Después de 2. h6 Kf7 3. Bh7, el camino a la esquina queda cerrado.
+done: Ahora nadie puede apartarte de h8. Cuando tu rey llegue ahí, las blancas no podrán progresar.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Ahora llevas las blancas. El rey negro llega un paso tarde. ¿Cómo ganas?
+line: Bh7
+wrong: h7 | Después de 1...Kg7, el rey llega a h8, y son tablas.
+wrong: Kg5 | Después de 1...Kg8, el rey llega a la esquina, y son tablas.
+done: El peón defiende g7 y el alfil defiende g8, así que el rey negro no puede llegar a la esquina. Ahora tu rey viene a ayudar al peón.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: Llevas las negras y tienes dos peones menos. Encuentra el camino a las tablas.
+line: Nxg5
+wrong: Nf4 | Después de 2. Kxf4, las blancas conservan los dos peones, y el peón de g gana.
+done: Después de 1...Nxg5 2. Kxg5, solo quedan el peón de h y el alfil equivocado, y tu rey está al lado de la esquina. Cuando vayas perdiendo, busca este final.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: Las blancas tienen un peón de h y un alfil que no puede defender h8. Lleva tu rey a la esquina y aguanta las tablas.
+goal: draw
+done: Desde la esquina, solo te mueves entre h8 y las casillas de al lado. Las blancas pueden quitarte casillas, pero eso solo lleva al ahogado.
+
+# endgames-knight-pawn | Un caballo detiene un peón
+goal: Frena un peón a punto de coronar sin más ayuda que un caballo.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: El rey blanco está lejos, pero el caballo defiende b1. Si el peón corona, el caballo toma la dama nueva, y dos reyes solos son tablas. Así que un caballo a menudo puede detener un peón sin ayuda. Antes que nada tiene que defender una casilla delante de él.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Otro peón, en c2. ¿Desde qué casillas puede un caballo defender c1? Tócalas todas.
+squares: square a2 b3 d3 e2
+done: Hay cuatro. Cuando un rey echa al caballo de una de ellas, este tiene que encontrar el camino a otra, y un jaque a menudo le da el tiempo.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: Llevas las blancas, y el peón está a punto de coronar. Deténlo con tu caballo.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | Después de 1...Kd3, el caballo no tiene cómo volver a b1, y el peón corona.
+wrong: Kg2 | Tu rey está demasiado lejos. El peón simplemente corona.
+done: El jaque ganó tiempo, y en b1 el caballo bloquea el peón. Si el rey va a c2 a atacarlo, el caballo vuelve a a3 con otro jaque.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: Un peón de torre es más difícil, porque en el borde el caballo tiene menos espacio. Deténlo.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | Después de 1...a2, el peón ataca al caballo, y corona en a1 o en b1.
+done: Desde c1 el caballo defiende a2. Cuando el rey lo atacó, se fue con jaque. Si el rey vuelve a c3, el caballo vuelve a c1.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Aquí el peón de torre ya está en a2. Mueven las negras. ¿Lo detiene el caballo?
+right: No, el rey lo ahuyenta | not loses:Kb3
+wrong: Sí, defiende a1 | loses:Kb3 | Después de 1...Kb3 2. Na1+ Kb2, el caballo queda atrapado en la esquina.
+done: Solo c2 y b3 están a un salto de caballo de a1. Por eso un peón de torre en su séptima fila suele ganarle a un caballo sin ayuda. Hay que detenerlo antes.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Caballo contra peón, y tu rey está lejos. Frena el peón con el caballo y haz tablas.
+goal: draw
+done: Defiende la casilla delante del peón y usa jaques para ganar tiempo. Cuando puedas, da el caballo por el peón.
+
+# endgames-simplify | Cambiar hacia un final ganado
+goal: Cambia las últimas piezas cuando el final de peones está ganado, y solo entonces.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: Las blancas pueden cambiar torres: 1. Rxa5 Kxa5 2. f5. El rey negro está fuera del cuadrado del peón, así que el peón corona. Con las torres en el tablero, las negras aguantarían. Un cambio a un final de peones no se puede deshacer, así que primero calcula hasta el final.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Alfil contra caballo, y un peón por bando. Encuentra el camino para ganar.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | El alfil está a salvo, pero el rey y el caballo negros resisten juntos. Hay algo mejor.
+done: Sin las piezas solo cuentan los reyes, y el tuyo está más cerca de los peones. Toma en b5 y lleva su propio peón a la meta.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: Llevas las negras con un peón menos. ¿Debes cambiar las torres en f4?
+right: No, el final de peones está perdido | loses:Rxf4
+wrong: Sí, los cambios ayudan al defensor | not loses:Rxf4 | Después de 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6, el peón consigue pasar.
+done: El bando con menos peones debe cambiar peones, no piezas. Con las torres en el tablero, las negras todavía pueden aguantar, por ejemplo con jaques y un muro.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: Llevas las negras, con un peón por bando. ¿Puedes cambiar y ganar? Piensa en el cuadrado.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | El jaque no cambia nada. Con las torres en el tablero, las blancas aguantan.
+done: Después de 2...a5, el rey blanco está fuera del cuadrado del peón de a, y el peón blanco es demasiado lento.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: Llevas las negras. Dos capturas llevan a un final de peones ganado. Calcúlalo hasta el final.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | Eso detiene el peón, pero las blancas aguantan. El peón de a3 se puede tomar con jaque.
+done: Los reyes están frente a frente y les toca mover a las blancas. Tienes la oposición, tu rey se pone delante del peón de c, y el peón corona.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: Una torre por bando, y tienes un peón de más. Cambia las torres, deja tu rey delante del peón y gana.
+goal: win
+done: Tras el cambio quedó rey y peón contra rey, y eso ya sabes ganarlo. Por eso vale la pena conocer los finales sencillos: te dicen qué cambios son buenos.

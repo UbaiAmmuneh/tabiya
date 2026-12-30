@@ -1,0 +1,1202 @@
+group: tactics | Táctica | Ataques dobles, clavadas, ataques a la descubierta y más: cómo las piezas ganan material juntas.
+
+# tactics-fork-knight | El ataque doble de caballo
+goal: Ataca dos piezas con una sola jugada de caballo.
+
+## say
+fen: 2r3k1/pp2Nppp/8/8/8/8/PP3PPP/6K1 b - - 0 1
+text: Este caballo ataca a la vez al rey y a la torre. Cuando una pieza ataca a otras dos a la vez, eso se llama ataque doble. El rey tiene que salir del jaque, y luego el caballo toma la torre.
+fact: check
+fact: attacks:e7-g8,c8
+draw: Re7g8 Re7c8
+
+## tap
+fen: 3q3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1
+ask: Un solo salto ataca a la vez al rey y a la dama. Toca la casilla a la que debe ir el caballo.
+squares: square f7
+done: Desde f7 el caballo da jaque y ataca d8. El rey va a g8, y la dama está perdida.
+
+## find
+fen: 5rk1/pppr1p1p/6p1/8/4N3/1P2P2P/PR3PPK/8 w - - 1 24
+ask: Juegan las blancas. Haz un ataque doble al rey y a una torre.
+line: Nf6+ Kg7 Nxd7
+from: qrdc3
+claim: forks:g8,d7
+wrong: Nc5 | Eso ataca a la torre y a un peón, pero no es jaque, así que la torre simplemente se aparta.
+done: El jaque va primero, así que las negras no tienen tiempo de salvar la torre de d7.
+
+## find
+fen: 8/p3q1kp/1pp3p1/2p1P3/5Q2/1Pn4P/P1P2NP1/6K1 b - - 4 28
+ask: Ahora llevas las negras. Mira el rey blanco y la dama blanca.
+line: Ne2+ Kh2 Nxf4
+from: UEwGT
+claim: forks:g1,f4
+wrong: Nxa2 | Eso gana un peón. Se podía conseguir algo mucho mayor.
+done: Antes de cada jugada de caballo, busca un jaque que además ataque otra cosa.
+
+## choose
+fen: 2r2bk1/pp3ppp/8/3N4/8/8/PP3PPP/3R2K1 w - - 0 1
+ask: En e7 el caballo atacaría al rey y a la torre. ¿Es una buena jugada?
+right: No, el alfil toma el caballo | loses:Ne7+
+wrong: Sí, gana la torre | not loses:Ne7+ | Mira el alfil de f8. Defiende e7, así que antes capturan el caballo.
+done: Un ataque doble solo funciona si no pueden tomar la pieza que lo hace. Comprueba la casilla antes de saltar.
+
+## puzzles
+theme: fork
+rating: 600-800
+count: 5
+
+# tactics-fork-pawn | El ataque doble de peón
+goal: Deja que tu pieza más barata ataque a otras dos.
+
+## say
+fen: 6k1/5ppp/3n1r2/4P3/8/7P/5PP1/6K1 b - - 0 1
+text: Un peón ataca una casilla a cada lado, así que también puede hacer un ataque doble. Aquí están atacados un caballo y una torre, y las negras solo pueden salvar uno.
+fact: attacks:e5-d6,f6
+draw: Re5d6 Re5f6
+
+## do
+fen: rnbq1rk1/pppp1ppp/3bpn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5
+ask: Juegan las blancas. Haz un ataque doble a dos piezas negras con un peón.
+claim: moves:pawn
+claim: forks:d6,f6
+wrong: c5 | Eso solo ataca al alfil, y puede apartarse.
+done: El alfil y el caballo están los dos atacados. Si el alfil toma el peón, el peón de d4 retoma. De un modo u otro las blancas ganan una pieza por un peón como mucho.
+
+## choose
+fen: rnbq1rk1/pppp1ppp/3bpn2/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5
+ask: Un peón y la dama defienden el caballo de f6. ¿Eso lo salva?
+right: No, un peón vale menos que un caballo | value:pawn=1
+wrong: Sí, las negras recuperan el peón | value:pawn=3 | Las negras recuperan un peón, pero han perdido un caballo que vale tres.
+done: Un ataque doble de peón funciona aunque las dos piezas estén defendidas, porque cada una vale más que un peón.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5
+ask: Las negras entregaron un caballo en e4 y ahora recuperan una pieza. Encuentra la jugada.
+line: d5
+claim: forks:c4,e4
+wrong: f5 | Eso solo ataca al caballo. Se aparta, y las negras siguen con una pieza de menos.
+done: El peón ataca al alfil y al caballo, y la dama lo protege. Esto pasa a menudo en la apertura.
+
+## find
+fen: 8/1p6/p7/3kpn1p/1B4p1/1P1KP1P1/P6P/8 w - - 6 43
+ask: Vuelves a llevar las blancas. Hay un ataque doble para tu peón.
+line: e4+ Ke6 exf5+
+from: 30S9y
+claim: forks:d5,f5
+done: El rey puede ser uno de los dos objetivos. Tiene que moverse, y el caballo se pierde.
+
+## puzzles
+theme: fork
+rating: 650-850
+count: 5
+
+# tactics-fork-queen | El ataque doble de dama
+goal: Usa un jaque para recoger una pieza que nadie defiende.
+
+## say
+fen: r5k1/6pp/8/3Q4/8/8/5PPP/6K1 b - - 0 1
+text: La dama ataca en ocho direcciones, así que hace ataques dobles con más facilidad que cualquier otra pieza. Aquí da jaque y ataca a la torre. El rey se mueve, y la dama toma la torre.
+fact: check
+fact: attacks:d5-g8,a8
+draw: Rd5g8 Rd5a8
+
+## choose
+fen: 3r2k1/1p3ppp/p1n5/8/8/5Q2/5PPP/6K1 w - - 0 1
+ask: La dama ataca al caballo y al peón de f7. ¿Eso gana algo?
+right: No, los dos están defendidos | defended:c6
+wrong: Sí, uno de los dos cae | loose:c6 | El peón de b7 o el rey retoman. Perderías la dama por muy poco.
+done: La dama necesita objetivos sueltos, es decir, piezas sin defensor. El rey siempre es un buen segundo objetivo.
+
+## tap
+fen: 8/5pk1/4p1p1/1q2P2p/2p1N3/2Q5/5PP1/6K1 b - - 1 47
+ask: Juegan las negras. Una pieza blanca no tiene defensor. Tócala.
+squares: square e4
+done: El caballo defiende a la dama, pero nada defiende al caballo.
+
+## find
+fen: 8/5pk1/4p1p1/1q2P2p/2p1N3/2Q5/5PP1/6K1 b - - 1 47
+ask: Ahora gánalo.
+line: Qb1+ Kh2 Qxe4
+from: Aoacx
+claim: forks:g1,e4
+wrong: Qd5 | Eso ataca al caballo, pero les toca a las blancas, y el caballo puede irse.
+done: Una sola jugada de dama, jaque y un ataque. El caballo no tuvo tiempo de escapar.
+
+## find
+fen: 6k1/1p2rp2/6p1/2p2r2/2PQ4/6KP/PP6/8 w - - 0 38
+ask: Llevas las blancas, y un peón ataca a tu dama. No te limites a retirarla.
+line: Qd8+ Kh7 Qxe7
+from: Ybbaw
+claim: forks:g8,e7
+wrong: Qc3 | La dama está a salvo allí, pero las negras conservan las dos torres.
+done: La torre de e7 no tenía defensor. Cuando tengas que mover la dama, busca un jaque que ataque algo.
+
+## puzzles
+theme: fork
+rating: 700-900
+count: 5
+
+# tactics-fork-others | Ataques dobles de torre, alfil y rey
+goal: Comprueba que todas las piezas pueden hacer un ataque doble, incluso el rey.
+
+## say
+fen: 6k1/5ppp/8/n3R2b/8/8/5PPP/6K1 b - - 0 1
+text: Una torre ataca en cuatro direcciones, y un alfil también. Aquí la torre tiene un caballo suelto a un lado y un alfil suelto al otro. Solo se puede salvar uno.
+fact: attacks:e5-a5,h5
+fact: loose:a5
+fact: loose:h5
+draw: Re5a5 Re5h5
+
+## find
+fen: 8/p4k1p/8/8/5KP1/8/r3B2P/8 w - - 1 48
+ask: Juegan las blancas. Tu alfil puede hacer un ataque doble.
+line: Bc4+ Kg6 Bxa2
+from: Ou3l4
+claim: forks:f7,a2
+done: Los alfiles hacen ataques dobles por dos diagonales. Es fácil olvidar una pieza en el borde del tablero.
+
+## find
+fen: 8/8/2k1N3/2P5/1P5r/P7/4KP2/8 b - - 2 48
+ask: Ahora llevas las negras. El rey y el caballo están en la misma columna.
+line: Re4+ Kd2 Rxe6
+from: eLasb
+claim: forks:e2,e6
+done: La torre se metió en medio y atacó en los dos sentidos de la columna.
+
+## do
+fen: 8/2K5/8/1p1p4/1P1P4/8/6k1/8 w - - 0 1
+ask: En el final el rey es una pieza fuerte. Ataca con él los dos peones negros.
+claim: moves:king
+claim: forks:b5,d5
+done: Ninguno de los peones puede moverse, y el rey negro está demasiado lejos para defender los dos. Las blancas ganan uno enseguida.
+
+## puzzles
+theme: fork
+rating: 750-950
+count: 5
+
+# tactics-pin | La clavada
+goal: Sujeta una pieza en su sitio porque su rey está detrás.
+
+## say
+fen: 4k3/ppp2ppp/4n3/8/8/8/PPP2PPP/4R1K1 b - - 0 1
+text: El caballo está entre la torre y su propio rey. Si se moviera, el rey quedaría en jaque, y eso no está permitido. El caballo está clavado.
+fact: pinned:e6
+fact: not legal:Nd4
+draw: Re1e8
+
+## tap
+fen: r3k2r/pp1nbppp/5n2/1B6/8/2N2N2/PPP2PPP/R3R1K1 b - - 0 1
+ask: Toca las dos piezas negras que están clavadas contra el rey.
+squares: square d7 e7
+done: El alfil de b5 mira a través de d7, y la torre de e1 mira a través de e7. El caballo de f6 está libre.
+
+## find
+fen: 6k1/6pp/8/p2n4/1p6/1P4P1/4B2P/5K2 w - - 0 40
+ask: Juegan las blancas. Clava al caballo.
+line: Bc4 Kf7 Bxd5+
+from: JoyGP
+claim: pins:d5-g8
+wrong: Bf3 | Eso ataca al caballo, pero no está clavado y puede irse de un salto.
+done: El caballo no puede moverse, y el rey llega demasiado tarde para defenderlo.
+
+## find
+fen: 6k1/2b2p2/7p/2R1p1p1/4P1P1/5P1P/8/6K1 b - - 0 38
+ask: Ahora llevas las negras. La torre acaba de atacar a tu alfil. Responde con una clavada.
+line: Bb6 Kf1 Bxc5
+from: 3RlSg
+claim: pins:c5-g1
+wrong: Bd6 | Eso ataca a la torre, pero puede apartarse.
+done: La torre está entre el alfil y su rey, y una torre no puede moverse por una diagonal. Está atascada y perdida.
+
+## puzzles
+theme: pin
+rating: 600-900
+count: 5
+
+# tactics-pin-queen | Clavada contra la dama
+goal: Aprende por qué una pieza que está delante de la dama todavía puede moverse.
+
+## say
+fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4
+text: El alfil negro ataca al caballo, y detrás del caballo está la dama. Eso también es una clavada. Si el caballo se va, el alfil puede tomar la dama.
+fact: attacks:g4-f3
+fact: legal:Nd4
+draw: Rg4d1
+
+## choose
+fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4
+ask: ¿Puede moverse el caballo de f3?
+right: Sí, pero puede costar la dama | legal:Nd4
+wrong: No, las reglas lo prohíben | not legal:Nd4 | Solo lo prohíben cuando el rey está detrás de la pieza clavada.
+done: Así que una clavada contra la dama es una amenaza, no una cadena. Los dos bandos deben preguntarse qué pasa si la pieza se mueve de todos modos.
+
+## do
+fen: rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4
+ask: Ahora clava un caballo negro contra su dama.
+claim: moves:bishop
+claim: pins:f6-d8
+done: Las negras no querrán mover este caballo hasta que la dama haya salido de la línea o algo se ponga en medio.
+
+## find
+fen: r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
+ask: Llevas las negras. Las blancas confiaron en la clavada y tomaron un peón en d5. ¿El caballo está atascado de verdad?
+line: Nxd5 Bxd8 Bb4+
+claim: captures:d5
+claim: Bb4+ check
+wrong: h6 | Las blancas responden Bxf6, después apartan el caballo y tienen un peón de ventaja.
+done: Las blancas tienen que bloquear con Qd2, y las negras recuperan la dama. Al final las negras han ganado un caballo por un peón.
+
+## find
+fen: rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
+ask: El caballo de f3 está clavado contra tu dama. Muévelo de todos modos y mira qué pasa si las negras toman la dama.
+line: Nxe5 Bxd1 Bxf7+ Ke7 Nd5#
+claim: captures:e5
+claim: Nd5# mate
+done: Dos caballos y un alfil dan mate. Las negras harían mejor en tomar el caballo de e5, pero entonces tu dama toma el alfil de g4, y has ganado un peón.
+
+## puzzles
+theme: pin
+rating: 700-950
+count: 5
+
+# tactics-pin-use | Aprovecha la clavada
+goal: Ataca otra vez una pieza clavada y no te fíes de ella como defensora.
+
+## say
+fen: 4k3/pp3ppp/4n3/8/3P1P2/8/PP4PP/4R1K1 w - - 0 1
+text: El caballo está clavado contra su rey, así que no puede escapar. No hay prisa por tomarlo. Atácalo otra vez, a ser posible con un peón.
+fact: pinned:e6
+fact: defended:e6
+draw: Re1e8
+
+## do
+fen: 4k3/pp3ppp/4n3/8/3P1P2/8/PP4PP/4R1K1 w - - 0 1
+ask: Ataca al caballo clavado con un peón.
+claim: moves:pawn
+claim: attacks:e6
+wrong: Rxe6+ | El peón de f7 retoma, y has entregado una torre por un caballo.
+done: El caballo no puede irse, y un defensor no ayuda contra un peón. Está perdido.
+
+## tap
+fen: 8/2r5/R3pk1p/2b2p2/1Np5/7P/2K5/8 w - - 2 55
+ask: Un peón negro está clavado contra su rey. Tócalo.
+squares: square e6
+done: La torre de a6 mira a lo largo de toda la fila. Si el peón dejara e6, el rey quedaría en jaque.
+
+## find
+fen: 8/2r5/R3pk1p/2b2p2/1Np5/7P/2K5/8 w - - 2 55
+ask: Una pieza clavada tampoco puede capturar. Aprovéchalo. Juegan las blancas.
+line: Nd5+ Ke5 Nxc7
+from: kBILa
+claim: forks:f6,c7
+wrong: Nc6 | Allí el caballo bloquea tu propia torre, y el peón de e6 ya no está clavado.
+done: El peón de e6 parecía defender d5, pero no podía tomar. Así que el caballo pudo atacar a la vez al rey y a la torre.
+
+## find
+fen: 2k5/pp4r1/3p1p2/4n3/5B2/3P3r/PPP2PP1/4RRK1 b - - 1 28
+ask: Ahora llevas las negras. El peón de g2 está clavado. Mate en una jugada.
+line: Nf3#
+from: 39Eek
+claim: mate
+wrong: Nxd3 | El peón de c2 toma el caballo.
+done: El peón de g2 parece defender f3 y h3, pero la torre de g7 lo clava contra el rey. Una pieza clavada es una mala defensora.
+
+## puzzles
+theme: pin
+rating: 800-1050
+count: 5
+
+# tactics-skewer | La enfilada
+goal: Ataca una pieza valiosa y gana la que está detrás.
+
+## say
+fen: 7q/pp6/8/4k3/8/8/PB4KP/8 b - - 0 1
+text: Una enfilada es una clavada al revés: la pieza más valiosa está delante. El rey está en jaque y tiene que apartarse. Entonces el alfil toma la dama que está detrás.
+fact: check
+fact: attacks:b2-e5
+draw: Rb2h8
+
+## choose
+fen: 6k1/5ppp/8/8/1b6/8/3R1PPP/4K3 w - - 0 1
+ask: El alfil ataca a una torre, y detrás de la torre está el rey. ¿Qué es eso?
+right: Una clavada | pinned:d2
+wrong: Una enfilada | not pinned:d2 | En una enfilada la pieza más valiosa está delante. Aquí el rey está detrás.
+done: En una clavada la pieza menos valiosa está delante y protege a la otra. En una enfilada la más valiosa está delante, tiene que huir y deja atrás a la otra.
+
+## find
+fen: 6R1/8/5p1k/4p3/4P3/5PK1/8/2r5 b - - 3 51
+ask: Juegan las negras. El rey y la torre blancos están en la misma columna.
+line: Rg1+ Kf2 Rxg8
+from: yqOmV
+claim: pins:g3-g8
+done: El jaque echa al rey de la columna, y nada defiende la torre que está detrás.
+
+## find
+fen: 8/3k2r1/p2r4/4p3/4P2P/1Q2K3/P7/8 w - - 9 49
+ask: Llevas las blancas. Busca una línea con el rey delante y algo suelto detrás.
+line: Qb7+ Ke6 Qxg7
+from: wW9od
+claim: pins:d7-g7
+wrong: Qf7+ | La torre de g7 toma la dama.
+done: La dama puede hacer enfiladas en todas las direcciones. Las negras tenían la misma idea: un jaque de torre en g3 habría ganado tu dama.
+
+## find
+fen: 8/4k1bp/6p1/r1p1p3/1p2P3/5P2/P2R1P1P/2R3K1 b - - 0 29
+ask: Juegan las negras. Esta vez no hay jaque, sino dos torres en una diagonal.
+line: Bh6 Rdd1 Bxc1
+from: YJrn7
+claim: pins:d2-c1
+wrong: Rxa2 | La torre de d2 retoma.
+done: Las dos torres valen más que el alfil, así que no importa cuál esté delante. Las negras ganan la calidad.
+
+## puzzles
+theme: skewer
+rating: 700-1000
+count: 5
+
+# tactics-discovered | El ataque a la descubierta
+goal: Aparta una pieza y deja que ataque otra.
+
+## say
+fen: 3q2k1/pp3ppp/8/8/3B4/8/PP3PPP/3RR1K1 w - - 0 1
+text: El alfil está entre la torre y la dama negra. Cuando se mueve, la torre ataca a la dama. Eso es un ataque a la descubierta. El alfil puede usar su jugada para otra cosa: Bxa7 gana un peón.
+fact: attacks:d4-a7
+draw: Yd1d8 Gd4a7
+
+## do
+fen: r4rk1/pp3ppp/8/3q4/8/3B4/PP3PPP/3R1RK1 w - - 0 1
+ask: Tu alfil oculta la torre a la dama negra. Quítalo de en medio con jaque.
+claim: moves:bishop
+claim: check
+claim: reaches:d1-d5
+done: Las negras tienen que responder al jaque, y luego la torre toma la dama. Un alfil es un precio pequeño a cambio.
+
+## tap
+fen: 8/4q1k1/6pp/4b3/4Q3/6PB/P6K/8 b - - 3 43
+ask: Juegan las negras. Las dos damas se atacarían si faltara una pieza. Tócala.
+squares: square e5
+done: El alfil es una pieza negra, así que las negras deciden cuándo se mueve y adónde.
+
+## find
+fen: 8/4q1k1/6pp/4b3/4Q3/6PB/P6K/8 b - - 3 43
+ask: Elige la mejor casilla para el alfil.
+line: Bxg3+ Kxg3 Qxe4
+from: f33eO
+claim: captures:g3
+claim: check
+wrong: Bd6 | Ahora las damas se atacan, pero les toca a las blancas. Las blancas cambian las damas, y no has ganado nada.
+done: El rey puede tomar el alfil, pero el jaque dio a las negras tiempo de tomar la dama, que nadie defendía.
+
+## find
+fen: 7k/4p2p/3p1pp1/1p6/1Q1Bqb2/P6P/1P4P1/6K1 w - - 0 37
+ask: Ahora llevas las blancas. La dama negra ataca a tu alfil.
+line: Bxf6+ exf6 Qxe4
+from: enIQq
+claim: captures:f6
+claim: check
+wrong: Bc3 | El alfil está a salvo, pero les toca a las negras. En el mejor caso se cambian las damas, y no has ganado nada.
+done: La misma idea por una fila. Siempre que dos damas se miren a través de una pieza tuya, busca un jaque.
+
+## puzzles
+theme: discoveredAttack
+rating: 700-950
+count: 5
+
+# tactics-discovered-check | El jaque a la descubierta
+goal: Deja que la pieza de atrás dé jaque mientras la de delante toma lo que quiera.
+
+## say
+fen: 4k3/ppp2ppp/2n5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1
+text: El caballo está entre la torre y el rey negro. Cuando se mueve, la torre da jaque. Eso es un jaque a la descubierta. Las negras tienen que responderlo, así que durante una jugada el caballo puede hacer lo que quiera.
+fact: attacks:e5-c6
+fact: defended:c6
+draw: Ye1e8 Ge5c6
+
+## do
+fen: 4k3/ppp2ppp/2n5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Un peón defiende el caballo de c6. Tómalo de todos modos.
+claim: captures:c6
+claim: check
+done: El peón no puede retomar, porque la torre da jaque. El rey tiene que moverse, y luego tu caballo vuelve a salir.
+
+## find
+fen: 6k1/6pp/3q4/5p2/1pP5/1B1nP3/3K3P/6Q1 w - - 3 35
+ask: Juegan las blancas. Un peón también puede descubrir un jaque.
+line: c5+ Kh8 cxd6
+from: dlpRq
+claim: check
+claim: attacks:d6
+claim: reaches:b3-g8
+done: El alfil dio el jaque, y el peón atacó a la dama a la vez.
+
+## find
+fen: 7k/5R2/3q3p/2pB2pP/2Pp4/6r1/5Q1K/8 b - - 2 39
+ask: Llevas las negras. Tu torre oculta el rey blanco a tu dama. ¿Adónde debe ir?
+line: Rf3+ Kg2 Rxf2+
+from: InQ6H
+claim: attacks:f2
+claim: reaches:d6-h2
+wrong: Rg2+ | Eso es jaque desde dos lados, pero el rey simplemente toma la torre.
+done: Las blancas defienden f3 tres veces. No importa, porque antes hay que responder al jaque de tu dama.
+
+## find
+fen: 8/3b4/p7/1p1p1k2/3P1P1p/P1PN3K/1P6/8 b - - 2 49
+ask: Otra vez las negras. Hasta un rey puede apartarse y descubrir un jaque.
+line: Ke4+ Kxh4 Kxd3
+from: hoibE
+claim: moves:king
+claim: attacks:d3
+claim: reaches:d7-h3
+done: Un rey nunca da jaque él mismo, pero puede abrir la línea a un alfil. Mientras tanto atacó al caballo.
+
+## puzzles
+theme: discoveredCheck
+rating: 700-1000
+count: 5
+
+# tactics-double-check | El jaque doble
+goal: Da jaque con dos piezas a la vez, para que solo el rey pueda responder.
+
+## say
+fen: 4k3/5pp1/5N2/8/8/8/5PPP/4R1K1 b - - 0 1
+text: El caballo se ha apartado de la torre, y ahora los dos dan jaque. Eso es un jaque doble. El peón de g7 no puede tomar el caballo, porque la torre seguiría atacando al rey.
+fact: attacks:e1-e8
+fact: attacks:f6-e8
+fact: not legal:gxf6
+draw: Re1e8 Rf6e8
+
+## tap
+fen: 4k3/5pp1/5N2/8/8/8/5PPP/4R1K1 b - - 0 1
+ask: Las negras solo pueden mover el rey. Toca todas las casillas a las que puede ir.
+squares: moves e8
+done: Nadie puede tomar dos piezas ni bloquear dos líneas en una sola jugada. Así que ante un jaque doble el rey siempre tiene que moverse.
+
+## find
+fen: r4k2/5pp1/3R4/2B5/1p2r3/p6P/5PP1/5bK1 w - - 0 41
+ask: Juegan las blancas. Tu torre está delante de tu alfil. Mate en una jugada.
+line: Rd8#
+from: 26FG9
+claim: mate
+claim: reaches:c5-f8
+done: La torre de a8 podría tomar en d8, pero el alfil también da jaque. Y al rey no le queda ninguna casilla.
+
+## find
+fen: 5r1k/6pp/3R4/Q7/3q4/6P1/P4rBP/5RK1 b - - 1 29
+ask: Ahora llevas las negras. Da jaque con dos piezas, y es mate.
+line: Rxf1#
+from: AYFLt
+claim: mate
+claim: reaches:d4-g1
+done: El alfil podría tomar la torre, pero la dama seguiría dando jaque. El rey no puede tomar, porque la torre de f8 defiende f1.
+
+## find
+fen: 8/p7/4kp1p/3N2p1/2B1K1P1/7r/8/8 w - - 0 49
+ask: Juegan las blancas. Tu caballo puede ir a una casilla que defiende un peón.
+line: Nf4+ Kd6 Nxh3
+from: LZri2
+claim: attacks:e6,h3
+claim: reaches:c4-e6
+done: El peón de g5 no puede tomar el caballo, porque el alfil también da jaque. El rey se mueve, y la torre se pierde.
+
+## puzzles
+theme: doubleCheck
+rating: 700-1050
+count: 5
+
+# tactics-capture-defender | Toma el defensor
+goal: Elimina la pieza que lo sostiene todo.
+
+## say
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+text: Tu torre ataca al alfil de e7, pero el alfil está defendido. Antes de renunciar a un objetivo así, pregunta quién lo defiende y si puedes librarte de ese defensor.
+fact: attacks:e1-e7
+fact: defended:e7
+draw: Re1e7
+
+## tap
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Toca la única pieza negra que defiende el alfil de e7.
+squares: attackers e7 black
+done: Solo lo hace el caballo. El rey de g8 está un paso demasiado lejos.
+
+## do
+fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
+ask: Toma el defensor.
+claim: captures:c6
+wrong: Rxe7 | El caballo retoma, y has entregado una torre por un alfil.
+done: Si el peón retoma, tu torre toma en e7. Si las negras salvan el alfil, simplemente has ganado un caballo.
+
+## find
+fen: 8/p4pk1/1p4p1/4p3/3qn3/5BP1/PQ3PK1/8 w - - 2 38
+ask: Las negras ofrecen un cambio de damas. ¿Qué defiende la dama negra?
+line: Qxd4 exd4 Bxe4
+from: IcWgV
+claim: captures:d4
+wrong: Bxe4 | Tu propia dama de b2 no tiene defensor. Las negras la toman.
+done: El cambio fue igualado, pero eliminó al único defensor del caballo. Después de cada cambio mira qué ha quedado suelto.
+
+## find
+fen: 1r5k/6pp/4q3/1N2Qp2/2pPbP2/4P1PP/5K2/R7 b - - 1 36
+ask: Ahora llevas las negras. El caballo de b5 tiene un defensor.
+line: Qxe5 fxe5 Rxb5
+from: tsSDH
+claim: captures:e5
+wrong: Rxb5 | La dama blanca toma tu dama de e6, que nadie defiende.
+done: La dama blanca era el defensor, y hasta una dama se puede eliminar con un cambio.
+
+## puzzles
+theme: capturingDefender
+rating: 850-1150
+count: 5
+
+# tactics-deflection | La desviación
+goal: Atrae a un defensor lejos de su puesto.
+
+## say
+fen: 1r4k1/5pp1/7p/1q6/8/7P/6P1/1QR4K w - - 0 41
+text: Las damas se atacan. La torre de b8 defiende a la dama negra, así que tomarla ahora solo es un cambio. Pero ¿y si esa torre tuviera que ir a otro sitio? Alejar a un defensor de su puesto se llama desviación.
+fact: attacks:b1-b5
+fact: attacks:b8-b5
+draw: Gb1b5 Yb8b5
+
+## find
+fen: 1r4k1/5pp1/7p/1q6/8/7P/6P1/1QR4K w - - 0 41
+ask: Juegan las blancas. Haz que la torre deje la columna b.
+line: Rc8+ Rxc8 Qxb5
+from: aGhmv
+claim: check
+wrong: Qxb5 | La torre de b8 retoma, y solo es un cambio.
+done: Las negras tenían que responder al jaque, y la torre perdió de vista a su dama. Entregaste una torre y conseguiste una dama.
+
+## tap
+fen: 7k/6p1/5r1p/1p6/3p4/3P3P/PqQ3P1/2R4K b - - 3 48
+ask: Llevas las negras, y otra vez las damas se atacan. Toca la pieza que defiende a la blanca.
+squares: attackers c2 white
+done: La torre de c1. Ahora busca una casilla donde esa torre, o su rey, hagan falta enseguida.
+
+## find
+fen: 7k/6p1/5r1p/1p6/3p4/3P3P/PqQ3P1/2R4K b - - 3 48
+ask: Juegan las negras. Atrae la torre lejos de allí.
+line: Rf1+ Rxf1 Qxc2
+from: 8a5nU
+claim: check
+wrong: Qxc2 | La torre de c1 retoma, y solo es un cambio.
+done: La torre dejó sola a su dama. Si en cambio el rey va a h2, ganas la torre de c1.
+
+## find
+fen: 8/P7/1n4p1/8/5k2/2p1N3/3pK3/8 w - - 3 59
+ask: Juegan las blancas. El caballo de b6 defiende la casilla a8.
+line: Nd5+ Nxd5 a8=Q
+from: YXUYH
+claim: check
+claim: attacks:b6
+wrong: a8=Q | El caballo negro toma la dama nueva.
+done: El jaque ataca además al caballo. Si el rey se aparta, tu caballo toma en b6.
+
+## puzzles
+theme: deflection
+rating: 850-1150
+count: 5
+
+# tactics-attraction | La atracción
+goal: Lleva una pieza enemiga a una casilla donde puedas ganar algo.
+
+## say
+fen: 3q3k/5p2/6p1/6N1/8/8/5PP1/4K3 w - - 0 1
+text: Con el rey en h8 el caballo tiene un ataque doble: Nxf7+ ataca al rey y a la dama. Ahora imagina el rey una casilla a la izquierda, en g8. Entonces el ataque doble desaparece, porque el rey simplemente toma el caballo.
+fact: attacks:g5-f7
+fact: legal:Nxf7+
+draw: Gg5f7
+
+## find
+fen: 3q2k1/5p2/6p1/6N1/8/8/5PP1/4K2R w - - 0 1
+ask: Así que lleva antes el rey a la casilla equivocada.
+line: Rh8+ Kxh8 Nxf7+ Kg7 Nxd8
+claim: check
+claim: Nxf7+ forks:h8,d8
+wrong: Nxf7 | No hay jaque, así que las negras pueden salvar la dama o simplemente tomar el caballo.
+done: La torre era el precio. Si el rey no la toma, la torre toma la dama.
+
+## tap
+fen: 8/p4k2/1p2p2p/2r2n2/2P2QPP/8/2K5/8 b - - 0 40
+ask: Llevas las negras. ¿A qué casilla puede saltar tu caballo para atacar c2 y c4? Tócala.
+squares: square e3
+done: El rey ya está en c2. Todavía falta algo valioso en c4.
+
+## find
+fen: 8/p4k2/1p2p2p/2r2n2/2P2QPP/8/2K5/8 b - - 0 40
+ask: Ahora lleva la dama a c4.
+line: Rxc4+ Qxc4 Ne3+ Kd3 Nxc4
+from: 1ovQE
+claim: attacks:c2,f4
+claim: Ne3+ forks:c2,c4
+done: La torre atacó a la vez al rey y a la dama, así que las blancas tenían poca elección. Esto se llama atracción: se arrastra una pieza a una mala casilla.
+
+## find
+fen: 6R1/kp4P1/8/3r4/8/p6P/6K1/8 w - - 0 45
+ask: Juegan las blancas. Tu torre estorba a tu peón.
+line: Ra8+ Kxa8 g8=Q+
+from: 3ZpIs
+claim: check
+claim: g8=Q+ promotes:queen
+wrong: Rh8 | Las negras tienen tiempo de poner la torre en g5 con jaque, y eso frena el peón.
+done: En a8 el rey está en la última fila, así que la dama nueva da jaque. Ataca además a la torre de d5.
+
+## puzzles
+theme: attraction
+rating: 800-1200
+count: 5
+
+# tactics-overload | La pieza sobrecargada
+goal: Encuentra la pieza que tiene dos tareas y dale una de más.
+
+## say
+fen: 6k1/5pp1/5n1b/8/3B4/7R/5PPP/6K1 w - - 0 1
+text: El peón de g7 defiende al caballo y también al alfil. Es una tarea de más. Cuando cumple una, abandona la otra. Se dice que una pieza así está sobrecargada.
+fact: attacks:g7-f6,h6
+fact: attacks:d4-f6
+fact: attacks:h3-h6
+draw: Yg7f6 Yg7h6
+
+## do
+fen: 6k1/5pp1/5n1b/8/3B4/7R/5PPP/6K1 w - - 0 1
+ask: Toma el caballo y obliga al peón a elegir.
+claim: captures:f6
+done: Si el peón toma tu alfil, ya no defiende h6, y la torre toma allí. Consigues dos piezas por una.
+
+## tap
+fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
+ask: Una pieza negra defiende a la vez la torre de e8 y el caballo de d5. Tócala.
+squares: square a8
+done: La dama de a8 mira por la octava fila y por la gran diagonal. Son dos tareas.
+
+## find
+fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
+ask: Juegan las blancas. Dale a la dama una tarea de más.
+line: Rxe8+ Qxe8 Qxd5+
+from: nfQbI
+claim: captures:e8
+claim: Qxd5+ captures:d5
+wrong: Qxd5+ | La dama de a8 toma tu dama. Antes tiene que cumplir su otra tarea.
+done: La dama tuvo que retomar en e8, y entonces nadie defendía el caballo. El orden importa.
+
+## find
+fen: 6k1/5p2/P4q2/1r1p4/4pP2/4P2P/6B1/RR5K b - - 0 36
+ask: Ahora llevas las negras. ¿Qué pieza blanca tiene dos tareas?
+line: Rxb1+ Rxb1 Qxa6
+from: UeMSD
+claim: captures:b1
+claim: check
+done: La torre de a1 defendía a la otra torre y al peón de a6. Un peón tan cerca de su meta vale una táctica.
+
+## puzzles
+theme: deflection
+rating: 950-1250
+count: 5
+
+# tactics-interference | La interferencia
+goal: Corta la línea entre una pieza y su defensor.
+
+## say
+fen: 8/8/p1n2kp1/5p2/7R/1P4P1/P4P1P/2q2BK1 w - - 2 41
+text: La dama negra defiende al caballo desde lejos, por la columna c. Si una pieza blanca se mete en medio sin peligro, la línea queda cortada. Esto se llama interferencia.
+fact: attacks:c1-c6
+draw: Yc1c6
+
+## find
+fen: 8/8/p1n2kp1/5p2/7R/1P4P1/P4P1P/2q2BK1 w - - 2 41
+ask: Juegan las blancas. Corta la línea.
+line: Rc4 Qb1 Rxc6+
+from: 5uqbv
+claim: attacks:c1,c6
+wrong: Ra4 | Eso ataca al peón de a6, pero el caballo puede irse de un salto amenazando a tu rey.
+done: Desde c4 la torre ataca a los dos, y la dama ya no defiende al caballo. Un peón y el alfil protegen a la torre.
+
+## choose
+fen: 2r3k1/5ppp/8/2B5/1P6/2nR4/5PPP/6K1 b - - 0 1
+ask: El alfil acaba de cortar la línea en c5. ¿Está perdido ahora el caballo negro?
+right: No, tiene tiempo de apartarse | legal:Ne4
+wrong: Sí, ya no puede escapar | not legal:Ne4 | Les toca a las negras, y el corte llegó sin una segunda amenaza.
+done: Cortar la línea es solo la mitad. Funciona mejor con jaque o atacando otra cosa.
+
+## find
+fen: 2q2r1k/4b2p/6p1/4P3/3B1Pb1/2P3P1/4QK1P/6R1 w - - 9 33
+ask: Llevas las blancas. La dama negra defiende el alfil de g4 por la diagonal.
+line: e6+ Kg8 Qxg4
+from: 0rfoh
+claim: check
+claim: reaches:d4-h8
+wrong: Qxg4 | La dama negra toma tu dama.
+done: Una sola jugada de peón hizo dos cosas. Abrió la línea de tu alfil con jaque y cerró la línea de la dama negra.
+
+## find
+fen: 8/3r1k2/2p3p1/p2r1p2/2Q1b3/P6P/1P2R1PK/8 b - - 0 51
+ask: Ahora llevas las negras. La dama blanca defiende la torre de e2.
+line: Bd3 Qh4 Bxe2
+from: ns8VP
+claim: forks:c4,e2
+claim: blocks:c4-e2
+done: El alfil ataca a la dama y a la torre y se pone entre ellas. La torre de d5 lo protege desde atrás.
+
+## puzzles
+theme: interference
+rating: 850-1250
+count: 5
+
+# tactics-clearance | El despeje
+goal: Quita de en medio tu propia pieza con una amenaza.
+
+## say
+fen: 4R3/4P3/p7/1kbp4/1p3r2/8/P2K4/8 w - - 0 55
+text: Tu peón quiere ir a e8, pero tu propia torre está allí, y las negras amenazan ...Bxe7. Hacer sitio a tu propia pieza se llama despeje. Hazlo con una amenaza, para que las negras no tengan tiempo.
+fact: attacks:c5-e7
+draw: Ye7e8 Rc5e7
+
+## find
+fen: 4R3/4P3/p7/1kbp4/1p3r2/8/P2K4/8 w - - 0 55
+ask: Juegan las blancas. Despeja la casilla.
+line: Rb8+ Kc4 e8=Q
+from: PBo2z
+claim: check
+wrong: Rh8 | Sin un jaque las negras tienen tiempo de tomar el peón de e7.
+done: El jaque ganó la única jugada que el peón necesitaba.
+
+## find
+fen: 1k6/2r5/8/6R1/1P6/2n3Pp/3R1PbP/6K1 b - - 1 41
+ask: Llevas las negras. Tu torre quiere ir a c1, pero tu propio caballo le estorba.
+line: Ne2+ Rxe2 Rc1+ Re1 Rxe1#
+from: U1Ujq
+claim: check
+claim: Rxe1# mate
+wrong: Nd1 | La torre de d2 simplemente toma el caballo.
+done: El caballo dejó la columna c con jaque, así que las blancas no tuvieron tiempo de defenderse. El alfil defiende las casillas junto al rey.
+
+## find
+fen: 3Q1K2/5ppk/8/5PP1/8/8/q7/1q6 w - - 0 48
+ask: Juegan las blancas. Las negras tienen dos damas, así que cada jugada tiene que contar.
+line: g6+ fxg6 Qh4#
+from: iVs1y
+claim: check
+claim: reaches:d8-h4
+claim: Qh4# mate
+done: El peón estaba en la diagonal de tu dama. Se movió con jaque, y el camino a h4 quedó libre.
+
+## puzzles
+theme: clearance
+rating: 900-1250
+count: 5
+
+# tactics-x-ray | Los rayos X
+goal: Mira a qué llegaría tu pieza si se moviera la que tiene delante.
+
+## say
+fen: 6k1/3N1ppp/8/3q4/8/8/4BPPP/3R2K1 b - - 0 1
+text: La dama negra ataca al caballo, y ninguna pieza blanca lo defiende directamente. Pero si la dama toma, la columna d queda abierta y la torre retoma. La torre defiende al caballo a través de la dama. Esto se llama rayos X.
+fact: loose:d7
+fact: attacks:d1-d5
+fact: not attacks:d1-d7
+fact: legal:Qxd7
+draw: Gd1d5 Rd5d7
+
+## find
+fen: Rr5k/5Bpp/8/1r3b2/8/3R4/6PP/6K1 w - - 5 29
+ask: Juegan las blancas. Tu torre de a8 ve más lejos que la torre de b8.
+line: Rd8+ Rxd8 Rxd8#
+from: 7TwUl
+claim: check
+claim: Rxd8# mate
+wrong: Rxb8+ | La torre de b5 retoma, y el ataque se acaba.
+done: La torre de a8 defendía d8 a través de la torre negra. Cuando esa torre tomó en d8, abrió ella misma la línea.
+
+## tap
+fen: 4r3/7p/2p3k1/2P5/8/8/P3R1PP/3rR2K b - - 0 35
+ask: Llevas las negras. Toca la pieza que tu torre de e8 solo ve a través de otra pieza.
+squares: square e1
+done: La torre de e8 ataca e2, y detrás, en la misma columna, está la torre de e1.
+
+## find
+fen: 4r3/7p/2p3k1/2P5/8/8/P3R1PP/3rR2K b - - 0 35
+ask: Juegan las negras. ¿A qué pieza blanca apuntan tus dos torres?
+line: Rxe1+ Rxe1 Rxe1#
+from: P3T29
+claim: captures:e1
+claim: check
+wrong: Rxe2 | Las blancas toman tu torre en d1, así que solo has cambiado torres.
+done: La torre de e2 tuvo que retomar, y tu segunda torre estaba preparada para eso. El rey blanco estaba encerrado por sus propios peones.
+
+## find
+fen: 5rk1/5r2/4Qqp1/8/6R1/4P1P1/5PK1/8 w - - 1 47
+ask: Juegan las blancas. ¿Qué ve tu dama detrás de la dama negra?
+line: Rxg6+ Qxg6 Qxg6+
+from: IG758
+claim: captures:g6
+claim: check
+wrong: Qxf6 | Una torre retoma, y las negras tienen dos torres contra una.
+done: La dama defendía la torre de g6 a través de la dama negra. Si el rey se aparta, tu torre toma la dama.
+
+## puzzles
+theme: xRayAttack
+rating: 900-1250
+count: 5
+
+# tactics-in-between | La jugada intermedia
+goal: Busca algo más fuerte antes de tomar.
+
+## say
+fen: 6k1/5Rp1/7p/p2r4/8/1P4PP/r4RK1/8 w - - 0 31
+text: Tu torre de f2 puede tomar en a2, pero además defiende a tu otra torre, que el rey ataca. Antes de tomar, busca un jaque o una amenaza mayor. Una jugada que cuelas primero se llama jugada intermedia.
+fact: attacks:f2-a2
+fact: attacks:f2-f7
+fact: attacks:g8-f7
+draw: Gf2a2 Yf2f7 Rg8f7
+
+## find
+fen: 6k1/5Rp1/7p/p2r4/8/1P4PP/r4RK1/8 w - - 0 31
+ask: Juegan las blancas. Gana la torre de a2 sin perder la tuya.
+line: Rf8+ Kh7 Rxa2
+from: GlbJK
+claim: check
+wrong: Rxa2 | El rey toma tu torre en f7, así que solo es un cambio.
+done: La torre se fue con jaque. Las negras tenían que responder, y la torre de a2 seguía allí.
+
+## choose
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+ask: Llevas las negras. La torre blanca de b4 no tiene defensor. ¿Puedes tomarla enseguida?
+right: No, me cuesta mi propia torre | loses:Qxb4
+wrong: Sí, gana una torre | not loses:Qxb4 | Tú también pierdes una. Después de ...Qxb4 nadie defiende d8, y las blancas juegan Qxd8+.
+done: La torre de b4 todavía se puede ganar, pero no con la primera jugada.
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+ask: Entonces, ¿qué va primero?
+line: Rd1+ Kh2 Qxb4
+from: QY6ny
+claim: check
+done: La torre se puso a salvo con jaque, y las blancas no tuvieron tiempo de salvar la otra.
+
+## find
+fen: 8/2k2p2/1p2p1p1/p1B1P3/5P2/1b6/P5P1/5K2 w - - 0 38
+ask: Juegan las blancas. Cada bando ataca a un alfil con un peón.
+line: Bd6+ Kc6 axb3
+from: SL8GH
+claim: check
+wrong: axb3 | El peón de b6 toma tu alfil, y no has ganado nada.
+done: El alfil se fue con jaque, y en d6 lo protege el peón de e5. Solo entonces tomaste el otro alfil.
+
+## puzzles
+theme: intermezzo
+rating: 950-1300
+count: 5
+
+# tactics-trapped | La pieza atrapada
+goal: Ataca una pieza a la que no le queda ninguna casilla segura.
+
+## say
+fen: 6k1/1p3ppp/8/n2P4/8/3P4/PP3PPP/6K1 w - - 0 1
+text: Un caballo en el borde tiene pocas casillas. Este podría ir a b3, c4 o c6, y un peón blanco defiende cada una. Todavía nada lo ataca. Si algo lo hace, está atrapado: atacado y sin una casilla segura adonde ir.
+fact: attacks:a2-b3
+fact: attacks:d3-c4
+fact: attacks:d5-c6
+draw: Ra5b3 Ra5c4 Ra5c6
+
+## find
+fen: 6k1/1p3ppp/8/n2P4/8/3P4/PP3PPP/6K1 w - - 0 1
+ask: Juegan las blancas. Ahora atácalo.
+line: b4
+claim: attacks:a5
+wrong: b3 | Eso defiende c4 una vez más, pero no ataca al caballo.
+done: El caballo está perdido por un peón como mucho. Primero quítale las casillas y luego ataca.
+
+## tap
+fen: r5k1/ppp2pbp/8/5p2/8/PPP1P3/R1nB2PP/1N4K1 b - - 2 20
+ask: Juegan las negras. Toca todas las casillas a las que puede ir el caballo atacado de c2.
+squares: moves c2
+done: Seis casillas, y las blancas defienden todas. El caballo está atrapado y solo puede tomar un peón a cambio.
+
+## find
+fen: 8/2b2p2/1p4k1/1P4p1/6B1/4PK1P/5P2/8 b - - 2 48
+ask: Llevas las negras. ¿Qué salida le queda todavía al alfil de g4?
+line: f5
+from: ImZUb
+claim: attacks:g4
+done: El peón ataca al alfil y le cierra el camino de vuelta. Al otro lado están su propio rey y peón, y tu rey defiende h5. Consigue un peón como mucho.
+
+## do
+fen: r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 4 11
+ask: Juegan las negras, en una vieja celada de apertura. Atrapa una pieza blanca con un peón.
+claim: moves:pawn
+claim: attacks:b3
+done: Las blancas pueden conseguir dos peones por el alfil, no más. El peón además cierra la línea de b3 a f7. Esta es la celada del arca de Noé.
+
+## find
+fen: r5k1/4Bppp/4p1b1/1B1pP3/PP3P2/6qP/6P1/R4RK1 w - - 1 30
+ask: Juegan las blancas. La dama negra se ha acercado mucho.
+line: Rf3 Qxf3 gxf3
+from: 4uC32
+claim: attacks:g3
+wrong: Rf2 | La dama todavía tiene una salida, por ejemplo a c3.
+done: Hasta una dama se puede atrapar. Todas las casillas a las que podía llegar estaban defendidas, así que las negras solo consiguieron una torre por ella.
+
+## puzzles
+theme: trappedPiece
+rating: 1000-1350
+count: 5
+
+# tactics-back-rank | La última fila débil
+goal: Gana algo porque el rey no tiene salida por detrás.
+
+## say
+fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
+text: La última fila es la más cercana a ti, la octava para las negras. El rey negro está encerrado allí por sus propios peones, así que un jaque por ella puede ser mate. La torre tiene que quedarse en casa. También defiende al caballo, pero ¿de verdad puede retomar en d5?
+fact: attacks:d8-d5
+fact: attacks:d1-d5
+draw: Yd8d5 Gd1d5
+
+## do
+fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
+ask: Toma lo que la torre solo parece defender.
+claim: captures:d5
+done: Si la torre retoma, tu dama da jaque en b8. La torre solo puede volver a d8, donde la dama la toma con mate.
+
+## find
+fen: 3r2k1/ppq2ppp/8/3n4/8/1Q6/PP3PPP/4R1K1 w - - 0 1
+ask: Juegan las blancas. Las negras tienen un caballo de ventaja. ¿Qué defensor no puede moverse?
+line: Qxd5
+claim: captures:d5
+wrong: Rd1 | El caballo está ahora atacado dos veces, pero simplemente se aparta.
+done: Si la torre toma tu dama, tu propia torre va a e8 con mate. La dama estaba a salvo todo el tiempo.
+
+## choose
+fen: 3r2k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1
+ask: Juegan las blancas, y ahora tu propia última fila también es débil. ¿Qué jugada es segura?
+right: h3, para darle una salida al rey | not loses:h3
+wrong: Rc7, para atacar dos peones | not loses:Rc7 | La torre deja la última fila, y ...Rd1 es mate.
+wrong: Rd1, para cambiar las torres | not loses:Rd1 | Allí nada defiende a la torre, y ...Rxd1 es mate.
+done: Una jugada tranquila de peón, y la torre queda libre para irse. Hazla antes de necesitarla.
+
+## find
+fen: 4r1k1/5pp1/6R1/p5P1/4q3/2P5/PP5Q/K6R b - - 0 32
+ask: Ahora llevas las negras, y las blancas amenazan mate en h8.
+line: Qe1+ Rxe1 Rxe1#
+from: oAUJh
+claim: check
+claim: Rxe1# mate
+wrong: fxg6 | Las blancas dan el primer jaque, en h8, y el ataque continúa.
+wrong: Qxh1+ | La dama blanca retoma. Consigues dos torres por tu dama, pero las blancas conservan una dama contra una torre.
+done: La torre blanca era el único defensor de la última fila, y la dama la atrajo a e1.
+
+## puzzles
+theme: backRankMate
+rating: 1000-1400
+count: 5
+
+# tactics-pawn-tactics | Peones cerca del final
+goal: Aprovecha un peón que está a punto de coronar y elige la pieza correcta.
+
+## say
+fen: 1b5k/8/1PP5/8/8/6p1/2K5/6r1 w - - 0 54
+text: Tus peones de b6 y c6 están a dos pasos de la última fila, y solo el alfil los frena. Pero el peón negro de g3 está igual de cerca. No hay tiempo para una jugada lenta.
+fact: passed:b6
+fact: passed:c6
+fact: passed:g3
+fact: attacks:b8-c7
+draw: Gb6b8 Gc6c8 Rg3g1
+
+## find
+fen: 1b5k/8/1PP5/8/8/6p1/2K5/6r1 w - - 0 54
+ask: Juegan las blancas. ¿Qué peón va primero?
+line: c7 Bxc7 bxc7
+from: HUBaR
+claim: attacks:b8
+wrong: b7 | El alfil frena ahora los dos peones, y ...g2 gana para las negras.
+done: Un peón se sacrificó, y el otro pasa. Si las negras dejan en paz el peón de c7, toma el alfil y se convierte en dama.
+
+## choose
+fen: 8/5P1k/5K2/8/8/8/8/8 w - - 0 1
+ask: Juegan las blancas. El peón va a f8. ¿En qué pieza debe convertirse?
+right: En una torre | not loses:f8=R
+wrong: En una dama | not loses:f8=Q | Las negras no tienen ninguna jugada legal y no están en jaque. Eso es ahogado, tablas.
+wrong: En un caballo | not loses:f8=N+ | Un rey y un caballo solos no pueden dar mate.
+done: El rey tiene que ir a h6, y entonces la torre da mate en h8. Elegir menos que una dama se llama coronación menor.
+
+## find
+fen: 2R5/8/8/3p1k2/P5p1/1P4K1/2P2p1r/8 b - - 3 50
+ask: Llevas las negras, y tu peón está a un paso.
+line: f1=N#
+from: Yb5Fq
+claim: mate
+wrong: f1=Q | Las blancas dan jaque en f8 y luego toman la dama nueva.
+done: El caballo da jaque y protege la torre de h2. Una dama no haría ninguna de las dos cosas.
+
+## find
+fen: 8/P1k5/1q5p/4p1p1/2K3P1/7P/8/8 w - - 0 60
+ask: Juegan las blancas. La dama negra ataca a tu peón.
+line: a8=N+ Kb7 Nxb6
+from: J6aIs
+claim: promotes:knight
+claim: forks:b6,c7
+wrong: a8=Q | Después de ...Qc6+ las blancas pueden como mucho cambiar las damas y se quedan con un peón de menos.
+done: Desde a8 solo un caballo ataca a la vez al rey y a la dama.
+
+## puzzles
+theme: promotion
+rating: 1000-1350
+count: 5
+
+# tactics-desperado | El desesperado
+goal: Consigue todo lo que puedas por una pieza que van a tomar.
+
+## say
+fen: r2r2k1/1p3ppp/1p6/1q2p3/P2Q4/8/5PPP/2R1R1K1 w - - 0 1
+text: Un peón ataca a tu dama, y tu peón de a4 ataca a la negra. Después de axb5 ...exd4 no se gana nada. Pero una pieza que van a tomar de todos modos puede tomar antes algo ella. A eso se le llama un desesperado.
+fact: attacks:e5-d4
+fact: attacks:a4-b5
+fact: legal:axb5
+draw: Re5d4 Ga4b5
+
+## find
+fen: r2r2k1/1p3ppp/1p6/1q2p3/P2Q4/8/5PPP/2R1R1K1 w - - 0 1
+ask: Juegan las blancas. ¿Qué es lo máximo que puede tomar tu dama?
+line: Qxd8+ Rxd8 axb5
+claim: captures:d8
+claim: check
+wrong: axb5 | Las negras también toman tu dama, y solo es un cambio.
+wrong: Qxe5 | Eso es solo un peón, y la dama negra se escapa.
+done: Las dos damas desaparecen, pero la tuya tomó antes una torre.
+
+## do
+fen: 8/pp3pkB/6p1/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Juegan las blancas. Tu alfil está atrapado. Consigue al menos algo por él.
+claim: captures:g6
+done: Las negras toman el alfil de un modo u otro. Ahora les cuesta un peón.
+
+## find
+fen: 6k1/7p/3p2p1/4p3/1pPnb2P/1P1R4/2BK2P1/r3N3 w - - 0 44
+ask: Juegan las blancas. El alfil de e4 ataca a tu torre.
+line: Rxd4 exd4 Bxe4
+from: bvicw
+claim: captures:d4
+claim: reaches:c2-e4
+wrong: Rg3 | Las negras toman en c2, y cuando tu caballo retoma, ...Ra2 lo clava.
+done: La torre tomó un caballo y abrió la línea de tu alfil hacia e4. Consigues dos piezas por la torre.
+
+## find
+fen: 1r4k1/1p3pq1/p2p4/2p3pp/2P1r1b1/1P2N1P1/P4N1Q/R3R1K1 b - - 1 27
+ask: Ahora llevas las negras. El caballo de f2 ataca a tu torre.
+line: Rxe3 Rxe3 Qxa1+
+from: 6IQIq
+claim: captures:e3
+wrong: Re6 | La torre está a salvo, pero las blancas cambian un caballo por tu alfil de g4 y se quedan con un caballo de ventaja.
+done: La torre tomó un caballo al salir. La torre blanca que retomó ya no defiende a la de a1.
+
+## puzzles
+theme: hangingPiece
+rating: 1100-1400
+count: 5
+
+# tactics-f7 | El punto débil f7
+goal: Ataca y defiende el peón que solo protege el rey.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Mira el peón de f7. Todos los demás peones negros tienen alguna pieza que los defiende, pero este solo tiene al rey. Y un rey no puede tomar una pieza protegida. Para las blancas pasa lo mismo con f2.
+fact: attacks:e8-f7
+fact: attacks:e1-f2
+draw: Yf7 Yf2
+
+## tap
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4
+ask: Las blancas han movido dos veces el mismo caballo. Toca todas las piezas blancas que atacan f7.
+squares: attackers f7 white
+done: Dos atacantes y un defensor. Por eso las blancas movieron otra vez el caballo tan pronto.
+
+## do
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4
+ask: Llevas las negras. Cierra la línea del alfil con un peón.
+claim: moves:pawn
+claim: blocks:c4-f7
+done: Esta es la respuesta habitual. Después de exd5 lo más seguro es ...Na5, que ataca al alfil. Después de ...Nxd5 las blancas pueden entregar un caballo con Nxf7 y consiguen un fuerte ataque.
+
+## find
+fen: r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5
+ask: Aquí las negras atacaron en su lugar al caballo con el peón de h. Juegan las blancas.
+line: Nxf7 Qe7 Nxh8
+claim: forks:d8,h8
+wrong: Nf3 | El caballo está a salvo, pero la oportunidad en f7 se ha perdido.
+wrong: Bxf7+ | El rey va a e7, y las negras atacan a la vez a tu alfil y a tu caballo.
+done: El caballo ataca a la dama y a la torre, y el rey no puede tomarlo, porque el alfil lo protege.
+
+## find
+fen: r3k2r/ppp3pp/4Nq2/3p4/6Q1/4P1b1/PPP2PPP/R3KB1R b KQkq - 0 13
+ask: Ahora llevas las negras. Las blancas no han enrocado, así que mira f2.
+line: Qxf2+ Kd1 Qe1#
+from: zGj8a
+claim: captures:f2
+claim: check
+claim: Qe1# mate
+wrong: Bxf2+ | El rey va a e2, y no hay mate.
+done: El alfil protege a la dama en f2 y otra vez en e1. El rey blanco no tiene adónde ir.
+
+## find
+fen: r3k1nr/pppb1p1p/3b2q1/4p3/2B1P3/2N5/PPP3PP/R2Q1RK1 w kq - 0 13
+ask: Juegan las blancas. Tu alfil y tu torre apuntan los dos a f7.
+line: Bxf7+ Qxf7 Rxf7
+from: H7BVS
+claim: captures:f7
+claim: check
+wrong: Rxf7 | Eso no es jaque, y las negras enrocan y salen del peligro.
+done: La torre protege al alfil, así que el rey no puede tomarlo. Las negras pierden la dama por una torre y un alfil.
+
+## puzzles
+theme: attackingF2F7
+rating: 1050-1400
+count: 5
+
+# tactics-mixed | Sin pistas
+goal: Encuentra la táctica cuando nadie te dice cuál es.
+
+## say
+fen: 6k1/3q1pp1/p2r1bp1/1p1B4/1P6/P2Q3P/5PP1/3R2K1 w - - 0 31
+text: En una partida nadie te avisa de que hay una táctica. Así que mira primero las jugadas forzadas, las que tu rival tiene que responder: jaques, luego capturas y luego amenazas. Mira también las que parecen perder una pieza.
+
+## find
+fen: 6k1/3q1pp1/p2r1bp1/1p1B4/1P6/P2Q3P/5PP1/3R2K1 w - - 0 31
+ask: Juegan las blancas. Empieza por los jaques.
+line: Bxf7+ Qxf7 Qxd6
+from: pPVN6
+claim: check
+done: Solo había un jaque. Despejó la columna d y alejó a la dama de la torre de d6.
+
+## tap
+fen: 3rk3/p2bp3/1p2q1p1/3RP1p1/6P1/1Q3P1r/PPP5/2KR4 w - - 2 24
+ask: Juegan las blancas. Aquí no hay ningún jaque. Toca todas las piezas negras que podrías tomar.
+squares: square b6 d7
+done: Dos capturas. Las dos piezas están defendidas, pero mira una jugada más allá antes de dejarlas.
+
+## find
+fen: 3rk3/p2bp3/1p2q1p1/3RP1p1/6P1/1Q3P1r/PPP5/2KR4 w - - 2 24
+ask: Juegan las blancas.
+line: Rxd7 Rxd7 Qxe6
+from: 1p3Yq
+done: La torre estaba entre las dos damas. Tomó un alfil y destapó un ataque a la dama negra. Después de ...Qxb3 las blancas tienen antes Rxd8+.
+
+## find
+fen: r1b1r1k1/1pb2pp1/p6p/3Bn3/8/1P3N2/PB3PPP/RN2R1K1 b - - 1 16
+ask: Juegan las negras.
+line: Nxf3+ gxf3 Rxe1+
+from: KPjCi
+done: Una captura, un jaque y una línea abierta para tu torre, todo en una jugada. Si el alfil retoma, ...Rxe1 es incluso mate.
+
+## find
+fen: 8/p4k2/7r/2p5/2Pn1P2/6P1/P2R2KP/8 b - - 5 38
+ask: Juegan las negras.
+line: Rxh2+ Kxh2 Nf3+ Kg2 Nxd2
+from: SPJCZ
+done: La torre atrajo al rey a h2, donde el caballo pudo hacer un ataque doble a él y a la torre blanca. Mirar todos los jaques basta para encontrar una jugada así.
+
+## puzzles
+theme: short
+rating: 1200-1500
+count: 6

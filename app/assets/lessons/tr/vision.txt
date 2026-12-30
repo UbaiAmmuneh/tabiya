@@ -1,0 +1,254 @@
+group: vision | Tahtayı görme | Kareleri, hatları ve sıçramaları zorlanmadan görmek için kısa alıştırmalar.
+
+# vision-names | Karelerin adları
+goal: Beyaz’ın tarafından da Siyah’ın tarafından da her kareyi hemen bul.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Kareleri adıyla bilirsen bir oyunu saymadan takip edebilirsin. Birkaç sabit noktayla başla: dört köşe, a1, h1, a8 ve h8, ve merkezin dört karesi, d4, e4, d5 ve e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: c3, f3, c6 ve f6 karelerine dokun.
+squares: square c3 f3 c6 f6
+done: Her biri merkezin bir köşesine değiyor. Atlar ilk hamlelerinde çoğu zaman oraya gider.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Beşinci yataydaki her kareye dokun.
+squares: rank 5
+done: a5’ten h5’e. Beyaz’ın tahta yarısı bunun hemen altında, dördüncü yatayla biter.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: e4’ten başla. İki kare yukarı, bir kare sağa git. Neredesin?
+right: f6’da | dark:f6
+wrong: f5’te | dark:f5 | Bu yalnızca bir kare yukarı ve bir kare sağa.
+wrong: e6’da | dark:e6 | Bu iki kare yukarı, ama sağa olan adım eksik.
+done: Yukarı gidince sayı değişir, sağa gidince harf. At da böyle sıçrar.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Kaleyi üç yıldızın hepsine götür. Oraya gitmeden önce her karenin adını söyle.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. Her hamlede ya harf ya da sayı değişti, ikisi birden hiç değişmedi.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Şimdi Siyah sende ve tahta ters çevrildi. Kaleyi f5’e oynat.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Burası c hattı, Beyaz’a doğru bir adım. Harfin değişmesi gerek, sayının değil.
+done: Adlar aynı kalır, ama buradan bakınca h hattı solda, birinci yatay da üsttedir.
+
+# vision-colours | Açık mı koyu mu
+goal: Bir karenin rengini ona bakmadan bil.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: a1 ve h8 köşeleri koyu, h1 ve a8 ise açıktır. Gerisini oradan çıkarabilirsin: yukarı, aşağı veya yana bir adım rengi değiştirir, çapraz bir adım ise aynı bırakır.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Birinci yataydaki her açık kareye dokun.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Açık ve koyu sırayla gelir, yani b1’den başlayarak her ikinci kare.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Ortada tahta yokken işe yarayan bir yol var. Harfi sayıya çevir, a için 1’den h için 8’e kadar, sonra yatayın sayısını ekle. Toplam çiftse kare koyu, tekse açıktır. c5 için 3 artı 5, yani 8: koyu.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tahtaya bakmadan hesapla. g4 hangi renk?
+right: Açık | light:g4
+wrong: Koyu | dark:g4 | g hattı 7 numaradır ve 7 artı 4, 11 eder. Tek toplam açık kare demektir.
+done: 7 artı 4, 11 eder, tek bir toplam, yani g4 açıktır.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Bu at koyu karede duruyor. Peki sıçrayabileceği kareler?
+right: Hepsi açık | light:g6
+wrong: Hepsi koyu | dark:g6 | Birini dene: g6 açık bir karedir.
+wrong: Her iki renkten de var | dark:c4 | c4 ve g6’yı dene. İkisi de açık, diğer altısı da öyle.
+done: At her sıçrayışta renk değiştirir. Fil asla değiştirmez.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Bu fil bu karelerden hangisine bir gün ulaşabilir?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 artı 4 çifttir, yani h4 koyu. Bu fil ise açık karede başladı.
+wrong: a3 | light:a3 | 1 artı 3 çifttir, yani a3 koyu. Bu fil ise açık karede başladı.
+done: b1 açık, yani fil oyun boyunca açık karelerde kalır.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Şimdi oraya git. En az kaç hamle gerekiyor?
+piece: b1
+stars: h5
+moves: 2
+done: Boş tahtada bir fil kendi rengindeki her kareye en fazla iki hamlede gider.
+
+# vision-diagonals | Çaprazları görmek
+goal: Bir çaprazı tahtanın bir kenarından diğerine kadar gör.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Hatları ve yatayları görmek kolaydır, çaprazlar daha zordur. En uzun ikisi köşeden köşeye gider: koyu karelerde a1’den h8’e, açık karelerde h1’den a8’e. Böyle bir çaprazda uzakta duran bir taş kolayca gözden kaçar.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Bu filin saldırdığı her kareye dokun.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: a3’e kısa bir çapraz, h6’ya uzun bir çapraz. İkisini de kenara kadar izle.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Siyah bir taş g2’deki piyona saldırıyor. Ona dokun.
+squares: attackers g2 black
+expect: b7
+done: b7’deki fil bütün tahtayı boydan boya görüyor. d6’daki vezirin de uzun bir çaprazı var, ama o h2’de bitiyor.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: Bu filin çaprazı a hattıyla nerede kesişir?
+right: a6’da | attacks:f1-a6
+wrong: a5’te | attacks:f1-a5 | Adım adım git: e2, d3, c4, b5 ve sonra a6.
+wrong: a7’de | attacks:f1-a7 | Adım adım git: e2, d3, c4, b5 ve sonra a6.
+done: Beş hat sola ve beş yatay yukarı. Çaprazda iki sayı her zaman aynıdır.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: İki fil, dört çapraz. İki filin birlikte saldırdığı iki kareye de dokun.
+squares: square b2 h6
+expect: b2 h6
+done: Biri beyaz file yakın, diğeri siyah file. Her çaprazı sonuna kadar izle, kısa olanları da.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: Piyon kısa yolu kapatıyor. Fili mümkün olan en az hamleyle yıldıza götür.
+piece: c1
+stars: a3
+moves: 3
+done: Uzun çaprazdan açıl, karşıya geç ve geri dön. Bir çapraz kapalıysa onu kesen çaprazı ara.
+
+# vision-knight-routes | Atın yolları
+goal: Bir ata kaç sıçrama gerektiğini ve hangi yoldan gideceğini gör.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: At kısa mesafede hantaldır. Kendisine değen karelerin hiçbirini tutmaz ve yakındaki bazı kareler uzaktakilerden daha uzun sürer. Bu derste hangileri olduğunu öğreneceksin.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Yıldız atın hemen yanında. En az kaç hamle gerekiyor?
+piece: d4
+stars: d5
+moves: 3
+done: Tek bir kare ileri için üç sıçrama. İki olamaz, çünkü at iki sıçramadan sonra yine ilk rengine döner.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Şimdi yıldız çaprazda iki adım uzakta. En az kaç hamle gerekiyor?
+piece: d4
+stars: f6
+moves: 4
+done: Dört sıçrama, tahtadaki karelerin çoğundan daha fazla. Çaprazda iki adım uzaktaki bir şah bir süre attan güvendedir.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: At iki hamlede f4’e gitmek istiyor. Yolda durabileceği iki kareye de dokun.
+squares: square e2 h3
+expect: e2 h3
+done: Geriye doğru düşün: f4’teki bir at hangi kareleri tutar ve g1’den bunların hangilerine ulaşabilir?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Atı mümkün olan en az hamleyle üç yıldızın hepsine götür.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: b1’den c3’e, oradan d5’e, sonra f6’ya, her seferinde tek sıçrama. Bu, rakip şaha doğru yol alan bir attır.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: Bir at tek bir kareden hem şaha hem kaleye saldırabilirdi. O kareye dokun.
+squares: square c7
+expect: c7
+done: d5’teki at oraya hemen gidebilir. Önce kareyi, sonra oraya giden yolu ara.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: At b1’den b8’e gitmek istiyor. Çift sayıda hamleyle gidebilir mi?
+right: Hayır, her zaman tek sayıda | dark:b8
+wrong: Evet, örneğin dört hamleyle | light:b8 | b1 açık, b8 ise koyu. Dört sıçramadan sonra at yine açık bir karededir.
+done: Renk her sıçrayışta değişir, yani açıktan koyuya tek sayıda hamle gerekir. En hızlı yol beş hamledir.
+
+# vision-without-board | Tahta olmadan
+goal: Yalnızca anlatılan taşları gözünde canlandır ve onlarla ilgili soruları yanıtla.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: İleriyi düşünmek için taşları henüz durmadıkları karelerde görmen gerekir. Bunun alıştırmasını yapabilirsin. Bundan sonra taşlar yalnızca anlatılacak. Onları boş tahtada gözünde canlandır, sonra yanıtla.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: f3’te bir at canlandır. Sıçrayabileceği her kareye dokun.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Sekiz kare, f3’ün çevresinde bir halka gibi. Gerçek bir oyunda at çoğu zaman orada durur.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: g2’de beyaz bir fil, c6’da siyah bir piyon canlandır. Filin gidebileceği her kareye dokun.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: c6’da alabilir, ama piyonun arkasına geçemez. f1, h1 ve h3’e giden üç kısa adımı unutmak kolaydır.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Yalnızca şahlar gösteriliyor. Beyaz’ın d3’te bir fili, Siyah’ın g6’da bir piyonu var. Fil h7’ye saldırıyor mu?
+right: Hayır, piyon yolu kapatıyor | light:g6
+wrong: Evet, çapraz açık | dark:g6 | Çapraz e4, f5 ve g6’dan geçer. Piyon tam üzerinde duruyor.
+done: d3, e4, f5, g6, h7: aklından çapraz boyunca yürü ve ilk taşta dur.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Yeni bir konum: Siyah’ın f7, g7 ve h6’da piyonları var, beyaz bir kale de a8’den şah çekiyor. Şah nereye gidebilir?
+squares: square h7
+expect: h7
+done: Kale f8 ve h8’i tutuyor, piyonlar da f7 ve g7’yi kapatıyor. h6’daki piyon bir çıkış yolu bırakmış.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: e1’de bir kale, b2’de bir fil canlandır, ikisi de beyaz. İkisinin birden saldırdığı her kareye dokun.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5’i bulmak kolay. a1 ve c1 birinci yatayda ve kale oraya da bakıyor.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Bir oyun 1. e4 e5 2. Nf3 diye başlıyor. Şimdi siyah bir piyona saldırılan kareye dokun.
+squares: square e5
+expect: e5
+done: Piyon e5’e gitti ve f3’teki at ona saldırıyor. Bir oyunun hamlelerini böyle izle, her seferinde biraz daha ileriye.

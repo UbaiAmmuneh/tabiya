@@ -49,6 +49,10 @@ void main() {
     }
   });
 
+  // Most languages need more letters than English. Longer texts scroll, as `languages_lessons_test.dart` shows.
+  final length = RegExp(r'stands out by its length$|(has|is) \d+ (of \d+ )?characters');
+  bool isProblem(CourseIssue issue) => !length.hasMatch(issue.message);
+
   for (final language in languageNames.keys.where((code) => code != 'en')) {
     test('every course and lesson is there in $language, with the same moves', () {
       Map<String, String> files(String path) => {
@@ -63,7 +67,7 @@ void main() {
         for (final MapEntry(key: name, value: text) in translated.entries) {
           if (folder == 'lessons') {
             final read = parseLessons(text);
-            expect(read.issues, isEmpty, reason: name);
+            expect(read.issues.where(isProblem), isEmpty, reason: name);
             expect(
               [for (final lesson in read.group!.lessons) (lesson.id, lesson.steps.length)],
               [
@@ -79,7 +83,7 @@ void main() {
               (chapter.id, chapter.moves.map((move) => move.san).join(' ')),
           ];
           final read = parseCourse(text, isProven: true);
-          expect(read.issues, isEmpty, reason: name);
+          expect(read.issues.where(isProblem), isEmpty, reason: name);
           expect(lines(read.course!), lines(parseCourse(english[name]!, isProven: true).course!));
         }
       }

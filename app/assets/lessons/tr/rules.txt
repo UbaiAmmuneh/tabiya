@@ -1,0 +1,524 @@
+group: rules | Kurallar | Taşlar nasıl hareket eder ve oyun nasıl biter.
+
+# rules-board | Tahta
+goal: Her kareyi adıyla bul ve oyunun nasıl başladığını öğren.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Her karenin bir adı var. Beyaz’ın tarafından bakınca a’dan h’ye harfler soldan sağa, 1’den 8’e sayılar Beyaz’dan Siyah’a doğru gider. Sütuna hat, satıra yatay denir. Bu piyon e4’te duruyor: e hattında, dördüncü yatayda.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: f6 karesine dokun.
+squares: square f6
+done: Önce harf, sonra sayı.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: c hattındaki her kareye dokun.
+squares: file c
+done: Sekiz kare: Beyaz’ın tarafındaki c1’den Siyah’ın tarafındaki c8’e kadar.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Her oyun böyle başlar. İlk hamleyi Beyaz yapar. Sonra taraflar sırayla birer hamle yapar ve kimse sırasını geçemez. Rakip şahı kıstırarak kazanırsın.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Her köşeden içeriye doğru bir kale, bir at ve bir fil durur. Vezir ve şah ortadadır ve her vezir kendi renginde bir karede başlar. Önlerinde sekiz piyon durur.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Şahlar e hattında duruyor. Beyaz olana dokun.
+squares: square e1
+done: Satrançta her şey bu taşla ilgili. Şimdi diğerlerinin nasıl hareket ettiğine tek tek bak.
+
+# rules-rook | Kale
+goal: Bir kaleyi oynat ve onunla taş al.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Bu bir kale. Düz çizgilerde ileri, geri ve yana, istediği kadar gider.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Bu kalenin gidebileceği her kareye dokun.
+squares: moves c3
+done: Kale sıçrayamaz. İki beyaz piyon onu engelliyor, çünkü hiçbir taş kendi tarafındaki bir taşın üstüne konamaz.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: Rakip taş alınabilir. Kale onun karesine gider ve alınan taş tahtadan temelli çıkar. Bir taş, alabileceği her kareye saldırır.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Bu kalenin gidebileceği her kareye dokun. Alışlar da sayılır.
+squares: moves c4
+done: İki siyah piyon alınabilir. Kale orada durur, o yüzden arkalarına geçemez.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Kaleyi mümkün olan en az hamleyle iki yıldıza da götür.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Yukarı, sonra yana. Boş bir tahtada kale her kareye iki hamlede ulaşır.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Oyuncular taşları karşılaştırmak için piyonla sayar. Kale yaklaşık beş piyon, fil veya at yaklaşık üç, vezir yaklaşık dokuz piyon değerindedir. Bu yalnızca bir rehber: puanla değil, şahı kıstırarak kazanırsın.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | Fil
+goal: Bir fili oynat ve neden iki filin olduğunu öğren.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: Fil çapraz olarak istediği kadar gider. Kale gibi o da diğer taşların üstünden atlayamaz.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Bu filin gidebileceği her kareye dokun.
+squares: moves d4
+done: b6’daki siyah piyon alınabilir. Beyaz piyonlar yolu kapatıyor.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Her taraf iki fille başlar. Biri koyu karelerde, diğeri açık karelerde yaşar. Renk değiştirmezler, o yüzden hiç karşılaşmazlar.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Bu fil açık bir karede duruyor. Hangi kareye asla ulaşamaz?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 açık bir kare, bir adım uzakta.
+wrong: a8 | dark:a8 | a8 de açık bir kare ve fil oraya gidebilir.
+done: e5 koyu. Açık karelerdeki bir fil ona asla dokunamaz.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Fili mümkün olan en az hamleyle iki yıldıza da götür.
+piece: c1
+stars: g5 e7
+moves: 2
+done: İki çapraz, her biri bir hamle. Yıldız yalnızca fil üstünde durunca sayılır.
+
+## choose
+ask: Bir kale alabilirsin ama karşılığında filini kaybedersin. Bu senin için iyi mi?
+right: Evet, kale daha değerli | value:rook=5
+wrong: Hayır, fil daha değerli | value:bishop=9 | Bir fil yaklaşık üç, bir kale ise yaklaşık beş piyon değerindedir.
+done: Üç verip beş alırsın. Filler ve atların ikisi de yaklaşık üç piyon eder.
+
+# rules-queen-king | Vezir ve şah
+goal: En güçlü taşını ve en önemli taşını oynat.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: Vezir, kale ve fil gibi birlikte hareket eder: düz veya çapraz, istediği kadar. Yaklaşık dokuz piyon eder.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Bu vezirin gidebileceği her kareye dokun.
+squares: moves a1
+done: Vezir bile sıçrayamaz. Bu vezir yalnızca b1’e gidebilir veya c1’deki taşı alabilir.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: Şah her yöne bir adım gider. Yavaştır, ama en önemlisi odur. Hiçbir zaman alınmaz: saldırıya uğrayıp kurtarılamazsa oyun kaybedilir.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: Şah saldırılan bir kareye asla gidemez. Beyaz şahın gidebileceği her kareye dokun.
+squares: moves e2
+done: Siyah kale bütün d hattına saldırıyor, o yüzden şah ondan uzak durmak zorunda.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Veziri mümkün olan en az hamleyle üç yıldıza da götür.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Düz, sonra çapraz, sonra yana. Bunu başka hiçbir taş yapamaz.
+
+# rules-knight | At
+goal: Bir atın sıçrayabileceği her kareyi bul.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: At L şeklinde hareket eder: iki kare düz, sonra bir kare yana. Hep diğer renkten bir kareye konar.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Bu atın sıçrayabileceği her kareye dokun.
+squares: moves b1
+done: Yalnızca üç. Kenarda atın daha az karesi olur, o yüzden genellikle merkeze yakınken daha iyidir.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: At, diğer taşların üstünden atlayabilen tek taştır. Bu atın etrafı sarılı ve yine de çıkabilir.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Bu atın gidebileceği her kareye dokun. Alışlar da sayılır.
+squares: moves d4
+done: Siyah taşlar alınabilir. Beyaz taşlar yalnızca at onların üstüne konacaksa yolda sayılır.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Atı mümkün olan en az hamleyle iki yıldıza da götür.
+piece: g1
+stars: f3 e5
+moves: 2
+done: g1’den f3’e, oradan e5’e: tahtanın ortasına giden bir at.
+
+## choose
+ask: Bir at ne kadar değerlidir?
+right: Üç piyon | value:knight=3
+wrong: Bir piyon | value:knight=1 | At, yalnızca ileri yürüyen bir piyondan çok daha fazlasını yapar.
+wrong: Beş piyon | value:knight=5 | Beş, kalenin değeridir.
+done: At ve fil yaklaşık aynı değerde, her biri üç piyon.
+
+# rules-pawn | Piyon
+goal: Piyonları oynat, onlarla taş al ve birini vezire dönüştür.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: Piyon her seferinde bir kare düz ileri yürür. Başladığı kareden bir defada iki adım da atabilir. Hiçbir zaman geri dönmez.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Bu piyon henüz oynamadı. Gidebileceği her kareye dokun.
+squares: moves d2
+done: Bir adım veya iki adım. İlk hamlesinden sonra piyon her seferinde yalnızca bir adım atar.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Piyonlar hareket ettiğinden farklı şekilde alır: çapraz ileri bir kare. Bunu yapan tek taş odur.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Bu piyonun gidebileceği her kareye dokun.
+squares: moves e4
+done: İki taraftan da alabilir. Düz ileride engellenmiş durumda ve ileri doğru alamaz.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Son yataya ulaşan piyon başka bir taşa dönüşür. Bunu vezire dönüştür.
+claim: promotes:queen
+done: Buna terfi denir. Kale, fil veya at seçebilirsin, ama vezir neredeyse her zaman en iyisidir. Aynı anda iki vezirin olabilir.
+
+## choose
+ask: Bir piyon ne kadar değerlidir?
+right: Bir | value:pawn=1
+wrong: Üç | value:pawn=3 | Üç, atın veya filin değeridir.
+done: Diğerlerinin hepsinin ölçüsü odur. Terfiye yakın bir piyon çok daha değerlidir.
+
+# rules-check | Şah çekmek
+goal: Şahı gör ve ondan kurtulmanın üç yolunu öğren.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: Kale siyah şaha saldırıyor. Buna şah denir. Başka ne olursa olsun Siyah’ın hemen bir şey yapması gerekir.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Kaleden şah yedin. İlk çıkış yolu: şahını güvene al.
+claim: moves:king
+wrong: Be3 | Bu şahı kapatır, buna da izin var. Bu sefer şahı oynat.
+done: Şah, kalenin saldırdığı e hattından çekildi.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: İkinci çıkış yolu: araya bir taş koy.
+claim: blocks:e8-e1
+done: Fil yolda duruyor ve şahı koruyor.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: Üçüncü çıkış yolu: şah çeken taşı al.
+claim: captures:e8
+wrong: Be2 | Bu şahı kapatıyor. Ama yine bak: daha iyi bir şey mümkün.
+done: Kale yoksa şah da yok. Güvenle alabiliyorsan çoğu zaman en iyi yol budur.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Kendi şahını şah altında bırakan bir hamle asla yapamazsın. Bu fil şahını kaleden koruyor, o yüzden hiç oynayamaz.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Şimdi şah çekme sırası sende. Siyah şaha kalenle saldır.
+claim: check
+done: Siyah buna yanıt vermek zorunda. Şah yalnızca bir şeye yol açarsa işe yarar, o yüzden sırf çekebiliyorsun diye çekme.
+
+# rules-mate | Mat
+goal: Şahı kıstırarak oyunu kazan.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: Şah altında ve çıkış yolu yok. Hareket edemez, hiçbir şey kapatamaz ve kale alınamaz. Bu mat ve Beyaz kazandı.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: Bu mat mı?
+right: Hayır, şah altında bile değil | not check
+wrong: Evet, şah kıstırılmış | mate | Şah hâlâ f8’e gidebilir ve orada ona saldıran bir şey yok.
+done: Mat her zaman önce bir şahtır. Burada Siyah oyuna devam edebilir.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: Kale şah çekiyor. Bu mat mı?
+right: Hayır, şah h7’ye gidebilir | legal:Kh7
+wrong: Evet, çıkış yolu yok | mate | h7’ye bak. Orada piyon durmuyor, o yüzden şah çıkabilir.
+done: Böyle küçük bir delik çok oyun kurtarır. Her zaman son bir kare ara.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: Hamle sırası Beyaz’da. Tek hamlede mat et.
+line: Rd8#
+claim: mate
+done: Şah kendi piyonları arasında kapalı. Bu son yatay matı ve onu sık göreceksin.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: Hamle sırası Beyaz’da. Tek hamlede mat et.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | Şah g7 veya h7’ye çekilir, çünkü artık o yatayı tutan kale yok.
+done: Bir kale yedinci yatayı tutar, diğeri sekizincide şah çeker. Siyah şahın gidecek yeri yok.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: Hamle sırası Beyaz’da. Tek hamlede mat et.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Şimdi siyah şah şah altında değil, ama hareket de edemiyor. Bu beraberlik. Sonraki ders bunu anlatıyor.
+done: Şahın yardım ediyor. Siyah şahın önündeki kareleri tutuyor, gerisini vezir yapıyor.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Her oyun mata kadar sürmez. Umut görmeyen bir oyuncu terk edebilir, yani pes edebilir. Saatli bir oyunda ise süresi biten genellikle kaybeder.
+
+# rules-stalemate | Pat
+goal: Kaybedilmiş oyunları kurtaran beraberliği öğren ve onu hediye etme.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: Sıra Siyah’ta. Şah altında değil, ama gidebileceği her kareye saldırılıyor ve oynatacak başka taş yok. Buna pat denir ve oyun beraberedir.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Hamle sırası Siyah’ta. Bu nedir?
+right: Pat, yani beraberlik | stalemate
+wrong: Mat, yani Beyaz kazanır | mate | Siyah şaha saldırılmıyor, o yüzden mat olamaz.
+wrong: İkisi de değil, Siyah oynayabilir | not stalemate | a7, b7 ve b8’in hepsine vezir saldırıyor.
+done: Şah yok, ama kurallı hamle de yok. Bir vezir önde olup yine de yalnızca beraberlik.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Beyaz hemen kazanabilir. Mat et ve pata dikkat et.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Şimdi siyah şah şah altında değil ve hareket edemiyor. Bu pat, yani beraberlik.
+done: Vezir şah çekiyor ve şahın onu koruyor. Şah çekmek asla pat olmaz, ama vezirinin alınamayacağından emin ol.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Aynı konum. Hatayı bilerek yap: pat eden hamleyi oyna.
+claim: stalemate
+done: Artık neye benzediğini biliyorsun. Şah çekmeyen her hamleden önce karşı tarafın hâlâ ne oynayabileceğini sor.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Çok öndesin. Her hamleden önce neyden emin olursun?
+right: Şah olmasından veya Siyah’ın oynayabilmesinden | not stalemate
+wrong: Siyah’ın hiç hamlesinin kalmamasından | stalemate | Şah yoksa bu pat olur ve galibiyet gider.
+done: Ya şah çek ya da karşı tarafa yapacak bir hamle bırak.
+
+# rules-castling | Rok
+goal: Tek hamlede şahını güvene al ve kaleni oyuna sok.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Bir oyunda bir kez iki taşı birden oynatabilirsin. Şah bir kaleye doğru iki kare gider ve kale onun diğer yanına atlar.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Rok at. Şahını iki kare sağa götür.
+claim: castles
+done: Şah piyonlarının arkasına saklanır ve kale ortaya gelir. Her oyunda erkenden rok atmaya çalış.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: Diğer tarafta da olur. Orada rok at.
+claim: castles
+done: Bu uzun rok. Şah yine iki kare gider ve kale yanına konar.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: Şah ve o kale hiç oynamamış olmalı ve aralarında hiçbir şey durmamalı. Şah, şah altında olamaz, saldırılan bir kareden geçemez ve böyle bir kareye konamaz. Burada önce filin yoldan çekilmesi gerekiyor.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: Beyaz şimdi rok atabilir mi?
+right: Hayır, şah f1’den geçerdi | not legal:O-O
+wrong: Evet, arada hiçbir şey yok | legal:O-O | Siyah kale f1’e saldırıyor ve şah saldırılan bir kareden geçemez.
+done: Diğer bütün koşullar sağlanıyor. Kale f hattından ayrılır ayrılmaz Beyaz rok atabilir.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: Siyah kale, kalenin geçeceği b1’e saldırıyor. Beyaz uzun rok atabilir mi?
+right: Evet, buna izin var | legal:O-O-O
+wrong: Hayır, kale engelliyor | not legal:O-O-O | Yalnızca şahın kareleri sayılır. Şah e1’den d1 üzerinden c1’e gider.
+done: Şah b1’e hiç dokunmaz. Kalenin saldırılan bir kareden geçmesi önemli değil.
+
+# rules-en-passant | Geçerken alma
+goal: Satrancın en nadir alışını kullan ve ne zaman izin verildiğini öğren.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Siyah az önce piyonu d7’den d5’e iki kare sürdü, piyonunun tam yanından geçti. Onu yalnızca bir kare gitmiş gibi alabilirsin. Buna geçerken alma denir; Fransızcası en passant.
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Piyonu geçerken al.
+claim: captures:d5
+done: Piyonun d6’ya konar ve d5’teki piyon yok olur. Böyle işleyen tek alış budur.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Bunu yalnızca bir piyon yapabilir ve yalnızca hemen, bir sonraki hamlende. Önce başka bir şey oynarsan fırsat kaçar. Burada Siyah’ın piyonu bir süre önce oynadı.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Şimdi Siyah sende. Beyaz az önce piyonu e2’den e4’e sürdü. Onu al.
+claim: captures:e4
+done: İki taraf için de aynı şekilde işler.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Siyah az önce piyonu c7’den c5’e sürdü. Onu alabilir misin?
+right: Evet, c6’ya giderek | legal:dxc6
+wrong: Evet, c5’e giderek | legal:dxc5 | Piyon çapraz ileri bir adımda alır. c5 onun tam yanında.
+wrong: Hayır, artık çok geç | not legal:dxc6 | Az önce oynadı, yani tam zamanı.
+done: Piyonun atlanan kareye gider.
+
+# rules-draws | Kimse kazanamayınca
+goal: Bir oyunun berabere bitebileceği yolları öğren.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: Beyaz’ın bir şahı ve bir atı var, Siyah’ın yalnızca şahı. Hiç kimse mat edemez, o yüzden oyun hemen berabere biter. Şaha karşı şah ve tek fil için de aynısı geçerli.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: Beyaz’ın bir piyonu kaldı. Bu şimdiden beraberlik mi?
+right: Hayır, piyon vezir olabilir | not dead
+wrong: Evet, piyon mat edemez | dead | Tek başına edemez. Ama son yataya yürüyüp terfi edebilir.
+done: Piyon olduğu sürece vezir umudu vardır.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Aynı konum üç kez oluşursa oyun beraberedir. İki tarafta da elli hamle boyunca hiç taş alınmaz ve piyon oynanmazsa yine beraberedir. Bu uygulamada ikisi de kendiliğinden olur.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: İki oyuncu beraberlikte anlaşabilir de. Süren biterse ama karşı taraf hiçbir şekilde mat edemeyecekse bu da beraberliktir. Bir de zaten bildiğin pat var.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Siyah’ın tek şaha karşı iki atı var. Oyun bitti mi?
+right: Hayır, devam ediyor | not dead
+wrong: Evet, beraberlik | dead | Beyaz yanlışlıkla mata yürüyebilir, o yüzden oyun devam eder.
+done: Az taş, oyunu yalnızca mat hiç mümkün değilse bitirir. İki at zorla mat edemez, ama karşı taraf mata yürüyebilir.
+
+# rules-notation | Hamleleri okumak
+goal: Nf3 ve exd5 gibi hamleleri oku ve anla.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Hamleler yazıya dökülebilir. Her taşın bir harfi var: K, Q, R, B ve at için N. Ondan sonra taşın gittiği kare gelir. Piyonun harfi yoktur, o yüzden e4 bir piyon hamlesidir.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Nf3 oyna.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Harfsiz bir hamleyi piyon yapar. N atı gösterir.
+done: Harf taşı gösterir, gerisi gittiği kareyi.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: x, alış demektir. exd5 oyna.
+claim: captures:d5
+done: Piyon alınca ilk harf geldiği hattır. Burada e hattı.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: Artı işareti şah demektir. Bu hamlelerden hangisi doğru yazılmış?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | a7’de kale şaha saldırmaz, o yüzden artı işareti yoktur.
+done: Artı yerine diyez işareti mat demektir.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: Rok kısa tarafta O-O, uzun tarafta O-O-O diye yazılır. O-O oyna.
+claim: castles
+claim: lands:g1
+done: Kısa tarafta şahla kale arasında iki kare, uzun tarafta üç kare var. Bunu hatırlamanın kolay yolu bu.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: Bazen aynı türden iki taş aynı kareye gidebilir. O zaman geldiği hat, hat aynıysa yatay eklenir. Nbd2, b hattından gelen attır.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Eşittir işareti piyonun neye dönüştüğünü gösterir. d8=Q+ oyna.
+claim: promotes:queen
+done: Artık bu uygulamadaki her hamleyi okuyabilirsin.

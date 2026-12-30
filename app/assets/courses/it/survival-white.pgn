@@ -1,0 +1,120 @@
+[CourseId "survival-white"]
+[Course "1. e4: le trappole del Nero"]
+[Side "white"]
+[Order "910"]
+[Summary "Dopo 1. e4 e5 il Nero lascia un pedone o un cavallo come esca. Sei trucchi, dal Gambetto Stafford al Fishing Pole, e una risposta calma a ciascuno."]
+[ChapterId "survwhite-shilling"]
+[Chapter "Trappola Blackburne Shilling: 3...Nd4"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Il Nero lascia il pedone in e5 come esca. Prendi invece il cavallo, arrocca e sfrutta il vantaggio quando il Nero gioca la naturale ...Bc5."]
+[Plan "Proteggi e4 con d3 e spingi il pedone f. || Se prima arriva ...a5, gioca a4 e tieni l’alfiere in b3. Se arriva ...d5, prendi il pedone prima di spingere."]
+[PlanMoves "d3 f4"]
+[NotPlan1 "g4 | Spingi il pedone g contro il re nero. | Apre il tuo re. Il Nero risponde con ...h5."]
+[NotPlan2 "Qh5 | Attacca il re nero con la donna. | Donna e alfiere da soli non bastano. Il Nero gioca ...Qe7 e poi ...Nf6 la scaccia."]
+[Structure "Il Nero ha pedoni doppiati in d4 e d7, e il re non può arroccare"]
+
+1. e4 { Un pedone al centro, e ora possono uscire il tuo alfiere e la donna. || Con una sola mossa guadagni spazio, difendi d5 e apri due linee. [%cal Ge4d5,Gf1a6] [%claim controls:d5 opens:f1,d1] } e5
+2. Nf3 { Sviluppa un pezzo e attacca e5. [%cal Gf3e5] [%claim develops attacks:e5] } Nc6
+3. Bc4 { Sviluppa un pezzo e mira a f7. [%cal Gc4f7] [%claim develops attacks:f7] } Nd4 { Esca. Il Nero spera che tu prenda in e5. }
+4. Nxd4 { Prendi il cavallo, non il pedone. || Dopo 4. Nxe5 Qg5 la donna attacca nello stesso tempo il cavallo e g2. [%claim captures:d4] [%right captures:d4 | Elimina l’unico pezzo nero in gioco.] [%wrong captures:e5 | Guadagna il pedone in e5. | Prendi il cavallo in d4. Il pedone in e5 è l’esca.] [%wrong develops | Mette in gioco un pezzo nuovo. | Il cavallo era già fuori. Lo cambi con un pezzo che ha mosso due volte.] } exd4
+5. O-O { Re al sicuro. Il Nero non ha pezzi fuori. [%claim castles] } Bc5 { Una mossa naturale, ma lascia c5 senza protezione. }
+6. Bxf7+ { Prendi in f7. Se il re riprende, la tua donna guadagna l’alfiere in c5. || Dopo 6...Kxf7 7. Qh5+ la donna attacca il re e, lungo la quinta traversa, l’alfiere in c5. [%cal Gd1h5,Gh5f7,Gh5c5] [%claim captures:f7 check] [%right check | Dà scacco e guadagna un pedone.] [%wrong mate | È scacco matto. | Il re può prendere l’alfiere o andare in e7 ed f8.] [%wrong safe | Il Nero non può prendere l’alfiere. | Il re può prenderlo. Allora Qh5+ guadagna l’alfiere in c5.] } Kf8
+7. Bb3 { Ritirati. Hai un pedone in più, e il Nero non potrà mai arroccare. [%claim safe] [%right safe | Porta l’alfiere al sicuro.] [%wrong defends:e4 | Protegge il pedone in e4. | Ci penserà un pedone in d3.] [%wrong check | Dà scacco. | Il re è in f8. L’alfiere controlla la linea fino a g8.] } *
+
+[ChapterId "survwhite-damiano"]
+[Chapter "Difesa Damiano: 2...f6"]
+[Tier "starter"]
+[Kind "punish"]
+[Risky "yes"]
+[Idea "Il pedone f apre la strada al re nero. Cedi un cavallo, scaccia il re nero dal suo riparo e poi guadagna materiale con una cattura tranquilla in b7."]
+[Plan "Prendi la torre in a8. || Se prima ...Bd6 attacca la tua donna, va’ in a5 con lei. Se lo fa ...Nd7, prima dai scacco in g3."]
+[PlanMoves "Bxa8"]
+[NotPlan1 "O-O | Prima arrocca. | La torre smette di difendere h4. Il Nero gioca ...Bd6, e poi arriva ...Qxh4."]
+[NotPlan2 "Qg5+ | Dai scacco con la donna in g5. | La donna nera la prende, e poi cade anche l’alfiere in b7."]
+[Structure "Il re nero è in g6, davanti ai suoi stessi pedoni"]
+
+1. e4 { Prendi il centro. } e5 2. Nf3 { Sviluppa un pezzo e attacca e5. } f6
+3. Nxe5 { Prendi lo stesso. Se il Nero prende il cavallo, la tua donna va in h5 con scacco. || Dopo 3...Qe7 4. Nf3 Qxe4+ 5. Be2 sei avanti nello sviluppo, e la donna nera verrà scacciata. [%cal Gd1h5,Gh5e8] [%claim captures:e5 reaches:d1-h5] [%right reaches:d1-h5 | Apre la strada alla tua donna verso h5.] [%wrong safe | Il Nero non può prendere il cavallo in e5. | Il pedone f può. È proprio quello che vuoi.] [%wrong attacks:f6 | Attacca il pedone in f6. | Da e5 il cavallo guarda f7, d7, g6 e c6.] } fxe5
+4. Qh5+ { Scacco. Se ...g6 copre, prendi in e5 dando scacco e guadagna la torre in h8. [%cal Gh5e8,Gh5e5,Ge5h8] [%claim check attacks:e5] } Ke7
+5. Qxe5+ { Prendi con scacco. [%claim captures:e5 check] } Kf7
+6. Bc4+ { Porta fuori l’alfiere con scacco. [%claim develops check] } d5
+7. Bxd5+ { Prendi e continua a dare scacco. [%claim captures:d5 check] } Kg6
+8. h4 { Minaccia h5 con scacco. || Il re ha solo poche case. Ogni scacco lo spinge più lontano. [%cal Gh4h5] [%claim threatens:h5+] [%right threatens:h5+ | Minaccia uno scacco in h5.] [%wrong check | Dà scacco subito. | Un pedone in h4 guarda g5. Lo scacco arriva in h5.] [%wrong develops | Mette in gioco un pezzo nuovo. | È una mossa di pedone. La torre in h1 lo aiuta da dietro.] } h5
+9. Bxb7 { Prendi in b7. Se l’alfiere in c8 riprende, segue Qf5+ e il matto. || Dopo 9...Bxb7 10. Qf5+ Kh6 11. d4+ l’alfiere in c1 si unisce con un secondo scacco. [%cal Gb7a8,Ge5f5] [%claim captures:b7 attacks:a8,c8] [%right attacks:a8 | Attacca la torre in a8.] [%wrong check | Dà scacco. | Il re è in g6, lontano da quella diagonale.] [%wrong safe | Il Nero non può prendere l’alfiere. | L’alfiere in c8 può. Allora la tua donna dà scacco in f5.] } *
+
+[ChapterId "survwhite-latvian"]
+[Chapter "Gambetto lettone: 2...f5"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Il Nero attacca e4 e indebolisce il re. Prendi in e5, riporta il cavallo in c4 e guadagna tempo sulla donna nera."]
+[Plan "Prendi in e4 con il pedone f. || Se il Nero prende prima in f3, riprendi con la donna."]
+[PlanMoves "fxe4"]
+[NotPlan1 "Bd3 | Attacca e4 anche con l’alfiere. | Il pedone in e4 prende semplicemente l’alfiere."]
+[NotPlan2 "Ne5 | Salta di nuovo in e5 e attacca la donna. | Il pedone in d6 prende semplicemente il cavallo."]
+[Structure "Tu hai un pedone in d4, e il Nero ha pedoni in d6 ed e4"]
+
+1. e4 { Prendi il centro. } e5 2. Nf3 { Sviluppa un pezzo e attacca e5. } f5 { [%threat fxe4 | Il pedone attacca il tuo cavallo.] }
+3. Nxe5 { Prendi il pedone. || Il Nero non ha il pedone f a casa, quindi Qh5+ è nell’aria. Dopo 3...fxe4 gioca subito 4. Qh5+. [%cal Gd1h5] [%claim captures:e5 controls:g6] [%right captures:e5 | Guadagna un pedone.] [%wrong defends:e4 | Protegge il pedone in e4. | Ora niente protegge e4. Se il Nero la prende, arriva Qh5+.] [%wrong attacks:f5 | Attacca il pedone in f5. | Ci pensa il pedone in e4.] } Qf6 { [%threat Qxe5 | Il Nero guadagna il cavallo.] }
+4. d4 { Proteggi il cavallo e prendi il centro. [%cal Gd4e5] [%claim defends:e5 opens:c1] [%right defends:e5 | Protegge il cavallo in e5.] [%wrong defends:e4 | Protegge il pedone in e4. | Il pedone difende c5 ed e5.] [%wrong attacks:f6 | Attacca la donna in f6. | Protegge il cavallo. Un cavallo in d5 attaccherebbe la donna.] } d6
+5. Nc4 { Ritirati in una buona casa. [%claim safe controls:d6,e5] } fxe4
+6. Nc3 { Sviluppa un pezzo e attacca e4. || Un cavallo in d5 attaccherebbe la donna in f6 e il pedone in c7. [%cal Gc3e4,Gc3d5] [%claim develops attacks:e4] [%right attacks:e4 | Attacca il pedone in e4.] [%wrong attacks:f6 | Attacca la donna in f6. | Da d5 lo farebbe. Da c3 guarda d5, e4 e b5.] [%wrong defends:c4 | Protegge il cavallo in c4. | Ci pensa l’alfiere in f1.] } Qg6
+7. f3 { Attacca e4 una seconda volta. || Se il Nero prende in f3, la tua donna riprende ed esce subito. [%cal Gf3e4,Gd1f3] [%claim attacks:e4 controls:g4] [%right attacks:e4 | Attacca il pedone in e4.] [%wrong defends:d4 | Protegge il pedone in d4. | Ci pensa la donna in d1.] [%wrong attacks:g6 | Attacca la donna in g6. | Ci penserebbe un cavallo in f4 o h4.] } *
+
+[ChapterId "survwhite-elephant"]
+[Chapter "Gambetto elefante: 2...d5"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Il Nero cede un pedone per spingere ...e4 contro il cavallo. Inchioda quel pedone con la donna, guadagnalo e poi sviluppati."]
+[Plan "Ferma ...Bb4 con a3. || Poi gioca Bf4 e arrocca sull’ala di donna. Se prima arriva ...Bb4 o ...Bd6 difende f4, inchioda il cavallo con Bg5."]
+[PlanMoves "a3 Bf4 O-O-O"]
+[NotPlan1 "g4 | Spingi il pedone g contro il cavallo. | L’alfiere nero in c8 lo prende e basta."]
+[NotPlan2 "e5 | Contro il cavallo, spingi il pedone e. | Prende il pedone in d5, e ne hai restituito uno."]
+[Structure "Hai pedoni in d5 ed e4, e il Nero non ne ha al centro"]
+
+1. e4 { Prendi il centro. } e5 2. Nf3 { Sviluppa un pezzo e attacca e5. } d5
+3. exd5 { Prendi questo pedone. Ora e5 è ancora sotto attacco. [%claim captures:d5] [%right captures:d5 | Guadagna un pedone.] [%wrong attacks:e5 | Attacca il pedone in e5. | Ci pensa il cavallo. Il pedone in d5 difende c6 ed e6.] [%wrong develops | Mette in gioco un pezzo nuovo. | È una mossa di pedone. Poi vengono i pezzi.] } e4 { [%threat exf3 | Il pedone prende il tuo cavallo.] }
+4. Qe2 { Inchioda il pedone. Non può prendere il cavallo, perché dietro c’è il re nero. [%cal Ge2e4,Ge4e8] [%claim attacks:e4 pins:e4-e8] [%right pins:e4-e8 | Inchioda il pedone in e4.] [%wrong defends:d5 | Protegge il pedone in d5. | Da e2 guarda c4 e b5 e controlla la colonna e.] [%wrong check | Dà scacco. | Il pedone nero in e4 è in mezzo.] } Nf6
+5. d3 { Attacca ancora il pedone inchiodato. || Molti qui giocano 5...Qxd5. Allora 6. Nbd2 attacca e4 una volta in più, e dopo la prendi. [%cal Gd3e4] [%claim attacks:e4] } Be7
+6. dxe4 { Guadagna il pedone. [%claim captures:e4] } O-O
+7. Nc3 { Sviluppa un pezzo e proteggi entrambi i pedoni al centro. || Hai due pedoni in più. Ora fai uscire i pezzi e metti il re al sicuro. [%cal Gc3d5,Gc3e4] [%claim develops defends:d5,e4] } *
+
+[ChapterId "survwhite-stafford"]
+[Chapter "Gambetto Stafford: 3...Nc6"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Il Nero cede un pedone per trucchi contro f2. Gioca d3, Be2 e c3. Quando arriva ...Ng4, rispondi con d4 e chiudi fuori l’alfiere."]
+[Plan "Prendi il cavallo in g4. || Se arriva ...h4, lascia stare quel pedone e prendi il cavallo lo stesso. Se segue ...hxg3, difendi f2 con Be3 prima di prendere altro. Allora hai un pezzo in più."]
+[PlanMoves "fxg4"]
+[NotPlan1 "Bg5 | Attacca la donna con l’alfiere. | La donna lo prende e basta."]
+[NotPlan2 "b4 | Attacca l’alfiere in c5 con il pedone b. | Il Nero continua con ...h4, e non hai ancora preso il cavallo."]
+[Structure "Hai un pedone in più al centro, e il Nero ha i pedoni c doppiati"]
+
+1. e4 { Prendi il centro. } e5 2. Nf3 { Sviluppa un pezzo e attacca e5. } Nf6
+3. Nxe5 { Prendi il pedone. [%claim captures:e5] } Nc6 { [%threat Nxe5 | Il tuo cavallo è attaccato.] }
+4. Nxc6 { Cambia i cavalli e resta con un pedone in più. [%claim captures:c6] } dxc6 { [%threat Nxe4 | Il pedone in e4 è indifeso.] }
+5. d3 { Proteggi e4 con il pedone. || Le mosse tranquille sono la risposta migliore ai trucchi. Qui non spingere e5. [%cal Gd3e4] [%claim defends:e4 opens:c1] [%right defends:e4 | Protegge il pedone in e4.] [%wrong controls:e5 | Prende il controllo di e5. | Il pedone difende c4 ed e4.] [%wrong attacks:f6 | Attacca il cavallo in f6. | Protegge e4 da quel cavallo.] } Bc5 { [%threat Ng4 | Cavallo e alfiere attaccherebbero insieme f2.] }
+6. Be2 { Togli g4 al cavallo. [%cal Ge2g4] [%claim develops controls:g4] [%right controls:g4 | Difende la casa g4.] [%wrong defends:f2 | Protegge il pedone in f2. | Ci pensa il re. L’alfiere ferma il secondo attaccante.] [%wrong pins:f6-d8 | Inchioda il cavallo in f6. | Da g5 lo farebbe, ma allora ...Nxe4 è una trappola con matto.] } h5
+7. c3 { Prepara d4. [%cal Gc3d4,Gd3d4] [%claim controls:d4] } Ng4
+8. d4 { Attacca l’alfiere e chiudi la sua linea verso f2. || Non prendere in g4. Il pedone h del Nero riprende, e la torre in h8 guarda h2. [%cal Gd4c5] [%claim attacks:c5 blocks:c5-f2] [%right blocks:c5-f2 | Chiude la diagonale dell’alfiere verso f2.] [%wrong attacks:g4 | Attacca il cavallo in g4. | Ci pensa l’alfiere in e2.] [%wrong defends:e4 | Protegge il pedone in e4. | Da d3 lo faceva. Ora il pedone difende c5 ed e5.] } Qh4 { [%threat Qxf2+ | Donna e cavallo attaccano entrambi f2.] }
+9. g3 { Attacca la donna e sbarrale la strada verso f2. [%cal Gg3h4] [%claim attacks:h4] [%right attacks:h4 | Attacca la donna in h4.] [%wrong attacks:g4 | Attacca il cavallo in g4. | Ci pensa l’alfiere in e2.] [%wrong defends:f2 | Protegge il pedone in f2. | Ci pensa il re. Il pedone si limita a intralciare la donna.] } Qf6 { [%threat Qxf2+ | Donna e cavallo attaccano di nuovo entrambi f2.] }
+10. f3 { Ora f2 è vuota, e il cavallo in g4 è attaccato. [%cal Gf3g4] [%claim attacks:g4] } *
+
+[ChapterId "survwhite-fishing-pole"]
+[Chapter "Fishing Pole: ...Ng4 e ...h5"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "Il Nero lascia un cavallo in g4 come esca. Se lo prendi, la colonna h si apre accanto al tuo re. Lascialo lì e rispondi al centro."]
+[Plan "Va’ in g5 con il cavallo. || Insieme all’alfiere attacca f7, e tiene la donna nera lontana da h4. Se prima arriva ...exd4, riprendi con il pedone c. Se ...f6 difende g5 o ...Na5 attacca l’alfiere, ritirati invece con Ba2."]
+[PlanMoves "Ng5"]
+[NotPlan1 "dxe5 | Prendi il pedone in e5. | Un cavallo riprende, e il tuo forte centro sparisce."]
+[NotPlan2 "g3 | Proteggi l’ala di re con g3. | Il Nero gioca ...h4 e spezza i pedoni davanti al tuo re."]
+[Structure "I tuoi pedoni in c3, d4 ed e4 contro quelli del Nero in d6 ed e5"]
+
+1. e4 { Prendi il centro. } e5 2. Nf3 { Sviluppa un pezzo e attacca e5. } Nc6 3. Bc4 { Sviluppa un pezzo e mira a f7. } Nf6 { [%threat Nxe4 | Il Nero guadagna un pedone.] }
+4. d3 { Proteggi e4. [%claim defends:e4 opens:c1] } Bc5
+5. c3 { Prepara d4. [%claim controls:d4] } d6
+6. O-O { Re al sicuro. Ora la torre aiuta a proteggere f2. [%cal Gf1f2] [%claim castles defends:f2] } Ng4 { Una mossa strana. Cavallo e alfiere guardano entrambi f2. }
+7. h3 { Interroga il cavallo. || Non devi temere una cattura in f2. Dopo 7...Nxf2 8. Rxf2 Bxf2+ 9. Kxf2 hai due pezzi per una torre e un pedone. [%cal Gh3g4] [%claim attacks:g4] [%right attacks:g4 | Attacca il cavallo in g4.] [%wrong defends:f2 | Protegge il pedone in f2. | Ci pensano la torre e il re.] [%wrong defends:e4 | Protegge il pedone in e4. | Ci pensa il pedone in d3.] } h5 { Questa è l’esca. Il Nero vuole che tu prenda in g4. }
+8. d4 { Lascia il cavallo e attacca l’alfiere in c5. || Dopo 8. hxg4 hxg4 la torre in h8 ha una colonna aperta accanto al tuo re. [%cal Gd4c5,Gd4e5] [%claim attacks:c5,e5] [%right attacks:c5 | Attacca l’alfiere in c5.] [%wrong attacks:g4 | Attacca il cavallo in g4. | Ci pensa il pedone in h3. Lascialo aspettare.] [%wrong passed:d4 | Ti dà un pedone passato. | Il Nero ha pedoni in c7, d6 ed e5 che possono fermarlo.] } Bb6
+9. a4 { Guadagna spazio e preparati a scacciare l’alfiere con a5. [%cal Ga4a5,Ga5b6] [%claim controls:b5] [%right threatens:a5 | Si prepara a giocare a5.] [%wrong attacks:b6 | Attacca l’alfiere in b6. | Non ancora. Da a5 lo farà.] [%wrong defends:c4 | Protegge l’alfiere in c4. | Niente protegge quell’alfiere, ma niente lo attacca.] } *

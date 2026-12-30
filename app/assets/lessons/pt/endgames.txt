@@ -1,0 +1,905 @@
+group: endgames | Finais | Ganhe o que está ganho e salve o que dá para salvar quando restam poucas peças.
+
+# endgames-rook-mate | Mate com uma torre
+goal: Ganhe com rei e torre contra um rei sozinho.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: A torre é um muro. De h4, ela controla toda a quarta fileira, então o rei preto não pode descer. Mas um xeque em h5 só deixaria o rei passar por ela para baixo. Uma torre não dá mate sozinha. O seu rei tem que vir ajudar.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Agora os reis estão de frente um para o outro. Empurre o rei preto uma fileira para trás com um xeque.
+claim: lands:h5
+wrong: Re4+ | Ali a torre está segura, mas o rei preto vai para d5 ou f5 e fica na mesma fileira.
+done: O seu rei controla d4, e4 e f4, então o rei preto não pode avançar. Ele tem que voltar para a sexta fileira, e o muro sobe.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: Os reis ainda não estão de frente um para o outro. Faça um lance de espera com a torre: desça pela coluna b.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | Isso também dá mate: 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. Mas aqui, pratique o lance de espera e mantenha a torre na coluna b.
+done: As pretas têm que ir para a frente do seu rei: 1. Rb1 Ka6 2. Ra1# é mate, e também 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1#. O xeque funciona quando os reis estão de frente um para o outro.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: O rei preto ataca a sua torre. Mantenha o muro na terceira fileira, mas vá para onde o rei não alcance você.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | Ali a torre está segura, mas o muro se foi, e o rei preto pode descer.
+done: O muro continua de pé. Quanto mais longe a torre está, mais o rei demora para atacá-la de novo.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: O rei está no canto. Mate em dois lances.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Agora as pretas não estão em xeque e não têm lance. Isso é afogamento, só um empate.
+done: As pretas só tinham um lance, e ele levava à casa em frente ao seu rei. Aí o xeque na última fileira era mate.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: Rei e torre contra rei. Diminua o espaço dele, aproxime o seu rei e dê mate.
+goal: win
+done: Muro, rei, xeque. Quando ainda não chegou a hora do xeque, um lance calmo de torre passa a vez às pretas.
+
+# endgames-bishops-mate | Mate com dois bispos
+goal: Leve o rei sozinho para um canto com dois bispos e o seu rei.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Dois bispos lado a lado controlam diagonais vizinhas. O rei preto não consegue atravessar um muro assim. Um bispo só deixaria para ele todas as casas da outra cor.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Toque em todas as casas para onde o rei preto poderia ir.
+squares: moves e6
+done: Quatro casas, e nenhuma leva para fora. Mas os bispos não podem fazer o resto sozinhos, então o rei branco sobe.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: É isto que você quer alcançar. O rei está num canto. Um bispo dá xeque, o outro controla b8, e o seu rei controla a7 e b7. Qualquer canto serve, porque você tem um bispo para cada cor.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: O bispo em c5 já controla f8. Mate em dois lances.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Agora ninguém controla f8, e o rei preto escapa por ali.
+done: Primeiro um bispo leva o rei para o canto, depois o outro dá mate.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: O rei já está no canto. A que leva o lance calmo Bc4?
+right: Dá empate na hora | loses:Bc4
+wrong: É xeque-mate | mate | O bispo em c4 controla g8, mas ninguém ataca o rei em h8.
+wrong: As pretas perdem, vem mate | not loses:Bc4 | Agora as pretas não podem se mover, e não estão em xeque. Isso é afogamento.
+done: g7, h7 e g8 estão controladas, e h8 não está atacada. No canto, sempre deixe uma casa para o rei ou dê xeque.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Rei e dois bispos contra rei. Mantenha o muro, traga o seu rei e leve o rei preto para um canto.
+goal: win
+done: Primeiro o muro, depois o rei, depois o canto. Com um bispo para cada cor, nenhuma casa fica fora de alcance.
+
+# endgames-square | O quadrado do peão
+goal: Veja num relance se um rei consegue alcançar um peão sozinho.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: Este peão corre sozinho, e é a vez das pretas. Desenhe um quadrado do peão até a última fileira, e com a mesma largura para o lado: b4, b8, f8, f4. Um rei que consegue entrar no quadrado agora alcança o peão. Aqui ele consegue, em f4.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: Este peão ainda tem três passos pela frente. Toque nos quatro cantos do quadrado dele, desenhado para a direita.
+squares: square c5 c8 f8 f5
+done: Três fileiras para cima, então três colunas para o lado. Quando o peão avança, o quadrado encolhe.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: Você joga de pretas. Alcance o peão.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Ainda fora. Depois de 2. b6 Kd5 3. b7 Kc6 4. b8=Q, o rei chega um passo atrasado.
+wrong: Kf5 | Ainda fora. Depois de 2. b6 Ke6 3. b7 Kd7 4. b8=Q, o rei chega um passo atrasado.
+done: O quadrado é b5, b8, e8, e5. Depois de 1...Ke5 2. b6 Kd6 3. b7 Kc7, o rei chega a tempo.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: Você joga de brancas. O peão ainda está na primeira casa dele. Vença a corrida.
+line: b4
+claim: lands:b4
+wrong: b3 | Depois de 1. b3 Kg5, o rei preto está dentro do quadrado e alcança o peão.
+done: Um peão na segunda fileira pode andar duas casas de uma vez. Então desenhe o quadrado dele a partir da terceira fileira: b3, b8, g8, g3. O rei em h5 está fora.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Olhe o caminho também. O rei em d5 está dentro do quadrado a5, a8, d8, d5. Mas o próprio peão dele em c6 está no caminho. Depois de 1. a6 Kd6 2. a7 Kc7 3. a8=Q, ele chega tarde demais.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: O seu peão vai cair, e o peão preto sai correndo. Uma ideia ainda salva o empate.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Pela borda, o seu rei só corre atrás do peão-h e nunca o alcança. O seu próprio peão também precisa dele.
+done: O rei caminha com dois objetivos. Se as pretas capturarem com ...Kxc6, então Kf4 alcança o peão. Se ele seguir com ...h3, então Kd6 leva o seu próprio peão até o fim. Uma diagonal é tão rápida quanto uma linha reta.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: Rei e peão contra rei, você joga de pretas. O rei branco está fora do quadrado: faça uma dama e dê mate.
+goal: win
+done: Primeiro olhe o quadrado, depois corra. O mate com rei e dama você já conhece.
+
+# endgames-opposition | A oposição
+goal: Use a arma mais forte do rei: ficar cara a cara.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: Os reis estão de frente um para o outro, com uma casa entre eles. Nenhum dos dois pode chegar mais perto. O lado que tem que jogar precisa ceder, e dizemos que o outro lado tem a oposição. Aqui é a vez das pretas, então as brancas a têm.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Jogam as pretas. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves e8
+done: De qualquer forma, o seu rei passa pelo outro lado: 1...Kd8 2. Kf7 ou 1...Kf8 2. Kd7. Depois nada pode parar o peão.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: Você joga de brancas. Leve o rei para a frente do peão e tome a oposição várias vezes.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | Depois de 1. g4 Kf6, o rei preto fica na frente do peão, e é empate.
+wrong: Ke3 | Depois de 1. Ke3 Ke5, as pretas têm a oposição, e agora você tem que ceder.
+done: Toda vez as pretas tiveram que jogar e ceder. O seu rei vai na frente, o peão vem atrás.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Agora você joga de pretas e quer o empate. Ache a única casa para o seu rei.
+line: Ke7
+wrong: Kd8 | As brancas respondem 2. Kd6 e têm a oposição. O seu rei tem que ceder.
+wrong: Kc7 | As brancas respondem 2. Ke6, e o rei escolta o peão até d8.
+done: Agora as brancas têm que jogar. Depois de 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8, você fica de novo de frente para o rei.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: Os reis também podem ficar de frente um para o outro de longe, com três casas no meio. Você joga de brancas e quer ganhar.
+line: Ke4
+wrong: Ke3 | As pretas respondem 1...Ke7, e há de novo três casas entre os reis. Agora é você quem tem que jogar.
+done: Esta é a oposição distante. Com uma, três ou cinco casas entre os reis, o lado que não precisa jogar a tem.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: Rei e peão contra rei. Tome a oposição, deixe o rei ir na frente e transforme o peão em dama.
+goal: win
+done: Pergunte antes de cada lance de rei nesses finais: quando os reis ficarem de frente, quem tem que jogar?
+
+# endgames-key-squares | Casas-chave
+goal: Saiba aonde o seu rei tem que ir para que o peão seja promovido com certeza.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Todo peão tem casas-chave. Se o seu rei chegar a uma delas, o peão vira dama, não importa de quem é a vez. Para um peão na segunda, terceira ou quarta fileira, são três. Elas ficam duas fileiras à frente dele.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Toque nas três casas-chave deste peão.
+squares: square b5 c5 d5
+done: Duas fileiras à frente: a casa na própria coluna e as dos dois lados dela. Só uma coisa vem antes: se o rei preto estiver para capturar o peão, salve-o.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: O seu rei está numa casa-chave deste peão. O peão deve ir para e4 agora?
+right: Não, isso joga a vitória fora | loses:e4
+wrong: Sim, ele chega mais perto de e8 | not loses:e4 | Depois de 1. e4 Ke7, as casas-chave subiram para d6, e6 e f6, e as pretas controlam todas.
+done: Quando o peão se move, as casas-chave dele se movem também. Primeiro o rei, depois o peão. Vale a pena guardar um lance de peão de reserva.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: As casas-chave são b6, c6 e d6. Vá para o lado que fica longe do rei preto.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | Depois de 1. Kd3 Ke6, o rei preto é tão rápido quanto o seu deste lado e controla as casas-chave.
+wrong: c5 | Depois de 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6, o rei preto fica na frente do peão, e é empate.
+done: As pretas têm que ceder. Depois de ...Kd7, você joga Kb6, depois de ...Kb7, joga Kd6, e o seu rei fica numa casa-chave.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: Na quinta fileira, um peão tem seis casas-chave: a fileira logo à frente dele também conta. O mesmo vale na sexta fileira. Os peões nas colunas a e h seguem outras regras e ganham uma lição só deles.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: Rei e peão contra rei. Leve o rei a uma casa-chave do peão-f, depois promova e ganhe.
+goal: win
+done: Com as casas-chave, você não precisa contar lances. Só pergunta qual rei chega lá primeiro.
+
+# endgames-pawn-draw | Segure rei contra rei e peão
+goal: Salve o empate quando o adversário tem o último peão.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: Você tem um peão a menos, mas um rei sozinho consegue segurar isto. Fique na frente do peão o máximo que puder. Se tiver que recuar, volte reto pela coluna do peão. Aí você pode encarar o rei branco por onde quer que ele suba.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: Você joga de pretas. O rei branco quer avançar. Segure o empate.
+line: Kf7
+wrong: Ke8 | Reto para trás, mas cedo demais. Depois de 2. Ke6, as brancas têm a oposição e ganham.
+wrong: Kd7 | Depois de 2. Kf6, o rei branco fica ao lado do caminho do peão e o leva até o fim.
+done: Agora os reis estão de frente um para o outro, e são as brancas que jogam. Depois de 1...Kf7 2. e6+ Ke7 3. Ke5, vem a próxima pergunta.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Agora você tem que recuar. Há três casas, e só uma delas segura.
+line: Ke8
+wrong: Kd8 | Depois de 2. Kd6 Ke8 3. e7 Kf7 4. Kd7, o peão passa.
+wrong: Kf8 | Depois de 2. Kf6 Ke8 3. e7 Kd7 4. Kf7, o peão passa.
+done: Reto para trás. Depois de 1...Ke8 2. Kd6 Kd8 ou 1...Ke8 2. Kf6 Kf8, você encara o rei branco a tempo.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: O rei branco escolheu um lado. Responda.
+line: Kd8
+wrong: Kf8 | Depois de 2. Kd7, o rei branco controla e8, e o peão segue em frente.
+done: Depois de 1...Kd8 2. e7+ Ke8, as brancas só podem manter o peão com 3. Ke6, e isso é afogamento.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: A mesma posição, mas desta vez é a vez das brancas. As pretas ainda conseguem segurar?
+right: Não, o peão passa | not loses:e7
+wrong: Sim, exatamente como antes | loses:e7 | Depois de 1. e7 Kf7 2. Kd7, o peão é promovido. As pretas tiveram que sair da casa na frente dele.
+done: Um bom sinal quando o rei branco está ao lado do peão: se o peão chegar à sétima fileira dando xeque, é empate. Se chegar sem xeque, ganha.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: Rei contra rei e peão, você joga de pretas. Fique na frente do peão e segure o empate.
+goal: draw
+done: Na frente do peão, reto para trás, depois encare o rei. Três regras salvam o empate muitas vezes.
+
+# endgames-rook-pawn | O peão de torre
+goal: Saiba por que um peão na borda quase nunca ganha.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: Os peões nas colunas a e h são chamados de peões de torre. Ao lado deles o tabuleiro acaba, então o rei atacante não consegue dar a volta pelo outro lado. Se o rei defensor chegar ao canto na frente do peão, é empate. Aqui é afogamento.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: Você joga de pretas. Corra para o canto antes que o rei branco feche a sua passagem.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Fora do quadrado do peão. Depois de 2. a6 Kd7 3. a7 Kc7 4. a8=Q, você chega tarde demais.
+wrong: Kd5 | Depois de 2. Kb5, o rei branco fica no seu caminho e segue para b6 e b7.
+done: De d7 ou d6, você chega ao canto a tempo. E se o rei branco for para a frente do próprio peão, você o tranca de c7.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: Este é o outro caminho para o empate. O próprio rei branco foi para o canto, na frente do peão dele, e o rei preto fechou a porta em c7. As brancas não têm mais lance. Isto também é afogamento.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Agora você joga de brancas. Mantenha o rei preto fora do canto.
+line: Kb7
+also: Kb6
+wrong: Ka7 | Depois de 1. Ka7 Kc7, o seu próprio rei fica preso na frente do peão, e é empate.
+wrong: Kb5 | Depois de 1. Kb5 Kc7, o rei preto chega a b8 ou a8.
+done: Um peão de torre só tem duas casas-chave, aqui b7 e b8. De lá, o rei controla a8, e o peão pode andar.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: Você joga de pretas e ganha um peão. Depois mantenha o rei branco longe do canto a1.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | As brancas capturam en passant: 1...a5 2. bxa6 Kb6 3. a7 Kxa7, e sobram só os reis.
+done: O rei vai primeiro, descendo pela coluna ao lado do peão. De b2, ele controla a1, e o peão pode andar.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: Rei contra rei e peão de torre, você joga de pretas. Corra para o canto na frente do peão e segure o empate.
+goal: draw
+done: Dois caminhos para o empate: chegue você ao canto ou tranque o rei branco na frente do próprio peão.
+
+# endgames-outside | O peão passado afastado
+goal: Use um peão bem longe dos outros para ganhar do outro lado.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Um peão passado não tem peão inimigo na frente, nem na própria coluna nem nas colunas vizinhas. O peão em a5 é passado e está longe de todos os outros. Esse é um peão passado afastado.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Os dois lados têm um peão passado aqui. Toque no que está mais longe dos outros peões.
+squares: square a7
+done: O peão em a7. Um rei que precisa pará-lo fica muito longe dos peões do outro lado.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: O peão não precisa virar dama. Ele é uma isca. Depois de 1. a6 Kc6, o rei preto tem que caminhar até a coluna a. O seu rei vai para o outro lado, até os peões que ninguém protege mais.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: As pretas estão para capturar o peão-a. Deixe. Vá com o rei em direção aos peões pretos.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | Isto ainda ganha, mas vai na direção errada. O peão-a já fez o trabalho dele, e os peões pretos estão do outro lado.
+done: Enquanto as pretas capturam o peão, você chega mais perto: 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7, e o peão em g6 cai em seguida.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: Você joga de pretas, e as brancas querem capturar em a5. Use o peão como isca.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | Depois de 1...axb4 2. Kxb4, a sua isca se foi, e o rei branco marcha pelo meio.
+done: Conte os passos: o rei branco está em a3, o seu em b5. Você chega primeiro aos peões em e4 e g3.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Final de peões com um peão passado afastado. Atraia o rei preto para longe, capture os outros peões e promova.
+goal: win
+done: Uma isca de um lado, uma colheita do outro. Por isso um peão passado distante vale tanto.
+
+# endgames-breakthrough | A ruptura
+goal: Entregue dois peões para que o terceiro vire dama.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Três peões contra três, e nenhum deles é passado. Mas os peões brancos estão muito avançados, e o rei preto está longe. Se dois peões se sacrificarem, o terceiro passa. Isso se chama ruptura.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: Jogam as brancas. Qual peão tem que ir primeiro? Siga até o fim.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | Depois de 1. a6 bxa6 2. bxa6, os seus peões ficam travados, e o rei preto vem recolhê-los.
+wrong: c6 | Depois de 1. c6 bxc6 2. bxc6, os seus peões ficam travados, e o rei preto vem recolhê-los.
+done: O peão preto de a7 saiu da coluna dele ao capturar, e nessa coluna o seu peão corre. O rei em g7 está fora do quadrado.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: Desta vez as pretas capturaram em b6 com o peão-c. Qual peão passa agora?
+line: a6 bxa6 c6
+wrong: axb6 | Depois de 1. axb6 axb6 2. cxb6, o seu último peão fica travado na frente de b7.
+done: Agora foi a coluna c que ficou vazia, então o peão-c corre. Entregue primeiro o peão do outro lado.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Agora você joga de pretas, e as brancas estão mais perto dos seus peões do que você. Rompa.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | Depois de 1...a3 2. b3, os peões brancos seguram, e o rei volta para recolher os seus.
+done: O mesmo padrão do outro lado. Um peão a três passos da promoção vale dois sacrifícios.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: Você joga de pretas, mas desta vez tem que defender. Impeça a ruptura.
+line: b6
+wrong: a6 | Depois de 2. c6, um dos peões brancos passa.
+wrong: c6 | Depois de 2. a6, um dos peões brancos passa.
+done: A ruptura começa em b6, então coloque o seu próprio peão ali primeiro. Depois retome com o peão da mesma coluna: 1...b6 2. axb6 axb6 ou 1...b6 2. cxb6 cxb6. Com o outro peão, você deixaria as brancas passarem.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Olhe o rei inimigo antes de começar. Aqui ele está perto, e a ideia falha: depois de 1. b6 cxb6 2. a6 bxa6 3. c6 Kd6, o rei captura o último peão em seguida, e sobram três peões para as pretas.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Três peões contra três, você joga de pretas. Rompa, faça uma dama e ganhe.
+goal: win
+done: Primeiro o peão do meio, depois veja qual coluna ficou aberta. Conheça o padrão, e você o acha em segundos.
+
+# endgames-triangulation | Perder um lance de propósito
+goal: Chegue à mesma posição outra vez, mas com o adversário a jogar.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Jogam as pretas, e elas prefeririam passar a vez. Depois de 1...Kc7 2. Kc5, as brancas vão a b6 e capturam o peão-a. Depois de 1...Kd8 ou 1...Kb8 2. Kd6 Kc8 3. c7, o peão-c ganha. Quando todo lance piora as coisas, isso se chama zugzwang.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: A mesma posição, mas jogam as brancas. Os caminhos diretos falham: 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 é afogamento, e depois de 1. Kc5 Kc7 as brancas têm que voltar. Se ao menos fosse a vez das pretas.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Faça um desvio. Recue para uma casa de onde c5 e d5 ficam a um passo.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | Depois de 1. c7 Kxc7, o peão se foi, e a vitória junto.
+done: Se o rei preto for para c7 agora, Kc5 fica forte na hora. Então ele só pode esperar na última fileira.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: O rei branco está em c4, o preto em d8. Não volte para d5 ainda: faça o segundo lado de um triângulo.
+claim: lands:d4
+wrong: Kd5 | Depois de 1. Kd5 Kc8, é a sua vez de novo, e nada foi ganho.
+done: De d4, você ainda alcança c5 e d5. As pretas têm que jogar de novo, e só a última fileira é segura.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: O rei preto voltou para c8. Complete o triângulo.
+claim: lands:d5
+wrong: Kc5 | Depois de 1. Kc5 Kc7, o rei preto segura você, e é preciso começar de novo.
+done: A posição do começo, mas agora é a vez das pretas. Você levou três lances para voltar a d5, o rei preto precisou de dois. Isso se chama triangulação.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Final de peões, você joga de pretas, e é a sua vez. Perca um lance com um triângulo e depois ganhe.
+goal: win
+done: Funciona quando o seu rei tem mais casas para andar do que o outro. Conte-as antes de tentar.
+
+# endgames-queen-pawn | Dama contra um peão na sétima
+goal: Pare um peão a um passo da promoção e saiba quando isso não é possível.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: O peão preto está na sétima fileira dele, a um passo da promoção, e o rei o protege. As brancas ganham com uma ideia simples: dar xeques até que o rei preto tenha que ficar na frente do próprio peão. Aí o peão não pode andar, e o seu rei pode se aproximar.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Ache o xeque depois do qual o rei preto tem que bloquear o peão ou perdê-lo.
+claim: lands:f3
+wrong: Qxe2+ | O rei captura a dama, e sobram só os dois reis.
+wrong: Qf4+ | Esse xeque deixa g2 aberta. O rei sai por ali, e é preciso começar de novo.
+done: Em e1, o rei bloqueia o próprio peão. Se ele for para g1, a sua dama captura o peão de graça.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: O peão está bloqueado, então você tem um lance livre. Aproxime o rei do peão.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | O rei captura a dama, e sobram só os dois reis.
+done: Depois tudo se repete: o rei preto sai, a dama o empurra de volta para e1, e o seu rei dá mais um passo. No fim, rei e dama ganham o peão ou dão mate.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: Você joga de pretas e tem um peão-c, e a dama branca dá xeque. Salve o empate.
+line: Ka1
+wrong: Kc1 | É isso que as brancas esperam. O rei bloqueia o peão, e o rei branco tem tempo de chegar mais perto.
+done: Deixe o peão em paz. Depois de 1...Ka1 2. Qxc2, as pretas não têm lance e não estão em xeque: afogamento. Caso contrário, as brancas têm que continuar dando xeques, e o rei delas nunca ganha tempo para se aproximar.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: Um peão de torre também empata. O rei preto fica no canto e não tem lance, então as brancas têm que soltá-lo na hora e nunca ganham tempo para o rei. Peões em a, c, f e h empatam assim se o rei branco estiver longe.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Agora o peão está na coluna b, e o rei preto se esconde no canto de novo. Isto também é empate?
+right: Não, as brancas seguem com Qa4+ | not loses:Qa4+
+wrong: Sim, é o mesmo truque | loses:Qa4+ | Aqui não há afogamento, porque o rei sempre pode ir para b1.
+done: Depois de 1. Qa4+ Kb1, o rei fica na frente do peão, e 2. Kg2 chega um passo mais perto. Peões em b, d, e e g perdem em regra.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: Dama contra um peão na sétima. Dê xeque até o rei ficar na frente do peão, chegue mais perto e repita.
+goal: win
+done: Xeque, bloqueio, um passo com o rei. Olhe primeiro a coluna do peão, e você sabe o resultado.
+
+# endgames-lucena | Construa uma ponte
+goal: Ganhe com torre e peão contra torre quando o seu rei está na frente do peão.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: O peão está a um passo da promoção, mas o seu próprio rei está no caminho. A torre preta controla a coluna a, e o rei preto controla c7 e c8, então ele não consegue sair. Esta é a posição de Lucena, e as brancas a ganham com um plano que vale a pena saber de cor.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: Primeiro empurre o rei preto uma coluna mais para longe.
+claim: lands:d1
+wrong: Rc8+ | Depois de 1. Rc8+ Kd7, o rei preto está tão perto quanto antes.
+done: O rei preto tem que ir para e7 ou e8. Agora c7 está livre, e o seu rei pode sair.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: Mas não se apresse. Se o rei sair na hora, a torre preta o persegue: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, e não há abrigo em lugar nenhum. Então a sua torre tem que preparar um.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Prepare o abrigo. Coloque a torre na quarta fileira.
+claim: lands:d4
+done: Parece modesto, mas é o lance-chave. O nome deste plano é construir uma ponte. Você já vai ver o que a torre faz ali.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Agora o rei sai, e os xeques começam: 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Passo a passo, o rei desceu em direção à própria torre.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: A torre preta dá mais um xeque. Acabe com isso.
+claim: blocks:b1-b5
+wrong: Kc6 | Isso não é um erro, mas os xeques continuam. Dá para fazer algo melhor.
+done: A ponte está pronta. Depois de 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q, o peão passou. Com um peão-a ou peão-h, o plano costuma falhar, porque o rei só pode sair por um lado.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Torre e peão contra torre, rei na frente do peão. Construa a ponte, promova e ganhe.
+goal: win
+done: Corte o rei, torre na quarta fileira, rei para fora e bloqueie o último xeque.
+
+# endgames-philidor | O muro de Philidor
+goal: Segure torre contra torre e peão quando o seu rei está na frente do peão.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: As pretas têm um peão a menos, mas não perdem. O rei preto está na frente do peão, e a torre controla toda a sexta fileira, então o rei branco não pode avançar. Esse esquema leva o nome de Philidor, um mestre do século 18.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: Você joga de pretas. Monte o muro antes que o rei branco avance.
+claim: lands:a6
+wrong: Ra8 | Ali a torre não está segura. Depois de 2. Rh8+ Ke7 3. Rxa8, ela se foi.
+done: Enquanto o peão ficar em e5, você só move a torre pela sexta fileira, fora do alcance do rei. As brancas não chegam a lugar nenhum.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: As brancas avançaram o peão. Agora vá para trás dele: desça a torre pela coluna a até onde der.
+claim: lands:a1
+wrong: Rxe6 | O rei simplesmente captura a torre.
+done: Com o peão em e6, o rei branco não tem mais atrás de que se esconder. Por isso você espera este momento antes de a torre ir para trás.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: As brancas ameaçam mate em h8. O que você faz?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | Depois de 2. e7+ Kg8 3. e8=Q+ Kxh7, as brancas têm uma dama contra a sua torre, e isso é perdido.
+wrong: Kd8 | Depois de 2. Rh8#, é mate na hora.
+done: Xeque, e xeque de novo. O rei branco não acha abrigo: se ele for para longe, você ganha o peão em e6.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: Desta vez você esqueceu o muro. O rei branco está em e6, e há ameaça de mate em a8. Salve-se.
+line: Rc6+
+wrong: Rc8 | Isso impede o mate, mas a sua torre fica presa à última fileira, e o rei e o peão das brancas avançam.
+wrong: Kd8 | Depois de 2. Ra8+ Kc7 3. Kf7, o seu rei foi expulso da frente do peão.
+done: O xeque manda o rei para longe de e6, e o muro na sexta fileira volta a ficar de pé. Sem este xeque, as pretas estariam perdidas.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Torre contra torre e peão, você joga de pretas. Monte o muro, espere e depois dê xeques por trás. Segure o empate.
+goal: draw
+done: Muro na sexta fileira até o peão pisar ali. Depois a torre vai para trás e dá xeques.
+
+# endgames-rook-behind | Torres atrás dos peões passados
+goal: Coloque a torre onde cada passo do peão a ajude.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: A torre branca está atrás do próprio peão passado. A cada passo do peão, ela ganha mais espaço. A torre preta está na frente, e a cada passo fica com menos. Por isso o lugar das torres é atrás dos peões passados.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: Jogam as brancas. Siga a regra: coloque a torre atrás do seu peão passado.
+claim: lands:a1
+done: Atrás do peão. Daqui ela controla todas as casas em que o peão ainda vai pisar.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: A regra é igualmente boa contra peões inimigos. Você joga de brancas. Ganhe o peão-h.
+line: Rh7
+wrong: Kd4 | Depois de 1. Kd4 h3 2. Ke3 h2, o rei preto protege o peão, e a sua torre chega tarde demais.
+wrong: Rf4 | Depois de 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2, o rei preto apoia o peão, e no fim você tem que dar a torre por ele.
+done: Por trás, a torre mantém o peão na mira o tempo todo: 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Agora você joga de pretas. Vá para trás do peão passado branco.
+claim: lands:a2
+done: A sua torre ataca o peão e o segue aonde ele for. A torre branca tem que protegê-lo e não fica livre.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: Veja o que acontece ao contrário. A torre branca está enterrada na frente do próprio peão. Se ela sair, o peão cai. Se o rei vier ajudar, a torre preta dá xeques por trás. As brancas não conseguem ganhar isto.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Torre e peão contra torre, a sua torre atrás do peão. Leve o rei até o peão, promova e ganhe.
+goal: win
+done: A torre trabalha por trás, o rei abre o caminho na frente. Até um peão de torre ganha assim.
+
+# endgames-rook-cut | Corte o rei
+goal: Use a torre como um muro que mantém o rei inimigo longe do seu peão.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: A torre em f1 controla toda a coluna f. O rei preto não pode atravessá-la, então nunca chega à frente do peão. Isso se chama cortar o rei, e em finais de torre muitas vezes decide a partida.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: O rei preto quer ficar na frente do seu peão. Qual lance de torre impede isso?
+line: Re1
+wrong: Kc6 | Depois de 1. Kc6 Ke7, o rei preto chega bem a tempo.
+wrong: Rf1+ | Depois de 1. Rf1+ Ke7, o xeque só empurrou o rei para onde ele quer ir.
+done: O muro agora está na coluna e, bem entre o rei e o peão. Um lance calmo foi mais forte que um xeque.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: É a vez das pretas. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves f7
+done: Nenhuma delas fica na coluna e. O rei tem que assistir do lado errado do muro.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Agora você joga de pretas, e o muro ainda não está montado. O que você tem que fazer na hora?
+line: Ke7
+wrong: Kf5 | Depois de 2. Re1, o muro está de pé, e o seu rei está do lado errado dele.
+wrong: Rc2+ | Depois de 2. Kd6, o rei branco apoia o peão, e o seu próprio rei continua de fora.
+done: Na frente do peão, o seu rei segura o empate, como você sabe pelo muro de Philidor.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: O muro também pode correr por uma fileira. O rei preto fica preso atrás do peão, e as brancas ganham. Lembre mais uma coisa: se o seu peão ainda tem um longo caminho, um rei cortado por uma só coluna muitas vezes segura. Cortar por duas ou três colunas é melhor.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Torre e peão contra torre, e o rei preto está cortado. Avance o peão, construa uma ponte e ganhe.
+goal: win
+done: Primeiro o muro, depois o peão, depois a ponte. Muitos finais de torre ganhos com um peão seguem esta ordem.
+
+# endgames-vancura | Segure um peão de torre pelo lado
+goal: Empate torre contra torre e peão de torre atacando o peão pelo lado.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: A torre branca está na frente do próprio peão. A torre preta ataca o peão pelo lado, então a torre branca não pode sair. O rei preto espera em g7 ou h7. Esta é a posição de Vancura, e é empate.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: Você joga de pretas. O rei branco está a caminho do peão. Onde é o lugar da sua torre?
+line: Re6
+wrong: Ra1 | Depois de 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7, o rei se esconde na frente do peão, e mais tarde a torre branca sai.
+wrong: Rd1+ | Depois de 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7, o rei se esconde na frente do peão, e você não tem mais xeques.
+done: Pelo lado, a torre ataca o peão o tempo todo. A torre branca tem que ficar em a8 e protegê-lo.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: O rei branco protege o peão agora, então a torre em a8 está livre para sair. O que você faz?
+line: Rf5+
+wrong: Kh7 | Depois de 2. Rb8, a torre branca saiu, e nada mais detém o peão.
+done: Depois de 1...Rf5+ 2. Kb6 Rf6+, os xeques continuam. Eles vêm do lado, então o peão não dá abrigo ao rei. Se o rei se afastar, você ataca o peão de novo.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: Desta vez o peão foi para a7. Onde é o lugar da sua torre agora?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | Depois de 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8, as brancas têm uma torre a mais.
+done: Agora o lugar da torre é atrás do peão. O próprio peão está em a7, então o rei branco não pode se esconder ali, e os seus xeques por trás não acabam nunca.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: As pretas têm que jogar. f7 é uma boa casa para o rei?
+right: Não, ele cai num truque | loses:Kf7
+wrong: Sim, ele chega mais perto | not loses:Kf7 | Depois de 1...Kf7 2. Rh8 Rxa7 3. Rh7+, as brancas ganham a torre.
+done: Rh8 ameaça promover, e se a torre capturar o peão, um xeque pela sétima fileira a ganha. Em g7 ou h7, o rei controla h8, e o truque acaba.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Torre contra torre e peão-a, você joga de pretas. Ataque o peão pelo lado, dê xeques e segure o empate.
+goal: draw
+done: Torre de lado, rei em g7 ou h7, e um xeque sempre que o rei branco proteger o peão.
+
+# endgames-opposite-bishops | Bispos que nunca se encontram
+goal: Segure o empate com dois peões a menos, porque o seu bispo é dono da outra cor.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: Um bispo anda em casas claras, o outro em escuras. São bispos de cores opostas, e eles nunca podem se encontrar. As pretas têm dois peões a mais, mas nada expulsa as brancas de d3 e e4, que são casas claras. É empate.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Toque em todas as casas para onde o bispo preto pode ir.
+squares: moves f8
+done: Todas são escuras, e isso nunca muda. As casas claras são das brancas.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: Os peões pretos querem avançar lado a lado. Onde o seu bispo impede isso?
+line: Bf5
+wrong: Kd3 | Depois de 1. Kd3 e4+, o peão-d protege o peão-e, e os dois seguem pelas casas escuras, onde o seu bispo não pode pará-los.
+done: O bispo controla e4. Depois de 1. Bf5 d4+ 2. Kd3, o seu rei e o seu bispo seguram as casas claras na frente dos peões, como antes.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: As pretas só têm mais um peão. Acabe com todo o perigo na hora.
+claim: captures:d3
+done: Rei e bispo sozinhos não dão mate. Se o adversário só tem um bispo e um peão, vale a pena dar o bispo por esse peão.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: Mas cuidado. Aqui os dois peões estão muito separados, e rei e bispo não conseguem parar os dois. As brancas perdem. E enquanto há damas ou torres no tabuleiro, os bispos de cores opostas ajudam o atacante, porque o bispo defensor não controla as mesmas casas.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Bispos de cores opostas, e as pretas têm dois peões a mais. Mantenha rei e bispo em casas claras e segure o empate.
+goal: draw
+done: Os peões pretos nunca passaram das casas claras. Dois peões lado a lado nem sempre bastam.
+
+# endgames-wrong-bishop | O bispo errado
+goal: Saiba quando um bispo e um peão de torre não conseguem ganhar.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: As brancas têm um bispo e um peão a mais, e mesmo assim é empate. O peão tem que ser promovido em h8. É uma casa escura, e o bispo anda nas claras, então nunca pode tirar o rei do canto. É o bispo errado.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: Qual bispo as brancas precisariam para ganhar com este peão?
+right: Um que ande nas casas escuras | dark:h8
+wrong: Um que ande nas casas claras | light:h8 | Ele nunca ataca h8, e o rei preto simplesmente fica no canto.
+done: O bispo tem que controlar o canto onde o peão é promovido. Isso só importa para os peões-a e peões-h. Com outros peões, um bispo a mais quase sempre ganha.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: Você joga de pretas. As brancas têm o bispo errado, mas você ainda não está no canto. O que você joga?
+line: Kg7
+also: Kf7
+wrong: Ke7 | Depois de 2. h6 Kf7 3. Bh7, o caminho para o canto está fechado.
+done: Agora ninguém pode manter você longe de h8. Quando o seu rei chegar lá, as brancas não conseguem progredir.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Agora você joga de brancas. O rei preto está um passo atrasado. Como você ganha?
+line: Bh7
+wrong: h7 | Depois de 1...Kg7, o rei chega a h8, e é empate.
+wrong: Kg5 | Depois de 1...Kg8, o rei chega ao canto, e é empate.
+done: O peão controla g7 e o bispo controla g8, então o rei preto não consegue chegar ao canto. Agora o seu próprio rei vem ajudar o peão.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: Você joga de pretas e tem dois peões a menos. Ache o caminho para o empate.
+line: Nxg5
+wrong: Nf4 | Depois de 2. Kxf4, as brancas mantêm os dois peões, e o peão-g ganha.
+done: Depois de 1...Nxg5 2. Kxg5, sobram só o peão-h e o bispo errado, e o seu rei está ao lado do canto. Quando estiver perdendo, procure este final.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: As brancas têm um peão-h e um bispo que não controla h8. Leve o rei para o canto e segure o empate.
+goal: draw
+done: A partir do canto, você só anda entre h8 e as casas ao lado. As brancas podem tirar casas, mas isso só leva ao afogamento.
+
+# endgames-knight-pawn | Um cavalo detém um peão
+goal: Segure um peão prestes a ser promovido só com um cavalo.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: O rei branco está longe, mas o cavalo controla b1. Se o peão for promovido, o cavalo captura a nova dama, e dois reis sozinhos são empate. Então um cavalo muitas vezes consegue parar um peão sozinho. Antes de tudo, ele tem que controlar uma casa na frente do peão.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Outro peão, em c2. De quais casas um cavalo pode controlar c1? Toque em todas.
+squares: square a2 b3 d3 e2
+done: São quatro. Quando um rei expulsa o cavalo de uma delas, ele tem que achar o caminho até outra, e um xeque muitas vezes dá o tempo para isso.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: Você joga de brancas, e o peão está prestes a ser promovido. Pare-o com o cavalo.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | Depois de 1...Kd3, o cavalo não tem como voltar a b1, e o peão é promovido.
+wrong: Kg2 | O seu rei está longe demais. O peão simplesmente é promovido.
+done: O xeque ganhou tempo, e em b1 o cavalo bloqueia o peão. Se o rei for a c2 para atacá-lo, o cavalo volta a a3 com outro xeque.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: Um peão de torre é mais difícil, porque o cavalo tem menos espaço na borda. Pare-o.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | Depois de 1...a2, o peão ataca o cavalo e é promovido em a1 ou em b1.
+done: De c1, o cavalo controla a2. Quando o rei o atacou, ele saiu com um xeque. Se o rei voltar a c3, o cavalo volta a c1.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Aqui o peão de torre já está em a2. Jogam as pretas. O cavalo consegue segurá-lo?
+right: Não, o rei o expulsa | not loses:Kb3
+wrong: Sim, ele controla a1 | loses:Kb3 | Depois de 1...Kb3 2. Na1+ Kb2, o cavalo fica preso no canto.
+done: Só c2 e b3 ficam a um salto de cavalo de a1. Por isso um peão de torre na sétima fileira costuma vencer um cavalo sozinho. É preciso pará-lo antes.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Cavalo contra peão, e o seu rei está longe. Segure o peão com o cavalo e empate.
+goal: draw
+done: Controle a casa na frente do peão e use xeques para ganhar tempo. Quando puder, dê o cavalo pelo peão.
+
+# endgames-simplify | Trocar para um final ganho
+goal: Troque as últimas peças quando o final de peões estiver ganho, e só então.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: As brancas podem trocar torres: 1. Rxa5 Kxa5 2. f5. O rei preto está fora do quadrado do peão, então o peão é promovido. Com torres no tabuleiro, as pretas segurariam. Uma troca para um final de peões não pode ser desfeita, então conte até o fim primeiro.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Bispo contra cavalo, e um peão para cada lado. Ache o caminho para ganhar.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | O bispo está seguro, mas o rei e o cavalo das pretas se aguentam juntos. Dá para fazer algo melhor.
+done: Sem as peças, só os reis contam, e o seu está mais perto dos peões. Ele captura em b5 e leva o próprio peão até o fim.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: Você joga de pretas, com um peão a menos. Deve trocar as torres em f4?
+right: Não, o final de peões é perdido | loses:Rxf4
+wrong: Sim, trocas ajudam o defensor | not loses:Rxf4 | Depois de 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6, o peão passa.
+done: O lado com menos peões deve trocar peões, não peças. Com torres no tabuleiro, as pretas ainda podem segurar, por exemplo com xeques e um muro.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: Você joga de pretas, com um peão para cada lado. Você pode trocar e ganhar? Pense no quadrado.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | O xeque não muda nada. Com as torres no tabuleiro, as brancas seguram.
+done: Depois de 2...a5, o rei branco está fora do quadrado do peão-a, e o próprio peão das brancas é lento demais.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: Você joga de pretas. Duas capturas levam a um final de peões ganho. Veja até o fim.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | Isso detém o peão, mas as brancas seguram. O peão em a3 pode ser capturado com xeque.
+done: Os reis estão de frente um para o outro, e as brancas têm que jogar. Você tem a oposição, o seu rei vai para a frente do peão-c, e o peão é promovido.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: Uma torre para cada lado, e você tem um peão a mais. Troque as torres, mantenha o rei na frente do peão e ganhe.
+goal: win
+done: Depois da troca, ficou rei e peão contra rei, e você sabe como ganhar isso. Por isso vale a pena conhecer os finais simples: eles dizem quais trocas são boas.

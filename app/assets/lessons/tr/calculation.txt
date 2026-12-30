@@ -1,0 +1,387 @@
+group: calculation | Hesaplama | Bir taşa dokunmadan önce sırada ne olacağını gör.
+
+# calculation-candidates | Aday hamleleri topla
+goal: Herhangi birini hesaplamadan önce daha yakından bakmaya değer iki üç hamle bul.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: Aday hamle, daha yakından bakmayı hak eden hamledir. Gördüğün ilk iyi hamlenin peşine takılma. İki üç tane topla, ancak sonra derine bak. Burada atın vezirinle siyah şahın arasında duruyor, yani her at hamlesi şah çeker.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: At altı kareye gidebilir, hepsinde şah çeker. Her birine bak. Hangisi mata götürür?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | 1. Nd8+ Kh8 sonrasında şah biter. 2. Qxa8 Qc7+ 3. f4 Rxd8 sonrasında at gitti ve Beyaz bir kale ve bir fil geride.
+wrong: Nh8+ | 1. Nh8+ Kxh8 sonrasında at gitti ve hiçbir şey kazanılmadı.
+done: At vezirle birlikte yalnızca h6’dan şah çeker. Şah h8’e gitmek zorunda ve orada kendi kalesi son boş kareyi alır.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: Hamle Siyah’ta ve üç aday hamlesi var. Her varyantı izle. Hangisi bir şey kazandırıyor?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | İki vezir de gitti ve iki tarafın da hâlâ bir kalesi var. Hiçbir şey kazanılmadı.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | İki taraf da birer kale aldı. Hiçbir şey kazanılmadı.
+done: e7’deki kaleye saldırılıyordu. Şah çekerek ayrılıyor ve sonraki hamle bedavaya bir kale alıyor. İlk almada duran bunu asla görmez.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: Dört kalenin hepsine saldırılıyor. Almaları topla, her birinin yanıtına bak, sonra seç.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | 1. Kxe4 Rxg2 sonrasında iki tarafın da bir kalesi var ve Siyah’ın çok daha fazla piyonu var.
+done: Almalardan biri şah çekerek geldi, yani Siyah g2’de almaya zaman bulamadı. Sonunda bir kale öndesin.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Önce zorlayıcı hamleler
+goal: Her şeyden önce şahlara, almalara ve tehditlere bak.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: Zorlayıcı hamle rakibine az yanıt bırakır. En çok şahlar zorlar, sonra almalar, sonra tehditler. Yanıt ne kadar azsa o kadar uzağı görebilirsin. O yüzden hamle saçma görünse bile bu sırayla onlarla başla.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: Beyaz’ın burada yalnızca bir şahı var ve saçma görünüyor. Sonuna kadar izle.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | 1. Qxe4 Qxe4 sonrasında bir kale karşılığında vezirini kaybettin.
+done: Siyah’ın her seferinde yalnızca bir yanıtı var: 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. Bu kadar az yanıtla mata kadar her şeyi görebilirsin.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: Siyah sende ve vezirine saldırılıyor. Henüz kurtarma. Önce her şaha bak.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | 1...Qxe4 2. Rxe4 sonrasında vezirler gitti ve oyun eşit. Daha fazlası vardı.
+wrong: Rf1+ | 1...Rf1+ 2. Rxf1 sonrasında bir kale kaybettin, 2...Qxe4 3. Rf8# sonrasında ise Beyaz mat bile eder.
+done: Her hamle şah çekti ve Beyaz’ın işine yarayan bir seçeneği hiç olmadı. Vezir, açık son yataydan daha az değerliydi.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: Bu kez şahlar bir yere götürmüyor. Hemen mat tehdit eden bir hamle bul.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | Şah veziri alıverir.
+wrong: Bh4 | Bu yalnızca Bf6 hamlesini hazırlar ve Siyah’ın onu durdurmaya zamanı var: 1. Bh4 f6.
+done: Tehdit g7’de mattı. Siyah fili aldı, ama artık f6’da bir piyon duruyor ve yine aynı matı tehdit ediyor. Mat tehdidi şah kadar zorlayabilir.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: Beyaz g8’de şah çekebilir. Şah çekmek her zaman oynamaya değer mi?
+right: Hayır, karşı tarafın işine yarayabilir | attacks:g6-h7
+wrong: Evet, her zaman bir şey kazandırır | not attacks:g6-h7 | 1. Rg8+ Kh7 sonrasında şah kalene saldırır ve sen hiçbir şey kazanmamış olursun.
+done: Zorlayıcı hamleler bakarken önce gelir, oynarken her zaman değil. 1. Rg8+ Kh7 sonrasında kale kaçmak zorunda.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | Oynanmamış hamleleri gör
+goal: Tahta yerinde dururken bir varyantı kafanda izle.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: Bir taşı kafanda oynattığında iki şey değişir: yeni kare dolar, eskisi boşalır. Birçok hata, hâlâ eski karesinde gördüğün bir taştan doğar. Kısa varyantlarla çalış ve her yeni kareyi kendine söyle.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Düşün: 1. Rxd8+ Kb7 2. gxf3 Kc7. Şimdi bir beyaz taşa saldırılıyor. Karesine dokun.
+squares: square d8
+done: Beyaz kale d8’e gitti, siyah şah da c7’ye, hemen onun yanına yürüdü. Tahtadaki kale hâlâ d1’de duruyor, ama kafanda hareket etti.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Düşün: 1. Ng5+ hxg5 2. Rh3+ Bh5. Şimdi kale mat eder. Gideceği kareye dokun.
+squares: square h5
+done: At f3’ten ayrılmıştı, bu yüzden kale h3’e geçebildi. Piyon h6’dan ayrılmıştı, bu yüzden h hattı açıktı. e7’deki at g6 ve g8’i tutuyor, yani şahın gidecek yeri yok.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: Beyaz atı almak istiyor. 1. cxb5 hamlesine Siyah ne yanıt verir?
+right: c6’daki kale c1’de alır | loses:cxb5
+wrong: Hiçbir şey, at kazanılır | not loses:cxb5 | Piyon c4’ten ayrıldı, yani c hattı açık. 1. cxb5 Rxc1 sonrasında Beyaz bir at karşılığında bir kale kaybetti.
+done: Kafanda c4 piyonu c4’ten kaybolmalı. O zaman iki kalenin karşı karşıya olduğunu görürsün.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: Aynı konum. Kaleyi kaybetmeden atı nasıl kazanırsın?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | Artık ata saldırılmıyor ve d4’e sıçramaktan memnun olacak.
+done: Önce kale şah çekerek c hattından ayrılıyor, sonra piyon alıyor. Artık piyon siyah kaleye bile saldırıyor.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: Siyah 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5 üzerine düşünüyor. O zaman oyunu ne belirler?
+right: Beyaz g piyonu terfi eder | loses:Kxb4
+wrong: İki siyah piyon kazanır | not loses:Kxb4 | g piyonunun yalnızca iki adıma daha ihtiyacı var. Siyah piyonlar ise daha yola çıkmadı bile.
+done: b3’teki fil, g piyonunu durdurabilecek tek taştı. Varyantın sonunda o yok. Varyant sonunda her zaman bütün tahtaya bir kez daha bak.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | En iyi yanıtı ara
+goal: Ne umduğunu değil, rakibinin gerçekte ne oynayacağını sor.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: Umduğun yanıtı görmek kolaydır. Ama rakibin senin hoşlanmadığın yanıtı arar. O yüzden her fikirden sonra tahtayı kafanda çevir ve karşı tarafın gözleriyle şahlara, almalara ve tehditlere bak.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Siyah sende ve 1...Rxh4 ile bir piyon alabilirsin. Beyaz’ın en iyi yanıtı nedir?
+right: Kale d8’e gider | loses:Rxh4
+wrong: Piyon e6’ya gider | not loses:Rxh4 | Bunu istersin. Ama 1...Rxh4 2. Rd8# sonrasında hemen mat olur.
+done: Beyaz şah f7, g7 ve h7’yi tutuyor. Yani son yataydaki her şah mat olabilir.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: O zaman yerine ne oynarsın? Matı durduran ve yine de dayanan hamleyi bul.
+line: Kf8
+wrong: Rf8 | 1...Rf8 2. e6 sonrasında kalen son yataya bağlı kalır ve piyon yürümeye devam eder.
+wrong: Rg4+ | 1...Rg4+ 2. Kxh5 sonrasında şah bir piyon aldı ve kalene saldırıyor.
+done: Artık d8’de şah zararsız: 1...Kf8 2. Rd8+ Ke7 sonrasında şahın kaleye saldırır. h4’teki piyon da hâlâ zayıf.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Siyah d3’te almak istiyor. O zaman beyaz kale nerede mat eder? Kareye dokun.
+squares: square a8
+done: Beyaz şah b5 ve b6’yı tutuyor, kendi piyonun b4’te duruyor ve kale bütün a hattını tutardı. Yani Siyah ne alırsa alsın Beyaz bu matı hemen şimdi tehdit ediyor.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Siyah sende. Matı durdur.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | 1...Rxd3 2. Ra8# sonrasında mat olur. Piyonun bir önemi yoktu.
+wrong: Rb1 | 1...Rb1 2. Ra8# sonrasında mat olur. Kalenin tehditle ilgili bir şey yapması gerekiyordu.
+done: Şah, beyaz şahı c5’ten uzaklaştırıyor ve şahın yeniden nefes alabiliyor. Onu hemen a6’ya oynamak da dayanır.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: Vezir de kale de b5’teki piyona saldırıyor. Siyah onu vezirle alabilir mi?
+right: Hayır, ardından c8’de şah gelir | loses:Qxb5
+wrong: Evet, kale veziri koruyor | not loses:Qxb5 | 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5 sonrasında kale ayrılmak zorunda kaldı ve vezir gitti.
+done: b8’deki kalenin iki görevi vardı, son yatay ve vezir. En iyi yanıt bunlardan birine saldırır.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | Tek hamle
+goal: Başarısız olan hamleleri eleyerek kendini kurtar.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: Savunanın bir üstünlüğü vardır: bakılacak az hamle vardır. Şah altındayken kurallı hamlelerini say: taşı al, araya gir veya şahı oynat. Sonra işe yaramayanları ele. Geriye kalan, tuhaf görünse bile oynanmalıdır.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: Siyah sende. Üç kurallı hamle var: bir piyon hamlesi ve iki şah hamlesi. İkisini ele.
+line: e5
+wrong: Ke6 | 1...Ke6 2. Bc4+ sonrasında diğer fil şah çekerek kalenden kurtulur.
+wrong: Kf7 | 1...Kf7 2. Bc4+ sonrasında diğer fil şah çekerek kalenden kurtulur.
+done: Piyon bir file, kalen diğerine saldırıyor ve Beyaz ikisini birden kurtaramıyor. h6’daki fil onu şaha karşı açmaza aldığı için f piyonu e5’te alamıyor.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: g2’de mat tehdit ediyorsun ama şah altındasın. Yine üç yanıt var. Hangisi doğru?
+line: Rc7
+wrong: Kd7 | 1...Kd7 2. Qb5+ sonrasında Beyaz bir şah daha kazanır ve onunla matı durduracak zamanı bulur.
+wrong: Ke8 | 1...Ke8 2. Qb5+ Bc6 3. Qf1 sonrasında vezir g2’yi tutar ve saldırın biter.
+done: Kale şahı kapatıyor ve şahın onu koruyor. Beyaz’ın iyi bir şahı kalmadı ve matla ilgili bir şey yapması gerekiyor.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: İki tarafın da bir piyonu var ve Siyah şah altında. 1...Ka8 2. Kc7 sonrasında kim önce terfi eder?
+right: Beyaz, yolda şahlarla | loses:Ka8
+wrong: Siyah, g piyonu daha hızlı | not loses:Ka8 | 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+ sonrasında Beyaz’ın veziri var, senin piyonun ise g3’te.
+done: Yani bu yanıt elendi. Geriye iki yanıt kaldı.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Şimdi kaybetmeyen tek hamleyi bul.
+line: Kb8
+wrong: Ka6 | 1...Ka6 2. b7 sonrasında piyonu hiçbir şey durduramaz, seninki ise çok yavaş.
+wrong: Ka8 | 1...Ka8 2. Kc7 sonrasında piyon şah çekerek b7’ye gider ve terfi eder.
+done: Şah piyonun önünde durup onu durduruyor. Beyaz’ın şahı artık senin g piyonunun peşinden koşmak zorunda ve geç kalıyor. Tek hamle üstelik kazanıyor.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: Beyaz sende. Siyah’ın ne tehdit ettiğini bilmeden g piyonuna dokunma. Sonra bir savunma bul.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | 1. Rxg6 Rc1# sonrasında mat olur.
+wrong: Rg1 | 1. Rg1 Rc1# sonrasında yine de mat olur.
+done: Tehdit c1’de mattı. Artık şah kenara çekilebilir. Şah altında değilken önce neyin tehdit edildiğini sor.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Tehdide daha büyüğüyle yanıt ver
+goal: Geri almadan veya kaçmadan önce bir ara hamle kullan.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: Dört kalenin hepsine saldırılıyor. Siyah birini alırsa Beyaz da birini alır. Ama Siyah’ın bir ara hamlesi var: 1...Rb1+ 2. Kh2 Rxa7. Şaha yanıt verilmesi gerekiyordu ve Beyaz almaya zaman bulamadı. Önce şah çek, sonra al.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: Siyah sende. Beyaz kalene saldırıyor ve b4’teki beyaz kale korunmuyor. Önce ne gelir?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | 1...Qxb4 2. Qxd8+ sonrasında kaleler takas edilir ve Beyaz iki piyon öndedir.
+done: Saldırılan kale şah çekerek uzaklaştı. Vezir ancak ondan sonra aldı.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: d1’deki siyah kale korunmuyor. Beyaz onu hemen almalı mı?
+right: Hayır, karşılığında at şahı gelir | loses:Kxd1
+wrong: Evet, kale kaledir | not loses:Kxd1 | 1. Kxd1 Nc3+ sonrasında at şaha ve kaleye çatal atar ve kalen de gider.
+done: Siyah kaleyi bu çatal yüzünden verdi. Yalnızca kendi kalen b5’te durdukça çalışır.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: Peki kaleyi almadan önce ne oynarsın?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | 1. Rb1 Rxb1 sonrasında kale gitti.
+done: Kale şah çekerek çatal karesinden ayrıldı ve bu arada siyah kale kaçamadı.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: Siyah sende. Kalene saldırılıyor, Beyaz’ın c4’teki kalesine de. Daha büyük bir şey ara.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | 1...Nxc4 2. Kxb3 sonrasında Beyaz senin kaleni de aldı ve şimdi şah atına saldırıyor.
+done: Önce şah geldi, sonra alma mat oldu. Geri almadan önce bir ara şah ara.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: Beyaz sende. İki ata da saldırılıyor. Diğerini kaybetmeden birini kazan.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | 1. Kxf2 Kxd4 sonrasında iki at da gitti ve Siyah’ın fazla piyonu sonucu belirler.
+done: At korunan bir kareye gitti ve yolda şah çekti. En güçlü ara hamle şahtır, çünkü hemen yanıtlanması gerekir.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | İki varyant, bir seçim
+goal: İki iyi hamleyi sonuna kadar izle ve tahtada ne kaldığını karşılaştır.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: Çoğu zaman iki hamle iyi görünür. Hamleleri değil, iki varyantın sonundaki konumları karşılaştır: kimin daha çok taşı var, kimin şahı daha güvende, hangi piyon koşuyor? Her varyantı artık hiçbir şeye saldırılmayana kadar izle, sonra karar ver.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: Piyon atı alabilir veya yanından geçip gidebilir. Sonunda ne kaldığını karşılaştır.
+line: a7 Nd6+ Ka6
+wrong: axb7 | 1. axb7 Kxb7 sonrasında yalnızca iki şah kalır. Bu beraberliktir.
+done: Şahın siyah şahı b7’den uzak tutuyor, bu yüzden piyonu hiçbir şey durduramıyor. Bir şey alan hamle daha kötü olandı.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: Beyaz kaleyi veya veziri feda edebilir. İki varyantı da izle. Hangisi doğru?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | Siyah şah g5 üzerinden dışarı yürür ve Beyaz’ın artık veziri yoktur.
+done: Aynı iki hamle farklı sırada. Bir varyantta şah içeride kapalı kalıyor, diğerinde dışarı çıkıyor.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: Siyah sende. f6’da kaleleri takas mı edeceksin, yoksa kaleni güvene mi alacaksın? İki varyantı karşılaştır.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | 1...Ra4 2. Rxf7+ sonrasında piyon gider ve geriye yalnızca beraberlik kalır.
+done: Bu varyantın sonunda hamle Beyaz’da ve şah f6 piyonunu bırakmak zorunda. Onu alırsın ve kendi piyonun terfi eder.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: Siyah sende. 1...Rxc6 2. Rxc6 Kxc6 3. Kh5 sonrasında yalnızca piyonlar kalır. Bu senin için iyi mi?
+right: Hayır, h piyonu gider | loses:Rxc6
+wrong: Evet, kolay bir beraberlik | not loses:Rxc6 | Sırada Beyaz h6’da alır ve şahın beyaz piyonu durdurmak için çok uzakta.
+done: Bundan önceki kale takası iyiydi, bu ise kötü. Kaleler tahtadayken Siyah beraberliği tutar. Hangisinin hangisi olduğunu yalnızca varyantın sonu söyler.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: Filine saldırılıyor, Siyah’ın b3’teki filine de. Hemen almayı daha sessiz bir hamleyle karşılaştır.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | 1. Rxb3 gxf6 sonrasında iki taraf da birer fil aldı. Hiçbir şey kazanılmadı.
+wrong: Bxg7 | 1. Bxg7 Kxg7 2. Rxb3 sonrasında iki taraf da birer fil kaybetti ve piyonlar eşit.
+done: Fil güvenliğe gitti ve aynı anda kaleye saldırdı. Siyah tek hamleyle hem kaleyi hem fili kurtaramadı.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | Son bakış
+goal: Her hamleden önce üç soru sor, büyük hataların çoğu kaybolur.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: Hamleni buldun. Oynamadan önce üç soru sor. Yeni kare güvenli mi? Taş eski karesinde neyi koruyor veya kapatıyordu? Rakibimin şimdi hangi şahları, almaları ve tehditleri var?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Beyaz a3’te b2 piyonuyla almak istiyor. Bu piyonun şu an tuttuğu karelere dokun.
+squares: attacks b2
+done: a3 ve c3’ü tutuyor. a3’te alırsa c3’ü artık kimse tutmaz.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Peki Beyaz’ın a3’te alması güvenli mi?
+right: Hayır, at çatalı veziri kazanır | loses:bxa3
+wrong: Evet, a3’teki piyon bedava | not loses:bxa3 | 1. bxa3 Nc3+ 2. Kb2 Nxe4 sonrasında vezir gider.
+done: İkinci soru hatayı bulur: piyonun b2’de bir görevi vardı. Alan bir piyon her zaman arkasında bir şey bırakır.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: Beyaz sende. a3’teki piyon bedava görünüyor. Üç soruyu sor, sonra en iyi hamleyi oyna.
+line: Nb4+
+wrong: Nxa3 | 1. Nxa3 Ra1+ 2. Nb1 Rxb1# sonrasında mat olur.
+wrong: Rxa3+ | 1. Rxa3+ Rxa3 2. Nxa3 sonrasında yalnızca at kalır ve bu beraberliktir.
+done: Üçüncü soru a1’deki şahı gösterir. Şahlara bakarken kendininkini de görürsün: at şaha ve kaleye çatal atar.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: Beyaz b5’teki piyonu alabilir mi?
+right: Hayır, bir piyon hamlesi yatayı açar | loses:Rxb5
+wrong: Evet, d5 piyonu kaleyi tıkıyor | not loses:Rxb5 | 1. Rxb5 d4+ sonrasında piyon şah çeker ve siyah kale artık seninkine saldırır.
+done: Yolda duran bir taş hareket edebilir ve şah çekerse bedavaya hareket eder. Üçüncü soruyu sorarken böyle taşların ötesine bak.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: Siyah sende. 1...hxg5 hamlesinin sorunu ne?
+right: h hattını açıyor | loses:hxg5
+wrong: Sorun yok, piyon kazanıyor | not loses:hxg5 | 1...hxg5 2. Rh1+ Rh2 3. Rxh2# sonrasında mat olur.
+done: h6 piyonu senin şahının önünde hattı tıkıyordu. Üç kısa soru on saniye alır ve birçok oyunu kurtarır.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

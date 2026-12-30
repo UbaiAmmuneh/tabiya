@@ -1,0 +1,387 @@
+group: calculation | Cálculo | Ve lo que pasa después, antes de tocar una pieza.
+
+# calculation-candidates | Reúne tus candidatas
+goal: Busca dos o tres jugadas que merezcan una mirada más atenta antes de calcular ninguna.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: Una candidata es una jugada que merece una mirada más atenta. No sigas la primera buena jugada que veas. Reúne dos o tres, y solo entonces mira más a fondo. Aquí tu caballo está entre tu dama y el rey negro, así que cualquier jugada de caballo da jaque.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: El caballo puede ir a seis casillas, siempre con jaque. Mira cada una. ¿Cuál lleva al mate?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | Después de 1. Nd8+ Kh8 se acaba el jaque. Tras 2. Qxa8 Qc7+ 3. f4 Rxd8 el caballo se ha perdido, y las blancas tienen una torre y un alfil de menos.
+wrong: Nh8+ | Después de 1. Nh8+ Kxh8 el caballo se ha perdido, y no se ha ganado nada.
+done: Solo desde h6 el caballo da jaque junto con la dama. El rey tiene que ir a h8, y allí su propia torre le quita la última casilla libre.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: Juegan las negras y tienen tres candidatas. Sigue cada línea. ¿Cuál gana algo?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | Las dos damas se han ido, y los dos bandos conservan una torre. No se gana nada.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | Los dos bandos han tomado una torre. No se gana nada.
+done: La torre de e7 estaba atacada. Se va con jaque, y la jugada siguiente toma una torre gratis. Quien se para en la primera captura nunca ve esto.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: Las cuatro torres están atacadas. Reúne las capturas, mira la respuesta a cada una y luego elige.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | Después de 1. Kxe4 Rxg2 cada bando tiene una torre, y las negras tienen muchos más peones.
+done: Una captura llegó con jaque, así que las negras no tuvieron tiempo de tomar en g2. Al final tienes una torre de más.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Primero las jugadas forzantes
+goal: Mira los jaques, las capturas y las amenazas antes que cualquier otra cosa.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: Una jugada forzante deja pocas respuestas al rival. Los jaques son lo que más fuerza, luego las capturas y luego las amenazas. Cuantas menos respuestas hay, más lejos puedes ver. Así que empieza por ellas, en este orden, aunque una jugada parezca absurda.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: Las blancas tienen aquí un solo jaque, y parece absurdo. Síguelo hasta el final.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | Después de 1. Qxe4 Qxe4 has perdido la dama por una torre.
+done: Las negras tienen cada vez una sola respuesta: 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. Con tan pocas respuestas puedes ver hasta el mate.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: Juegas con negras, y tu dama está atacada. No la salves todavía. Mira primero todos los jaques.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | Después de 1...Qxe4 2. Rxe4 ya no hay damas, y la partida está igualada. Había algo más.
+wrong: Rf1+ | Después de 1...Rf1+ 2. Rxf1 has perdido una torre, y tras 2...Qxe4 3. Rf8# las blancas hasta dan mate.
+done: Cada jugada fue un jaque, y las blancas nunca tuvieron una opción que ayudara. La dama valía menos que la última fila abierta.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: Esta vez los jaques no llevan a nada. Busca una jugada que amenace mate enseguida.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | El rey toma la dama sin más.
+wrong: Bh4 | Eso solo prepara Bf6, y las negras tienen tiempo de frenarlo: 1. Bh4 f6.
+done: La amenaza era mate en g7. Las negras tomaron el alfil, pero ahora hay un peón en f6 que amenaza otra vez el mismo mate. Una amenaza de mate puede forzar tanto como un jaque.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: Las blancas pueden dar jaque en g8. ¿Vale siempre la pena dar un jaque?
+right: No, puede ayudar al otro bando | attacks:g6-h7
+wrong: Sí, siempre consigue algo | not attacks:g6-h7 | Después de 1. Rg8+ Kh7 el rey ataca a tu torre, y no has conseguido nada.
+done: Las jugadas forzantes van primero al mirar, no siempre al jugar. Después de 1. Rg8+ Kh7 la torre tiene que huir.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | Visualiza jugadas que no se han jugado
+goal: Sigue una línea en tu cabeza mientras el tablero no cambia.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: Cuando mueves una pieza en tu cabeza, cambian dos cosas: la casilla nueva queda ocupada y la vieja queda vacía. Muchos errores vienen de una pieza que todavía ves en su casilla vieja. Practica con líneas cortas y di para ti cada casilla nueva.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Piensa: 1. Rxd8+ Kb7 2. gxf3 Kc7. Ahora hay una pieza blanca atacada. Toca su casilla.
+squares: square d8
+done: La torre blanca ha ido a d8, y el rey negro ha caminado hasta c7, justo al lado. En el tablero la torre sigue en d1, pero en tu cabeza ya se ha movido.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Piensa: 1. Ng5+ hxg5 2. Rh3+ Bh5. Ahora la torre da mate. Toca la casilla a la que va.
+squares: square h5
+done: El caballo había dejado f3, así que la torre podía pasar a h3. El peón había dejado h6, así que la columna h estaba abierta. El caballo de e7 defiende g6 y g8, así que el rey no tiene adónde ir.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: Las blancas querrían tomar el caballo. ¿Qué responden las negras a 1. cxb5?
+right: La torre de c6 toma en c1 | loses:cxb5
+wrong: Nada, se gana un caballo | not loses:cxb5 | El peón ha dejado c4, así que la columna c está abierta. Después de 1. cxb5 Rxc1 las blancas han perdido una torre por un caballo.
+done: En tu cabeza el peón de c4 tiene que desaparecer de c4. Entonces ves que las dos torres están frente a frente.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: La misma posición. ¿Cómo ganas el caballo sin perder la torre?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | El caballo ya no está atacado, y saltará encantado a d4.
+done: Primero la torre deja la columna c con un jaque, y luego toma el peón. Ahora el peón incluso ataca a la torre negra.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: Las negras piensan en 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5. ¿Qué decide entonces la partida?
+right: El peón de g blanco corona | loses:Kxb4
+wrong: Los dos peones negros ganan | not loses:Kxb4 | Al peón de g solo le faltan dos pasos. Los peones negros ni siquiera han salido.
+done: El alfil de b3 era la única pieza que podía frenar al peón de g. Al final de la línea ya no está. Mira siempre todo el tablero una vez más al final de una línea.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | Busca la mejor respuesta
+goal: Pregúntate qué jugará de verdad tu rival, no lo que tú esperas.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: Es fácil ver la respuesta que esperas. Pero tu rival busca la que no te gusta. Así que después de cada idea, gira el tablero en tu cabeza y busca jaques, capturas y amenazas con los ojos del otro bando.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Juegas con negras y podrías tomar un peón con 1...Rxh4. ¿Cuál es la mejor respuesta de las blancas?
+right: La torre va a d8 | loses:Rxh4
+wrong: El peón va a e6 | not loses:Rxh4 | Eso te gustaría. Pero después de 1...Rxh4 2. Rd8# es mate enseguida.
+done: El rey blanco defiende f7, g7 y h7. Así que cualquier jaque en la última fila puede ser mate.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Entonces, ¿qué juegas en su lugar? Encuentra la jugada que evita el mate y además aguanta.
+line: Kf8
+wrong: Rf8 | Después de 1...Rf8 2. e6 tu torre está atada a la última fila, y el peón sigue avanzando.
+wrong: Rg4+ | Después de 1...Rg4+ 2. Kxh5 el rey ha tomado un peón y ataca a tu torre.
+done: Ahora un jaque en d8 es inofensivo: después de 1...Kf8 2. Rd8+ Ke7 tu rey ataca a la torre. Y el peón de h4 sigue débil.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Las negras querrían tomar en d3. ¿Dónde da mate entonces la torre blanca? Toca la casilla.
+squares: square a8
+done: El rey blanco defiende b5 y b6, tu propio peón está en b4, y la torre defendería toda la columna a. Así que las blancas amenazan este mate ahora mismo, tomen lo que tomen las negras.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Juegas con negras. Evita el mate.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | Después de 1...Rxd3 2. Ra8# es mate. El peón no importaba.
+wrong: Rb1 | Después de 1...Rb1 2. Ra8# es mate. La torre tenía que hacer algo contra la amenaza.
+done: El jaque aleja al rey blanco de c5, y tu rey puede volver a respirar. Llevarlo enseguida a a6 también aguanta.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: La dama y la torre atacan las dos al peón de b5. ¿Pueden las negras tomarlo con la dama?
+right: No, sigue un jaque en c8 | loses:Qxb5
+wrong: Sí, la torre protege a la dama | not loses:Qxb5 | Después de 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5 la torre tuvo que irse, y la dama se pierde.
+done: La torre de b8 tenía dos tareas, la última fila y la dama. La mejor respuesta ataca una de ellas.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | La única jugada
+goal: Sálvate tachando las jugadas que fallan.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: Quien defiende tiene una ventaja: hay pocas jugadas que revisar. Cuando estás en jaque, cuenta tus jugadas legales: tomar la pieza, interponer otra o mover el rey. Luego tacha lo que falla. Lo que queda hay que jugarlo, aunque parezca raro.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: Juegas con negras. Hay tres jugadas legales: una de peón y dos de rey. Tacha dos.
+line: e5
+wrong: Ke6 | Después de 1...Ke6 2. Bc4+ el otro alfil se escapa de tu torre con un jaque.
+wrong: Kf7 | Después de 1...Kf7 2. Bc4+ el otro alfil se escapa de tu torre con un jaque.
+done: El peón ataca a un alfil, tu torre ataca al otro, y las blancas no pueden salvar los dos. El peón de f no puede tomar en e5, porque el alfil de h6 lo clava contra el rey.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: Amenazas mate en g2, pero estás en jaque. De nuevo hay tres respuestas. ¿Cuál es la buena?
+line: Rc7
+wrong: Kd7 | Después de 1...Kd7 2. Qb5+ las blancas consiguen un jaque más y con él el tiempo para evitar el mate.
+wrong: Ke8 | Después de 1...Ke8 2. Qb5+ Bc6 3. Qf1 la dama defiende g2, y tu ataque se acaba.
+done: La torre tapa el jaque y la protege tu rey. A las blancas no les queda ningún buen jaque y tienen que hacer algo contra el mate.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: Los dos bandos tienen un peón, y las negras están en jaque. ¿Quién corona antes tras 1...Ka8 2. Kc7?
+right: Las blancas, con jaques de camino | loses:Ka8
+wrong: Las negras, el peón de g es más rápido | not loses:Ka8 | Después de 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+ las blancas tienen dama, y tu peón está en g3.
+done: Así que esta respuesta queda tachada. Quedan otras dos.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Ahora encuentra la única jugada que no pierde.
+line: Kb8
+wrong: Ka6 | Después de 1...Ka6 2. b7 nada frena al peón, y el tuyo es demasiado lento.
+wrong: Ka8 | Después de 1...Ka8 2. Kc7 el peón va a b7 con jaque y corona.
+done: El rey se pone delante del peón y lo frena. Ahora el rey blanco tiene que correr tras tu peón de g, y llega demasiado tarde. La única jugada incluso gana.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: Juegas con blancas. No toques el peón de g antes de saber qué amenazan las negras. Luego encuentra una defensa.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | Después de 1. Rxg6 Rc1# es mate.
+wrong: Rg1 | Después de 1. Rg1 Rc1# es mate igualmente.
+done: La amenaza era mate en c1. Ahora el rey puede apartarse. Cuando no estás en jaque, pregunta primero qué te amenazan.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Responde a una amenaza con otra mayor
+goal: Usa una jugada intermedia antes de retomar o huir.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: Las cuatro torres están atacadas. Si las negras toman una, las blancas toman otra. Pero las negras tienen una jugada intermedia: 1...Rb1+ 2. Kh2 Rxa7. Había que responder al jaque, y las blancas no tuvieron tiempo de tomar. Primero jaque, después tomar.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: Juegas con negras. Las blancas atacan a tu torre, y la torre blanca de b4 no está protegida. ¿Qué va primero?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | Después de 1...Qxb4 2. Qxd8+ se cambian las torres, y las blancas tienen dos peones de más.
+done: La torre atacada se apartó con jaque. Solo después tomó la dama.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: La torre negra de d1 no está protegida. ¿Deben las blancas tomarla enseguida?
+right: No, llega un jaque de caballo | loses:Kxd1
+wrong: Sí, una torre es una torre | not loses:Kxd1 | Después de 1. Kxd1 Nc3+ el caballo hace un ataque doble al rey y a la torre, y tu torre también se pierde.
+done: Las negras entregaron la torre por este ataque doble. Solo funciona mientras tu propia torre esté en b5.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: Entonces, ¿qué juegas antes de tomar la torre?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | Después de 1. Rb1 Rxb1 la torre se pierde.
+done: La torre dejó la casilla del ataque doble con un jaque, y la torre negra no pudo huir mientras tanto.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: Juegas con negras. Tu torre está atacada, y la blanca de c4 también. Busca algo mayor.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | Después de 1...Nxc4 2. Kxb3 las blancas han tomado también tu torre, y ahora el rey ataca a tu caballo.
+done: Primero llegó el jaque, y después la captura fue mate. Antes de retomar, busca un jaque intermedio.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: Juegas con blancas. Los dos caballos están atacados. Gana uno sin perder el otro.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | Después de 1. Kxf2 Kxd4 los dos caballos se han ido, y el peón de más de las negras decide.
+done: El caballo fue a una casilla protegida y dio jaque por el camino. La jugada intermedia más fuerte es un jaque, porque hay que responderlo enseguida.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | Dos líneas, una elección
+goal: Sigue dos buenas jugadas hasta el final y compara lo que queda en el tablero.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: A menudo dos jugadas parecen buenas. No compares las jugadas, compara las posiciones al final de las dos líneas: quién tiene más piezas, qué rey está más seguro, qué peón corre. Sigue cada línea hasta que ya no haya nada atacado, y luego decide.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: El peón puede tomar el caballo o pasar de largo. Compara lo que queda al final.
+line: a7 Nd6+ Ka6
+wrong: axb7 | Después de 1. axb7 Kxb7 solo quedan los dos reyes. Son tablas.
+done: Tu rey mantiene al rey negro lejos de b7, así que nada frena al peón. La jugada que toma algo era la peor.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: Las blancas pueden entregar la torre o la dama. Sigue las dos líneas. ¿Cuál es la buena?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | El rey negro sale por g5, y las blancas ya no tienen dama.
+done: Las mismas dos jugadas en otro orden. En una línea el rey queda encerrado, en la otra se escapa.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: Juegas con negras. ¿Cambias torres en f6 o pones la tuya a salvo? Compara las dos líneas.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | Después de 1...Ra4 2. Rxf7+ el peón se ha ido, y solo quedan tablas.
+done: Al final de esta línea mueven las blancas, y el rey tiene que soltar el peón de f6. Lo tomas, y tu propio peón corona.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: Juegas con negras. Después de 1...Rxc6 2. Rxc6 Kxc6 3. Kh5 solo quedan peones. ¿Te conviene?
+right: No, se pierde el peón de h | loses:Rxc6
+wrong: Sí, son tablas fáciles | not loses:Rxc6 | Las blancas toman a continuación en h6, y tu rey está demasiado lejos para frenar al peón blanco.
+done: El cambio de torres anterior a este era bueno, y este es malo. Con las torres en el tablero las negras aguantan las tablas. Solo el final de la línea te dice cuál es cuál.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: Tu alfil está atacado, y el negro de b3 también. Compara tomar enseguida con una jugada más tranquila.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | Después de 1. Rxb3 gxf6 los dos bandos han tomado un alfil. No se gana nada.
+wrong: Bxg7 | Después de 1. Bxg7 Kxg7 2. Rxb3 los dos bandos han perdido un alfil, y los peones están igualados.
+done: El alfil se puso a salvo y atacó a la torre a la vez. Las negras no podían salvar la torre y el alfil con una sola jugada.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | La última mirada
+goal: Hazte tres preguntas antes de cada jugada, y desaparecen casi todos los errores graves.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: Has encontrado tu jugada. Antes de jugarla, hazte tres preguntas. ¿Es segura la casilla nueva? ¿Qué defendía o bloqueaba la pieza en su casilla vieja? ¿Qué jaques, capturas y amenazas tiene ahora mi rival?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Las blancas quieren tomar en a3 con el peón de b2. Toca las casillas que este peón defiende ahora.
+squares: attacks b2
+done: Defiende a3 y c3. Si toma en a3, ya nadie defiende c3.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Entonces, ¿es seguro para las blancas tomar en a3?
+right: No, un ataque doble del caballo gana la dama | loses:bxa3
+wrong: Sí, el peón de a3 es gratis | not loses:bxa3 | Después de 1. bxa3 Nc3+ 2. Kb2 Nxe4 la dama se pierde.
+done: La segunda pregunta descubre el error: el peón tenía una tarea en b2. Un peón que captura siempre deja algo atrás.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: Juegas con blancas. El peón de a3 parece gratis. Hazte las tres preguntas y luego juega la mejor jugada.
+line: Nb4+
+wrong: Nxa3 | Después de 1. Nxa3 Ra1+ 2. Nb1 Rxb1# es mate.
+wrong: Rxa3+ | Después de 1. Rxa3+ Rxa3 2. Nxa3 solo queda el caballo, y son tablas.
+done: La tercera pregunta muestra el jaque en a1. Y mientras buscas jaques, ves el tuyo: el caballo hace un ataque doble al rey y a la torre.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: ¿Pueden las blancas tomar el peón de b5?
+right: No, una jugada de peón abre la fila | loses:Rxb5
+wrong: Sí, el peón de d5 bloquea la torre | not loses:Rxb5 | Después de 1. Rxb5 d4+ el peón da jaque, y la torre negra ahora ataca a la tuya.
+done: Una pieza que estorba puede moverse, y con un jaque se mueve gratis. Mira a través de esas piezas cuando hagas la tercera pregunta.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: Juegas con negras. ¿Qué tiene de malo 1...hxg5?
+right: Abre la columna h | loses:hxg5
+wrong: Nada, gana un peón | not loses:hxg5 | Después de 1...hxg5 2. Rh1+ Rh2 3. Rxh2# es mate.
+done: El peón de h6 bloqueaba la columna delante de tu rey. Tres preguntas cortas cuestan diez segundos, y salvan muchas partidas.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

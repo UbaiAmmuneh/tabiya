@@ -1,0 +1,387 @@
+group: calculation | Cálculo | Veja o que acontece depois, antes de tocar numa peça.
+
+# calculation-candidates | Reúna os candidatos
+goal: Ache dois ou três lances que valem um olhar mais atento antes de calcular qualquer um deles.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: Um candidato é um lance que merece um olhar mais atento. Não siga o primeiro lance bom que você vir. Reúna dois ou três, e só então olhe mais fundo. Aqui o seu cavalo está entre a sua dama e o rei preto, então qualquer lance de cavalo dá xeque.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: O cavalo pode ir a seis casas, sempre com xeque. Olhe cada uma. Qual leva ao mate?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | Depois de 1. Nd8+ Kh8, o xeque acabou. Depois de 2. Qxa8 Qc7+ 3. f4 Rxd8, o cavalo se foi, e as brancas têm uma torre e um bispo a menos.
+wrong: Nh8+ | Depois de 1. Nh8+ Kxh8, o cavalo se foi, e nada foi ganho.
+done: Só de h6 o cavalo dá xeque junto com a dama. O rei precisa ir para h8, e lá a própria torre tira a última casa livre.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: É a vez das pretas, e há três candidatos. Siga cada variante. Qual ganha algo?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | As duas damas saíram, e os dois lados ainda têm uma torre. Nada é ganho.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | Os dois lados capturaram uma torre. Nada é ganho.
+done: A torre em e7 estava atacada. Ela sai com xeque, e o lance seguinte captura uma torre de graça. Quem para na primeira captura nunca vê isso.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: As quatro torres estão atacadas. Reúna as capturas, olhe a resposta a cada uma e depois escolha.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | Depois de 1. Kxe4 Rxg2, cada lado tem uma torre, e as pretas têm muito mais peões.
+done: Uma captura veio com xeque, então as pretas não tiveram tempo de capturar em g2. No fim, você tem uma torre a mais.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Primeiro os lances forçantes
+goal: Olhe xeques, capturas e ameaças antes de qualquer outra coisa.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: Um lance forçante deixa poucas respostas ao adversário. Os xeques forçam mais, depois as capturas, depois as ameaças. Quanto menos respostas há, mais longe você vê. Então comece por eles, nessa ordem, mesmo quando um lance parece absurdo.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: As brancas têm só um xeque aqui, e ele parece absurdo. Siga-o até o fim.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | Depois de 1. Qxe4 Qxe4, você perdeu a dama por uma torre.
+done: As pretas têm só uma resposta de cada vez: 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. Com tão poucas respostas, você vê até o mate.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: Você joga de pretas, e a sua dama está atacada. Não a salve ainda. Olhe primeiro cada xeque.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | Depois de 1...Qxe4 2. Rxe4, as damas saíram, e a partida está igual. Havia mais.
+wrong: Rf1+ | Depois de 1...Rf1+ 2. Rxf1, você perdeu uma torre, e depois de 2...Qxe4 3. Rf8#, as brancas até dão mate.
+done: Cada lance foi um xeque, e as brancas nunca tiveram uma escolha que ajudasse. A dama valia menos que a última fileira aberta.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: Desta vez os xeques não levam a nada. Ache um lance que ameace mate de imediato.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | O rei simplesmente captura a dama.
+wrong: Bh4 | Isso só prepara Bf6, e as pretas têm tempo de impedir: 1. Bh4 f6.
+done: A ameaça era mate em g7. As pretas capturaram o bispo, mas agora há um peão em f6 que ameaça o mesmo mate de novo. Uma ameaça de mate pode forçar tanto quanto um xeque.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: As brancas podem dar um xeque em g8. Sempre vale a pena dar xeque?
+right: Não, pode ajudar o outro lado | attacks:g6-h7
+wrong: Sim, sempre ganha alguma coisa | not attacks:g6-h7 | Depois de 1. Rg8+ Kh7, o rei ataca a sua torre, e você não ganhou nada.
+done: Os lances forçantes vêm primeiro quando você olha, nem sempre quando joga. Depois de 1. Rg8+ Kh7, a torre precisa fugir.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | Veja lances que não foram jogados
+goal: Siga uma variante de cabeça enquanto o tabuleiro fica parado.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: Quando você move uma peça de cabeça, duas coisas mudam: a casa nova está ocupada, e a antiga está vazia. Muitos erros vêm de uma peça que você ainda vê na casa antiga. Treine com variantes curtas e diga em silêncio cada casa nova.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Pense: 1. Rxd8+ Kb7 2. gxf3 Kc7. Agora uma peça branca está atacada. Toque na casa dela.
+squares: square d8
+done: A torre branca foi para d8, e o rei preto andou até c7, bem ao lado dela. A torre no tabuleiro ainda está em d1, mas na sua cabeça ela se moveu.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Pense: 1. Ng5+ hxg5 2. Rh3+ Bh5. Agora a torre dá mate. Toque na casa para onde ela vai.
+squares: square h5
+done: O cavalo tinha saído de f3, então a torre pôde passar para h3. O peão tinha saído de h6, então a coluna h estava aberta. O cavalo em e7 controla g6 e g8, então o rei não tem para onde ir.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: As brancas gostariam de capturar o cavalo. O que as pretas respondem a 1. cxb5?
+right: A torre em c6 captura em c1 | loses:cxb5
+wrong: Nada, um cavalo é ganho | not loses:cxb5 | O peão saiu de c4, então a coluna c está aberta. Depois de 1. cxb5 Rxc1, as brancas perderam uma torre por um cavalo.
+done: Na sua cabeça, o peão de c4 precisa sumir de c4. Aí você vê que as duas torres se encaram.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: A mesma posição. Como ganhar o cavalo sem perder a torre?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | O cavalo não está mais atacado e vai saltar feliz para d4.
+done: Primeiro a torre sai da coluna c com xeque, e depois o peão captura. Agora o peão até ataca a torre preta.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: As pretas pensam em 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5. O que decide a partida depois?
+right: O peão-g branco é promovido | loses:Kxb4
+wrong: Os dois peões pretos vencem | not loses:Kxb4 | O peão-g precisa só de mais dois passos. Os peões pretos nem começaram.
+done: O bispo em b3 era a única peça que podia parar o peão-g. No fim da variante, ele não está mais lá. Sempre olhe o tabuleiro inteiro mais uma vez no fim de uma variante.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | Procure a melhor resposta
+goal: Pergunte o que o adversário vai jogar de verdade, não o que você espera.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: É fácil ver a resposta que você espera. Mas o adversário procura a que você não gosta. Então, depois de cada ideia, vire o tabuleiro na cabeça e procure xeques, capturas e ameaças com os olhos do outro lado.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Você joga de pretas e poderia capturar um peão com 1...Rxh4. Qual é a melhor resposta das brancas?
+right: A torre vai para d8 | loses:Rxh4
+wrong: O peão vai para e6 | not loses:Rxh4 | Você bem que gostaria. Mas depois de 1...Rxh4 2. Rd8#, é mate na hora.
+done: O rei branco controla f7, g7 e h7. Então cada xeque na última fileira pode ser mate.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Então o que jogar em vez disso? Ache o lance que impede o mate e ainda se sustenta.
+line: Kf8
+wrong: Rf8 | Depois de 1...Rf8 2. e6, a sua torre fica presa à última fileira, e o peão segue em frente.
+wrong: Rg4+ | Depois de 1...Rg4+ 2. Kxh5, o rei capturou um peão e ataca a sua torre.
+done: Agora um xeque em d8 é inofensivo: depois de 1...Kf8 2. Rd8+ Ke7, o seu rei ataca a torre. E o peão em h4 continua fraco.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: As pretas gostariam de capturar em d3. Onde a torre branca dá mate então? Toque na casa.
+squares: square a8
+done: O rei branco controla b5 e b6, o seu próprio peão está em b4, e a torre controlaria toda a coluna a. Então as brancas ameaçam este mate agora mesmo, seja o que for que as pretas capturem.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Você joga de pretas. Impeça o mate.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | Depois de 1...Rxd3 2. Ra8#, é mate. O peão não importava.
+wrong: Rb1 | Depois de 1...Rb1 2. Ra8#, é mate. A torre precisava fazer algo contra a ameaça.
+done: O xeque afasta o rei branco de c5, e o seu rei pode respirar de novo. Levá-lo para a6 na hora também se sustenta.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: A dama e a torre atacam o peão em b5. As pretas podem capturá-lo com a dama?
+right: Não, vem um xeque em c8 | loses:Qxb5
+wrong: Sim, a torre protege a dama | not loses:Qxb5 | Depois de 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5, a torre teve que sair, e a dama se perde.
+done: A torre em b8 tinha duas tarefas, a última fileira e a dama. A melhor resposta ataca uma delas.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | O único lance
+goal: Salve-se riscando os lances que falham.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: Quem defende tem uma vantagem: há poucos lances para conferir. Quando você está em xeque, conte os seus lances legais: capturar a peça, colocar algo no caminho ou mover o rei. Depois risque o que falha. O que sobra precisa ser jogado, mesmo que pareça estranho.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: Você joga de pretas. Há três lances legais: um lance de peão e dois lances de rei. Risque dois.
+line: e5
+wrong: Ke6 | Depois de 1...Ke6 2. Bc4+, o outro bispo escapa da sua torre com xeque.
+wrong: Kf7 | Depois de 1...Kf7 2. Bc4+, o outro bispo escapa da sua torre com xeque.
+done: O peão ataca um bispo, a sua torre ataca o outro, e as brancas não conseguem salvar os dois. O peão-f não pode capturar em e5, porque o bispo em h6 o crava no rei.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: Você ameaça mate em g2, mas está em xeque. De novo há três respostas. Qual é a certa?
+line: Rc7
+wrong: Kd7 | Depois de 1...Kd7 2. Qb5+, as brancas ganham mais um xeque e, com ele, tempo para impedir o mate.
+wrong: Ke8 | Depois de 1...Ke8 2. Qb5+ Bc6 3. Qf1, a dama protege g2, e o seu ataque acabou.
+done: A torre bloqueia o xeque e é protegida pelo seu rei. As brancas não têm mais um bom xeque e precisam fazer algo contra o mate.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: Os dois lados têm um peão, e as pretas estão em xeque. Quem promove primeiro depois de 1...Ka8 2. Kc7?
+right: As brancas, com xeques no caminho | loses:Ka8
+wrong: As pretas, o peão-g é mais rápido | not loses:Ka8 | Depois de 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+, as brancas têm uma dama, e o seu peão está em g3.
+done: Então essa resposta está riscada. Sobram outras duas.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Agora ache o único lance que não perde.
+line: Kb8
+wrong: Ka6 | Depois de 1...Ka6 2. b7, nada para o peão, e o seu é lento demais.
+wrong: Ka8 | Depois de 1...Ka8 2. Kc7, o peão vai para b7 com xeque e é promovido.
+done: O rei fica na frente do peão e o para. O rei branco agora precisa correr atrás do seu peão-g e chega tarde demais. O único lance até vence.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: Você joga de brancas. Não toque no peão-g antes de saber o que as pretas ameaçam. Depois ache uma defesa.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | Depois de 1. Rxg6 Rc1#, é mate.
+wrong: Rg1 | Depois de 1. Rg1 Rc1#, é mate do mesmo jeito.
+done: A ameaça era mate em c1. Agora o rei pode sair do caminho. Quando você não estiver em xeque, pergunte primeiro o que está ameaçado.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Responda uma ameaça com uma maior
+goal: Use um lance intermediário antes de retomar ou fugir.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: As quatro torres estão atacadas. Se as pretas capturarem uma, as brancas também capturam uma. Mas as pretas têm um lance intermediário: 1...Rb1+ 2. Kh2 Rxa7. O xeque precisava ser respondido, e as brancas não tiveram tempo de capturar. Primeiro o xeque, depois a captura.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: Você joga de pretas. As brancas atacam a sua torre, e a torre branca em b4 não tem defesa. O que vem primeiro?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | Depois de 1...Qxb4 2. Qxd8+, as torres são trocadas, e as brancas têm dois peões a mais.
+done: A torre atacada saiu com xeque. Só depois disso a dama capturou.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: A torre preta em d1 não tem defesa. As brancas devem capturá-la na hora?
+right: Não, vem um xeque de cavalo de volta | loses:Kxd1
+wrong: Sim, uma torre é uma torre | not loses:Kxd1 | Depois de 1. Kxd1 Nc3+, o cavalo dá um garfo no rei e na torre, e a sua torre também se perde.
+done: As pretas entregaram a torre por causa desse garfo. Ele só funciona enquanto a sua torre está em b5.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: Então o que você joga antes de capturar a torre?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | Depois de 1. Rb1 Rxb1, a torre se perde.
+done: A torre saiu da casa do garfo com xeque, e a torre preta não pôde fugir enquanto isso.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: Você joga de pretas. A sua torre está atacada, e a branca em c4 também. Procure algo maior.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | Depois de 1...Nxc4 2. Kxb3, as brancas também capturaram a sua torre, e agora o rei ataca o seu cavalo.
+done: O xeque veio primeiro, e depois a captura foi mate. Antes de retomar, procure um xeque no meio.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: Você joga de brancas. Os dois cavalos estão atacados. Ganhe um sem perder o outro.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | Depois de 1. Kxf2 Kxd4, os dois cavalos saíram, e o peão a mais das pretas decide.
+done: O cavalo foi a uma casa protegida e deu xeque no caminho. O lance intermediário mais forte é um xeque, porque precisa ser respondido na hora.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | Duas variantes, uma escolha
+goal: Siga dois bons lances até o fim e compare o que sobra no tabuleiro.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: Muitas vezes dois lances parecem bons. Não compare os lances, compare as posições no fim das duas variantes: quem tem mais peças, qual rei está mais seguro, qual peão corre? Siga cada variante até nada mais estar atacado, depois decida.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: O peão pode capturar o cavalo ou passar por ele. Compare o que sobra no fim.
+line: a7 Nd6+ Ka6
+wrong: axb7 | Depois de 1. axb7 Kxb7, sobram só os dois reis. Isso é empate.
+done: O seu rei mantém o rei preto longe de b7, então nada para o peão. O lance que captura algo era o pior.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: As brancas podem entregar a torre ou a dama. Siga as duas variantes. Qual é a certa?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | O rei preto sai por g5, e as brancas não têm mais dama.
+done: Os mesmos dois lances em outra ordem. Numa variante o rei fica preso, na outra ele escapa.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: Você joga de pretas. Trocar as torres em f6 ou levar a sua para um lugar seguro? Compare as duas variantes.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | Depois de 1...Ra4 2. Rxf7+, o peão se foi, e resta só um empate.
+done: No fim desta variante, é a vez das brancas, e o rei precisa largar o peão-f6. Você o captura, e o seu próprio peão é promovido.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: Você joga de pretas. Depois de 1...Rxc6 2. Rxc6 Kxc6 3. Kh5, sobram só peões. Isso é bom para você?
+right: Não, o peão-h se perde | loses:Rxc6
+wrong: Sim, é um empate fácil | not loses:Rxc6 | As brancas capturam em h6 em seguida, e o seu rei está longe demais para parar o peão branco.
+done: A troca de torres anterior a esta era boa, e esta é ruim. Com as torres no tabuleiro, as pretas seguram o empate. Só o fim da variante mostra qual é qual.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: O seu bispo está atacado, e o preto em b3 também. Compare capturar na hora com um lance mais tranquilo.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | Depois de 1. Rxb3 gxf6, os dois lados capturaram um bispo. Nada é ganho.
+wrong: Bxg7 | Depois de 1. Bxg7 Kxg7 2. Rxb3, os dois lados perderam um bispo, e os peões estão iguais.
+done: O bispo foi para um lugar seguro e atacou a torre ao mesmo tempo. As pretas não conseguiam salvar a torre e o bispo com um só lance.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | A última olhada
+goal: Faça três perguntas antes de cada lance, e a maioria dos erros graves some.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: Você achou o seu lance. Antes de jogá-lo, faça três perguntas. A casa nova é segura? O que a peça protegia ou bloqueava na casa antiga? Quais xeques, capturas e ameaças o adversário tem agora?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: As brancas querem capturar em a3 com o peão-b2. Toque nas casas que este peão controla agora.
+squares: attacks b2
+done: Ele controla a3 e c3. Se capturar em a3, ninguém mais controla c3.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Então é seguro para as brancas capturar em a3?
+right: Não, um garfo de cavalo ganha a dama | loses:bxa3
+wrong: Sim, o peão em a3 está de graça | not loses:bxa3 | Depois de 1. bxa3 Nc3+ 2. Kb2 Nxe4, a dama se perde.
+done: A segunda pergunta encontra o erro: o peão tinha uma tarefa em b2. Um peão que captura sempre deixa algo para trás.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: Você joga de brancas. O peão em a3 parece de graça. Faça as três perguntas e depois jogue o melhor lance.
+line: Nb4+
+wrong: Nxa3 | Depois de 1. Nxa3 Ra1+ 2. Nb1 Rxb1#, é mate.
+wrong: Rxa3+ | Depois de 1. Rxa3+ Rxa3 2. Nxa3, sobra só o cavalo, e isso é empate.
+done: A terceira pergunta mostra o xeque em a1. E, enquanto procura xeques, você vê o seu: o cavalo dá um garfo no rei e na torre.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: As brancas podem capturar o peão em b5?
+right: Não, um lance de peão abre a fileira | loses:Rxb5
+wrong: Sim, o peão-d5 bloqueia a torre | not loses:Rxb5 | Depois de 1. Rxb5 d4+, o peão dá xeque, e a torre preta agora ataca a sua.
+done: Uma peça que está no caminho pode se mover, e com xeque ela se move de graça. Olhe através dessas peças quando fizer a terceira pergunta.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: Você joga de pretas. O que há de errado com 1...hxg5?
+right: Abre a coluna h | loses:hxg5
+wrong: Nada, ganha um peão | not loses:hxg5 | Depois de 1...hxg5 2. Rh1+ Rh2 3. Rxh2#, é mate.
+done: O peão-h6 bloqueava a coluna na frente do seu rei. Três perguntas curtas levam dez segundos e salvam muitas partidas.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

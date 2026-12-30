@@ -1,0 +1,211 @@
+[CourseId "alapin"]
+[Course "Sicilya Alapin"]
+[Side "white"]
+[Order "410"]
+[Summary "c3 ve d4 ile bir piyon merkezi kur ve büyük ana varyantlardan kaçın. Her biri net planlı altı basit düzen."]
+[ChapterId "alapin-nc6-starter"]
+[Chapter "2...Nc6: merkezi kur"]
+[Tier "starter"]
+[Idea "c piyonun d4’ü hazırlar, böylece orada bir piyon geri alabilir. Siyah ...d5 ile karşılık verdiğinde taşların tempo kazanarak dışarı çıkar."]
+[Plan "Diğer atı c3’e getir. || Vezire saldırıyor, yani taş geliştirip bir hamle kazanıyorsun. Sonra rok at."]
+[PlanMoves "Nc3 Be2 O-O"]
+[NotPlan1 "Ne5 | Atla e5’e sıçra. | d4’ü korumayı bırakıyor ve Siyah o piyonu alıyor."]
+[NotPlan2 "a3 | Siyah’ın taşlarını b4’ten uzak tut. | Sonra işe yarayabilir. Şimdi taş geliştirip bunun yerine vezire saldırabilirsin."]
+[Structure "d4’te izole piyonun var ve taşların için hatlar açık"]
+
+1. e4 { Merkezde bir piyon; filin ve vezirin artık dışarı çıkabilir. || Bu tek hamle alan kazanıyor, d5’i tutuyor ve iki hat açıyor. [%cal Ge4d5,Gf1a6] [%claim controls:d5 opens:f1,d1] } c5
+2. c3 { d4’ü hazırla. Siyah orada alırsa c piyonun geri alır ve merkezde iki piyonun olur. || Bedeli c3 karesi. Piyon ilerleyene kadar atın onu kullanamaz. [%cal Gc3d4,Gd2d4] [%claim controls:d4] [%right controls:d4 | d4’ü piyonun için hazırlıyor.] [%wrong attacks:c5 | c5’teki piyona saldırıyor. | c3’teki piyon b4 ve d4’ü tutar. Sırada d piyonu c5’e saldırır.] [%wrong develops | Oyuna yeni bir taş sokuyor. | Üstelik senin atının en iyi karesini elinden alıyor. Bütün mesele d4.] } Nc6
+3. d4 { Merkezi al ve c5’e saldır. [%cal Gd4c5] [%claim attacks:c5 opens:c1] [%right attacks:c5 | c5’teki piyona saldırıyor.] [%wrong attacks:c6 | c6’daki ata saldırıyor. | Henüz değil. Bunun için piyonun d5’e ilerlemesi gerekirdi.] [%wrong passed:d4 | Geçer piyon oluşturuyor. | Siyah’ın c5, d7 ve e7’de onu durdurabilecek piyonları var.] } cxd4
+4. cxd4 { Piyonla geri al. Artık merkez senin ve c3 atın için boş. [%claim captures:d4] } d5
+5. exd5 { Al. Piyonu yalnızca Siyah’ın veziri geri kazanabilir ve erkenden dışarı çıkar. [%claim captures:d5 attacks:c6] } Qxd5 { [%threat Qxd4 | Siyah piyonu kazanır, çünkü at da vezir de ona saldırıyor.] }
+6. Nf3 { Taş geliştir ve d4’ü ikinci kez koru. [%cal Gf3d4] [%claim develops defends:d4] [%right defends:d4 | d4’teki piyonu koruyor.] [%wrong attacks:d5 | d5’teki vezire saldırıyor. | Bunu diğer at, sonraki hamlede c3’ten yapar.] [%wrong can-castle:king | Sonraki hamlede rok atabilirsin. | f1’deki fil hâlâ yolda duruyor.] } *
+
+[ChapterId "alapin-nc6-e6"]
+[Chapter "2...Nc6 ve ...e6: d5’e sür"]
+[Tier "starter"]
+[Idea "Siyah d5 karesini boş bırakıyor. d piyonunu hemen oraya sür ve atı oradan oraya kovala."]
+[Plan "d6’ya ilerle. || Piyon Siyah’ın d piyonunu durdurur ve iki fili de içeri kapatır. Siyah önce ...d6 veya ...Bd6 oynarsa atı f4 ile kovala. ...Qe7 sonrasında önce Be2 oyna, çünkü d6 f3’te mata izin verir."]
+[PlanMoves "d6 Nf3"]
+[NotPlan1 "h4 | h piyonuyla ileri atıl. | Siyah ...d6 oynar ve taşlarını yine de dışarı çıkarır."]
+[NotPlan2 "a3 | Taşları b4’ten uzak tut. | Çok yavaş. Siyah ...d6 oynar ve en iyi şansın gider."]
+[Structure "Senin d5’teki piyonun Siyah’ın d7’deki piyonuna karşı ve e hattı açık"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } Nc6 3. d4 { Merkezi al ve c5’e saldır. } cxd4 4. cxd4 { Piyonla geri al. } e6
+5. d5 { Hemen ilerleyip geç ve atı kovala. || Aynı sürüş 4...d6 ve 4...g6’ya karşı da işler. Yalnızca 4...d5 sonrasında kare doludur, o zaman da orada takas edersin. [%cal Gd5c6] [%claim attacks:c6,e6] [%right attacks:c6 | c6’daki ata saldırıyor.] [%wrong passed:d5 | Geçer piyon oluşturuyor. | Siyah’ın d7 ve e6’daki piyonları hâlâ onun yolunda.] [%wrong defends:e4 | e4’teki piyonu koruyor. | Piyon geriyi değil, ileriyi korur. Burada e4, d5’i koruyor.] } exd5
+6. exd5 { Geri al. Ata hâlâ saldırılıyor. [%claim captures:d5 attacks:c6] } Ne5
+7. Nc3 { Taş geliştir ve d5’i koru. [%claim develops defends:d5] [%right defends:d5 | d5’teki piyonu koruyor.] [%wrong attacks:e5 | e5’teki ata saldırıyor. | c3’ten at e5’e ulaşamaz. f piyonu ona saldırabilir.] [%wrong can-castle:queen | Sırada vezir kanadına rok atabilirsin. | c1’deki fil ve vezirin daha oynaması gerekiyor.] } *
+
+[ChapterId "alapin-nc6-trap"]
+[Chapter "2...Nc6 ve ...g6: at kazan"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Yine d5’e sürersin. At bu kez ortaya sıçrarsa dönüş yolu kalmaz."]
+[Plan "Atı piyonla al. || Sonra taş geliştir ve rok at. Bir taş öndesin. Siyah önce ...e6 oynarsa Nc3 ile yanıt ver: e4’ü h4’ten gelecek vezir şahına karşı korur."]
+[PlanMoves "fxe5 Nc3"]
+[NotPlan1 "h4 | h piyonuyla saldırı başlat. | Atı artık alabilirsin. ...Bg7 sonrasında Siyah karşılığında bir piyon geri alır."]
+[NotPlan2 "Qd4 | Ata vezirle de saldır. | Siyah’ın fili g7’ye gelir ve atın arasından vezire bakar."]
+[Structure "d5, e4 ve f4’teki piyonların merkeze sahip"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } Nc6 3. d4 { Merkezi al ve c5’e saldır. } cxd4 4. cxd4 { Piyonla geri al. } g6
+5. d5 { İlerleyip geç ve atı kovala. [%claim attacks:c6] } Ne5 { Aktif görünüyor, ama atın güvenli dönüş yolu yok. }
+6. f4 { Ata saldır. Gidebileceği her kareyi tutuyorsun, yani gitti. || 6...Nc4 7. Bxc4 sonrasında onu fil, 6...Ng4 7. Qxg4 sonrasında vezir alır. c6’da ise d piyonun bekliyor. [%cal Gf4e5,Gf1c4,Gd1g4,Gd5c6] [%claim attacks:e5] [%right attacks:e5 | Kaçamayan bir ata saldırıyor.] [%wrong attacks:g6 | Şahın önündeki g6 piyonuna saldırıyor. | f4’teki piyon e5 ve g5’e saldırır.] [%wrong develops | Saldırıya yeni bir taş getiriyor. | Taşların yerinde duruyor, ama atın karelerini tutuyorlar.] } *
+
+[ChapterId "alapin-d5-starter"]
+[Chapter "2...d5: vezir dışarı çıkar"]
+[Tier "starter"]
+[Idea "Siyah hemen e4’e saldırır. Takas et, d4 ile merkezi al ve sakince taş geliştir. Siyah ne yaparsa yapsın fil e2’ye gider."]
+[Plan "Atı a3’e, oradan da b5’e getir. || Oradan c7’ye bakar, orada şaha ve kaleye çatal atabilir. Önce ...cxd4 gelirse bunun yerine piyonla geri al ve Nc3 oyna."]
+[PlanMoves "Na3 Nb5"]
+[NotPlan1 "Ne5 | Atla e5’e sıçra. | Siyah onu takas eder ve vezir senin e5’teki piyonunu kazanır."]
+[NotPlan2 "b4 | b piyonuyla vezir kanadında alan kazan. | Siyah onu iki kez alır ve bir piyon kaybedersin."]
+[Structure "Senin c3 ve d4’teki piyonların Siyah’ın c5 ve e6’dakilere karşı"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } d5 { [%threat dxe4 | Siyah bir piyon kazanır.] }
+3. exd5 { Takas et. Siyah’ın veziri genellikle geri alır ve erkenden dışarı çıkar. || d5’te her zamankinden daha güvende, çünkü kendi piyonun atı c3’ten uzak tutuyor. O yüzden önce merkezi al. [%claim captures:d5] } Qxd5
+4. d4 { Merkezi al ve c5’e saldır. [%claim attacks:c5 opens:c1] } Nf6
+5. Nf3 { Taş geliştir ve d4’ü koru. [%claim develops defends:d4] } e6
+6. Be2 { Taş geliştir ve rok atmaya hazırlan. || e2’deki fil d hattını açık bırakır, böylece vezirin d4’ü hâlâ korur. [%cal Gd1d4,Ge1g1] [%claim develops can-castle:king] [%right can-castle:king | Sonraki hamlede rok atabilirsin.] [%wrong attacks:d5 | d5’teki vezire saldırıyor. | e2’den fil bir yanda c4 ve b5’e, öbür yanda f3’e bakar.] [%wrong defends:d4 | d piyonuna daha çok destek veriyor. | Fil açık karelerde gider, d4 ise koyu.] } Nc6
+7. O-O { Şahı güvene al. || Siyah 7...cxd4 8. cxd4 ile takas ederse at bunun yerine c3’e gider ve vezire saldırır. [%claim castles] } *
+
+[ChapterId "alapin-nf6-starter"]
+[Chapter "2...Nf6: atı kovala"]
+[Tier "starter"]
+[Idea "Siyah e4’e saldırır ve atın onu c3’ten koruyamaz. O yüzden piyonu sür ve saldıran bir hamleyle alan kazan."]
+[Plan "Veziri e2’ye koy ve rok at. || Vezir, Siyah’tan alan alan piyon olan e5’i destekler ve c4’teki fili korur."]
+[PlanMoves "Qe2 O-O"]
+[NotPlan1 "g4 | g piyonuyla saldır. | Kendi şah kanadını açıyor ve Siyah’ın saldırdığı e5 için hiçbir şey yapmıyor."]
+[NotPlan2 "b4 | b piyonuyla alan kazan. | Siyah’ın d5’teki atı onu alıverir."]
+[Structure "d4 ve e5’teki piyonların, Siyah’ın d6 ve e6’daki piyonlarına karşı"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } Nf6 { [%threat Nxe4 | O piyonu koruyan yok.] }
+3. e5 { Atı kovala ve alan kazan. || Kendi piyonun c3’te duruyor, yani at e4’ü oradan koruyamaz. En iyi yanıt ilerleyip geçmek. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | f6’daki ata saldırıyor.] [%wrong controls:d5 | d5’in kontrolünü alıyor. | e5’teki piyon d6 ve f6’yı tutar. At sırada d5’e gider.] [%wrong opens:f1 | f1’deki filin yolunu açıyor. | O yol ilk hamlenden beri açık.] } Nd5
+4. d4 { Merkezi al ve c5’e saldır. [%claim attacks:c5 opens:c1] } cxd4
+5. Nf3 { Taş geliştir ve d4’e saldır. O piyonu sonraki hamlede alabilirsin. || c3’te alırsa d hattı açılır ve vezirin atı kazanır: 5...dxc3? 6. Qxd5. c piyonuyla hemen almak da aynı ölçüde iyi. [%cal Gf3d4,Gc3d4] [%claim develops attacks:d4] [%right attacks:d4 | d4’teki piyona saldırıyor.] [%wrong attacks:d5 | d5’teki ata saldırıyor. | f3’ten at d4 ve e5’e bakar. Fil c4’ten d5’e saldırabilir.] [%wrong can-castle:king | Sonraki hamlede rok atabilirsin. | f1’deki fil hâlâ yolda duruyor.] } e6
+6. cxd4 { Şimdi geri al. d piyonu e5’i destekler. [%claim captures:d4 defends:e5] } d6
+7. Bc4 { Taş geliştir ve d5’teki ata saldır. [%cal Gc4d5] [%claim develops attacks:d5 can-castle:king] [%right attacks:d5 | d5’teki ata saldırıyor.] [%wrong attacks:e6 | e6’daki piyona saldırıyor. | d5’teki at arada duruyor.] [%wrong defends:d4 | d4’teki piyonu koruyor. | Fil açık karelerde gider, d4 ise koyu.] } *
+
+[ChapterId "alapin-e6-starter"]
+[Chapter "2...e6: merkezi kapat"]
+[Tier "starter"]
+[Idea "Siyah ...d5’i hazırlar. Geldiğinde ilerleyip geç. Piyon zincirin alan alır ve Siyah’ın oyunu d4’e karşıdır."]
+[Plan "b4’ü sür ve fili b2’ye koy. || 6...c4 sonrasında bunun yerine 7. Nbd2 oyna, 6...a5 sonrasında ise 7. Bd3 oyna. Orada b4 piyon kaybettirirdi."]
+[PlanMoves "b4 Bb2"]
+[NotPlan1 "dxc5 | c5’teki piyonu al. | Siyah’ın fili geri alır ve vezirle birlikte f2’ye nişan alır."]
+[NotPlan2 "Ng5 | Atla g5’e sıçra ve f7’ye bak. | At d4’ü korumayı bırakıyor ve Siyah o piyonu kazanıyor."]
+[Structure "Piyon zinciri: sen c3, d4 ve e5’te, Siyah d5 ve e6’da"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } e6
+3. d4 { Merkezi al ve c5’e saldır. [%claim attacks:c5 opens:c1] } d5 { [%threat dxe4 | Siyah bir piyon kazanır.] }
+4. e5 { İlerleyip geç ve alan kazan. || Siyah’ın atı f6’daki en iyi karesini kaybediyor, c8’deki fil de e6’daki piyonun arkasında kalıyor. [%cal Ge5f6,Ge5d6] [%claim controls:d6,f6] [%right controls:f6 | f6 karesini Siyah’ın atının elinden alıyor.] [%wrong attacks:d5 | d5’teki piyona saldırıyor. | e5’teki piyon d6 ve f6’ya bakar.] [%wrong opens:f1 | f1’deki filin yolunu açıyor. | O yol ilk hamlenden beri açık.] } Nc6
+5. Nf3 { Taş geliştir, d4 ve e5’i koru. [%claim develops defends:d4,e5] } Qb6 { Siyah d4’e üçüncü kez saldırıyor ve b2’ye bakıyor. }
+6. a3 { Alan kazandıran ve c5’e saldıran b4’ü hazırla. || Siyah’ın oyunu c5’teki piyona bağlı. b4 sonrasında Siyah onunla ne yapacağına karar vermeli. [%cal Gb2b4,Gb4c5] [%claim controls:b4] [%right controls:b4 | b4’e sürmeyi hazırlıyor.] [%wrong defends:b2 | b2’deki piyonu koruyor. | Bunu c1’deki fil yapar.] [%wrong attacks:b6 | b6’daki vezire saldırıyor. | a3’teki piyon yalnızca b4’e bakar.] } *
+
+[ChapterId "alapin-d6-starter"]
+[Chapter "2...d6: tam merkez"]
+[Tier "starter"]
+[Idea "Siyah d4 için savaşmaz ve iki merkez piyonunu da almana izin verir. Atları arkalarında geliştir ve rok at."]
+[Plan "Rok at, sonra h3 oyna. || Siyah’ın filini g4’ten uzak tutar ve merkezin güçlü kalır. Siyah ...d5 oynarsa e5 ile ilerleyip geç."]
+[PlanMoves "O-O h3"]
+[NotPlan1 "e5 | e piyonunu atın üstüne sür. | Siyah onu alır ve iki merkez piyonun bire iner."]
+[NotPlan2 "b3 | b2 için bir fil hazırla. | c3’teki at korumasını kaybeder. ...d5 ve e5 sonrasında Siyah’ın atı e4’e sıçrayıp ona saldırır."]
+[Structure "Senin d4 ve e4’teki piyonların Siyah’ın d6’dakine karşı"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } d6
+3. d4 { Merkezi al ve c5’e saldır. [%claim attacks:c5 opens:c1] } cxd4
+4. cxd4 { Geri al. İki piyonun merkezde yan yana duruyor. [%claim captures:d4] } Nf6 { [%threat Nxe4 | O piyonu koruyan yok.] }
+5. Nc3 { Taş geliştir ve e4’ü koru. c piyonu bu kareyi boş bıraktı. [%cal Gc3e4] [%claim develops defends:e4] [%right defends:e4 | e4’teki piyonu koruyor.] [%wrong defends:d4 | d4’teki piyonu koruyor. | Bunu vezir yapar. Diğer at f3’ten yardım edecek.] [%wrong attacks:d6 | d6’daki piyona saldırıyor. | c3’ten at b5, d5 ve e4’e bakar.] } g6
+6. Nf3 { Taş geliştir ve d4’ü koru. Sırada Siyah’ın fili aynı çaprazda g7’ye gelir. [%claim develops defends:d4] } Bg7
+7. Be2 { Taş geliştir ve rok atmaya hazırlan. || Siyah senin atını g4’ten açmaza alırsa bu fil onu zaten koruyor. [%cal Ge1g1] [%claim develops can-castle:king] [%right can-castle:king | Sonraki hamlede rok atabilirsin.] [%wrong defends:e4 | e piyonuna daha çok destek veriyor. | e2’den fil e4’ü görmez. c3’teki at onu korur.] [%wrong controls:g5 | Siyah’ın taşlarını g5’ten uzak tutuyor. | Fil açık karelerde hareket eder, g5 ise koyu.] } *
+
+[ChapterId "alapin-g6"]
+[Chapter "2...g6 ve ...d5"]
+[Tier "club"]
+[Idea "g7’deki fil açık bir çapraz ister. e5’teki piyonun onu kapatır. Sonra Siyah’ın diğer filini g4’ten uzak tut."]
+[Plan "Fili b5’e koy ve rok at. || Sonra diğeri f4’e gidip e5’i destekler. Siyah b5’i ...a6 ile tutarsa bunun yerine Bd3 oyna."]
+[PlanMoves "Bb5 O-O Bf4"]
+[NotPlan1 "Bg5 | Fili g5’e koy. | Siyah onu ...f6 ile kovalar ve aynı anda senin merkezine saldırır."]
+[NotPlan2 "b4 | b piyonuyla alan kazan. | Siyah’ın c6’daki atı onu alıverir."]
+[Structure "Senin d4 ve e5’teki piyonların Siyah’ın d5 ve e7’dekilere karşı"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } g6
+3. d4 { Merkezi al ve c5’e saldır. [%claim attacks:c5 opens:c1] } cxd4 4. cxd4 { Piyonla geri al. [%claim captures:d4] } d5 { [%threat dxe4 | Siyah bir piyon kazanır.] }
+5. e5 { İlerleyip geç ve Siyah’ın filinin önündeki çaprazı kapat. || Siyah bunun yerine 4...Bg7 oynarsa 5. Nc3 ile taş geliştir ve iki piyonu yan yana tut. [%cal Ge5f6] [%claim controls:d6,f6] [%right controls:f6 | f6’yı Siyah’ın elinden alıyor.] [%wrong attacks:d5 | d5’teki piyona saldırıyor. | e5’teki piyon d6 ve f6’ya bakar.] [%wrong passed:e5 | Geçer piyon oluşturuyor. | Siyah’ın e7 ve f7’deki piyonları onun yolunda.] } Bg7
+6. Nc3 { Taş geliştir ve d5’e saldır. [%claim develops attacks:d5] } Nc6
+7. h3 { Atın f3’e gelmeden önce c8’deki fili g4’ten uzak tut. || f3’teki at d4’ü korumak zorunda. g4’ten bir açmaz bunu zorlaştırırdı. [%csl Rg4] [%claim controls:g4] [%right controls:g4 | Siyah’ın filinin g4’ü kullanmasını önlüyor.] [%wrong attacks:g6 | g6’daki piyona saldırmaya hazırlanıyor. | h3’te kalır. Tek görevi g4’ü tutmak.] [%wrong develops | h1’deki kaleyi oyuna sokuyor. | Kale yerinde kalıyor. Hamle g4’ü tutuyor.] } Nh6
+8. Nf3 { Şimdi taş geliştir. At d4 ve e5’i korur ve onu hiçbir şey açmaza alamaz. [%claim develops defends:d4,e5] } *
+
+[ChapterId "alapin-d5-bg4"]
+[Chapter "2...d5 ile ...cxd4 ve ...Bg4"]
+[Tier "club"]
+[Idea "Siyah d4’ü koruyan atı açmaza alır. Açmazı fille kır, küçük bir numara sayesinde piyon güvende."]
+[Plan "Piyonu d5’e sür. || Merkezde hatlar açılıyor ve Siyah’ın şahı hâlâ orada duruyor."]
+[PlanMoves "d5"]
+[NotPlan1 "Ne5 | Atla e5’e sıçra. | Siyah e2 ve e5’te takas eder, sonra vezir senin oradaki piyonunu alır."]
+[NotPlan2 "Na4 | Atı kenara götür. | Piyonunun ulaşmak istediği kare olan d5’i veriyor."]
+[Structure "d4’te izole piyonun var ve taşların için hatlar açık"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } d5 3. exd5 { Takas et. Vezir erkenden dışarı çıkar. } Qxd5 4. d4 { Merkezi al ve c5’e saldır. } cxd4
+5. cxd4 { Geri al. Artık c3 atın için boş. || 5...Nc6 sonrasında 2...Nc6 sonrasındaki konumun aynısı oluşur. Siyah ona iki yoldan ulaşabilir. [%claim captures:d4] } Nc6
+6. Nf3 { d4’ü ikinci kez koru. } Bg4 { [%threat Bxf3 | Siyah d4’ü koruyan atı kaldırıyor.] }
+7. Be2 { Açmazdan kurtul ve rok atmaya hazırlan. || d4’teki piyon zehirli: 7...Bxf3 8. Bxf3 Qxd4? 9. Bxc6+ bxc6 10. Qxd4 ve veziri kazandın. [%cal Ge2f3,Gf3c6] [%claim develops defends:f3 can-castle:king] [%right defends:f3 | Atın açmazını bitiriyor.] [%wrong attacks:g4 | g4’teki file saldırıyor. | f3’teki kendi atın arada duruyor.] [%wrong attacks:d5 | d5’teki vezire saldırıyor. | Bunu at, sonraki hamlede c3’ten yapar.] } e6
+8. Nc3 { Taş geliştir ve veziri kovala. [%cal Gc3d5] [%claim develops attacks:d5] [%right attacks:d5 | d5’teki vezire saldırıyor.] [%wrong defends:d4 | d4’teki piyona daha fazla destek veriyor. | Bunu vezir ve diğer at yapar.] [%wrong attacks:g4 | g4’teki file saldırıyor. | c3’ten at b5, d5 ve e4’e bakar.] } Qa5
+9. O-O { Şahı güvene al. [%claim castles] } Nf6 10. h3 { File niyetini sor. [%claim attacks:g4] } Bh5
+11. Be3 { d4’ü bir kez daha koru ve gelişimini tamamla. || İki at ve iki fil de artık dışarıda, Siyah’ın şahı ise hâlâ ortada. [%cal Ge3d4,Gd4d5] [%claim develops defends:d4] } *
+
+[ChapterId "alapin-e6-sacrifice"]
+[Chapter "2...e6: h7’de fil fedası"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "e5’teki piyonun her atı f6’dan uzak tutar, bu yüzden h7’yi korumak zor. Siyah çok erken rok atarsa fil oraya vurur."]
+[Plan "h7’de vezirle mat et. || Siyah ...Re8 ile kaçarsa h7 ve h8’de şah çek ve atı da getir."]
+[PlanMoves "Qh7#"]
+[NotPlan1 "O-O | Önce rok at, sonra saldır. | Mata bir hamle kaldı. Siyah bu zamanı kaçmak için kullanır."]
+[NotPlan2 "Nxf7 | f7’deki piyonu atla al. | h7 üzerindeki korumasını bırakıyor ve Siyah’ın kalesi onu alıyor."]
+[Structure "e5’teki piyonun Siyah’ın taşlarını f6’dan uzak tutuyor"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } e6 3. d4 { Merkezi al ve c5’e saldır. } cxd4
+4. cxd4 { Piyonla geri al. [%claim captures:d4] } d5 { [%threat dxe4 | Siyah bir piyon kazanır.] }
+5. e5 { İlerleyip geç ve alan kazan. [%claim controls:d6,f6] } Nc6 6. Nf3 { Taş geliştir, d4 ve e5’i koru. [%claim develops defends:d4,e5] } Bb4+
+7. Nc3 { Şahı kapat ve taş geliştir. [%claim develops blocks:b4-e1] [%right blocks:b4-e1 | Şahı önlüyor ve taş geliştiriyor.] [%wrong attacks:b4 | b4’teki file saldırıyor. | Fil bunun yerine onu açmaza alır. a3’teki bir piyon file saldırabilirdi.] [%wrong defends:d4 | d4’teki piyona daha fazla destek veriyor. | Bunu vezir ve diğer at yapar.] } Nge7
+8. Bd3 { h7’ye nişan al. || Siyah rok atarsa o piyonu yalnızca şah korur. f6’ya yardıma gelebilecek at yok. [%cal Gd3h7] [%csl Rh7] [%claim develops attacks:h7 can-castle:king] [%right attacks:h7 | h7’deki piyona saldırıyor.] [%wrong attacks:d5 | d5’teki piyona saldırıyor. | d3’ten fil bir yanda h7’ye, öbür yanda b5’e bakar.] [%wrong defends:e5 | e5’teki piyonu koruyor. | Fil açık karelerde gider, e5 ise koyu.] } O-O { Doğal görünüyor, ama şah bir saldırının içine yürüyor. }
+9. Bxh7+ { Şahı dışarı çekmek için fili feda et. || Şah h8’e giderse fil geri çekilir. Bir piyon öndesin ve hâlâ saldırıyorsun. [%cal Gd3h7,Gf3g5] [%claim captures:h7 check] [%right check | Şahı bir şahla dışarı çekiyor.] [%wrong safe | Piyon alıyor ve Siyah geri alamıyor. | Şah alabilir. O zaman atın da şah çekerek katılır.] [%wrong attacks:f8 | f8’deki kaleye saldırıyor. | h7’den fil g8’deki şaha saldırır.] } Kxh7
+10. Ng5+ { Sıradaki şah ve senin vezirinin yolunu açıyor. || 10...Kg6 11. h4 sonrasında piyon şah çekerek h5’e gelir ve şah açıkta kalır. [%cal Gd1h5] [%claim check reaches:d1-h5] } Kg8
+11. Qh5 { h7’de mat tehdit et. || 11...Re8 12. Qh7+ Kf8 13. Qh8+ Ng8 14. Nh7+ sonrasında şah ortaya kaçmak zorunda. [%cal Gh5h7,Gg5h7] [%claim threatens:Qh7#] [%right threatens:Qh7# | h7’de mat tehdit ediyor.] [%wrong check | Şah çekiyor. | g8’deki şaha henüz saldırılmıyor. Tehdit h7’de.] [%wrong defends:e5 | e5’teki piyonu koruyor. | g5’teki kendi atın arada duruyor.] } *
+
+[ChapterId "alapin-nf6-main"]
+[Chapter "2...Nf6: ...Nc6 ile ana varyant"]
+[Tier "advanced"]
+[Idea "Siyah senin merkezine taşlarla ve d piyonuyla saldırır. Filin c6’daki atı açmaza alır ve iki fille çıkarsın."]
+[Plan "Veziri g4’e koy, orada g7’ye saldırır. || f8’deki fil o piyonu kaybetmeden oynayamaz. Siyah ...a6 oynarsa önce c6’da al. Siyah g4’ü ...h5 ile tutarsa bunun yerine Be3 oyna."]
+[PlanMoves "Qg4 Be3"]
+[NotPlan1 "Ba4 | Fili a4’e geri çek. | Siyah’ın b6’daki atı onu takas eder ve açmaz kalkar."]
+[NotPlan2 "b4 | b piyonunu sürerek vezir kanadında alan kazan. | Siyah’ın f8’deki fili piyonu alıverir."]
+[Structure "d4’te izole bir piyonun ve iki filin var"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } Nf6 3. e5 { Atı kovala. } Nd5 4. d4 { Merkezi al. } cxd4 5. Nf3 { Önce taş geliştir. } Nc6
+6. cxd4 { Geri al ve e5’i destekle. [%claim captures:d4 defends:e5] } d6
+7. Bc4 { d5’teki ata saldır. [%claim develops attacks:d5] } Nb6 { [%threat Nxc4 | Siyah senin filini alır.] }
+8. Bb5 { Çekil ve diğer atı açmaza al. || c6’daki at d4 ve e5’e saldırır. Şaha karşı açmazda olduğu için hiçbir şey alamaz. [%cal Gb5c6,Gc6e8] [%claim pins:c6-e8] [%right pins:c6-e8 | Atı şaha karşı açmaza alıyor.] [%wrong defends:e5 | e5’teki piyonu koruyor. | Fil açık karelerde gider, e5 ise koyu.] [%wrong attacks:b6 | b6’daki ata saldırıyor. | Fil, şaha giden çaprazda c6’ya bakıyor.] } dxe5
+9. Nxe5 { Atla al ve c6’ya ikinci kez saldır. [%cal Ge5c6,Gb5c6] [%claim captures:e5 attackers:c6=2] [%right attackers:c6=2 | c6’ya ikinci kez saldırıyor.] [%wrong attacks:b6 | b6’daki ata saldırıyor. | e5’ten at c6, d7 ve f7’ye bakar.] [%wrong defends:d4 | d4’teki piyonu koruyor. | Artık bunu yapmayı bıraktı. Onu şimdi vezir koruyor.] } Bd7
+10. Nxd7 { Atını bir fille takas et. İki filin de sende kalır. [%claim captures:d7] } Qxd7
+11. Nc3 { Taş geliştir. d4’teki piyon şimdilik güvende. || 11...Qxd4? 12. Qxd4 sonrasında c6’daki at geri alamaz, çünkü filin onu şaha karşı açmaza alıyor. [%cal Gb5e8] [%claim develops controls:d5] [%right controls:d5 | d5’in kontrolünü alıyor.] [%wrong defends:d4 | d4’teki piyonu koruyor. | Bunu vezir yapıyor ve c6’daki açmaz ona yardım ediyor.] [%wrong attacks:d7 | d7’deki vezire saldırıyor. | c3’ten at d5, b5 ve e4’e bakar.] } e6
+12. O-O { Şah güvende. Sırada vezirin ve fillerin açık çaprazlar bulur. [%claim castles] } *
+
+[ChapterId "alapin-d5-main"]
+[Chapter "2...d5 ile ...Nf6 ve ...Bg4"]
+[Tier "advanced"]
+[Idea "Gelişimini önce sen tamamlarsın. Sonra vezir b7’ye vurur ve d piyonunun arkasındaki kale d5’e sürüşü hazırlar."]
+[Plan "Piyonu d5’e sür. || Ata saldırıyor ve kalelerin için hatlar açıyor. Siyah ...Nd5 ile tıkarsa orada atları takas et."]
+[PlanMoves "d5"]
+[NotPlan1 "g4 | Fili g piyonuyla kovala. | g6’ya geri dönüyor ve şahın örtüsünü kaybetti."]
+[NotPlan2 "Qxb7 | b7’deki piyonu al. | Siyah’ın kalesi b8’den vezire saldırır, sonra senin b2’deki piyonunu alır."]
+[Structure "d4’te d5’e sürülmek isteyen izole bir piyonun var"]
+
+1. e4 { Merkezi al. } c5 2. c3 { d4’ü hazırla. } d5 3. exd5 { Takas et. Vezir erkenden dışarı çıkar. } Qxd5 4. d4 { Merkezi al ve c5’e saldır. } Nf6 5. Nf3 { d4’ü koru. } Bg4
+6. Be2 { Bu file karşı her zaman olduğu gibi açmazı kır. [%claim develops defends:f3 can-castle:king] } e6
+7. O-O { Önce rok at. [%claim castles] } Nc6 8. h3 { File niyetini sor. [%claim attacks:g4] } Bh5
+9. Be3 { d4’ü bir kez daha koru. Artık c5’te almayı gerçekten tehdit ediyorsun. || Şimdiye kadar Siyah c5’teki piyonu kolayca geri kazanabiliyordu. Fil e3’teyken onu elinde tutabilirsin. [%cal Ge3d4,Gd4c5] [%claim develops defends:d4] [%right defends:d4 | d4’teki piyonu koruyor.] [%wrong attacks:c5 | c5’teki piyona saldırıyor. | d4’teki kendi piyonun arada duruyor. O piyon c5’e saldırıyor.] [%wrong attacks:d5 | d5’teki vezire saldırıyor. | Fil koyu karelerde gider, d5 ise açık.] } cxd4
+10. cxd4 { Piyonla geri al ve c3’ü at için boşalt. [%claim captures:d4] } Be7
+11. Nc3 { Taş geliştir ve veziri kovala. [%claim develops attacks:d5] } Qd6
+12. Qb3 { b7’ye saldır. Onu genellikle koruyan fil h5’te duruyor. [%cal Gb3b7] [%claim attacks:b7] [%right attacks:b7 | b7’deki piyona saldırıyor.] [%wrong attacks:f7 | f7’deki piyona saldırıyor. | e6’daki piyon arada duruyor.] [%wrong defends:d4 | d4’teki piyonu koruyor. | Artık bunu yapmayı bıraktı. Orayı fil ve at tutuyor.] } O-O
+13. Rfd1 { d piyonunun arkasına bir kale koy ve sürüşünü hazırla. || Kale ayrıca piyonun arasından Siyah’ın d6’daki vezirine bakıyor. [%cal Gd1d4,Gd4d5] [%claim defends:d4] [%right defends:d4 | d piyonunun arkasında durup onu destekliyor.] [%wrong attacks:d6 | d hattı boyunca d6’daki vezire saldırıyor. | d4’teki kendi piyonun arada duruyor.] [%wrong attacks:h5 | h5’teki file yapılan bir saldırıyı açığa çıkarıyor. | f3’teki atın hâlâ onun önünde duruyor.] } *

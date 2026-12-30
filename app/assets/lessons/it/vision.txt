@@ -1,0 +1,254 @@
+group: vision | Visione della scacchiera | Esercizi brevi per vedere case, linee e salti senza fatica.
+
+# vision-names | I nomi delle case
+goal: Trova subito qualsiasi casa, dal lato del Bianco e da quello del Nero.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Quando conosci le case per nome, puoi seguire una partita senza contare. Parti da pochi punti fissi: i quattro angoli, a1, h1, a8 e h8, e le quattro case del centro, d4, e4, d5 ed e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tocca c3, f3, c6 ed f6.
+squares: square c3 f3 c6 f6
+done: Ognuna tocca un angolo del centro. I cavalli ci vanno spesso con la loro prima mossa.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tocca tutte le case della quinta traversa.
+squares: rank 5
+done: Da a5 a h5. La metà del Bianco finisce appena sotto, con la quarta traversa.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Parti da e4. Sali di due case e vai di una a destra. Dove sei?
+right: In f6 | dark:f6
+wrong: In f5 | dark:f5 | È solo una casa in su e una a destra.
+wrong: In e6 | dark:e6 | Sono due case in su, ma manca il passo a destra.
+done: Salendo cambia il numero, andando a destra cambia la lettera. Ed è così che salta un cavallo.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Porta la torre su tutte e tre le stelle. Di’ il nome di ogni casa prima di andarci.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. A ogni mossa è cambiata la lettera o il numero, mai tutti e due.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Ora hai il Nero, e la scacchiera è girata. Porta la torre in f5.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Quella è la colonna c, un passo verso il Bianco. Deve cambiare la lettera, non il numero.
+done: I nomi restano gli stessi, ma da qui la colonna h è a sinistra e la prima traversa è in alto.
+
+# vision-colours | Chiara o scura
+goal: Sapere il colore di una casa senza guardarla.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Gli angoli a1 e h8 sono scuri, h1 e a8 sono chiari. Da lì ricavi il resto: un passo in su, in giù o di lato cambia il colore, un passo in diagonale lo mantiene.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tocca tutte le case chiare della prima traversa.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Chiare e scure si alternano, quindi è una casa sì e una no, a partire da b1.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Ecco un trucco per quando non hai una scacchiera sotto gli occhi. Trasforma la lettera in un numero, da «a» uguale 1 fino a h uguale 8, e aggiungi la traversa. Una somma pari è una casa scura, una dispari una chiara. Per c5 fa 3 più 5, quindi 8: scura.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Distogli lo sguardo dalla scacchiera e calcola. Di che colore è g4?
+right: Chiara | light:g4
+wrong: Scura | dark:g4 | La colonna g è la numero 7, e 7 più 4 fa 11. Una somma dispari è una casa chiara.
+done: 7 più 4 fa 11, una somma dispari, quindi g4 è chiara.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Questo cavallo sta su una casa scura. E le case in cui può saltare?
+right: Sono tutte chiare | light:g6
+wrong: Sono tutte scure | dark:g6 | Provane una: g6 è una casa chiara.
+wrong: Ce ne sono di tutte e due | dark:c4 | Prova c4 e g6. Sono chiare tutte e due, e lo sono anche le altre sei.
+done: Un cavallo cambia colore a ogni salto. Un alfiere mai.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Quale di queste case potrà raggiungere un giorno questo alfiere?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 più 4 fa un numero pari, quindi h4 è scura. Questo alfiere è partito da una casa chiara.
+wrong: a3 | light:a3 | 1 più 3 fa un numero pari, quindi a3 è scura. Questo alfiere è partito da una casa chiara.
+done: b1 è chiara, quindi l’alfiere resta sulle case chiare per tutta la partita.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Ora vacci. Quante mosse ti bastano?
+piece: b1
+stars: h5
+moves: 2
+done: Sulla scacchiera vuota a un alfiere bastano al massimo due mosse per qualsiasi casa del suo colore.
+
+# vision-diagonals | Vedere le diagonali
+goal: Segui con gli occhi una diagonale da un bordo all’altro della scacchiera.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Colonne e traverse si vedono facilmente, le diagonali meno. Le due più lunghe vanno da angolo ad angolo: da a1 a h8 sulle case scure, da h1 ad a8 su quelle chiare. Un pezzo lontano su una linea così sfugge facilmente.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Tocca tutte le case che questo alfiere attacca.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: Una linea corta fino ad a3 e una lunga fino ad h6. Seguile tutte e due fino al bordo.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Un pezzo nero attacca il pedone in g2. Toccalo.
+squares: attackers g2 black
+expect: b7
+done: L’alfiere in b7 guarda attraverso tutta la scacchiera. Anche la donna in d6 ha una lunga diagonale, ma finisce in h2.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: Dove incontra la colonna «a» la diagonale di questo alfiere?
+right: In a6 | attacks:f1-a6
+wrong: In a5 | attacks:f1-a5 | Vai passo per passo: e2, d3, c4, b5, e poi a6.
+wrong: In a7 | attacks:f1-a7 | Vai passo per passo: e2, d3, c4, b5, e poi a6.
+done: Cinque colonne a sinistra e cinque traverse in su. Su una diagonale i due numeri sono sempre uguali.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: Due alfieri, quattro diagonali. Tocca le due case che i due alfieri attaccano insieme.
+squares: square b2 h6
+expect: b2 h6
+done: Una è vicina all’alfiere bianco, l’altra a quello nero. Segui ogni linea fino in fondo, anche quelle corte.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: Il pedone blocca la via breve. Porta l’alfiere sulla stella nel minor numero di mosse possibile.
+piece: c1
+stars: a3
+moves: 3
+done: Esci sulla linea lunga, attraversa e torna. Quando una diagonale è chiusa, cerca quella che la incrocia.
+
+# vision-knight-routes | I percorsi del cavallo
+goal: Vedere quanti salti servono a un cavallo, e che strada fa.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Un cavallo è goffo sulle brevi distanze. Non copre nessuna delle case che lo toccano, e per alcune case vicine impiega più che per altre lontane. In questa lezione scopri quali.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: La stella è proprio accanto al cavallo. Quante mosse ti bastano?
+piece: d4
+stars: d5
+moves: 3
+done: Tre salti per un solo passo in avanti. Non possono essere due, perché dopo due salti il cavallo torna sul colore di partenza.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Ora la stella è a due passi in diagonale. Quante mosse ti bastano?
+piece: d4
+stars: f6
+moves: 4
+done: Quattro salti, più che per quasi tutte le case della scacchiera. Un re a due passi in diagonale è al sicuro dal cavallo per un po’.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Il cavallo vuole arrivare in f4 in due mosse. Tocca le due case dove può fermarsi per strada.
+squares: square e2 h3
+expect: e2 h3
+done: Pensa al contrario: quali case copre un cavallo in f4, e quali di queste può raggiungere da g1?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Porta il cavallo su tutte e tre le stelle nel minor numero di mosse possibile.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: Da b1 a c3, poi d5 ed f6, un salto alla volta. È un cavallo in viaggio verso il re nemico.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: Da una casa un cavallo attaccherebbe sia il re sia la torre. Toccala.
+squares: square c7
+expect: c7
+done: Il cavallo in d5 può andarci subito. Cerca prima la casa, poi la strada per arrivarci.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Il cavallo vuole andare da b1 a b8. Può farlo in un numero pari di mosse?
+right: No, sempre un numero dispari | dark:b8
+wrong: Sì, per esempio in quattro | light:b8 | b1 è chiara e b8 è scura. Dopo quattro salti il cavallo è di nuovo su una casa chiara.
+done: Il colore cambia a ogni salto, quindi da chiara a scura serve un numero dispari. La via più rapida ne richiede cinque.
+
+# vision-without-board | Senza scacchiera
+goal: Immagina pezzi solo descritti a parole e rispondi a domande su di loro.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Per pensare in anticipo devi vedere pezzi su case dove ancora non sono. Si può allenare. Da qui in poi i pezzi sono solo descritti. Immaginali sulla scacchiera vuota, poi rispondi.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Immagina un cavallo in f3. Tocca tutte le case in cui può saltare.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Otto case, come un cerchio intorno a f3. In una vera partita un cavallo sta spesso lì.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Immagina un alfiere bianco in g2 e un pedone nero in c6. Tocca tutte le case in cui l’alfiere può muovere.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: Può catturare in c6, ma non può andare oltre il pedone. I tre passi brevi verso f1, h1 e h3 si dimenticano facilmente.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Si vedono solo i re. Il Bianco ha un alfiere in d3, il Nero un pedone in g6. L’alfiere attacca h7?
+right: No, il pedone intralcia | light:g6
+wrong: Sì, la diagonale è aperta | dark:g6 | La diagonale passa per e4, f5 e g6. Il pedone sta proprio lì.
+done: d3, e4, f5, g6, h7: percorri la linea con la mente e fermati al primo pezzo.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Una nuova posizione: il Nero ha pedoni in f7, g7 e h6, e una torre bianca dà scacco in a8. Dove può andare il re?
+squares: square h7
+expect: h7
+done: La torre copre f8 e h8, e i pedoni bloccano f7 e g7. Il pedone in h6 ha lasciato una via d’uscita.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Immagina una torre in e1 e un alfiere in b2, tutti e due bianchi. Tocca tutte le case che attaccano entrambi.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5 si trova facilmente. a1 e c1 sono sulla prima traversa, dove guarda anche la torre.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Una partita inizia con 1. e4 e5 2. Nf3. Tocca la casa dove ora è attaccato un pedone nero.
+squares: square e5
+expect: e5
+done: Il pedone è andato in e5, e il cavallo in f3 lo attacca. Segui così le mosse di una partita, ogni volta un po’ più avanti.

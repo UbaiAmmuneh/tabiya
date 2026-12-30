@@ -1,0 +1,524 @@
+group: rules | Le regole | Come muovono i pezzi e come finisce una partita.
+
+# rules-board | La scacchiera
+goal: Trova ogni casa dal suo nome e scopri come inizia una partita.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Ogni casa ha un nome. Visto dalla parte del Bianco, le lettere da «a» a h vanno da sinistra a destra e i numeri da 1 a 8 dal Bianco al Nero. In verticale si ha una colonna, in orizzontale una traversa. Questo pedone è in e4: sulla colonna e, nella quarta traversa.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tocca la casa f6.
+squares: square f6
+done: Prima la lettera, poi il numero.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Tocca ogni casa della colonna c.
+squares: file c
+done: Otto case, da c1 dalla parte del Bianco fino a c8 da quella del Nero.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Ogni partita inizia così. Il Bianco muove per primo. Poi si fa a turno, una mossa a testa, e nessuno può passare. Vinci intrappolando il re avversario.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Dagli angoli verso l’interno ci sono una torre, un cavallo e un alfiere. La donna e il re sono in mezzo, e ogni donna parte su una casa del proprio colore. Davanti ci sono otto pedoni.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: I re sono sulla colonna e. Tocca quello bianco.
+squares: square e1
+done: Negli scacchi tutto ruota intorno a questo pezzo. Ora guarda come muovono gli altri, uno alla volta.
+
+# rules-rook | La torre
+goal: Muovi una torre e cattura con lei.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Questa è una torre. Muove in linea retta, avanti, indietro e di lato, fin dove vuole.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Tocca ogni casa in cui questa torre può andare.
+squares: moves c3
+done: La torre non può saltare. I due pedoni bianchi la bloccano, perché nessun pezzo può andare su un pezzo della propria parte.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: Un pezzo avversario si può catturare. La torre va sulla sua casa e il pezzo catturato lascia la scacchiera per sempre. Un pezzo attacca ogni casa in cui potrebbe catturare.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Tocca ogni casa in cui questa torre può andare. Contano anche le catture.
+squares: moves c4
+done: Si possono catturare due pedoni neri. La torre si ferma lì, quindi non può proseguire oltre.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Porta la torre su entrambe le stelle con meno mosse possibile.
+piece: a1
+stars: a6 g6
+moves: 2
+done: In su, poi di lato. Su una scacchiera vuota la torre raggiunge ogni casa in due mosse.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Per confrontare i pezzi, i giocatori contano in pedoni. Una torre vale circa cinque pedoni, un alfiere o un cavallo circa tre, la donna circa nove. È solo una guida: si vince intrappolando il re, non con i punti.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | L’alfiere
+goal: Muovi un alfiere e scopri perché ne hai due.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: L’alfiere muove in diagonale, fin dove vuole. Come la torre, non può saltare gli altri pezzi.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Tocca ogni casa in cui questo alfiere può andare.
+squares: moves d4
+done: Il pedone nero in b6 si può catturare. I pedoni bianchi intralciano.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Ogni parte inizia con due alfieri. Uno vive sulle case scure e uno su quelle chiare. Non cambiano mai colore, quindi non si incontrano mai.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Questo alfiere è su una casa chiara. Quale casa non potrà mai raggiungere?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 è una casa chiara, a un solo passo.
+wrong: a8 | dark:a8 | Anche a8 è una casa chiara, e l’alfiere può arrivarci.
+done: e5 è scura. Un alfiere delle case chiare non potrà mai toccarla.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Porta l’alfiere su entrambe le stelle con meno mosse possibile.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Due diagonali, una mossa ciascuna. Una stella conta solo quando l’alfiere si ferma lì.
+
+## choose
+ask: Puoi catturare una torre, ma in cambio perdi l’alfiere. Ti conviene?
+right: Sì, la torre vale di più | value:rook=5
+wrong: No, l’alfiere vale di più | value:bishop=9 | Un alfiere vale circa tre pedoni, una torre circa cinque.
+done: Dai tre e ricevi cinque. Alfieri e cavalli valgono entrambi circa tre pedoni.
+
+# rules-queen-king | La donna e il re
+goal: Muovi il tuo pezzo più forte e quello più importante.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: La donna muove come una torre e un alfiere insieme: in linea retta o in diagonale, fin dove vuole. Vale circa nove pedoni.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Tocca ogni casa in cui questa donna può andare.
+squares: moves a1
+done: Nemmeno la donna può saltare. Questa può solo andare in b1 o catturare in c1.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: Il re muove di un passo in ogni direzione. È lento, ma è il più importante. Non viene mai catturato: quando è attaccato e non si può salvare, la partita è persa.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: Il re non può mai andare su una casa attaccata. Tocca ogni casa in cui il re bianco può andare.
+squares: moves e2
+done: La torre nera attacca tutta la colonna d, quindi il re deve starne lontano.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Porta la donna su tutte e tre le stelle con meno mosse possibile.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Dritta, poi in diagonale, poi di lato. Nessun altro pezzo può farlo.
+
+# rules-knight | Il cavallo
+goal: Trova ogni casa in cui un cavallo può saltare.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: Il cavallo muove a forma di L: due case dritto, poi una di lato. Arriva sempre su una casa dell’altro colore.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Tocca ogni casa in cui questo cavallo può saltare.
+squares: moves b1
+done: Solo tre. Sul bordo il cavallo ha meno case, quindi di solito è meglio vicino al centro.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: Il cavallo è l’unico pezzo che può saltare gli altri. Questo è circondato, eppure può uscire.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Tocca ogni casa in cui questo cavallo può andare. Contano anche le catture.
+squares: moves d4
+done: I pezzi neri si possono catturare. I pezzi bianchi intralciano solo se il cavallo dovesse finire sulla loro casa.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Porta il cavallo su entrambe le stelle con meno mosse possibile.
+piece: g1
+stars: f3 e5
+moves: 2
+done: Da g1 a f3 a e5: un cavallo in viaggio verso il centro della scacchiera.
+
+## choose
+ask: Quanto vale un cavallo?
+right: Tre pedoni | value:knight=3
+wrong: Un pedone | value:knight=1 | Un cavallo fa molto più di un pedone, che va solo in avanti.
+wrong: Cinque pedoni | value:knight=5 | Cinque è il valore di una torre.
+done: Cavallo e alfiere valgono più o meno lo stesso, tre pedoni ciascuno.
+
+# rules-pawn | Il pedone
+goal: Muovi i pedoni, cattura con loro e trasformane uno in donna.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: Il pedone va dritto in avanti, una casa alla volta. Dalla casa di partenza può anche fare due passi insieme. Non torna mai indietro.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Questo pedone non ha ancora mosso. Tocca ogni casa in cui può andare.
+squares: moves d2
+done: Un passo o due. Dopo la prima mossa, il pedone fa solo un passo alla volta.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: I pedoni catturano in modo diverso da come muovono: di una casa in diagonale in avanti. È l’unico pezzo che fa così.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Tocca ogni casa in cui questo pedone può andare.
+squares: moves e4
+done: Può catturare da entrambi i lati. Dritto davanti è bloccato, e in avanti non può catturare.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Un pedone che raggiunge l’ultima traversa diventa un altro pezzo. Trasforma questo in donna.
+claim: promotes:queen
+done: Si chiama promozione. Puoi scegliere torre, alfiere o cavallo, ma la donna è quasi sempre la scelta migliore. Puoi avere due donne insieme.
+
+## choose
+ask: Quanto vale un pedone?
+right: Uno | value:pawn=1
+wrong: Tre | value:pawn=3 | Tre è il valore di un cavallo o di un alfiere.
+done: È la misura per tutti gli altri. Un pedone vicino alla promozione vale molto di più.
+
+# rules-check | Lo scacco
+goal: Riconosci uno scacco e scopri i tre modi per uscirne.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: La torre attacca il re nero. Si chiama scacco. Il Nero deve fare subito qualcosa, qualunque altra cosa stia succedendo.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: La torre ti dà scacco. Primo modo per uscirne: porta il re al sicuro.
+claim: moves:king
+wrong: Be3 | Questo copre lo scacco, ed è permesso anche così. Stavolta muovi il re.
+done: Il re ha lasciato la colonna e, che la torre attacca.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Secondo modo: metti un pezzo in mezzo.
+claim: blocks:e8-e1
+done: L’alfiere si mette in mezzo e fa da scudo al re.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: Terzo modo: cattura il pezzo che dà scacco.
+claim: captures:e8
+wrong: Be2 | Questo copre lo scacco. Ma guarda meglio: si può fare di più.
+done: Niente torre, niente scacco. Se puoi catturare senza rischi, spesso è il modo migliore.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Non puoi mai fare una mossa che lascia il tuo re sotto scacco. Questo alfiere fa da scudo al suo re contro la torre, quindi non può muoversi affatto.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Ora tocca a te dare scacco. Attacca il re nero con la torre.
+claim: check
+done: Il Nero deve rispondere. Uno scacco serve solo se porta a qualcosa, quindi non darlo soltanto perché puoi.
+
+# rules-mate | Lo scacco matto
+goal: Vinci la partita intrappolando il re.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: Il re è sotto scacco e non ha scampo. Non può muoversi, niente può coprire lo scacco e la torre non si può catturare. È scacco matto, e il Bianco ha vinto.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: È scacco matto?
+right: No, il re non è nemmeno sotto scacco | not check
+wrong: Sì, il re è intrappolato | mate | Il re può ancora andare in f8, e ora niente lo attacca.
+done: Lo scacco matto è sempre prima di tutto uno scacco. Qui il Nero può semplicemente continuare.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: La torre dà scacco. È scacco matto?
+right: No, il re può andare in h7 | legal:Kh7
+wrong: Sì, non c’è via d’uscita | mate | Guarda h7. Lì non c’è nessun pedone, quindi il re può uscire.
+done: Un piccolo buco così salva molte partite. Cerca sempre un’ultima casa.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: Muove il Bianco. Dai scacco matto in una mossa.
+line: Rd8#
+claim: mate
+done: Il re è chiuso dai suoi stessi pedoni. È il matto del corridoio, e lo vedrai spesso.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: Muove il Bianco. Dai scacco matto in una mossa.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | Il re va in g7 o h7, perché nessuna torre difende più quella traversa.
+done: Una torre difende la settima traversa, l’altra dà scacco nell’ottava. Il re non ha dove andare.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: Muove il Bianco. Dai scacco matto in una mossa.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Ora il re nero non è sotto scacco, ma non può nemmeno muoversi. È patta. La prossima lezione lo spiega.
+done: Il tuo re aiuta. Difende le case davanti al re nero, e la donna fa il resto.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Non tutte le partite arrivano al matto. Chi non ha più speranze può abbandonare, cioè arrendersi. E in una partita con l’orologio, chi finisce il tempo di solito perde.
+
+# rules-stalemate | Lo stallo
+goal: Conosci la patta che salva partite perse, e non regalarla.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: Tocca al Nero. Il re non è sotto scacco, ma ogni casa in cui potrebbe andare è attaccata, e non ci sono altri pezzi da muovere. È stallo, e la partita è patta.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Muove il Nero. Che cos’è?
+right: Stallo, quindi patta | stalemate
+wrong: Matto, vince il Bianco | mate | Il re nero non è attaccato, quindi non può essere scacco matto.
+wrong: Nessuno, il Nero muove | not stalemate | a7, b7 e b8 sono tutte attaccate dalla donna.
+done: Nessuno scacco, ma nemmeno una mossa legale. Una donna intera in più, ed è solo patta.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Il Bianco può vincere subito. Dai scacco matto e occhio allo stallo.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Ora il re nero non è sotto scacco e non può muoversi. È stallo, patta.
+done: La donna dà scacco e il tuo re la protegge. Uno scacco non è mai stallo, ma controlla che la donna non si possa catturare.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: La stessa posizione. Fai l’errore apposta: gioca la mossa che dà stallo.
+claim: stalemate
+done: Ora sai com’è fatto. Prima di ogni mossa senza scacco, chiediti che cosa può ancora giocare l’avversario.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Hai un grande vantaggio. Di che cosa ti assicuri prima di ogni mossa?
+right: È scacco, o il Nero può muovere | not stalemate
+wrong: Il Nero non ha più mosse | stalemate | Senza scacco, sarebbe stallo, e la vittoria sfumerebbe.
+done: Dai scacco, oppure lascia all’avversario una mossa da fare.
+
+# rules-castling | L’arrocco
+goal: Porta il re al sicuro e la torre in gioco con una sola mossa.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Una volta a partita puoi muovere due pezzi insieme. Il re va di due case verso una torre, e la torre salta dall’altro lato.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Arrocca. Muovi il re di due case a destra.
+claim: castles
+done: Il re si nasconde dietro i suoi pedoni, e la torre arriva al centro. Cerca di arroccare presto in ogni partita.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: Funziona anche dall’altro lato. Arrocca lì.
+claim: castles
+done: Questo è l’arrocco lungo. Il re va di nuovo di due case, e la torre si mette al suo fianco.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: Il re e quella torre non devono aver mai mosso, e tra loro non deve esserci niente. Il re non può essere sotto scacco, attraversare una casa attaccata o finirci sopra. Qui prima deve spostarsi l’alfiere.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: Il Bianco può arroccare adesso?
+right: No, il re attraverserebbe f1 | not legal:O-O
+wrong: Sì, in mezzo non c’è niente | legal:O-O | La torre nera attacca f1, e il re non può attraversare una casa attaccata.
+done: Tutte le altre condizioni ci sono. Appena la torre lascia la colonna f, il Bianco può arroccare.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: La torre nera attacca b1, che la tua torre attraverserà. Il Bianco può arroccare lungo?
+right: Sì, è permesso | legal:O-O-O
+wrong: No, la torre lo impedisce | not legal:O-O-O | Contano solo le case del re. Va da e1, passando per d1, fino a c1.
+done: Il re non tocca mai b1. Non importa se la torre attraversa una casa attaccata.
+
+# rules-en-passant | En passant
+goal: Usa la cattura più rara degli scacchi e scopri quando è permessa.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Il Nero ha appena spinto il pedone di due case, da d7 a d5, proprio accanto al tuo pedone. Puoi catturarlo come se avesse fatto un solo passo. Si chiama en passant, in francese «di passaggio».
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Cattura il pedone en passant.
+claim: captures:d5
+done: Il tuo pedone arriva in d6 e il pedone in d5 sparisce. È l’unica cattura che funziona così.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Solo un pedone può farlo, e solo subito, come mossa immediatamente successiva. Se prima giochi altro, l’occasione è persa. Qui il pedone nero ha mosso tempo fa.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Ora hai il Nero. Il Bianco ha appena spinto il pedone da e2 a e4. Catturalo.
+claim: captures:e4
+done: Funziona allo stesso modo per entrambe le parti.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Il Nero ha appena spinto il pedone da c7 a c5. Puoi catturarlo?
+right: Sì, andando in c6 | legal:dxc6
+wrong: Sì, andando in c5 | legal:dxc5 | Il pedone cattura di un passo in diagonale in avanti. c5 è proprio accanto.
+wrong: No, è troppo tardi | not legal:dxc6 | Ha appena mosso, quindi è proprio il momento giusto.
+done: Il tuo pedone va sulla casa che è stata saltata.
+
+# rules-draws | Quando non vince nessuno
+goal: Conosci i modi in cui una partita può finire patta.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: Il Bianco ha re e cavallo, il Nero solo il re. Nessuno potrà mai dare scacco matto, quindi la partita finisce subito patta. Lo stesso vale per re e un solo alfiere contro re.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: Al Bianco resta un pedone. È già patta?
+right: No, il pedone può diventare donna | not dead
+wrong: Sì, un pedone non può dare matto | dead | Da solo non può. Ma può arrivare all’ultima traversa ed essere promosso.
+done: Finché c’è un pedone, c’è speranza di avere una donna.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Se la stessa posizione si presenta tre volte, la partita è patta. Se passano cinquanta mosse per parte senza catture né mosse di pedone, è patta anche quella. In questa app succede tutto in automatico.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Due giocatori possono anche accordarsi per la patta. Se ti scade il tempo ma l’avversario non potrebbe mai dare matto, anche quella è patta. E c’è lo stallo, che conosci già.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Il Nero ha due cavalli contro il solo re. La partita è finita?
+right: No, si continua | not dead
+wrong: Sì, è patta | dead | Il Bianco può finire in un matto per errore, quindi la partita continua.
+done: Pochi pezzi mettono fine alla partita solo quando nessun matto è possibile. Due cavalli non possono forzare il matto, ma l’avversario può finirci dentro.
+
+# rules-notation | Leggere le mosse
+goal: Leggi e capisci mosse come Nf3 ed exd5.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Le mosse si possono scrivere. Ogni pezzo ha una lettera: K, Q, R, B, e N per il cavallo. Poi viene la casa in cui va il pezzo. Il pedone non ha lettera, quindi e4 è una mossa di pedone.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Gioca Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Una mossa senza lettera è fatta da un pedone. N sta per il cavallo.
+done: La lettera indica il pezzo, il resto è la casa in cui va.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: Una x indica una cattura. Gioca exd5.
+claim: captures:d5
+done: Quando cattura un pedone, la prima lettera è la colonna da cui viene. Qui è la colonna e.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: Il segno più indica scacco. Quale di queste mosse è scritta correttamente?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | In a7 la torre non attacca il re, quindi non c’è il segno più.
+done: Un cancelletto al posto del più indica lo scacco matto.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: L’arrocco si scrive O-O sul lato corto e O-O-O sul lato lungo. Gioca O-O.
+claim: castles
+claim: lands:g1
+done: Tra re e torre ci sono due case sul lato corto, tre sul lato lungo. È un modo facile per ricordarlo.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: A volte due pezzi dello stesso tipo possono andare sulla stessa casa. Allora si aggiunge la colonna di partenza, o la traversa se la colonna è la stessa. Nbd2 è il cavallo della colonna b.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Il segno uguale mostra in che cosa si trasforma un pedone. Gioca d8=Q+.
+claim: promotes:queen
+done: Ora sai leggere ogni mossa di questa app.

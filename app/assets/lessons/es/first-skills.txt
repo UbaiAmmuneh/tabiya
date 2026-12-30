@@ -1,0 +1,363 @@
+group: first-skills | Primeras habilidades | Ve lo que está atacado, cambia bien y gana con una dama o dos torres.
+
+# first-skills-attacked | Atacada y defendida
+goal: Ve de un vistazo qué piezas se pueden tomar gratis.
+
+## say
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+text: La torre ataca al caballo, y ninguna pieza negra lo defiende. Las blancas pueden tomarlo sin perder nada. Se dice que una pieza así está colgada.
+fact: loose:d5
+draw: Rd1d5
+
+## say
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+text: Ahora un peón defiende al caballo. Si la torre toma, el peón retoma, y las blancas habrán dado una torre por un caballo.
+fact: defended:d5
+draw: Rd1d5 Gc6d5
+
+## tap
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Juegan las blancas. Toca todas las piezas negras que estén colgadas.
+squares: loose black
+expect: d5 h4
+done: El alfil y la torre están atacados y no tienen defensor. El peón de b7 defiende al caballo.
+
+## tap
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Ahora mira tu propio bando con blancas. Toca lo que está colgado.
+squares: loose white
+expect: b4
+done: El alfil ataca b4, y nadie defiende a ese peón. El caballo tiene detrás al peón de e3.
+
+## choose
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+ask: ¿Debe la torre tomar el caballo?
+right: No, un peón retoma | defended:d5
+wrong: Sí, el caballo está colgado | loose:d5 | Mira c6. Ese peón captura en diagonal, justo en d5.
+done: Atacada no es lo mismo que colgada. Busca siempre al defensor.
+
+# first-skills-free | Toma lo que está gratis
+goal: Antes de cada captura, pregúntate si el otro bando puede retomar.
+
+## say
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+text: Las blancas pueden tomar dos piezas aquí. Antes de capturar, hazte una pregunta: ¿pueden retomar?
+fact: defended:c6
+fact: loose:d5
+draw: Yc1c6 Yb3d5
+
+## find
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+ask: Juegan las blancas. Toma la pieza que está gratis.
+line: Bxd5
+claim: captures:d5
+wrong: Rxc6 | El peón de b7 retoma. Ganas un caballo y pierdes una torre.
+done: Nada defendía a la torre. Has ganado cinco peones de valor a cambio de nada.
+
+## find
+fen: 3qk3/8/8/8/3N3B/2P5/8/4K3 b - - 0 1
+ask: Ahora llevas las negras. Toma la pieza que está gratis.
+line: Qxh4+
+claim: captures:h4
+wrong: Qxd4 | El peón de c3 toma tu dama. Un caballo no vale eso.
+done: El alfil atacaba a tu dama, pero tú llegaste antes, y nadie lo defendía.
+
+## choose
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Hay dos piezas negras colgadas. ¿Cuál vale más?
+right: La torre de h4 | value:rook=5
+wrong: El alfil de d5 | value:bishop=5 | Un alfil vale unos tres peones; una torre, unos cinco.
+done: Cuando puedas elegir, mira primero la pieza más valiosa.
+
+## puzzles
+theme: hangingPiece
+rating: 400-700
+count: 4
+
+# first-skills-save | Salva tu pieza
+goal: Conoce cuatro respuestas para cuando atacan a una de tus piezas.
+
+## say
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+text: La torre negra ataca a tu caballo. Hay cuatro respuestas que buscar: apartar la pieza, defenderla, poner algo en medio o capturar al atacante. No siempre son posibles todas.
+fact: loose:d4
+draw: Rd8d4
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Defiende al caballo con un peón.
+claim: defends:d4
+claim: moves:pawn
+done: Si ahora la torre toma, tu peón retoma, y las negras pierden una torre por un caballo.
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: La misma posición. Esta vez mueve el caballo a una casilla que no esté atacada.
+claim: moves:knight
+claim: safe
+done: Apartarse funciona si la nueva casilla es segura y no había nada más valioso detrás de la pieza. Comprueba las dos cosas antes de soltarla.
+
+## do
+fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Ahora tienes además un alfil. Deshazte del atacante.
+claim: captures:d8
+done: La mejor defensa de todas. La torre estaba colgada, y tu caballo está a salvo otra vez.
+
+## choose
+fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
+ask: Un peón ataca a tu caballo, y tu propio peón lo defiende. ¿Basta con eso?
+right: No, pierdo un caballo por un peón | value:pawn=1
+wrong: Sí, puedo retomar el peón | value:pawn=3 | Conseguirías un peón a cambio de un caballo que vale tres. Mueve el caballo.
+done: Cuando el atacante vale menos que tu pieza, defender no sirve.
+
+# first-skills-trades | Buenos y malos cambios
+goal: Cuenta lo que das y lo que recibes.
+
+## say
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+text: Cambiar significa que los dos bandos capturan algo. Compara los valores: un peón 1, un caballo o un alfil 3, una torre 5, una dama 9.
+fact: value:pawn=1
+fact: value:knight=3
+fact: value:bishop=3
+fact: value:rook=5
+fact: value:queen=9
+draw: Yb4e1
+
+## find
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+ask: Juegan las negras. Haz un buen cambio.
+line: Bxe1
+claim: captures:e1
+done: La otra torre retoma, pero has dado tres y has conseguido cinco. Ganar una torre por un alfil o un caballo se llama ganar la calidad.
+
+## choose
+ask: Puedes dar una torre y conseguir un caballo y un peón. ¿Es un buen cambio?
+right: No, das 5 y recibes 4 | value:rook=5
+wrong: Sí, dos piezas por una | value:rook=3 | El número de piezas no importa. Suma sus valores.
+done: 3 y 1 son 4, un poco menos que 5. Los números son una guía, no una ley, pero una buena guía.
+
+## choose
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+ask: Los dos bandos tienen tres peones y un caballo. ¿Quién va por delante?
+right: Las blancas, por una torre | ahead:white=5
+wrong: Nadie, hay igualdad | ahead:white=0 | Cuenta otra vez: las blancas tienen una torre en d2, y las negras no tienen ninguna.
+done: Al bando que va por delante le gusta cambiar. Con menos piezas en el tablero, una torre de más pesa más.
+
+## say
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+text: Así que recuerda dos cosas. Cambia cuando recibas más de lo que das. Y cuando vayas por delante, un cambio igualado también te conviene.
+fact: ahead:white=5
+
+# first-skills-count | Cuenta antes de capturar
+goal: Aprende quién gana cuando varias piezas luchan por una casilla.
+
+## say
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+text: A menudo varias piezas atacan la misma casilla, y varias la defienden. Entonces cuenta. Si tienes más atacantes que defensores hay, la captura suele funcionar.
+fact: attacks:d4-e5
+fact: attacks:f3-e5
+fact: attacks:d6-e5
+draw: Gd4e5 Gf3e5 Rd6e5
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Toca todas las piezas blancas que atacan al peón de e5.
+squares: attackers e5 white
+done: Dos atacantes: un peón y un caballo.
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Ahora toca todas las piezas negras que lo defienden.
+squares: attackers e5 black
+done: Un defensor, el peón de d6. Dos contra uno, así que las blancas pueden ganar un peón.
+
+## find
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Juegan las blancas. Gana el peón.
+line: dxe5
+margin: 60
+claim: captures:e5
+wrong: Nxe5 | El peón de d6 retoma, y un caballo vale más que dos peones.
+done: Empieza por la pieza de menor valor. Así pierdes lo menos posible si el otro bando retoma.
+
+## choose
+fen: 4r1k1/p1p2pp1/2np3p/4p3/8/2PP1N1P/PP3PP1/4R1K1 w - - 0 1
+ask: Tu torre y tu caballo atacan e5. ¿Puede el caballo tomar el peón?
+right: No, lo defienden demasiadas piezas | loses:Nxe5
+wrong: Sí, lo atacan dos piezas | not loses:Nxe5 | Lo defienden un peón, un caballo y una torre. Perderías un caballo por un peón.
+done: Tres defensores contra dos atacantes. Y uno de ellos es un peón, que siempre está encantado de tomar un caballo.
+
+# first-skills-opening | Las primeras diez jugadas
+goal: Empieza cada partida con un plan, aunque no conozcas ninguna apertura.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Al principio importan tres cosas: pon un peón en el centro, saca tus caballos y alfiles, y enroca. El centro son las cuatro casillas del medio.
+draw: Ge4 Gd4 Ge5 Gd5
+
+## do
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Toma el centro con el peón que está delante de tu rey. Avánzalo dos casillas.
+claim: lands:e4
+done: El peón ocupa una casilla central, y ahora pueden salir la dama y un alfil.
+
+## do
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+ask: Las negras han hecho lo mismo. Saca un caballo que ataque al peón de e5.
+claim: moves:knight
+claim: attacks:e5
+done: Una jugada que saca una pieza y ataca algo vale por dos. Sacar las piezas se llama desarrollarlas.
+
+## do
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+ask: Las negras defienden. Saca el alfil y apunta con él al peón de f7.
+claim: moves:bishop
+claim: attacks:f7
+done: Antes de que los reyes enroquen, f7 y f2 son débiles, porque solo los defiende el rey.
+
+## do
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+ask: Ya no hay nada entre tu rey y tu torre. Pon el rey a salvo.
+claim: castles
+done: Cuatro buenas jugadas. No muevas dos veces la misma pieza sin motivo, y deja la dama en casa por ahora.
+
+## say
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+text: Espera con la dama. Cualquier pieza de menor valor puede perseguirla, y cada vez pierdes una jugada mientras el otro bando saca algo nuevo.
+
+# first-skills-four-moves | El mate en cuatro jugadas
+goal: Frena el truco más común contra principiantes.
+
+## say
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+text: La dama y el alfil apuntan a f7. Si las negras no lo ven, las blancas juegan Qxf7# y la partida termina en cuatro jugadas.
+fact: attacks:h5-f7
+fact: attacks:c4-f7
+draw: Rh5f7 Rc4f7
+
+## tap
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Toca la única pieza negra que defiende f7.
+squares: attackers f7 black
+done: Solo el rey. Y no puede tomar una dama en f7, porque el alfil defiende esa casilla.
+
+## find
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Juegan las negras. Para el mate.
+line: g6
+also: Qe7 Qf6 Nh6
+wrong: Nf6 | Ataca a la dama, pero a las blancas no les importa: 4. Qxf7# es mate.
+wrong: d6 | f7 sigue defendida solo por el rey, así que 4. Qxf7# es mate.
+done: La jugada de peón a g6 es lo más sencillo: bloquea a la dama y la ataca. Defender f7 por segunda vez también sirve. Cuidado: desde f3 la dama volvería a apuntar a f7.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+ask: Ahora llevas las blancas, y han sido las negras las que han atacado a tu dama. Termina la partida.
+line: Qxf7#
+claim: mate
+done: Conoce el truco, pero no cuentes con él. Contra alguien que lo ve, la dama ha salido demasiado pronto.
+
+# first-skills-two-rooks | Mate con dos torres
+goal: Lleva al rey al borde, fila a fila.
+
+## say
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+text: La torre de h4 defiende toda la cuarta fila, así que el rey no puede bajar. La otra torre le quitará la siguiente fila. Así el rey es empujado hacia arriba paso a paso.
+fact: attacks:h4-e4,d4,c4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+ask: Empuja al rey hacia atrás. Da jaque con la torre que no defiende la cuarta fila.
+claim: check
+claim: lands:g5
+wrong: Rd1+ | Eso también es jaque, pero solo lleva al rey hacia un lado, no hacia arriba.
+wrong: Rh5+ | Esta torre tiene que quedarse en la cuarta fila, o el rey vuelve a bajar.
+done: El rey tiene que subir. La próxima vez el jaque lo da la otra torre.
+
+## find
+fen: 8/2k5/7R/6R1/8/8/8/K7 w - - 0 1
+ask: El rey está casi en el borde. Mate en dos jugadas.
+line: Rg7+ Kd8 Rh8#
+claim: Rh8# mate
+done: Una torre cierra la séptima fila, la otra da mate en la octava.
+
+## say
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
+text: Si el rey se acerca a una torre, puede atacarla. Entonces lleva esa torre al otro extremo del tablero, por la misma fila, y sigue.
+draw: Gh6a6
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+ask: Ahora juégalo hasta el final. Da jaque mate al rey solitario.
+goal: win
+done: Las dos torres no necesitan ayuda de su rey. Ganarás muchas partidas así.
+
+# first-skills-queen | Mate con dama
+goal: Gana con rey y dama contra un rey solo, sin ahogado.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: La dama sola no puede dar mate, así que tu rey tiene que venir a ayudar. Primero la dama reduce el espacio del rey negro. Luego tu rey se acerca.
+draw: Gd4d8 Gd4h4
+
+## tap
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+ask: Toca todas las casillas a las que todavía puede ir el rey negro.
+squares: moves e6
+done: La dama ya le quita la mayor parte del tablero.
+
+## find
+fen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1
+ask: Tu rey ha llegado. Da mate en una jugada.
+line: Qa8#
+claim: mate
+wrong: Qe6 | Ahora las negras no tienen jugada y no están en jaque. Eso es ahogado, solo tablas.
+wrong: Qc6 | Ahora las negras no tienen jugada y no están en jaque. Eso es ahogado, solo tablas.
+done: Tu rey defiende las casillas de delante, y la dama ocupa toda la última fila.
+
+## say
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+text: El peligro es el ahogado. Cuando el rey está en el borde, no le quites su última casilla si no das jaque.
+fact: stalemate
+
+## play
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+ask: Ahora juégalo hasta el final. Da jaque mate al rey solitario.
+goal: win
+done: Este es el final que más vas a necesitar. Un peón que se convierte en dama gana la partida así.
+
+# first-skills-look | Mira antes de mover
+goal: Acostúmbrate a hacerte tres preguntas que salvan más partidas que cualquier apertura.
+
+## say
+fen: 3r2k1/5ppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1
+text: Antes de cada jugada pregúntate: ¿qué ha hecho la última jugada de mi rival? ¿A qué puede dar jaque, capturar o atacar ahora? ¿Es segura la casilla a la que voy?
+
+## find
+fen: 6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w - - 0 1
+ask: Mira primero al rey negro. Juegan las blancas.
+line: Rb8#
+claim: mate
+done: Una última fila olvidada. A ti te puede pasar lo mismo, así que mira también a tu propio rey.
+
+## choose
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: La torre negra ataca a la tuya. ¿Qué pasa si la mueves a a2?
+right: Las negras dan mate en d1 | loses:Ra2
+wrong: Nada, todo está seguro | not loses:Ra2 | Los tres peones encierran a tu rey, así que una torre en d1 es mate.
+done: Una casilla puede ser segura para la torre y aun así perder la partida. En un momento tranquilo avanza el peón de h un paso, para que el rey tenga aire.
+
+## find
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Entonces, ¿qué juegas?
+line: Rxd8#
+claim: captures:d8
+claim: mate
+done: La torre negra estaba colgada, y tomarla era además mate. Mira siempre las capturas antes de retirarte.
+
+## puzzles
+theme: mateIn1
+rating: 400-600
+count: 5

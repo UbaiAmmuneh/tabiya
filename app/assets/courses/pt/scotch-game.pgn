@@ -1,0 +1,184 @@
+[CourseId "scotch-game"]
+[Course "Abertura Escocesa"]
+[Side "white"]
+[Order "120"]
+[Summary "Abra o centro no terceiro lance e ponha as peças em jogo rápido. Contra as principais respostas, você captura primeiro em c6 e depois usa o tempo que ganhou."]
+[ChapterId "scotch-nxd4-d6"]
+[Chapter "As pretas trocam cavalos: 4...Nxd4"]
+[Tier "starter"]
+[Idea "As pretas trocam cavalos e trazem a sua dama para o centro. O cavalo que poderia afugentá-la de c6 já saiu do tabuleiro, então desenvolva rápido em volta dela."]
+[Plan "Faça o roque grande. || Depois jogue f3 e avance o peão-g contra o rei preto. Se as pretas jogarem ...Bg4, jogue f3 primeiro. Se as pretas jogarem ...Nh5, recue com Be3."]
+[PlanMoves "O-O-O f3 g4"]
+[NotPlan1 "Nd5 | Salte para d5 com o cavalo. | As pretas jogam ...Be7 e fazem o roque, enquanto o seu próprio rei ainda está no meio."]
+[NotPlan2 "a4 | Ganhe espaço com o peão-a. | Enfraquece o lado para onde o seu rei quer ir."]
+[Structure "Seu peão em e4 contra o das pretas em d6, com mais espaço para você"]
+
+1. e4 { Ocupe o centro e abra caminho para o seu bispo e a dama. [%claim controls:d5 opens:f1,d1] } e5
+2. Nf3 { Desenvolva um cavalo e ataque o peão em e5. [%cal Gf3e5] [%claim develops attacks:e5] } Nc6
+3. d4 { Abra o centro na hora e ataque e5 pela segunda vez. || O seu cavalo e o peão atacam e5 agora. As pretas costumam capturar em d4, e o seu cavalo retoma no meio do tabuleiro. [%cal Gd4e5,Gf3e5] [%claim attacks:e5 opens:c1] [%right attacks:e5 | Ataca o peão em e5.] [%wrong attacks:c6 | Ataca o cavalo em c6. | De d4, o peão ataca c5 e e5.] [%wrong develops | Traz uma peça nova para o jogo. | É um lance de peão. Abre caminho para o bispo em c1.] } exd4
+4. Nxd4 { Retome. O seu cavalo fica no meio e ataca c6. || A sua dama protege o cavalo de d1. Isso importa, porque as pretas podem atacá-lo com várias peças. [%cal Gd4c6] [%claim captures:d4 attacks:c6] [%right attacks:c6 | Ataca o cavalo em c6.] [%wrong defends:e4 | Protege o peão em e4. | De d4, o cavalo não chega a e4. Você controla esse peão mais tarde.] [%wrong safe | Nenhuma peça preta pode capturar o cavalo. | O cavalo em c6 pode, e a sua dama retoma.] } Nxd4
+5. Qxd4 { A sua dama está bem aqui. O cavalo que poderia afugentá-la já saiu do tabuleiro. || Você também chega aqui depois de 3...Nxd4 4. Nxd4 exd4 5. Qxd4. Um lance cedo de dama muitas vezes perde tempo para um cavalo em c6. Aqui as pretas acabaram de trocar esse cavalo. De d4, ela também mira g7, então o bispo em f8 não pode sair sem cuidado. [%cal Gd4g7] [%claim captures:d4 attacks:g7] [%right attacks:g7 | Ataca o peão em g7.] [%wrong attacks:f7 | Ataca o peão em f7. | De d4, ela mira d7 e g7. Ela não chega a f7.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | O cavalo e o bispo em c1 ainda estão no caminho.] } d6
+6. Nc3 { Desenvolva e controle e4. [%cal Gc3e4,Gc3d5] [%claim develops defends:e4 controls:d5] [%right controls:d5 | Passa a controlar d5.] [%wrong attacks:d6 | Ataca o peão em d6. | De c3, não. De b5, ele poderia atacar d6.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | O bispo em c1 ainda está no caminho. É o próximo a se mover.] } Nf6
+7. Bf4 { Desenvolva, mire d6 e libere o caminho para o roque grande. || O cavalo, o bispo e a dama desse lado já saíram da primeira fileira. O seu rei vai para c1 e a torre chega a d1, na mesma coluna que d6. [%cal Gf4d6,Ge1c1] [%claim develops attacks:d6 can-castle:queen] [%right can-castle:queen | Depois você pode fazer o roque grande.] [%wrong attacks:f6 | Ataca o cavalo em f6. | De f4, ele mira e5 e d6. Em g5, miraria f6.] [%wrong attacks:c7 | Ataca o peão em c7. | O peão em d6 está no caminho.] } *
+
+[ChapterId "scotch-d6"]
+[Chapter "As pretas apoiam e5: 3...d6"]
+[Tier "starter"]
+[Idea "As pretas protegem e5 e não capturam. Desenvolva o cavalo e mantenha a tensão. Uma troca em d4 leva a posições que você conhece."]
+[Plan "Coloque a dama em d2 e faça o roque grande. || Se as pretas trocarem cavalos em d4, retome com a dama e faça o roque em seguida."]
+[PlanMoves "Qd2 O-O-O"]
+[NotPlan1 "Be3 | Leve o bispo para e3 e proteja o cavalo. | A sua dama já o protege, e o bispo acabou de achar uma boa casa."]
+[NotPlan2 "Nd5 | Salte para d5 com o outro cavalo. | As pretas o trocam, e o seu peão tem que sair de e4."]
+[Structure "Seu peão em e4 contra o das pretas em d6, com mais espaço para você"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } d6
+4. Nc3 { Desenvolva, controle e4 e deixe as pretas decidirem. || Se as pretas capturarem em d4 e depois trocarem cavalos ali, você volta ao primeiro capítulo. Se as pretas cravarem o seu cavalo com 4...Bg4, crave o outro com 5. Bb5. [%cal Gc3e4] [%claim develops defends:e4] [%right defends:e4 | Protege o peão em e4.] [%wrong attacks:e5 | Ataca o peão em e5. | Quem faz isso são o peão-d e o outro cavalo.] [%wrong defends:d4 | Protege o peão em d4. | Quem faz isso são a dama e o outro cavalo. Este controla e4.] } ( 4. d5 { Também é bom. Você ganha espaço, e o cavalo em c6 tem que se mover. [%claim attacks:c6] } ) exd4 { [%threat dxc3 | As pretas ganham o seu cavalo.] }
+5. Nxd4 { Retome com o cavalo. || A mesma posição surge de 3...exd4 4. Nxd4 d6 5. Nc3. [%claim captures:d4 attacks:c6] } Nf6
+6. Bf4 { O mesmo esquema de antes. O bispo mira d6. || Depois a sua dama pode ir para d2. Aí o caminho fica livre para o roque grande. [%cal Gf4d6] [%claim develops attacks:d6] [%right attacks:d6 | Ataca o peão em d6.] [%wrong defends:d4 | Protege o cavalo em d4. | Quem faz isso é a sua dama. O bispo mira e5 e d6.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | A sua dama ainda está em d1, no caminho.] } *
+
+[ChapterId "scotch-bc5-bxc6"]
+[Chapter "O bispo sai: 4...Bc5"]
+[Tier "starter"]
+[Idea "As pretas atacam o seu cavalo em d4 duas vezes. Primeiro capture em c6. Isso atinge a dama, e nada sobra em d4 para atacar."]
+[Plan "Jogue Nc3 e depois Na4. || O cavalo ataca o bispo em c5 e você consegue uma boa troca."]
+[PlanMoves "Nc3 Na4"]
+[NotPlan1 "Be3 | Ofereça uma troca de bispos com Be3. | As pretas capturam, o seu peão-f retoma e os seus peões-e ficam dobrados."]
+[NotPlan2 "Qh5 | Leve a dama para h5 e mire f7. | O cavalo vem a f6, ataca a dama e ganha tempo."]
+[Structure "As pretas têm peões-c dobrados, e o seu peão em e4 está no centro"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. }
+Bc5 { [%threat Bxd4 | As pretas atacam d4 duas vezes, e você o protege só uma.] }
+5. Nxc6 { Capture primeiro. O seu cavalo ataca a dama, e nada sobra em d4 para atacar. || O ataque a d4 acabou, e as pretas ficam com peões dobrados na coluna c. As pretas também podem responder 5...Qf6 e ameaçar mate em f2. Um capítulo mais adiante mostra o que fazer. [%cal Gc6d8] [%claim captures:c6 attacks:d8] [%right attacks:d8 | Ataca a dama em d8.] [%wrong attacks:c5 | Ataca o bispo em c5. | De c6, o cavalo mira d8, b8 e e7.] [%wrong safe | As pretas não têm como capturar o cavalo. | Qualquer um dos peões pode capturá-lo. Mas aí d4 deixa de estar sob ataque.] } bxc6
+6. Bd3 { Desenvolva, proteja e4 e prepare o roque. || Em c4, o bispo não protegeria e4. Depois de 6. Bc4 Qh4, as pretas atacam e4 e ameaçam mate em f2. [%cal Gd3e4,Ge1g1] [%claim develops defends:e4 can-castle:king] [%right defends:e4 | Protege o peão em e4.] [%wrong attacks:c6 | Ataca o peão em c6. | De d3, o bispo mira e4 e a6.] [%wrong attacks:h7 | Ataca o peão em h7. | O seu próprio peão em e4 está no caminho.] } d6
+7. O-O { Faça o roque. O seu rei fica seguro antes que o jogo se abra. [%claim castles] } *
+
+[ChapterId "scotch-nf6-nd5"]
+[Chapter "As pretas atacam e4: 4...Nf6"]
+[Tier "starter"]
+[Idea "Capture em c6 e avance e5. O cavalo preto tem que fugir, e o seu peão-c o afugenta mais uma vez."]
+[Plan "Jogue Bd3 e faça o roque. || Uma torre em e1 protege então o peão em e5. Se as pretas atacarem e5 com ...Qe7, proteja-o antes com f4. Depois de ...d5, capture com o peão-c."]
+[PlanMoves "Bd3 O-O Re1"]
+[NotPlan1 "c5 | Afugente o cavalo de novo com o peão-c. | O bispo em f8 captura esse peão."]
+[NotPlan2 "h4 | Avance o peão-h contra a ala do rei das pretas. | O rei preto ainda não está ali, e as suas próprias peças ainda não saíram."]
+[Structure "O seu peão em e5 aperta as pretas, que têm peões-c dobrados"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. }
+Nf6 { [%threat Nxe4 | As pretas ganham um peão.] }
+5. Nxc6 { Capture primeiro, como contra ...Bc5. As pretas têm que retomar. [%claim captures:c6 attacks:d8] } ( 5. Nc3 { Também é bom. Protege e4 e leva à Abertura dos Quatro Cavalos. [%claim develops defends:e4] } ) bxc6 { [%threat Nxe4 | O seu peão continua sob ataque.] }
+6. e5 { Avance o peão atacado e afugente o cavalo. || É por isso que você trocou primeiro. Um cavalo preto em c6 poderia agora capturar em e5. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | Ataca o cavalo em f6.] [%wrong controls:d5 | Tira d5 do cavalo. | O peão controla d6 e f6. O cavalo costuma ir para d5.] [%wrong passed:e5 | Dá a você um peão passado. | O peão-d e o peão-f pretos ainda podem pará-lo.] } Nd5
+7. c4 { Afugente o cavalo de novo e ganhe espaço. || O cavalo preto tem que fazer o terceiro lance, enquanto você se prepara para desenvolver. [%cal Gc4d5] [%claim attacks:d5] [%right attacks:d5 | Ataca o cavalo em d5.] [%wrong defends:e5 | Protege o peão em e5. | Nada o protege ainda, mas nada o ataca também.] [%wrong attacks:c6 | Ataca o peão em c6. | De c4, o peão ataca b5 e d5.] } Nb6
+8. Nc3 { Desenvolva. Você tem mais espaço, e os seus dois bispos podem sair. [%claim develops controls:e4,d5] } *
+
+[ChapterId "scotch-nxd4-nf6"]
+[Chapter "Castigue 5...Nf6"]
+[Tier "starter"]
+[Kind "punish"]
+[Idea "Depois da troca em d4, as pretas atacam o seu peão-e. Avance-o. A sua dama o protege, e o cavalo não tem boa casa."]
+[Plan "Capture o cavalo em f6 se ele ficar. || Se ele voltar para g8, jogue Nc3 e salte para d5 em seguida. Se as pretas impedirem isso com ...c6, faça o roque grande."]
+[PlanMoves "exf6"]
+[NotPlan1 "Bc4 | Desenvolva o bispo e mire f7. | Dá ao cavalo preto tempo para escapar."]
+[NotPlan2 "a3 | Impeça a dama preta de ir a b4. | Não há tempo para isso. Um cavalo está esperando em f6."]
+[Structure "O seu peão em e5 aperta as pretas"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Nxd4 5. Qxd4 { A sua dama está bem aqui. } Nf6 { Um erro comum. Ele convida o seu peão a avançar. }
+6. e5 { Ataque o cavalo. A sua dama protege o peão. || Se o cavalo for para h5, você o prende: 6...Nh5 7. g4. [%cal Ge5f6,Gd4e5] [%claim attacks:f6] [%right attacks:f6 | Ataca o cavalo em f6.] [%wrong opens:f1 | Abre caminho para o bispo em f1. | Esse caminho já estava aberto. O que importa é o cavalo.] [%wrong controls:d5 | Tira d5 do cavalo. | O peão controla d6 e f6. A sua dama controla d5.] } Qe7 { As pretas cravam o peão contra o seu rei, então ele não pode capturar. }
+7. Be3 { Feche a coluna e. Agora o peão pode capturar o cavalo. || A cravada só funcionava enquanto a linha de e7 a e1 estava aberta atrás do peão. [%cal Ge5f6] [%csl Ge3] [%claim develops threatens:exf6 defends:d4] [%right threatens:exf6 | Ameaça capturar o cavalo em f6.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | O cavalo em b1 ainda está no caminho.] [%wrong attacks:e7 | Ataca a dama em e7. | De e3, o bispo não chega a e7. Ele bloqueia a coluna da dama.] } *
+
+[ChapterId "scotch-bb4"]
+[Chapter "O xeque: 4...Bb4+"]
+[Tier "starter"]
+[Idea "As pretas dão um xeque e depois vão para c5. O lance de peão c3 não custa tempo, então continue como você já sabe."]
+[Plan "Faça o roque e leve o cavalo para d2 e b3. || De lá, ele ataca o bispo em c5."]
+[PlanMoves "O-O Nd2 Nb3"]
+[NotPlan1 "c4 | Ganhe mais espaço com o peão-c. | Deixa um buraco em d4 e prende o seu bispo em d3."]
+[NotPlan2 "Bc4 | Leve o bispo para c4 e mire f7. | As pretas respondem com ...d5 e ganham tempo."]
+[Structure "As pretas têm peões-c dobrados, e o seu peão em e4 está no centro"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Bb4+
+5. c3 { Bloqueie o xeque e ataque o bispo. || O peão também protege o seu cavalo em d4. O preço é pequeno: o seu cavalo em b1 tem que usar d2 em vez de c3. [%cal Gc3b4] [%claim attacks:b4 blocks:b4-e1 defends:d4] [%right attacks:b4 | Ataca o bispo em b4.] [%wrong can-castle:king | Depois você pode fazer o roque pequeno. | O bispo em f1 ainda atrapalha.] [%wrong attacks:c6 | Ataca o cavalo em c6. | Quem faz isso é o seu cavalo. O peão ataca o bispo.] } Bc5
+6. Nxc6 { A mesma troca que contra 4...Bc5. A dama está sob ataque de novo. [%claim captures:c6 attacks:d8] } bxc6
+7. Bd3 { Desenvolva, proteja e4 e prepare o roque. [%claim develops defends:e4 can-castle:king] } *
+
+[ChapterId "scotch-nxd4-c5"]
+[Chapter "Castigue 5...c5"]
+[Tier "club"]
+[Kind "punish"]
+[Idea "As pretas afugentam a sua dama com um peão. Dê xeque em e5, troque as damas e jogue contra o fraco peão-d."]
+[Plan "Leve o bispo para f4. || Ele mira d6 e c7, e um cavalo em b5 o ajuda. Depois de ...Bd6, jogue Be3 em vez disso, porque as pretas capturariam em f4."]
+[PlanMoves "Bf4 Nb5"]
+[NotPlan1 "e5 | Ganhe espaço com o peão-e. | Em e5, o peão bloqueia a linha de f4 a d6 e c7, de que o seu bispo precisa."]
+[NotPlan2 "g3 | Prepare um bispo em g2. | Ali ele mira o seu próprio peão em e4. Os seus alvos são d6 e c7."]
+[Structure "O peão-d preto é fraco, e nenhum peão preto pode proteger d5"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Nxd4 5. Qxd4 { A sua dama está bem aqui. } c5 { [%threat cxd4 | As pretas capturam a sua dama.] }
+6. Qe5+ { Saia com xeque, para que as pretas não ganhem tempo. || As pretas têm que bloquear. Depois de 6...Be7 7. Qxg7, você ganha um peão e ataca a torre. [%cal Ge5e8] [%claim check escapes] [%right check | Dá xeque.] [%wrong attacks:f7 | Ela ataca f7. | De e5, ela mira e8 e g7. Ela não chega a f7.] [%wrong mate | É mate. | As pretas podem bloquear com a dama, o bispo ou o cavalo.] } Qe7 { [%threat Qxe5+ | As pretas capturam a sua dama.] }
+7. Qxe7+ { Troque. Sem as damas, o fraco peão-d é mais fácil de atacar. [%claim captures:e7 check] } Bxe7
+8. Nc3 { Desenvolva e mire d5 e b5. || O peão-c preto já passou e o peão-e saiu do tabuleiro. Nenhum peão preto pode mais proteger d5. [%cal Gc3d5,Gc3b5] [%csl Gd5] [%claim develops controls:d5,b5] [%right controls:d5 | Passa a controlar d5.] [%wrong attacks:c5 | Ataca o peão em c5. | De c3, o cavalo mira b5 e d5.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | O bispo em c1 ainda atrapalha.] } *
+
+[ChapterId "scotch-nxd4-qf6"]
+[Chapter "As pretas oferecem as damas: 5...Qf6"]
+[Tier "club"]
+[Idea "Avance o peão-e e ataque a dama. Se as damas saírem, os peões pretos da ala da dama ficam dobrados e c7 fica fraco."]
+[Plan "Salte para b5 com o cavalo. || Ataca c7, onde faria um garfo no rei e na torre. Se as pretas jogarem ...Bb4, o cavalo fica cravado: jogue Bd2 primeiro. Se as pretas protegerem b5 com ...c6, jogue Be3 e ataque b6 em vez disso."]
+[PlanMoves "Nb5"]
+[NotPlan1 "Bb5 | Desenvolva o bispo até b5. | Tira do seu cavalo a melhor casa, e ...c6 o afugenta."]
+[NotPlan2 "g4 | Ataque na ala do rei com o peão-g. | As damas foram trocadas. O peão só deixa buracos atrás de si."]
+[Structure "O seu peão em e5 contra os peões-b pretos dobrados"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Nxd4 5. Qxd4 { A sua dama está bem aqui. } Qf6 { [%threat Qxd4 | As pretas capturam a sua dama.] }
+6. e5 { Ataque a dama com o peão. A sua própria dama o protege. [%cal Ge5f6] [%claim attacks:f6] [%right attacks:f6 | Ataca a dama em f6.] [%wrong safe | Nenhuma peça preta ataca o peão. | A dama em f6 ataca, mas a sua dama o protege.] [%wrong attacks:d7 | Ataca o peão em d7. | De e5, o peão ataca d6 e f6.] } Qb6 { [%threat Qxd4 | As pretas capturam a sua dama.] }
+7. Qxb6 { Troque, e as pretas têm que dobrar peões na coluna b. [%claim captures:b6] } axb6
+8. Nc3 { Desenvolva de olho em b5. || De b5, o cavalo ataca c7. Se as pretas o cravarem antes com 8...Bb4, desfaça a cravada com 9. Bd2. [%cal Gc3b5,Gb5c7] [%claim develops controls:b5] [%right controls:b5 | Ele se prepara para saltar para b5.] [%wrong attacks:b6 | Ataca o peão em b6. | De c3, não chega a b6. O alvo é c7.] [%wrong defends:e5 | Protege o peão em e5. | De c3, mira b5, d5 e e4.] } *
+
+[ChapterId "scotch-bc5-qf6"]
+[Chapter "A ameaça de mate: 5...Qf6"]
+[Tier "club"]
+[Idea "As pretas deixam o seu cavalo em c6 por um momento e ameaçam mate em f2. Um só lance de dama protege f2 e e4."]
+[Plan "Avance o peão-f para f4 e ganhe espaço. || Depois faça o roque grande atrás das suas peças. Se as pretas jogarem ...Ng6, comece com g3 em vez disso. Se as pretas jogarem ...Qh4 ou ...Qe6, faça o roque primeiro."]
+[PlanMoves "f4 O-O-O"]
+[NotPlan1 "Rd1 | Coloque a torre na coluna d aberta na hora. | Aí você não pode mais fazer o roque grande, o caminho mais rápido para a segurança."]
+[NotPlan2 "e5 | Afugente a dama com o peão-e. | Ela se afasta, e o peão em e5 fica fácil de atacar."]
+[Structure "Você tem maioria na ala do rei, e as pretas têm peões-c dobrados"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Bc5 5. Nxc6 { Primeiro capture. } Qf6 { [%threat Qxf2# | A dama e o bispo em c5 miram f2.] }
+6. Qe2 { Impeça o mate e proteja e4 com o mesmo lance. || Você vai perder o cavalo em c6, mas antes ele capturou um cavalo preto ali. A troca é igual. [%cal Ge2f2,Ge2e4] [%claim defends:f2,e4] [%right defends:f2 | Ela protege o peão em f2.] [%wrong defends:c6 | Ela protege o cavalo em c6. | As pretas vão capturá-lo. Você já ganhou um cavalo por ele.] [%wrong attacks:c5 | Ataca o bispo em c5. | De e2, ela mira a coluna e e a6.] } dxc6
+7. Nc3 { Desenvolva e proteja e4 mais uma vez. [%claim develops defends:e4] } Ne7
+8. Be3 { Ofereça uma troca e tire a melhor peça preta da diagonal até f2. || A sua primeira fileira está vazia entre o rei e a torre em a1. Você pode fazer o roque no próximo lance. [%cal Ge3c5] [%claim develops attacks:c5 can-castle:queen] [%right attacks:c5 | Ataca o bispo em c5.] [%wrong attacks:f6 | Ataca a dama em f6. | De e3, o bispo mira c5 e h6.] [%wrong safe | As pretas não podem capturar o bispo em e3. | As pretas podem, e a sua dama retoma.] } Bxe3
+9. Qxe3 { Retome com a dama. Agora o bispo em f1 também fica livre. [%claim captures:e3 opens:f1] } *
+
+[ChapterId "scotch-qh4"]
+[Chapter "A dama cedo: 4...Qh4"]
+[Tier "club"]
+[Idea "As pretas caçam o peão em e4. Deixe-o ir. Você se desenvolve rápido, ataca c7, e o rei preto fica preso no meio."]
+[Plan "Ataque a dama com Bf3. || Depois coloque uma torre em e1 ou b1. O rei preto não tem lugar seguro. Se a dama sair de e4 primeiro, mantenha o bispo em e2, onde ele protege b5. Contra ...Qe5 jogue g3 e Bf4; senão, Rb1."]
+[PlanMoves "Bf3 Re1"]
+[NotPlan1 "Bb2 | Coloque o bispo em b2. | O seu próprio peão em c3 bloqueia a diagonal dele."]
+[NotPlan2 "h3 | Controle g4 com o peão-h. | Você entregou um peão para ganhar tempo, e este lance o desperdiça."]
+[Structure "Você tem um peão a menos, e as pretas já não podem rocar"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Qh4 { As pretas atacam o peão em e4. }
+5. Nc3 { Proteja e4 e desenvolva. [%claim develops defends:e4] } Bb4 { [%threat Qxe4+ | O seu cavalo em c3 está cravado agora, então não protege e4.] }
+6. Be2 { Desenvolva e deixe o peão ir. || O bispo também cobre o seu rei na coluna e. Isso importa depois que as pretas capturarem em e4. [%cal Ge1g1] [%claim develops can-castle:king] [%right can-castle:king | Você pode rocar no próximo lance.] [%wrong defends:e4 | Protege o peão em e4. | De e2, não chega a e4. Você entrega esse peão.] [%wrong attacks:h4 | Ataca a dama em h4. | O bispo mira g4 e h5, não h4.] } Qxe4 { [%threat Qxd4 | Duas peças pretas atacam o seu cavalo agora.] }
+7. Nb5 { Saia de d4 e ataque c7. || Um xeque em c7 daria um garfo no rei e na torre em a8. O peão em g2 não é importante: 7...Qxg2 8. Bf3 afugenta a dama de novo. [%cal Gb5c7] [%csl Rc7] [%claim attacks:c7] [%right attacks:c7 | Ataca o peão em c7.] [%wrong attacks:e4 | Ataca a dama em e4. | De b5, o cavalo mira c7, d6 e a7. O outro está cravado.] [%wrong defends:g2 | Protege o peão em g2. | Não faz isso. Você deixa as pretas capturarem esse peão também.] } Bxc3+
+8. bxc3 { Retome com o peão e mantenha o cavalo em b5. [%claim captures:c3] } Kd8 { As pretas protegem c7 com o rei e não podem mais rocar. }
+9. O-O { Faça o roque. A sua torre e os bispos agora podem entrar na caçada. || As pretas têm um peão a mais, mas a dama vai ser afugentada e o rei fica no meio. [%claim castles] [%right castles | Leva o seu rei para a segurança.] [%wrong attacks:e4 | Ataca a dama em e4. | A torre está em f1. De e1, ela vai mirar a coluna e.] [%wrong defends:b5 | Protege o cavalo em b5. | Quem já faz isso é o bispo em e2.] } *
+
+[ChapterId "scotch-mieses"]
+[Chapter "Variante principal: 6...Qe7"]
+[Tier "advanced"]
+[Idea "As pretas cravam e atacam o seu peão em e5. Proteja-o com a dama, ganhe espaço com c4 e coloque os dois bispos em grandes diagonais."]
+[Plan "Coloque uma torre em e1. || O seu peão em e5 é atacado três vezes e precisa de um terceiro defensor. Se as pretas capturarem antes com ...Bxe5, retome com a dama e troque."]
+[PlanMoves "Re1"]
+[NotPlan1 "Nc3 | Desenvolva o último cavalo até c3. | Bloqueia o seu bispo em b2, e as pretas capturam em e5."]
+[NotPlan2 "h4 | Avance o peão-h contra o rei preto. | As pretas têm três peças apontadas para e5. Esse peão vem primeiro."]
+[Structure "O seu peão em e5 aperta as pretas, que o atacam com tudo"]
+
+1. e4 { Ocupe o centro. } e5 2. Nf3 { Ataque e5. } Nc6 3. d4 { Abra o centro. } exd4 4. Nxd4 { Retome. } Nf6 5. Nxc6 { Primeiro capture. } bxc6 6. e5 { Avance o peão atacado. }
+Qe7 { As pretas cravam o peão contra o seu rei e o atacam. [%threat Qxe5+ | As pretas ganham o peão com xeque.] }
+7. Qe2 { Proteja o peão e acabe com a cravada. Agora ele ameaça capturar em f6. || A sua dama bloqueia o próprio bispo, mas a dama preta também bloqueia um bispo. [%cal Ge2e5,Ge5f6] [%claim defends:e5 threatens:exf6] [%right defends:e5 | Protege o peão em e5.] [%wrong opens:f1 | Ela abre caminho para o bispo em f1. | Ela o bloqueia. Você resolve isso mais tarde com o peão-g.] [%wrong check | Dá xeque. | O seu próprio peão e a dama preta estão no caminho.] } Nd5
+8. c4 { Afugente o cavalo. [%claim attacks:d5] } Ba6 { As pretas cravam o peão em c4 contra a sua dama, então ele não pode capturar. }
+9. b3 { Proteja c4 e abra espaço para o bispo em b2. || Duas funções em um lance. De b2, o bispo vai proteger e5. [%cal Gb3c4,Gc1b2] [%claim defends:c4 opens:c1] [%right defends:c4 | Protege o peão em c4.] [%wrong attacks:a6 | Ataca o bispo em a6. | O peão em b3 mira a4 e c4.] [%wrong attacks:d5 | Ataca o cavalo em d5. | Quem faz isso é o peão-c, mas ele está cravado contra a sua dama.] } g6 { [%threat Bg7 | As pretas atacam e5 pela segunda vez.] }
+10. g3 { Abra espaço para o outro bispo. A sua dama bloqueia a saída habitual dele. || Em g2, ele vai mirar o cavalo em d5 e liberar o caminho para o roque. [%cal Gf1g2] [%claim opens:f1] } Bg7 { [%threat Qxe5 | As pretas atacam o peão duas vezes, e você o protege uma só.] }
+11. Bb2 { Proteja e5 pela segunda vez. [%cal Gb2e5] [%claim develops defends:e5] [%right defends:e5 | Protege o peão em e5.] [%wrong can-castle:queen | Depois você pode fazer o roque grande. | O cavalo em b1 ainda está no caminho.] [%wrong attacks:g7 | Ataca o bispo em g7. | O seu próprio peão em e5 está no caminho.] } O-O
+12. Bg2 { Ataque o cavalo e prepare o roque. [%cal Gg2d5] [%claim develops attacks:d5 can-castle:king] } Rae8
+13. O-O { Faça o roque. O seu rei deixa a coluna e antes que ela se abra. || Se as pretas capturarem na hora com 13...Bxe5, jogue 14. Qxe5 Qxe5 15. Bxe5 Rxe5 16. cxd5 Bxf1 17. Kxf1 cxd5. Você tem duas peças por uma torre e dois peões, e o jogo está mais ou menos igual. [%claim castles] } *

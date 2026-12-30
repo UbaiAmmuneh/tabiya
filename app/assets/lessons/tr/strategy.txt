@@ -1,0 +1,1162 @@
+group: strategy | Strateji | Alınacak bir şey yokken iyi bir plan bul.
+
+# strategy-activity | Aktif taşlar
+goal: Taşların neler yaptığını karşılaştır ve en az iş yapanı iyileştir.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: İki tarafta da bir kale ve beş piyon var, ama kaleler eşit derecede iyi değil. Siyah’ın kalesi iki piyona saldırıyor. Beyaz’ın kalesi köşede durup birini koruyor. Çok iş yapan taşa aktif, az iş yapan taşa pasif denir.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Siyah kalenin gidebileceği her kareye dokun.
+squares: moves d2
+done: On iki kare, ikisi de alma. Beyaz kalenin ise yalnızca beş karesi var.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Burada hemen kazanılacak bir şey yok. Hangi beyaz taş en az iş yapıyor?
+right: b1’deki at | not attacks:b1-d5
+wrong: d1’deki kale | not attacks:d1-d6 | d hattı boyunca bakıp d6’daki file saldırıyor.
+wrong: b3’teki fil | not attacks:b3-f7 | Siyah şahın hemen yanındaki f7 piyonuna saldırıyor.
+done: At hâlâ başladığı yerde duruyor. Ne oynayacağını bilmiyorsan en az aktif taşını ara.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Şimdi o atı merkeze yaklaştır.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | Kenarda at az kare görür ve a3’te siyah fil onu alabilir.
+done: Buradan at e4’ü korumaya yardım eder ve bir sonraki sefer daha ileri gidebilir. Sessiz bir hamle ve koca bir taş oyuna katıldı.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: Oyunun az taş kalan son bölümü oyun sonudur. Şahını yukarı, ortaya doğru getir.
+claim: moves:king
+claim: controls:e5
+done: Oyunun başında şah saklanır. Oyun sonunda ona saldırabilecek pek bir şey kalmaz, o yüzden onu aktif bir taş yap.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: Atın g5’e sıçrayıp fille birlikte h7’ye saldırabilir. Ne olur?
+right: Siyah h2’de mat eder | loses:Ng5
+wrong: Beyaz h7’de piyon kazanır | not loses:Ng5 | At h2’yi koruyordu. Şimdi vezir orada alıyor ve c7’deki fil onu koruyor.
+done: Taşın daha önemli bir görevi varsa aktif kare beş para etmez. Bir taşı oynatmadan önce neyi koruduğuna bak.
+
+# strategy-centre | Merkez
+goal: İki merkez piyonuyla alan kazan ve zaman kazan.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: Beyaz’ın merkezde yan yana d4 ve e4’te piyonları var. Siyah’ın taşlarından dört kare alıyorlar ve Beyaz’ın taşları arkalarında rahatça hareket edebiliyor.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Burada yalnızca iki piyon var. Saldırdıkları her kareye dokun.
+squares: attacked white
+done: Yan yana dört kare. Bunlardan birine inen bir at veya fil piyonla alınabilir.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: Siyah’ın atı merkezde duruyor. Ata saldıracak şekilde bir piyon sür.
+claim: moves:pawn
+claim: attacks:d5
+done: At yine oynamak zorunda ve merkezde iki piyonun var. Konumunu bir tehditle iyileştirmeye zaman kazanmak denir.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: Siyah az önce fili d6’ya koydu. Merkezin yanıt versin.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | İyi bir gelişim hamlesi ama fırsatı kaçırıyor. Siyah ...Be7 ile geri çekilir ve çatal kaybolur.
+done: Piyon aynı anda iki taşa saldırıyor ve Siyah yalnızca birini kurtarabiliyor. d4’teki piyon ve at onu koruyor.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: Siyah vezir ve at senin d4’teki piyonuna saldırıyor. Onu savunan her beyaz taşa dokun.
+squares: attackers d4 white
+done: At ve vezir, yani ikiye iki. Geniş bir merkez ancak taşların onu destekleyebildiği sürece güçlüdür.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Burada Beyaz e piyonunu erken sürdü. Bu, d5’teki at için neyi değiştirdi?
+right: Artık hiçbir beyaz piyon onu kovalayamaz | outpost:d5=black
+wrong: Bir beyaz piyon onu hâlâ kovalayabilir | not outpost:d5=black | c piyonu gitti, e piyonu da çoktan geçip gitti.
+done: Piyon e4’te d5’i tutuyordu. e5’te tutmuyor ve piyonlar asla geri gitmez. Bir sürüş bir şey kazandırana kadar ikisini yan yana tut.
+
+# strategy-development | Gelişim üstünlüğü
+goal: Daha çok taşın dışarıdayken bunu fark et ve oyunu zamanında aç.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Siyah sende. Bir at ve bir fil çıkardın, rok da attın. Beyaz yalnızca piyon oynadı. Oyuncular Siyah’ın gelişimde önde olduğunu söyler.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Hâlâ ilk karesinde duran her beyaz at ve file dokun.
+squares: square b1 c1 f1 g1
+done: Dördü de. Şimdi çatışma başlarsa Siyah’ın Beyaz’dan daha fazla hazır taşı var.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Öndeyken merkezi aç. e4’teki piyona bir piyonla saldır.
+claim: moves:pawn
+claim: attacks:e4
+done: Şimdi piyonlar takas edilirse ortada hatlar açılır. Bu, taşları hazır olan tarafa yarar ve Beyaz’ın şahı hâlâ orada duruyor.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Beyaz bir piyon önde ama yalnızca veziri çıkarmış. Beyaz’ın şahı güvende mi?
+right: Hayır, bulunduğu hatta piyon yok | open:e
+wrong: Evet, hattındaki bir piyon onu koruyor | not open:e | e hattı boyunca yukarı aşağı bak. Orada hiç piyon yok ve siyah vezir o hat boyunca bakıyor.
+done: Böyle piyonsuz bir hat yol gibi çalışır. Siyah’ın veziri zaten üstünde, arada yalnızca bir fil var.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: e6’daki fil, vezirinle beyaz şahın arasında duruyor. Bundan yararlan.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | Çoğu oyunda güvenli, ama burada Ba3 senin vezirine saldırır ve aynı çaprazda arkasında kale var.
+done: Fil vezirden gelen şahla kenara çekildi ve sonra Beyaz’ın vezirini aldı. Hatlar açıkken önde olmak sana böyle fırsatlar verir.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Gelişim üstünlüğü uzun sürmez. Her sessiz hamleyle karşı taraf yetişir, o yüzden onu çabuk kullan. Geride olan sensen tam tersini yap: merkezi kapalı tut ve önce taşlarını çıkar.
+
+# strategy-king-safety | Şahın önündeki piyonlar
+goal: Şahının piyon örtüsünü koru ve karşı taraftaki delikleri kullan.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: Rok attıktan sonra şahın önünde üç piyon durur. Oynamadıkları sürece hemen önlerindeki kareleri tutarlar, böylece düşman taşları oraya zor yerleşir.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: g piyonu bir adım ilerledi. Eskiden tuttuğu iki kareye dokun.
+squares: square f6 h6
+done: Artık f6 ve h6’yı hiçbir siyah piyon tutmuyor ve piyon geri gidemez. Böyle karelere delik denir.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: Filin zaten bir delikte oturuyor. İkinci bir taş getir.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Yaklaştın ama vezir buradan henüz mat tehdit etmiyor ve Siyah ...Nd7 ile fili kovalamaya zaman buluyor.
+done: Sırada Qg7# var ve Siyah onu yalnızca geciktirebilir. Piyon hâlâ g7’de olsaydı iki taş da orada güvenle duramazdı.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: g2’deki piyon g4’e gidip file saldırabilir. Bu iyi bir fikir mi?
+right: Hayır, kendi şahını açıyor | loses:g4
+wrong: Evet, fil geri çekilmek zorunda | not loses:g4 | Fil g4’te alır. h piyonu geri alırsa siyah vezir de alır, üstelik şah çekerek.
+done: Şahının önündeki her piyon hamlesi bir karenin korumasını bırakır ve piyon geri gidemez. Bunu yalnızca iyi bir nedenle yap.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: h piyonuyla bir adım atmanın çoğu zaman böyle bir nedeni vardır. Şaha son yatay matına karşı nefes aldırır. Vezirler takas edildikten sonra da açık bir şah çok daha az tehlikededir. O zaman dışarı çıkıp yardım bile edebilir.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Açık hatlar
+goal: Piyonsuz bir hatta kale koy ve onunla düşman kampına gir.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: c hattında ne beyaz ne siyah piyon var. Böyle bir hatta açık hat denir. Kaleler açık hatlara ihtiyaç duyar, çünkü kendi piyonlarının arkasında neredeyse hiç hareket edemezler.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Burada hangi hat açık?
+right: d hattı | open:d
+wrong: e hattı | open:e | e4 ve e5’teki piyonların ikisi de o hatta duruyor.
+wrong: c hattı | open:c | c2’de beyaz, c7’de siyah bir piyon var.
+done: Yalnızca d hattında hiç piyon yok. Piyonlar takas edildiğinde böyle bir hat ara.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Açık hatta bir kale koy.
+claim: moves:rook
+claim: lands:d1
+done: Siyah da aynı hattı istiyor, o yüzden kimin önce geldiği önemli. d1’deki kale artık d8’e kadar her kareye saldırıyor.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: İki taraf da c hattını istiyor ve kalen saldırı altında. Diğer kaleyi onun arkasına koy.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | Bu da kaleyi korur, ama yandan. c1’de ikinci kale c hattı boyunca da çalışır.
+done: Aynı hatta iki kaleye çift kale denir. Siyah c2’de takas ederse ikinci kalen geri alır ve hattı yine elinde tutarsın.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: Açık hat bir giriş yoludur. Siyah’ın kalesi c8’e gelmeden onu kullan.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Oyun sonunda işe yarar, ama Siyah ...Rc8 ile yanıt verip hattı paylaşır.
+done: Kale file ve f7’deki piyona saldırıyor. Siyah savunabilir, ama bundan sonra siyah kale file göz kulak olmak zorunda.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Burada e hattı açık. e5’ten e8’e, Siyah’ın tuttuğu karelere dokun.
+squares: square e5 e6 e7 e8
+done: Dördü de, yani kalenin giriş yolu yok. Açık hat ancak kalen o hatta iyi bir kareye ulaşabiliyorsa işe yarar.
+
+# strategy-seventh | Yedinci yatay
+goal: Bir kaleyi düşman piyonlarının başladığı yataya getir.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: Siyah sende. Kalen Beyaz’ın piyonlarının başladığı yatayda duruyor. Senin tarafından bakınca yedinci sıradır, o yüzden oyuncular kale yedinci yatayda der. Senin piyonlarının yatayındaki beyaz kale de aynı durumdadır.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Kalenin saldırdığı her beyaz piyona dokun.
+squares: square a2 f2
+done: Aynı anda ikisine, yandan; piyonlar birbirini yandan koruyamaz. Beyaz’ın kalesi ve şahı orada kalıp onları korumak zorunda.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: d hattı açık. Kaleni yedinci yataya götür.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | Şah çekiyor ama beyaz kale senin kaleni alıverir.
+done: Kale a2 ve f2’ye saldırıyor. Bu henüz piyon kazandırmıyor, ama bundan sonra Beyaz ikisine de göz kulak olmak zorunda.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: Beyaz’ın kalesi c hattını sana bıraktı. Onu kullan.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | Kendi başına fena değil, ama Beyaz Ne1 için zaman bulur. Oradan at c2’yi tutar ve kalen içeri giremez.
+done: Kale b2 ve f2’ye saldırıyor, atın da f2’ye tekrar saldırmak için e4’e sıçrayabiliyor. Beyaz her şeyi koruyamaz.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Burada Beyaz’ın şahı d1’de duruyor. Kalen c2’ye gitmeli mi?
+right: Hayır, şah onu alır | loses:Rc2
+wrong: Evet, b2 ve f2’ye saldırır | not loses:Rc2 | Şah d1’den c2’yi tutuyor ve orada kaleni hiçbir şey korumuyor.
+done: Yakındaki bir şah, kalenin bu yataydaki gücünün çoğunu alır. Kale en iyi, şah tahtanın öbür tarafında hapsolmuşken çalışır.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: Beyaz f2’yi kalene karşı korumak zorunda, senin de a hattında bir piyonun var. Oyunu kazan.
+goal: win
+done: Yedinci yataydaki kale Beyaz’ı meşgul etti ve piyon yürümeye devam edebildi. Oraya ilk varan oyuncunun çoğu zaman daha iyi durumda olmasının nedeni budur.
+
+# strategy-half-open | Yarı açık hatlar
+goal: Kendi piyonun olmayan bir hat boyunca bir piyona saldır.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: Siyah sende. c hattında piyonun yok ama Beyaz’ın var. Senin için bu hat yarı açık. c8’den kalen c3’teki piyona dosdoğru bakar, yani o piyon senin hedefin.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Beyaz’ın da yarı açık bir hattı var. Hangisi?
+right: b hattı | half-open:b=white
+wrong: a hattı | half-open:a=white | İki tarafın da orada hâlâ piyonu var.
+wrong: e hattı | half-open:e=white | Beyaz’ın e3’teki kendi piyonu yolda duruyor.
+done: Beyaz’ın b piyonu yok, seninki ise b7’de. İki tarafın yarı açık hatlarını ara.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Şimdi taşlarından biriyle c3’teki piyona saldır.
+claim: attacks:c3
+wrong: b5 | c4’ü bir kez daha tutuyor ama hiçbir şeye saldırmıyor. Beyaz c3’ü savunmaya zaman buluyor.
+done: b piyonu gittiği için hiçbir beyaz piyon c3’ü koruyamaz. O yüzden bir beyaz taşın yakında kalıp onu koruması gerekir.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: Beyaz bir kez savunuyor. İkinci kez saldır.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | Beyaz atı d2’ye oynamaya zaman bulur. Oradan e4’ü tutar ve atın oyuna katılamaz.
+done: Bir savunucuya karşı iki saldırgan. Yarı açık hatta olağan plan budur: önce kale, sonra karşı tarafın getirebileceğinden bir fazla taş.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: d5’teki piyonuna bak. c4’ü tutuyor, bu yüzden beyaz piyon alınmadan ilerleyemez. c3’ü zayıf yapan da budur. Bir piyon güvenle ilerleyebiliyor veya takas edilebiliyorsa hat boyunca baskı pek işe yaramaz.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | At için ileri karakollar
+goal: Hiçbir piyonun senin atını kovalayamayacağı bir kare bul ve atı oraya götür.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: d5’e bak. e4’teki piyonun onu tutuyor. Siyah’ın c piyonu gitti, e piyonu da geçip gitti, yani artık hiçbir piyon oraya saldıramaz. Düşman kampına yakın böyle bir kareye ileri karakol denir.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: d5’teki atın saldırdığı her kareye dokun.
+squares: attacks d5
+done: Sekiz kare ve dördü Siyah’ın yarısının derinliğinde. c3’ten o yarıda yalnızca iki kareye ulaşırdı.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Atını ileri karakola koy.
+claim: moves:knight
+claim: lands:d5
+done: Onu bir piyon koruyor ve hiçbir piyon kovamıyor. Siyah’ın fili d5’e ulaşamaz bile, çünkü koyu karelerde hareket ediyor.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: e4’teki piyon f5’i de tutuyor. f5 de ileri karakol mu?
+right: Hayır, bir siyah piyon oraya saldırabilir | not outpost:f5=white
+wrong: Evet, hiçbir siyah piyon oraya saldıramaz | outpost:f5=white | g7’ye bak. O piyon g6’ya gidip f5’teki ata saldırabilir.
+done: Her zaman karenin iki yanındaki hatlara bak. Oraya hâlâ bir düşman piyonu gelebiliyorsa at ayrılmak zorunda kalabilir.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Siyah at d5’i tutuyor ve bir piyon senin filine saldırıyor. Şimdi ne yapacaksın?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | Fil bir an için güvende, ama f6’daki at d5’i tutmaya devam ediyor.
+done: Kareyi tutan taşı takas et. Siyah fil geri aldığında d5’i yalnızca vezir ve kaleler tutabilir ve sırada atın oraya gider.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: Bazen at ileri karakolda takas edilir. Kare sende kalacak şekilde geri al.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Şimdi kendi piyonun kareyi ve d hattını tıkıyor, d6’daki zayıf piyon da arkasında güvende.
+done: Yapabiliyorsan bir taşla geri al. Taş kareyi kullanımda tutar, piyon onu doldurur.
+
+# strategy-bishop | İyi ve kötü filler
+goal: Özgür bir fili, kendi piyonlarının içeri kapattığı filden ayırt et.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Filleri karşılaştır. Beyaz’ın fili koyu karede, c3 ve e3’teki beyaz piyonlar da koyu karelerde, tam onun yolunda. Siyah’ın piyonlarının hepsi açık karelerde, bu yüzden siyah fil rahatça hareket ediyor. Oyuncular ilkine kötü, ikincisine iyi fil der.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Beyaz’ın filinin rengi olan koyu karelerdeki tüm beyaz piyonlara dokun.
+squares: square b2 c3 d4 e3 f4 h2
+done: Sekizde altı. Her biri filden bir kare alıyor.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Hâlâ seçebilseydin piyonlarını burada hangi renge koyardın?
+right: Açık karelere | dark:d2
+wrong: Koyu karelere | light:d2 | Filinin koyu karelere kendisi için ihtiyacı var. Oradaki piyonlar, şimdiki gibi, onu tıkar.
+done: O zaman fil aralarında hareket edebilir ve birlikte iki renkten kareleri tutarlar. Tek filin kaldığında iyi bir kuraldır.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Piyonlar geri gidemez ama fil hareket edebilir. h4’e çıkan yolu bul.
+claim: moves:bishop
+claim: controls:h4
+done: e1’den kendi piyonlarının önüne çıkabilir. Piyonların dışındaki kötü bir fil artık o kadar da kötü değil. Başka bir çare de onu takas etmek.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Şimdi Siyah sende. İki fil de açık karelerde hareket ediyor, ama yalnızca seninki özgür. Onu kullan.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | c4’e saldırıyor, ama b3’teki piyon onu koruyor. Doğrudan b3’e git.
+done: Şah ve fil b3’e saldırıyor, onu yalnızca şah savunuyor. Beyaz’ın fili yardım edemiyor, çünkü c4 ve e4’teki kendi piyonları onu dışarıda bırakıyor.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: Piyonların rengi her şey değildir. Bu siyah filin de kendi renginde piyonları var, ama onların önünde duruyor ve Beyaz’ın tarafının derinliklerine bakıyor. Her zaman filin gerçekten neye ulaşabildiğini sor.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | Fil çifti
+goal: İki filin ne zaman iki attan veya bir fil ve bir attan güçlü olduğunu bil.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Beyaz’ın iki fili, Siyah’ın iki atı var. Bir fil yalnızca açık kareleri, diğeri yalnızca koyu kareleri görür, yani birlikte her şeye ulaşabilirler. Buna fil çifti denir. Açık tahtada kalıcı, küçük bir üstünlüktür.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: Burada da fil çifti Beyaz’da. Çok işe yarıyor mu?
+right: Hayır, piyonlar yolda duruyor | not attacks:e2-b5
+wrong: Evet, iki fil her zaman işe yarar | attacks:e2-b5 | e2’deki file bak. c4 ve f3’teki kendi piyonları onu iki yandan durduruyor.
+done: Fillerin açık çaprazlara ihtiyacı vardır. Piyonlar böyle kilitlendiğinde atlar en az onlar kadar iyidir, çünkü üstlerinden atlayabilirler.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: Fil çifti sende, o yüzden açık çaprazlar istiyorsun. Bir çift piyon takas et.
+claim: captures:d5
+done: e4’teki piyonun gitti ve d3’teki fil artık h7’ye kadar bakıyor. İki filin varken merkezde piyon takaslarını ara.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: f1’deki fil artık uzun ve açık bir çaprazı kullanabiliyor. Atı kazan.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | Ata saldırıyor, ama at örneğin f2 veya e5’e serbestçe gidebiliyor.
+done: At oynayamıyordu, çünkü arkasında şah duruyordu. Fil tahtanın bir ucundan öbür ucuna vurur ve iki file sahipken her çapraz önemlidir.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: O yüzden sebepsiz yere bir fili bir ata verme. İyi sebepler bir piyon, bozulmuş bir piyon yapısı veya önemli bir savunucunun takasıdır. Çift karşı taraftaysa ikisinden birini takas etmeye çalış.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: Fil çifti, açık çaprazlar ve fazladan bir piyon sende. Oyunu kazan.
+goal: win
+done: İki fil tahtanın iki yanındaki piyonlara saldırabilir ve atlar her yerde olamayacak kadar yavaştır.
+
+# strategy-knight-or-bishop | At mı fil mi?
+goal: Piyonlara bak ve ikisinden hangisini istediğine karar ver.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: At ve fil aşağı yukarı aynı değerdedir, ama bu konuma bağlıdır. Fil hızlıdır ve açık bir tahtanın iki tarafını aynı anda gözetebilir. At yavaştır, ama piyonların üstünden atlayabilir ve iki renkten karelere ulaşabilir.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: Fil sende. Beyaz’ın atının sıçrayabileceği her kareye dokun.
+squares: moves a4
+done: Yalnızca üç ve filin hepsini tutuyor. Açık bir tahtada fil, kenarda duran bir atı hapsedebilir.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Burada at sende ve merkezdeki piyonlar kilitli. Beyaz’ın fili ne kadar iyi?
+right: Kendi piyonları yolunu tıkıyor | not attacks:d3-h7
+wrong: Tahtada uzaklara bakıyor | attacks:d3-h7 | c4 ve e4’teki beyaz piyonlar tam önünde duruyor.
+done: Merkezdeki piyonlar birbirini tıkıyor, bu yüzden fil kare bulmakta zorlanıyor. Böyle kapalı konumlarda at çoğu zaman daha iyi taştır.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Hiçbir beyaz piyon bir atı f4’ten kovalayamaz. Seninkini oraya getir. Bu sırada Beyaz oynamıyor.
+piece: e8
+stars: f4
+moves: 3
+done: İyi yollardan biri f6, h5, f4; burada hiçbir beyaz piyon onu alamaz. Beyaz’ın fili de f4’e saldıramaz, çünkü orası koyu kare. Kilitli bir konumda böyle bir yürüyüş için çoğu zaman vakit vardır.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: Beyaz’ın zayıf piyonu koyu bir kare olan h4’te duruyor. Beyaz’ın fili yalnızca açık kareleri görüyor. Ne oynarsın?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | Oradan at hiçbir beyaz piyona saldırmıyor. Onu h4’e yaklaştır.
+done: Fil h4’ü tutamaz. Atını alırsa şahla geri al, o da sonra piyona gider. At her hamlede saldırdığı rengi değiştirir, fil hiç değiştirmez.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Artık fil sende, iki kanatta piyon var ve bir piyon öndesin. Oyunu kazan.
+goal: win
+done: İki kanatta piyon varken fil aynı anda iki yerde yardım eder. Birini diğerine değişmeden önce piyonlara bak: açıksa fil, kilitliyse at.
+
+# strategy-isolated | İzole piyonlar
+goal: Komşusu olmayan piyonları bul ve onlara karşı nasıl oynanacağını bil.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: d5’teki siyah piyona bak. Siyah’ın c veya e hattında piyonu yok, bu yüzden onu hiçbir piyon koruyamaz. İzoledir. Onu taşların koruması gerekir ve bu onları meşgul tutar.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Bu tahtadaki her izole piyona dokun.
+squares: square a3 c4
+done: Beyaz’ın ne b ne d piyonu var, bu yüzden a3 ve c4 yalnız. e4’teki piyonun f3’te komşusu var ve tüm siyah piyonların da komşusu var.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Önce piyonu durdur. Atını tam önündeki kareye koy.
+claim: moves:knight
+claim: lands:d4
+done: Piyon artık oynayamaz ve hiçbir siyah piyon atı kovalayamaz. İzole piyonu önce durdur, sonra ona saldır.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: İzole piyonun iyi bir yanı da var. Siyah burada ne elde ediyor?
+right: Kale için yarı açık e hattı | half-open:e=black
+wrong: Yanında destek veren bir piyon | not isolated:d5 | Ne c hattında ne de e hattında siyah piyon var.
+done: Tahtada çok taş varken açık hatlar ve boş kareler zayıf piyonu telafi edebilir. O yüzden onu hemen kazanmayı bekleme.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Şimdi Siyah sende ve az taş kaldı. Beyaz’ın d4’teki piyonu izole. Onu nasıl kazanırsın?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | Hiçbir şey olmuyor. Beyaz’ın şahı d4’e yaklaşmaya zaman buluyor.
+done: Filler gider ve sırada şahın d4’ü alır. Onu hiçbir beyaz piyon koruyamaz. Taş azaldıkça izole piyon zayıflar.
+
+# strategy-backward | Geri piyonlar
+goal: Geride kalmış bir piyonu fark et ve üstüne baskı kur.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: Siyah sende. Beyaz’ın c4 ve e4’teki piyonları ileri gitti, d3’teki piyon geride kaldı. Artık onu koruyamazlar ve piyonların onun ilerlemesini engelliyor. Böyle bir piyona geri piyon denir.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: c4’teki piyon neden geri piyon değil?
+right: Beyaz piyonlar onu koruyabilir | not backward:c4
+wrong: Hiçbir siyah piyon onu durduramaz | passed:c4 | c5’e bak. Oradaki piyonun tam onun yolunda duruyor.
+done: d3’teki piyon onu zaten koruyor, b2’deki de b3’e gelebilir. d3’teki piyonun ise böyle bir yardımcısı yok.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: d3’teki piyon d4’e gitmek istiyor. d4’ü tutan her şeyine dokun.
+squares: attackers d4 black
+done: İki piyon, at ve d8’deki kale. Beyaz piyonu kaybetmeden süremez, bu yüzden hedef olarak kalır.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Kaleyi d hattında güvenli bir kareye ilerlet ki diğer kale arkasında d8’e gelebilsin.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Sırada ikinci kale var. Beyaz’ın taşları onu savunmak için d3’ün yakınında kalmak zorunda, seninkiler ise istediği an başka bir hedef seçebilir.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: Beyaz d3’ü iyi savundu. O zaman önündeki kareyi kullan.
+claim: moves:knight
+claim: lands:d4
+done: d4’te hiçbir beyaz piyon atı kovalayamaz ve arkasındaki piyon sıkışıp kalır. Geri bir piyonun önündeki kare çoğu zaman piyondan daha değerlidir.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: Bu kez geri piyon senin, d6’da. Sorundan kurtul.
+claim: moves:pawn
+claim: lands:d5
+done: En iyi çare, güvenli olur olmaz piyonu sürmektir. Önce d5’i tutanları say: burada yeterince var ve zayıf piyon takas ediliyor.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: Yine Beyaz’ın d3’teki piyonu geri kalmış. d8’deki kalen ona saldırabilir mi?
+right: Hayır, kendi piyonun yolda duruyor | not half-open:d=black
+wrong: Evet, d hattından dosdoğru | half-open:d=black | d6’daki kendi piyonun o hatta duruyor.
+done: Geri piyon ancak ona ulaşabiliyorsan zayıflıktır. Yarı açık hat olmadan Beyaz onunla gayet rahat yaşayabilir.
+
+# strategy-doubled | Çift piyonlar
+goal: Aynı hattaki iki piyonun ne zaman zayıf olduğunu ve karşılığında ne aldığını gör.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: Beyaz c6’daki atı aldı, Siyah da d piyonuyla geri aldı. Artık c hattında iki siyah piyon duruyor. Bunlara çift piyon denir. Çift piyonlar birbirini koruyamaz ve öndeki arkadakini tıkar.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Bu tahtadaki her çift piyona dokun.
+squares: square c3 c4 f6 f7
+done: Burada Beyaz’ınkiler daha zayıf. b veya d hattında komşuları yok, Siyah’ın f hattındaki piyonlarının ise e6’da bir komşusu var.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: b piyonu c3’te bir fil aldığı için Beyaz’ın c piyonları çift. Beyaz karşılığında ne aldı?
+right: Kale için yarı açık b hattı | half-open:b=white
+wrong: Hiçbir şeyin durduramayacağı bir c piyonu | passed:c3 | Siyah’ın b7, c7 ve d6’da onu durdurabilecek piyonları hâlâ var.
+done: Beyaz’da ayrıca iki fil de var ve c3’teki piyon d4’ü tutuyor. Tahtada taşlar varken bu, verilen zarar kadar değerli olabilir.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: c piyonların çift. Birinden kurtul.
+claim: captures:d5
+done: Çift piyonlardan biri sağlam bir siyah piyonla takas ediliyor, diğeri de artık kendisi c4’e gidebiliyor. Çift piyonların varsa böyle bir takas ara.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Siyah’ın c piyonları çift ve hiçbir siyah piyon onları koruyamıyor. Arkadakine saldır.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | Fil oradan d4’ü tutuyor ama hiçbir şeye saldırmıyor. Siyah şahı c piyonlarına getirmeye zaman buluyor.
+done: Diğer c piyonu yolda durduğu için c7’deki piyon ilerleyemedi. Oyun sonunda çift piyonlar çoğu zaman kolay hedeftir.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: İki tarafın da altı piyonu var, ama Siyah’ınkilerden ikisi çift. Oyunu kazan.
+goal: win
+done: Çift piyon yüzünden soldaki üç piyonun Siyah’ın dört piyonunu tutabiliyor. Yani diğer tarafta gerçekte bir piyon öndeydin.
+
+# strategy-passed | Geçer piyonlar
+goal: Hiçbir düşman piyonunun durduramayacağı bir piyonu tanı ve ilerlemesine yardım et.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: d5’e bak. Siyah’ın d hattında onun önünde piyonu yok, c veya e hattında da yolda onu alabilecek piyonu yok. Bu geçer bir piyon. Siyah’ın onu durdurmak için bir taşa ihtiyacı var. Üstelik bir piyon onu koruyor, bu onu daha da güçlü yapıyor.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Beyaz ve siyah her geçer piyona dokun.
+squares: square c5 e5
+done: Beyaz’ın e5’teki ve Siyah’ın c5’teki piyonu. Her biri için kendi hattına ve iki yanındaki hatlara bak.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: Geçer piyonunun arkasında bir kale var. Hamleni iyi kullan.
+line: c5
+from: GHk3b
+wrong: g3 | Şahına nefes aldırıyor, ama Siyah şahı veya kaleyi piyonun önüne getirmeye zaman buluyor.
+done: Piyon koşuyor ve her adımda arkasındaki kale daha çok yer kazanıyor. Kalelerin yerinin geçer piyonların arkası olmasının nedeni budur.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: b1’deki kale b4’teki geçer piyon için ne yapıyor?
+right: Piyonu arkadan koruyor | attacks:b1-b4
+wrong: Son kare olan b8’i tutuyor | attacks:b1-b8 | Piyon arada duruyor. Kale b1’den yalnızca b4’e kadar görüyor.
+done: Piyon ilerlerse kale onu yine korur. Kendi piyonunun önündeki bir kale sonunda kenara çekilmek zorunda kalırdı.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: Siyah senin f5’teki piyonuna saldırıyor. g6’da alabilirsin. Daha iyi bir şey var mı?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | Siyah h piyonuyla geri alıyor ve geçer piyonun kalmıyor.
+done: Artık piyon geçer ve Siyah’ın şahı çok uzakta. Diğerlerini geçen bir piyon bir almadan daha değerli olabilir.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: Geçer piyon çok erken de koşabilir. Bu piyon şimdi d6’ya giderse Siyah’ın şahı d7’ye gelir ve onu kısa sürede kazanır. Geçer piyonu, taşların onu destekleyebiliyorsa veya düşman şahı ve taşları çok uzaktaysa sür.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | Piyon çoğunluğu
+goal: İkiye karşı üç piyonu tek bir geçer piyona çevir.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Tahtanın her kanadındaki piyonları say. Solda Beyaz ikiye karşı üç, sağda Siyah üçe karşı dört piyona sahip. Buna piyon çoğunluğu denir. Çoğunluk doğru ilerlerse bir geçer piyon yapabilir.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Beyaz’ın soldaki üç piyonundan biri yolu açmalı. Hangisi?
+right: c piyonu | half-open:c=black
+wrong: b piyonu | half-open:b=black | Siyah’ın tam önünde, b7’de piyonu var.
+wrong: a piyonu | half-open:a=black | Siyah’ın tam önünde, a7’de piyonu var.
+done: Siyah’ın c hattında piyonu yok. Önünde boş hat olan piyon önce gider, diğerleri de ona yardım eder.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: c piyonu ileri gitti ve Siyah’ın şahı çok uzakta. En hızlı nasıl geçer piyon yaparsın?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | Yine kazanır ama daha yavaş. a piyonu b5’te geri almak için gerekliydi.
+wrong: c6 | Çok erken. Siyah b piyonuyla alır ve çoğunluğun gider.
+done: Siyah alırsa a piyonun geri alır, ardından c6 gelir. Siyah orada da alırsa geri alma. b piyonunu b6’ya sür, o da geçip koşar, çünkü Siyah’ın şahı çok uzakta.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Solda Siyah’ın üçe karşı dört piyonu var. Orada geçer piyon yapmak neden zor?
+right: İkisi çift piyon | doubled:c6
+wrong: Biri izole | isolated:b7 | b7’deki piyonun iki yanında da komşusu var.
+done: Çift piyonun ikincisi pek bir şey katmaz. O yüzden yalnızca kaç piyon olduğuna değil, hangi piyonların gerçekten ilerleyebildiğine bak.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Çoğunluk en çok oyun sonunda, özellikle de düşman şahının olmadığı kanatta önemlidir. Tahtada vezirler varken acele etme. İleri koşan piyonlar arkalarında delik bırakır ve şahına bir saldırı daha önce gelebilir.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Solda ikiye karşı üç, sağda eşit sayı. Oyunu kazan.
+goal: win
+done: Böyle oyun sonlarında geçer piyon düşman şahını bir kanatta meşgul eder ve senin şahın diğer kanada gitmekte özgür kalır.
+
+# strategy-chain | Piyon zincirine saldır
+goal: Zinciri bir arada tutan piyonu bul ve ona saldır.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: Fransız Savunması’nda Siyah sende. Beyaz’ın d4 ve e5’teki piyonları aynı çaprazda duruyor ve biri diğerini koruyor. Bu bir piyon zinciridir. Öndeki piyon f6 karesini senin atının elinden alıyor.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Zinciri hangi piyon bir arada tutuyor?
+right: d4’teki, çünkü e5’i tutuyor | attacks:d4-e5
+wrong: e5’teki, çünkü d4’ü tutuyor | attacks:e5-d4 | Piyonlar yalnızca önlerindeki kareleri tutar, arkalarındakileri asla.
+done: Arkadaki piyon zincirin tabanıdır. Taban düşerse öndeki piyon desteğini kaybeder.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Tabana bir piyonla saldır.
+claim: moves:pawn
+claim: attacks:d4
+done: Bu, Fransız Savunması’nın ana fikridir. Beyaz genellikle d4’ü c piyonuyla korur, ardından taşların saldırıya katılır.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: Vezirin ve bir atın d4’e zaten saldırıyor. Diğer atı getir.
+claim: moves:knight
+claim: attacks:d4
+done: Artık tabana üç taş saldırıyor ve Beyaz yakınında yeterince koruyucu tutmak zorunda. O atın önce e7’ye gitmesinin nedeni bu.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Başka bir hamle sırası. d4’e iki kez saldırıyorsun, onu yalnızca at tutuyor. Onu şimdi alabilir misin?
+right: Hayır, vezire mal olur | loses:Nxd4
+wrong: Evet, güvenle piyon kazandırır | not loses:Nxd4 | d4’teki takaslardan sonra beyaz fil b5’te şah çeker ve Beyaz’ın veziri seninkini alır.
+done: Önce fili d7’ye oyna. O zaman b5’te şah kalmaz ve d4’e tehdit gerçek olur. Saldıranları saymak yetmez, şahlara da bak.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Burada zincir c3’ten e5’e uzanıyor. Tabanına yüklen.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | d4’e saldırıyor, ama c3’teki piyon onu koruyor.
+done: c3’ü yalnızca Beyaz’ın kalesi tutuyor. b3’te alırsa c piyonun geri alır ve b1’e koşar. Almazsa sen c3’te alırsın, o zaman d4 de zayıf kalır.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Burada iki tarafın da zinciri var. Beyaz’ınki e4’ten d5’e uzanıyor, o yüzden ona ...f5 ile saldırırsın. Seninki c7’den e5’e uzanıyor ve Beyaz c5 oynayacak. Ama önce kendi şahına bak. ...f5 ile saldırı onun yakınında da hatlar açar.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | İzole vezir piyonu
+goal: Onunla aktif oyna, ona karşı ise takas yap.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: Beyaz’ın d4’teki piyonunun komşusu yok, yani izole. Ortadaki böyle bir piyon birçok açılışta karşına çıkar ve iki yüzü vardır. Beyaz’ın taşlarına yer ve açık hatlar verir, ama onu başka hiçbir piyon koruyamaz.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Önce iyi yanı. Bu piyonun Siyah’ın yarısında tuttuğu iki kareye dokun.
+squares: attacks d4
+done: Bu kareler taşların için iyi yerlerdir. d4’teki piyon iyi korunduktan sonra en sık görülen, e5’teki attır.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Ayrıca yarı açık bir hattın var. Üstüne bir kale koy.
+claim: moves:rook
+claim: lands:e1
+done: Kale e1’den e5’teki atı destekler. Siyah piyon bir gün e6’dan ayrılırsa dosdoğru Siyah’ın konumunun içine bakar.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: Vezirin ve filin h7’ye bakıyor, e hattında da bir kale var. Piyonu hatları açmak için kullan.
+claim: moves:pawn
+claim: lands:d5
+done: Bu sürüş, izole vezir piyonuyla ana fikirdir. Siyah alırsa e hattı açılır ve zayıf piyon gider. Sırada diğer filin, h7’yi tutan ata karşı g5’e gider.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Artık taşların çoğu takas edildi. d4’teki piyon burada nedir?
+right: Zayıflık, hiçbir piyon onu koruyamaz | isolated:d4
+wrong: Güç, geçer bir piyon | passed:d4 | e6’daki siyah piyon d5’i tutuyor, bu yüzden geçer değil.
+done: Bu kadar az taşla Beyaz neredeyse saldıramaz ve piyonu gözetmek zorunda. O yüzden izole piyonun varken taşları tahtada tut.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Şimdi izole piyon Siyah’ta, d5’te. Taşların hangi kareyi tutmalı?
+right: d4, piyonun tam önü | outpost:d4=white
+wrong: c5, yanındaki hatta | outpost:c5=white | Siyah piyonu b7’den b6’ya oynayıp senin taşını kovalayabilir.
+done: d4’teki bir taş piyonu durdurur ve orada hiçbir siyah piyon ona saldıramaz. İzole piyona karşı önce onu durdur, sonra taşları takas et, sonra saldır.
+
+# strategy-weak-squares | Zayıf kareler
+goal: Artık hiçbir piyonun tutamayacağı kareleri gör ve taşlarını oraya koy.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: e5’e bak. Siyah’ın d5 ve f5’teki piyonları onunla aynı hizada duruyor ve piyonlar asla geri gitmez, bu yüzden onu bir daha tutamazlar. Bu onu zayıf kare yapar.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Açık karede duran her siyah piyona dokun.
+squares: square c6 d5 e6 f5 h7
+done: Sekizde beş ve dördü de merkezde. Yalnızca açık kareleri tutuyorlar, bu yüzden koyu kareler taşlara, en çok da d6’daki file kalıyor.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: O fil koyu karelerin en iyi koruyucusu. Piyonunun koruduğu bir karede takas teklif et.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: Siyah f4’te alırsa g piyonun geri alır ve e5’i de tutar. Koruyucuyu takas etmek zayıf kareyi daha da zayıflatır.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: Koyu kare filleri takas edildi. Şimdi zayıf kareyi kullan.
+claim: moves:knight
+claim: lands:e5
+done: Hiçbir piyon atı kovalayamaz ve Siyah’ın son fili açık karelerde hareket ediyor. Ondan kurtulmak için Siyah kendi atını takas etmek zorunda.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Kendi piyon hamlelerin de zayıf kareler bırakır. g4 oynarsan hangi ikisi bir korumasını kaybeder?
+right: f3 ve h3 | attacks:g2-f3,h3
+wrong: f4 ve h4 | attacks:g2-f4,h4 | g2’deki piyon onları tutmaz. Yalnızca bir adım ilerisini, sağı ve solu tutar.
+done: g2’deki piyon, senin şahının yakınındaki f3 ve h3’ü tutar. Her piyon hamlesinden önce neyi tutmayı bıraktığını sor.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: Siyah’ın g piyonu g6’da duruyor, yani f6 ve h6 zayıf. Vezirin zaten h6’da. Sırada ne var?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | Buna zaman yok. Siyah şahı savunmak için bir taşı geri getirebilir.
+done: At fili alırsa e piyonun geri alır ve Qg7 yine mattır. Şahın yanındaki zayıf kareler en tehlikeli olanlardır.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: Zayıf kare ancak bir taş onu kullanabiliyorsa önemlidir. Burada Siyah’ın f6 ve h6’da delikleri var, ama Beyaz’ın oraya gidecek taşı kalmamış. O yüzden önce hangi taşının o kareye ulaşabildiğini ve kimin onu hâlâ tutabildiğini sor.
+
+# strategy-blockade | Blokaj
+goal: Geçer piyonu tam önünde duran bir taşla durdur.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Siyah sende. Beyaz’ın d5’teki piyonu geçer, yani hiçbir siyah piyon onu durduramaz. Bir taş durdurabilir. Piyonun tam önünde, d6’da durması gerekir. Buna blokaj denir.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Atınla blokajı kur.
+claim: moves:knight
+claim: lands:d6
+done: Piyon durdu, üstelik sana yardım ediyor. Atının önünde kalkan gibi duruyor, bu yüzden Beyaz’ın kalesi d hattı boyunca ata saldıramıyor.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: At piyonu tıkıyor. Hâlâ sıçrayabileceği her kareye dokun.
+squares: moves d6
+done: Altı kare. At piyonun üstünden atlar, bu yüzden görevini yaparken aktif kalır.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Bu iş için en kötü taş hangisi olurdu?
+right: Vezir, çünkü çok değerlidir | value:queen=9
+wrong: At, çünkü orada sıkışıp kalır | not attacks:d6-b5 | Piyonun üstünden atlar. Az önce onun için altı kareye dokundun.
+done: Daha küçük her taş veziri kovalayabilir, o zaman piyon koşar. İyi blokaj taşları at, fil ve oyun sonunda şahtır.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: e piyonu şah çekiyor, f piyonu da peşinden gelmek istiyor. Şahının yeri neresi?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | O zaman f5 gelir ve Beyaz’ın piyonları yan yana yürümeye devam eder.
+wrong: Kd7 | O zaman f5 gelir ve Beyaz’ın piyonları yan yana yürümeye devam eder.
+done: Şahın geçer piyonun önünde duruyor ve f5 de kontrol altında. Yan yana iki piyon, ilerlemeden durdurulmalıdır.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: Kalen d7’deki piyonu tutuyor. Şimdi başka bir hatta gidebilir mi?
+right: Hayır, piyon terfi eder | loses:Rb8
+wrong: Evet, piyon bekleyebilir | not loses:Rb8 | ...Rb8 sonrasında piyon şah çekerek terfi eder ve takastan sonra Beyaz’ın kalesi d8’de mat eder.
+done: Blokaj yapan taş ayrılmakta özgür değildir. Şahı ...Kf8 ve ...Ke7 ile getir, piyon düşer.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Blokaj ancak blokaj yapan taş kovalanamadığı sürece tutar. Burada Beyaz ona atla saldırabilir, o yüzden onu korumalı tut. Piyonu durdurmak da işin yalnızca ilk yarısıdır. İkincisi ona saldırıp onu kazanmaktır.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | Azınlık saldırısı
+goal: İki piyonla üç piyona saldır ve karşı tarafı zayıf bir piyonla bırak.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: Solda Beyaz’ın iki, Siyah’ın üç piyonu var. Yine de Beyaz orada b piyonuyla saldırabilir. Takas edilmek için b4 ve b5’e gider ve geriye c6’da zayıf bir piyon kalır. Buna azınlık saldırısı denir.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: Beyaz takaslardan sonra bunu umuyor. c6’daki piyonun sorunu ne?
+right: Onu hiçbir piyon koruyamaz | backward:c6
+wrong: Çift piyonlardan biri | doubled:c6 | c hattındaki tek siyah piyon o.
+done: a piyonu ve b piyonu gitti, d5 de zaten ileride. Taşların c6’ya c hattı boyunca uzun süre saldırabilir.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Saldırıya b piyonuyla başla.
+claim: moves:pawn
+claim: lands:b4
+done: b1’deki kale bunun için orada. Siyah b piyonunu ...a6 ile durdurursa önce a4, sonra b5 oynarsın.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Her şey hazır. c6’ya saldır.
+claim: moves:pawn
+claim: attacks:c6
+done: c piyonu bir gün b5’te alırsa d5’teki piyon desteğini kaybeder. Siyah onu bırakırsa sen c6’da alırsın ve zayıf piyon ortaya çıkar.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Böyle bir oyunda daha sonrası. c5 karesi de zayıf. Atını, sırada c5’e sıçrayabileceği bir yere gönder.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: At c5’te piyonu durdururdu ve hiçbir siyah piyon onu kovalayamazdı. Zayıf bir piyonun önünde çoğu zaman zayıf bir kare vardır.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: c6’daki piyon d5’i tutuyor gibi görünüyor. Gerçekten tutuyor mu?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | Genel olarak iyi bir plan, ama burada hemen piyon kazanabilirsin.
+done: c piyonu senin atını alırsa kalen c8’de şah çekerek alır. Zayıf piyona baskı böyle fırsatları mümkün kılar.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: Bu plan, Siyah’ın b7, c6 ve d5’te piyonları varken ve senin c piyonun yokken uyar. Yavaştır. Bu arada Siyah yarı açık e hattını kullanır ve sağda saldırır, o yüzden gerektiğinde dur ve şahını savun.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | Çok alan, az alan
+goal: Taşlarının yeri az olduğunda da çok olduğunda da ne yapacağını bil.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Siyah sende. Beyaz’ın piyonları c4 ve e4’te, seninkiler d6 ve e7’de. Beyaz’ın taşlarının piyonlarının arkasında daha çok yeri var. Oyuncular Beyaz’ın daha çok alanı olduğunu ve senin konumunun biraz sıkışık olduğunu söyler.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Senin yarında c4 ve e4’teki piyonların tuttuğu karelere dokun.
+squares: square b5 d5 f5
+done: Üç kare ve d5 iki kez tutuluyor. Bu, ...d5 oynayıp oyununu serbest bırakmanı zorlaştırıyor.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Taşların birbirinin yolunda. Bir çiftini takas et.
+claim: captures:d4
+done: Beyaz geri alır ve filin d7 ve c6’ya gidebilir. Alanın azsa takas ara. Alanın çoksa takastan kaçın.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Bir başka çıkış yolu merkeze karşı bir piyon hamlesidir. e4’e saldır.
+claim: moves:pawn
+claim: attacks:e4
+done: f8’deki kalen işe koyulur ve piyonların biraz alan geri alır. Yerin azsa yalnızca bekleme. Senin için konumu açan piyon hamlesini ara.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Alanın bir bedeli vardır. Beyaz’ın piyonları sana hangi kareyi geride bıraktı?
+right: d4, onu hiçbir beyaz piyon tutamaz | outpost:d4=black
+wrong: f4, onu hiçbir beyaz piyon tutamaz | outpost:f4=black | Beyaz’ın g piyonu hâlâ g3’e gidip onu tutabilir.
+done: c piyonu ve e piyonu d4’ü geçti. Ne kadar çok alan alırsan piyonlarının arkasında o kadar çok kareyi taşlarla korumak zorunda kalırsın.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Burada solda daha çok alan sende ve b3’teki filin yeri yok. Piyonlarını kullan.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | İyi bir gelişim hamlesi, ama Beyaz file yer açmaya zaman buluyor.
+done: Filin güvenli bir karesi kalmadı. Bu, Nuh’un Gemisi tuzağı denen eski bir açılış tuzağıdır. Alan alan piyonlar bir taşı içeri de kapatabilir.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Yani alanın azsa taşları takas et veya merkeze bir piyonla vur. Alanın çoksa taşları tahtada tut ve acele etme. Ama piyonları taşlarının koruyabileceğinden daha ileri sürme, yoksa hedef olurlar.
+
+# strategy-trades | Hangi takaslar sana yarar
+goal: Her takastan önce sonrasında kimin daha memnun olacağına karar ver.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: Bir at öndesin. Kaleler takas edilirse Siyah’ın ata karşı koyacak taşı kalmaz, yani at daha da değerli olur. Öndeysen taşları takas et. Ama biraz piyon tut, çünkü tek başına bir at mat edemez.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Şimdi bir at geride olan sensin. Neyi takas etmek istersin?
+right: Piyonları, az piyon kalsın diye | ahead:white=-3
+wrong: Kaleleri, konum basitleşsin diye | ahead:white=0 | Eşit değilsin, bir at geridesin. Kaleler olmadan bu daha da ağır basar.
+done: Bütün piyonlar giderse tek bir at kazanamaz. Bu yüzden geride olan taraf piyonları takas eder ve taşları tutar.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: Piyonlar eşit ve filler takas edilebilir. Karar vermeden önce şahlara bak.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | Siyah’ın fili kalır ve senin şahının girmek istediği kareleri tutabilir.
+done: Sırada şahın f5’e, oradan da g6 veya e5’e gider. Siyah’ın şahı iki yanı birden savunamaz. Geriye kalan senin için iyiyse takas iyidir.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Kaleye karşı kale ve Siyah’ın bir piyon fazlası var. Takas etmeli misin?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | e6’ya saldırıyor, ama kaleler tahtada kalıyor ve Siyah’ın kalesi senin piyonunu durdurabiliyor.
+done: Geri almak için siyah şah d4’e gitmek zorunda kaldı. Oradan artık çok geç kalır, çünkü kendi şahın g piyonuna yardım ediyor. Takas etmeden önce adımları say.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: Filin c3 ve d4’ün arkasında kapalı. Siyah’ınki özgür. Takas teklif et.
+claim: moves:bishop
+claim: attacks:e7
+done: Puanlar aynı, ama en kötü taşını verip daha iyisini alıyorsun. Az iş yapanı takas et, çok iş yapanı tut.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: Bu türden başka kurallar. Şaha saldırıyorsan vezirleri tahtada tut. Kendi şahın tehlikedeyse vezirleri takas et. Alanın azsa takas yap. Bir de yalnızca alabildiğin için alma, önce hangi taşın geri alacağına bak.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: Yine bir at öndesin. Fırsat bulursan kaleleri takas et ve oyunu kazan.
+goal: win
+done: Fazladan bir taşla bir piyona, Siyah’ın savunabildiğinden bir fazla taşla saldırabilirsin. Taş azaldıkça bu kolaylaşır.
+
+# strategy-prophylaxis | Karşı taraf ne istiyor?
+goal: Rakibinin ne planladığını sor ve zamanında durdur.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: Beyaz az önce h4’e bir piyon sürdü. Kendi hamleni düşünmeden önce, hiçbir şey yapmazsan Beyaz’ın sırada ne yapacağını sor. Burada filine karşı h5. Bir planı gerçekleşmeden durdurmaya profilaksi denir.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Bu bir tehlike mi? g6’daki filinin şu an gidebileceği her kareye dokun.
+squares: moves g6
+done: Beş kare ve Beyaz fili her birinde alabiliyor. h5’ten sonra başı gerçekten dertte olurdu.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: h piyonunu bir adım ilerlet ki fil h7 karesini kazansın.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | Normal bir hamle, ama Beyaz h5 oynar ve filin iyi bir karesi kalmaz.
+done: Şimdi h5 gelirse filin h7’ye gider ve güvende olur. Küçük bir hamle ve Beyaz’ın planı anlamını yitirdi.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: c5’te bir at senin için iyi olurdu, ama Beyaz onu b4 ile kovalayabilir. a piyonunu kullanıp bunu zorlaştır.
+claim: moves:pawn
+claim: lands:a5
+done: Artık b4’teki bir beyaz piyon alınabilir. Beyaz daha uzun hazırlanmak zorunda, atın da önce a6’ya, sonra c5’e gidebilir.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: a2’deki piyon zayıf. Kalen a3’e gidip hemen ona saldırabilir mi?
+right: Hayır, Beyaz d8’de mat eder | loses:Ra3
+wrong: Evet, Beyaz’ın tehdidi yok | not loses:Ra3 | Beyaz’ın ne istediğini sor. Kale d8’e gelir ve senin şahının çıkış yolu kalmaz.
+done: Önce şahına bir kare ver, örneğin ...g6 ile, sonra piyonun peşine düş. İyi bir plan bir hamle bekleyebilir.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: Beyaz b4 oynayıp senin soldaki piyonlarını durdurmak istiyor. Ne oynarsın?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | Beyaz b4 oynar ve soldaki piyonların sıkışıp kalır.
+done: Sırada ...a4 gelir ve Beyaz’ın şahından uzakta bir geçer piyon elde edersin. Bu türün en iyi hamleleri hem bir planı durdurur hem seninkine yardım eder.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: Abartma. Beyaz’ın planı yavaşsa veya zararsızsa kendi planına devam et. Zorla bir şey kazanabiliyorsan önce onu yap. Bu soru birkaç saniyeye mal olur ve her hamleden önce sorabilirsin.
+
+# strategy-plan | Piyonlardan plana
+goal: Piyonları oku, bir hedef seç ve taşlarını ona getir.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Burada hemen bir şey kazanılmıyor, yani bir plana ihtiyacın var. Piyonlarla başla, çünkü yavaş değişirler. Üç şey sor. Hangi piyonlar zayıf? Kalelerim için hangi hatlar açık? Taşlarım hangi kareleri kullanabilir?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: İlk soru. Komşusu olmayan iki siyah piyona dokun.
+squares: square a7 c6
+done: İkisi de izole. c6’daki, kalenin olduğu ve piyonunun olmadığı bir hatta duruyor, yani daha iyi hedef o.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Sırada atın için bir kare var. Hiçbir siyah piyon ona nerede saldıramaz?
+right: c5’te, zayıf piyonun önünde | outpost:c5=white
+wrong: e5’te, tahtanın ortasında | outpost:e5=white | Siyah piyonu f7’den f6’ya oynayıp onu kovalayabilir.
+done: d4’teki piyonun c5’i tutuyor. O piyon da izole, yani Siyah’ın da bir hedefi var. Bedelsiz plan azdır.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Atı, hiçbir şeyin saldırmadığı ve c5’e gidebileceği bir kareye getir.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | f piyonun koruyor, ama Siyah onu orada ...Nxe4 ile takas edebilir. Bu atı c5 için saklamak istiyorsun.
+done: At c hattından da ayrıldı, yani kalen artık c6’ya bakıyor. Plana iki kez hizmet eden tek bir hamle.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Üçüncü adım. Kaleyi c1’den hat boyunca güvenli bir kareye ilerlet ki diğeri arkasında durabilsin.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Sırada diğer kale c1’e gelir. Siyah hâlâ savunabilir, ama taşlarını c6’nın yakınında tutmak zorunda. O zaman ikinci bir hedef arayabilirsin.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: Başka piyonlar, başka plan. Merkez kilitli ve solda daha çok yerin var. c5’i hazırla.
+claim: moves:pawn
+claim: controls:c5
+done: Amaç c5 ile d6’daki piyona yüklenmek. Birkaç hamle daha sürebilir. Merkez kilitliyken piyonlarının daha ileride olduğu kanatta oyna.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: Siyah’ın da burada bir planı var. f6’daki at çekilecek, sonra f piyonu e4’e saldıracak. O yüzden her hamleden önce bir şeyin saldırı altında olup olmadığına veya olmak üzere olup olmadığına bak. Plan, acil bir şey yokken ne yapacağını söyler. Bakmanın yerini tutmaz.

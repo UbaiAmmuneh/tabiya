@@ -1,0 +1,524 @@
+group: rules | Las reglas | Cómo se mueven las piezas y cómo termina una partida.
+
+# rules-board | El tablero
+goal: Encuentra cualquier casilla por su nombre y aprende cómo empieza una partida.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Cada casilla tiene un nombre. Vistas desde el lado de las blancas, las letras de la a a la h van de izquierda a derecha y los números del 1 al 8 de las blancas a las negras. Una línea vertical se llama columna y una horizontal, fila. Este peón está en e4: en la columna e, en la cuarta fila.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toca la casilla f6.
+squares: square f6
+done: Primero la letra, luego el número.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toca todas las casillas de la columna c.
+squares: file c
+done: Ocho casillas, desde c1 en el lado de las blancas hasta c8 en el de las negras.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Así empieza toda partida. Las blancas mueven primero. Luego los bandos se turnan, una jugada cada uno, y nadie puede pasar. Ganas al atrapar al rey rival.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Desde cada esquina hacia dentro hay una torre, un caballo y un alfil. La dama y el rey están en el medio, y cada dama empieza en una casilla de su color. Delante hay ocho peones.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Los reyes están en la columna e. Toca el blanco.
+squares: square e1
+done: Todo en el ajedrez gira alrededor de esta pieza. Ahora mira cómo se mueven las demás, una por una.
+
+# rules-rook | La torre
+goal: Mueve una torre y captura con ella.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Esto es una torre. Se mueve en línea recta, hacia delante, hacia atrás y hacia los lados, tan lejos como quiera.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Toca todas las casillas a las que puede ir esta torre.
+squares: moves c3
+done: Una torre no puede saltar. Los dos peones blancos la bloquean, porque ninguna pieza puede ir a una casilla ocupada por una pieza de su bando.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: Una pieza enemiga se puede capturar. La torre va a su casilla, y la pieza capturada sale del tablero para siempre. Una pieza ataca todas las casillas en las que podría capturar.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Toca todas las casillas a las que puede ir esta torre. Las capturas también cuentan.
+squares: moves c4
+done: Se pueden capturar dos peones negros. La torre se detiene allí, así que no puede pasar más allá de ellos.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Lleva la torre a las dos estrellas en el menor número de jugadas posible.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Hacia arriba y luego de lado. En un tablero vacío una torre llega a cualquier casilla en dos jugadas.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Para comparar piezas, los jugadores cuentan en peones. Una torre vale unos cinco peones, un alfil o un caballo unos tres, la dama unos nueve. Es solo una guía: ganas al atrapar al rey, no por puntos.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | El alfil
+goal: Mueve un alfil y aprende por qué tienes dos.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: Un alfil se mueve en diagonal, tan lejos como quiera. Como la torre, no puede saltar por encima de otras piezas.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Toca todas las casillas a las que puede ir este alfil.
+squares: moves d4
+done: El peón negro de b6 se puede capturar. Los peones blancos estorban.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Cada bando empieza con dos alfiles. Uno vive en las casillas oscuras y otro en las claras. Nunca cambian de color, así que nunca se encuentran.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Este alfil está en una casilla clara. ¿A qué casilla no puede llegar nunca?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 es una casilla clara, a un paso de distancia.
+wrong: a8 | dark:a8 | a8 también es una casilla clara, y el alfil puede llegar allí.
+done: e5 es oscura. Un alfil de casillas claras nunca puede tocarla.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Lleva el alfil a las dos estrellas en el menor número de jugadas posible.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Dos diagonales, una jugada cada una. Una estrella cuenta solo cuando el alfil se detiene en ella.
+
+## choose
+ask: Puedes capturar una torre, pero pierdes tu alfil por ella. ¿Te conviene?
+right: Sí, una torre vale más | value:rook=5
+wrong: No, un alfil vale más | value:bishop=9 | Un alfil vale unos tres peones; una torre, unos cinco.
+done: Entregas tres y consigues cinco. Los alfiles y los caballos valen los dos unos tres peones.
+
+# rules-queen-king | La dama y el rey
+goal: Mueve tu pieza más fuerte y la más importante.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: La dama se mueve como una torre y un alfil juntos: en línea recta o en diagonal, tan lejos como quiera. Vale unos nueve peones.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Toca todas las casillas a las que puede ir esta dama.
+squares: moves a1
+done: Ni siquiera la dama puede saltar. Esta solo puede ir a b1 o capturar en c1.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: El rey se mueve un paso en cualquier dirección. Es lento, pero es el que más importa. Nunca se captura: cuando está atacado y no se puede salvar, la partida está perdida.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: Un rey nunca puede ir a una casilla atacada. Toca todas las casillas a las que puede ir el rey blanco.
+squares: moves e2
+done: La torre negra ataca toda la columna d, así que el rey tiene que mantenerse lejos de ella.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Lleva la dama a las tres estrellas en el menor número de jugadas posible.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: En línea recta, luego en diagonal y luego de lado. Ninguna otra pieza puede hacer eso.
+
+# rules-knight | El caballo
+goal: Encuentra todas las casillas a las que puede saltar un caballo.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: El caballo se mueve en forma de L: dos casillas en línea recta y una hacia un lado. Siempre cae en una casilla del otro color.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Toca todas las casillas a las que puede saltar este caballo.
+squares: moves b1
+done: Solo tres. En el borde un caballo tiene menos casillas, así que suele estar mejor cerca del centro.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: El caballo es la única pieza que puede saltar por encima de otras. Este está rodeado y aun así puede salir.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Toca todas las casillas a las que puede ir este caballo. Las capturas también cuentan.
+squares: moves d4
+done: Las piezas negras se pueden capturar. Las piezas blancas estorban solo cuando el caballo caería encima de ellas.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Lleva el caballo a las dos estrellas en el menor número de jugadas posible.
+piece: g1
+stars: f3 e5
+moves: 2
+done: De g1 a f3 y a e5: un caballo camino del medio del tablero.
+
+## choose
+ask: ¿Cuánto vale un caballo?
+right: Tres peones | value:knight=3
+wrong: Un peón | value:knight=1 | Un caballo hace mucho más que un peón, que solo camina hacia delante.
+wrong: Cinco peones | value:knight=5 | Cinco es el valor de una torre.
+done: Un caballo y un alfil valen más o menos lo mismo, tres peones cada uno.
+
+# rules-pawn | El peón
+goal: Mueve peones, captura con ellos y convierte uno en dama.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: Un peón avanza recto, una casilla cada vez. Desde su casilla inicial también puede dar dos pasos a la vez. Nunca retrocede.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Este peón todavía no se ha movido. Toca todas las casillas a las que puede ir.
+squares: moves d2
+done: Un paso o dos. Después de su primera jugada, un peón solo da un paso cada vez.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Los peones capturan de forma distinta a como se mueven: una casilla en diagonal hacia delante. Es la única pieza que lo hace.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Toca todas las casillas a las que puede ir este peón.
+squares: moves e4
+done: Puede capturar a cualquiera de los dos lados. De frente está bloqueado, y no puede capturar hacia delante.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Un peón que llega a la última fila se convierte en otra pieza. Convierte este en una dama.
+claim: promotes:queen
+done: Esto se llama coronación. Puedes elegir una torre, un alfil o un caballo, pero casi siempre lo mejor es una dama. Puedes tener dos damas a la vez.
+
+## choose
+ask: ¿Cuánto vale un peón?
+right: Uno | value:pawn=1
+wrong: Tres | value:pawn=3 | Tres es el valor de un caballo o un alfil.
+done: Es la medida para todas las demás. Un peón cerca de coronar vale mucho más.
+
+# rules-check | Jaque
+goal: Reconoce un jaque y aprende las tres formas de salir de él.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: La torre ataca al rey negro. Eso se llama jaque. Las negras tienen que hacer algo enseguida, pase lo que pase en el resto del tablero.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: La torre te da jaque. La primera salida: lleva tu rey a un lugar seguro.
+claim: moves:king
+wrong: Be3 | Eso bloquea el jaque, que también está permitido. Esta vez mueve el rey.
+done: El rey salió de la columna e, que ataca la torre.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: La segunda salida: pon una pieza en medio.
+claim: blocks:e8-e1
+done: El alfil se pone en medio y protege al rey.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: La tercera salida: captura la pieza que da jaque.
+claim: captures:e8
+wrong: Be2 | Eso bloquea el jaque. Pero mira otra vez: hay algo mejor.
+done: Sin torre no hay jaque. Si puedes capturar sin peligro, suele ser la mejor forma.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Nunca puedes hacer una jugada que deje a tu propio rey en jaque. Este alfil protege a su rey de la torre, así que no puede moverse.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Ahora te toca dar jaque. Ataca al rey negro con tu torre.
+claim: check
+done: Las negras tienen que responder. Un jaque solo ayuda si lleva a algo, así que no lo des solo porque puedes.
+
+# rules-mate | Jaque mate
+goal: Gana la partida atrapando al rey.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: El rey está en jaque y no tiene salida. No puede moverse, nada puede bloquear y la torre no se puede capturar. Esto es jaque mate, y las blancas han ganado.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: ¿Es jaque mate?
+right: No, el rey ni siquiera está en jaque | not check
+wrong: Sí, el rey está atrapado | mate | El rey todavía puede ir a f8, y ahora nada ataca esa casilla.
+done: El jaque mate siempre es primero un jaque. Aquí las negras pueden seguir jugando sin más.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: La torre da jaque. ¿Es jaque mate?
+right: No, el rey puede ir a h7 | legal:Kh7
+wrong: Sí, no hay salida | mate | Mira h7. Allí no hay ningún peón, así que el rey puede salir.
+done: Un pequeño hueco como este salva muchas partidas. Busca siempre una última casilla.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: Juegan las blancas. Da jaque mate en una jugada.
+line: Rd8#
+claim: mate
+done: El rey está encerrado por sus propios peones. Este es el mate del pasillo, y lo verás a menudo.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: Juegan las blancas. Da jaque mate en una jugada.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | El rey va a g7 o h7, porque ya ninguna torre defiende esa fila.
+done: Una torre defiende la séptima fila y la otra da jaque en la octava. El rey no tiene adónde ir.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: Juegan las blancas. Da jaque mate en una jugada.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Ahora el rey negro no está en jaque, pero tampoco puede moverse. Eso son tablas. La siguiente lección lo explica.
+done: Tu rey ayuda. Defiende las casillas que están delante del rey negro, y la dama hace el resto.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: No todas las partidas llegan hasta el mate. Un jugador que no ve esperanza puede abandonar, es decir, rendirse. Y en una partida con reloj, quien se queda sin tiempo suele perder.
+
+# rules-stalemate | Ahogado
+goal: Conoce las tablas que salvan partidas perdidas y no las regales.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: Les toca a las negras. El rey no está en jaque, pero todas las casillas a las que podría ir están atacadas, y no hay otra pieza que mover. Esto es ahogado, y la partida son tablas.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: Juegan las negras. ¿Qué es esto?
+right: Ahogado, así que tablas | stalemate
+wrong: Jaque mate, ganan las blancas | mate | El rey negro no está atacado, así que no puede ser jaque mate.
+wrong: Ninguno, las negras pueden mover | not stalemate | a7, b7 y b8 están todas atacadas por la dama.
+done: No hay jaque, pero tampoco ninguna jugada legal. Una dama entera de ventaja, y aun así solo tablas.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Las blancas pueden ganar enseguida. Da jaque mate y cuidado con el ahogado.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Ahora el rey negro no está en jaque y no puede moverse. Eso es ahogado, tablas.
+done: La dama da jaque y tu rey la protege. Un jaque nunca es ahogado, pero asegúrate de que no puedan capturar tu dama.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: La misma posición. Comete el error a propósito: haz la jugada que ahoga al rey.
+claim: stalemate
+done: Ahora ya sabes cómo es. Antes de cada jugada sin jaque, pregunta qué puede jugar todavía el rival.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Llevas mucha ventaja. ¿De qué te aseguras antes de cada jugada?
+right: Que es jaque o las negras pueden mover | not stalemate
+wrong: Que las negras ya no tienen jugadas | stalemate | Sin jaque, eso sería ahogado, y la victoria se esfuma.
+done: O das jaque o le dejas al rival alguna jugada que hacer.
+
+# rules-castling | El enroque
+goal: Lleva tu rey a salvo y tu torre al juego en una sola jugada.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Una vez por partida puedes mover dos piezas a la vez. El rey va dos casillas hacia una torre, y la torre salta a su otro lado.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Enroca. Mueve tu rey dos casillas a la derecha.
+claim: castles
+done: El rey se esconde detrás de sus peones, y la torre llega al medio. Intenta enrocar pronto en cada partida.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: También funciona en el otro lado. Enroca allí.
+claim: castles
+done: Esto es el enroque largo. El rey vuelve a ir dos casillas, y la torre queda a su lado.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: El rey y esa torre no deben haberse movido nunca, y no puede haber nada entre ellos. El rey no puede estar en jaque, cruzar una casilla atacada ni llegar a una. Aquí antes tiene que apartarse el alfil.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: ¿Pueden las blancas enrocar ahora?
+right: No, el rey cruzaría f1 | not legal:O-O
+wrong: Sí, no hay nada en medio | legal:O-O | La torre negra ataca f1, y el rey no puede cruzar una casilla atacada.
+done: Se cumplen todas las demás condiciones. En cuanto la torre deje la columna f, las blancas pueden enrocar.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: La torre negra ataca b1, que tu torre va a cruzar. ¿Pueden las blancas hacer el enroque largo?
+right: Sí, está permitido | legal:O-O-O
+wrong: No, la torre lo impide | not legal:O-O-O | Solo cuentan las casillas del rey. Va de e1 por d1 a c1.
+done: El rey nunca toca b1. No importa que la torre cruce una casilla atacada.
+
+# rules-en-passant | Al paso
+goal: Usa la captura más rara del ajedrez y aprende cuándo está permitida.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: Las negras acaban de avanzar el peón dos casillas, de d7 a d5, justo al lado de tu peón. Puedes capturarlo como si se hubiera movido solo una. Esto se llama captura al paso, en francés «en passant».
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Captura el peón al paso.
+claim: captures:d5
+done: Tu peón cae en d6, y el peón de d5 desaparece. Es la única captura que funciona así.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Solo un peón puede hacerlo, y solo enseguida, en tu jugada inmediata. Si antes juegas otra cosa, la oportunidad se pierde. Aquí el peón negro se movió hace un rato.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Ahora llevas las negras. Las blancas acaban de avanzar el peón de e2 a e4. Captúralo.
+claim: captures:e4
+done: Funciona igual para los dos bandos.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: Las negras acaban de avanzar el peón de c7 a c5. ¿Puedes capturarlo?
+right: Sí, yendo a c6 | legal:dxc6
+wrong: Sí, yendo a c5 | legal:dxc5 | Un peón captura un paso en diagonal hacia delante. c5 está justo al lado.
+wrong: No, es demasiado tarde | not legal:dxc6 | Se ha movido ahora mismo, así que este es exactamente el momento.
+done: Tu peón va a la casilla que se saltó.
+
+# rules-draws | Cuando nadie gana
+goal: Conoce las formas en que una partida puede acabar en tablas.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: Las blancas tienen rey y caballo, las negras solo un rey. Nadie puede dar jaque mate nunca, así que la partida acaba en tablas enseguida. Lo mismo pasa con un rey y un solo alfil contra un rey.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: A las blancas les queda un peón. ¿Ya son tablas?
+right: No, el peón puede ser dama | not dead
+wrong: Sí, un peón no puede dar mate | dead | No puede hacerlo solo. Pero puede caminar hasta la última fila y coronar.
+done: Mientras haya un peón, hay esperanza de tener una dama.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Si la misma posición se repite tres veces, la partida son tablas. Si pasan cincuenta jugadas de cada bando sin una captura ni una jugada de peón, también son tablas. En esta app las dos cosas ocurren solas.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Dos jugadores también pueden simplemente acordar tablas. Si se te acaba el tiempo pero el rival nunca podría dar mate, también son tablas. Y está el ahogado, que ya conoces.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: Las negras tienen dos caballos contra un rey solo. ¿Ha terminado la partida?
+right: No, la partida continúa | not dead
+wrong: Sí, la partida es tablas | dead | Las blancas pueden meterse en un mate por error, así que la partida continúa.
+done: La falta de piezas solo termina la partida cuando no hay ningún mate posible. Dos caballos no pueden forzar el mate, pero el rival puede meterse en uno.
+
+# rules-notation | Leer jugadas
+goal: Lee y entiende jugadas como Nf3 y exd5.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Las jugadas se pueden anotar. Cada pieza tiene una letra: K, Q, R, B, y N para el caballo. Después viene la casilla a la que va la pieza. Un peón no lleva letra, así que e4 es una jugada de peón.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Juega Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Una jugada sin letra la hace un peón. N representa al caballo.
+done: La letra es la pieza, y el resto es la casilla a la que va.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: Una x significa captura. Juega exd5.
+claim: captures:d5
+done: Cuando un peón captura, la primera letra es la columna de la que viene. Aquí es la columna e.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: El signo más significa jaque. ¿Cuál de estas jugadas está bien escrita?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | En a7 la torre no ataca al rey, así que no hay signo más.
+done: Una almohadilla en lugar del signo más significa jaque mate.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: El enroque se escribe O-O en el lado corto y O-O-O en el largo. Juega O-O.
+claim: castles
+claim: lands:g1
+done: Entre el rey y la torre hay dos casillas en el lado corto y tres en el largo. Es una forma fácil de recordarlo.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: A veces dos piezas del mismo tipo pueden ir a la misma casilla. Entonces se añade la columna de la que viene, o la fila si la columna es la misma. Nbd2 es el caballo de la columna b.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: El signo igual muestra en qué se convierte un peón. Juega d8=Q+.
+claim: promotes:queen
+done: Ahora puedes leer todas las jugadas de esta app.

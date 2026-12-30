@@ -1,0 +1,524 @@
+group: rules | As regras | Como as peças se movem e como uma partida termina.
+
+# rules-board | O tabuleiro
+goal: Ache qualquer casa pelo nome e saiba como uma partida começa.
+
+## say
+fen: 8/8/8/8/4P3/8/8/8 w - - 0 1
+text: Cada casa tem um nome. Vistas do lado das brancas, as letras de a a h vão da esquerda para a direita e os números de 1 a 8 vão das brancas para as pretas. As linhas verticais se chamam colunas, e as horizontais, fileiras. Este peão está em e4: na coluna e, na quarta fileira.
+draw: Ge4
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toque na casa f6.
+squares: square f6
+done: Primeiro a letra, depois o número.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toque em todas as casas da coluna c.
+squares: file c
+done: Oito casas, de c1 no lado das brancas até c8 no das pretas.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: É assim que toda partida começa. As brancas jogam primeiro. Depois os lados se revezam, um lance cada, e ninguém pode passar a vez. Você vence ao encurralar o rei inimigo.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: De cada canto para dentro ficam uma torre, um cavalo e um bispo. A dama e o rei ficam no meio, e cada dama começa numa casa da própria cor. Na frente ficam oito peões.
+draw: Ga1 Gb1 Gc1 Yd1
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Os reis estão na coluna e. Toque no branco.
+squares: square e1
+done: Tudo no xadrez gira em torno desta peça. Agora veja como as outras se movem, uma de cada vez.
+
+# rules-rook | A torre
+goal: Mova uma torre e capture com ela.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Esta é uma torre. Ela anda em linhas retas, para a frente, para trás e para os lados, o quanto quiser.
+fact: attacks:d5-d8,d1,a5,h5
+draw: Gd5d8 Gd5d1 Gd5a5 Gd5h5
+
+## tap
+fen: 8/8/8/2P5/8/2R1P3/8/8 w - - 0 1
+ask: Toque em todas as casas para onde esta torre pode ir.
+squares: moves c3
+done: A torre não pode saltar. Os dois peões brancos a bloqueiam, porque nenhuma peça pode parar sobre uma do próprio lado.
+
+## say
+fen: 8/8/2p5/8/8/2R5/8/8 w - - 0 1
+text: Uma peça inimiga pode ser capturada. A torre vai para a casa dela, e a peça capturada sai do tabuleiro de vez. Uma peça ataca toda casa em que poderia capturar.
+fact: attacks:c3-c6
+draw: Rc3c6
+
+## tap
+fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
+ask: Toque em todas as casas para onde esta torre pode ir. Capturas também contam.
+squares: moves c4
+done: Dois peões pretos podem ser capturados. A torre para ali, então não pode seguir para trás deles.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Leve a torre às duas estrelas no menor número de lances possível.
+piece: a1
+stars: a6 g6
+moves: 2
+done: Para cima e depois para o lado. Num tabuleiro vazio, a torre chega a qualquer casa em dois lances.
+
+## say
+fen: 8/8/8/3R4/8/8/8/8 w - - 0 1
+text: Para comparar as peças, os jogadores contam em peões. Uma torre vale cerca de cinco peões, um bispo ou um cavalo cerca de três, a dama cerca de nove. É só um guia: você vence ao encurralar o rei, não por pontos.
+fact: value:rook=5
+fact: value:bishop=3
+fact: value:knight=3
+fact: value:queen=9
+
+# rules-bishop | O bispo
+goal: Mova um bispo e entenda por que você tem dois.
+
+## say
+fen: 8/8/8/3B4/8/8/8/8 w - - 0 1
+text: O bispo anda em diagonal, o quanto quiser. Como a torre, ele não pode saltar sobre outras peças.
+fact: attacks:d5-a8,g8,a2,h1
+draw: Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/1p3P2/8/3B4/8/1P3P2/8 w - - 0 1
+ask: Toque em todas as casas para onde este bispo pode ir.
+squares: moves d4
+done: O peão preto em b6 pode ser capturado. Os peões brancos estão no caminho.
+
+## say
+fen: 8/8/8/8/8/8/8/2B2B2 w - - 0 1
+text: Cada lado começa com dois bispos. Um vive nas casas escuras e o outro nas casas claras. Eles nunca mudam de cor, por isso nunca se encontram.
+fact: dark:c1
+fact: light:f1
+draw: Gc1h6 Bf1a6
+
+## choose
+fen: 8/8/8/8/8/3B4/8/8 w - - 0 1
+ask: Este bispo está numa casa clara. Qual casa ele nunca poderá alcançar?
+right: e5 | dark:e5
+wrong: e4 | dark:e4 | e4 é uma casa clara, a um passo daqui.
+wrong: a8 | dark:a8 | a8 também é uma casa clara, e o bispo pode chegar lá.
+done: e5 é escura. Um bispo de casas claras nunca pode tocá-la.
+
+## collect
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Leve o bispo às duas estrelas no menor número de lances possível.
+piece: c1
+stars: g5 e7
+moves: 2
+done: Duas diagonais, um lance cada. Uma estrela só conta quando o bispo para nela.
+
+## choose
+ask: Você pode capturar uma torre, mas perde o bispo por ela. Isso é bom para você?
+right: Sim, a torre vale mais | value:rook=5
+wrong: Não, o bispo vale mais | value:bishop=9 | Um bispo vale cerca de três peões, uma torre cerca de cinco.
+done: Você dá três e recebe cinco. Bispos e cavalos valem cerca de três peões cada.
+
+# rules-queen-king | A dama e o rei
+goal: Mova a sua peça mais forte e a mais importante.
+
+## say
+fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
+text: A dama se move como uma torre e um bispo juntos: em linha reta ou em diagonal, o quanto quiser. Ela vale cerca de nove peões.
+fact: attacks:d5-d8,h5,a8,h1
+fact: value:queen=9
+draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
+
+## tap
+fen: 8/8/8/8/8/P1P5/PP6/Q1r5 w - - 0 1
+ask: Toque em todas as casas para onde esta dama pode ir.
+squares: moves a1
+done: Nem a dama pode saltar. Esta só pode dar um passo até b1 ou capturar em c1.
+
+## say
+fen: 8/8/8/3K4/8/8/8/8 w - - 0 1
+text: O rei anda uma casa em qualquer direção. Ele é lento, mas é o que mais importa. Ele nunca é capturado: quando está atacado e não pode ser salvo, a partida está perdida.
+fact: attacks:d5-c6,d6,e6,c5,e5,c4,d4,e4
+draw: Gd5c6 Gd5d6 Gd5e6 Gd5c5 Gd5e5 Gd5c4 Gd5d4 Gd5e4
+
+## tap
+fen: 8/8/8/3r4/8/8/4K3/k7 w - - 0 1
+ask: O rei nunca pode entrar numa casa atacada. Toque em todas as casas para onde o rei branco pode ir.
+squares: moves e2
+done: A torre preta ataca toda a coluna d, então o rei precisa ficar longe dela.
+
+## collect
+fen: 8/8/8/8/8/8/8/3Q4 w - - 0 1
+ask: Leve a dama às três estrelas no menor número de lances possível.
+piece: d1
+stars: d5 g8 h8
+moves: 3
+done: Em linha reta, depois em diagonal, depois para o lado. Nenhuma outra peça faz isso.
+
+# rules-knight | O cavalo
+goal: Ache todas as casas para onde um cavalo pode saltar.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: O cavalo se move em forma de L: duas casas em linha reta e uma para o lado. Ele sempre cai numa casa da outra cor.
+fact: attacks:d4-e6,f5,f3,e2,c2,b3,b5,c6
+fact: dark:d4
+fact: light:e6
+draw: Gd4e6 Gd4f5 Gd4f3 Gd4e2 Gd4c2 Gd4b3 Gd4b5 Gd4c6
+
+## tap
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Toque em todas as casas para onde este cavalo pode saltar.
+squares: moves b1
+done: Só três. Na borda, o cavalo tem menos casas, por isso costuma ser melhor perto do centro.
+
+## say
+fen: 8/8/8/8/8/2PPP3/2PNP3/2BQR3 w - - 0 1
+text: O cavalo é a única peça que pode saltar sobre outras. Este está cercado e mesmo assim pode sair.
+fact: attacks:d2-b1,b3,c4,e4,f3,f1
+draw: Gd2b1 Gd2b3 Gd2c4 Gd2e4 Gd2f3 Gd2f1
+
+## tap
+fen: 8/8/2p1P3/1P3p2/3N4/1p6/2P1p3/8 w - - 0 1
+ask: Toque em todas as casas para onde este cavalo pode ir. Capturas também contam.
+squares: moves d4
+done: As peças pretas podem ser capturadas. As peças brancas só atrapalham quando o cavalo cairia sobre elas.
+
+## collect
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: Leve o cavalo às duas estrelas no menor número de lances possível.
+piece: g1
+stars: f3 e5
+moves: 2
+done: De g1 para f3 e e5: um cavalo a caminho do meio do tabuleiro.
+
+## choose
+ask: Quanto vale um cavalo?
+right: Três peões | value:knight=3
+wrong: Um peão | value:knight=1 | Um cavalo faz muito mais que um peão, que só anda para a frente.
+wrong: Cinco peões | value:knight=5 | Cinco é o valor de uma torre.
+done: Um cavalo e um bispo valem mais ou menos o mesmo, três peões cada.
+
+# rules-pawn | O peão
+goal: Mova peões, capture com eles e transforme um em dama.
+
+## say
+fen: 8/8/8/8/8/4P3/P7/8 w - - 0 1
+text: O peão anda reto para a frente, uma casa de cada vez. Da casa onde começa, ele também pode dar dois passos de uma vez. Ele nunca volta.
+draw: Ga2a3 Ga2a4 Ge3e4
+
+## tap
+fen: 8/8/8/8/8/8/3P4/8 w - - 0 1
+ask: Este peão ainda não se moveu. Toque em todas as casas para onde ele pode ir.
+squares: moves d2
+done: Um passo ou dois. Depois do primeiro lance, o peão só dá um passo de cada vez.
+
+## say
+fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
+text: Os peões capturam de um jeito diferente de como andam: uma casa na diagonal, para a frente. É a única peça que faz isso.
+fact: attacks:e4-d5,f5
+draw: Re4d5 Re4f5
+
+## tap
+fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
+ask: Toque em todas as casas para onde este peão pode ir.
+squares: moves e4
+done: Ele pode capturar dos dois lados. Reto à frente ele está bloqueado, e não pode capturar para a frente.
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: Um peão que chega à última fileira vira outra peça. Transforme este em dama.
+claim: promotes:queen
+done: Isso se chama promoção. Você pode escolher torre, bispo ou cavalo, mas a dama é quase sempre a melhor. Você pode ter duas damas ao mesmo tempo.
+
+## choose
+ask: Quanto vale um peão?
+right: Um | value:pawn=1
+wrong: Três | value:pawn=3 | Três é o valor de um cavalo ou de um bispo.
+done: Ele é a medida para todas as outras peças. Um peão perto da promoção vale muito mais.
+
+# rules-check | Xeque
+goal: Veja um xeque e conheça as três formas de sair dele.
+
+## say
+fen: 4k3/8/8/8/8/8/8/4RK2 b - - 0 1
+text: A torre ataca o rei preto. Isso se chama xeque. As pretas precisam resolver isso na hora, não importa o que mais esteja acontecendo.
+fact: check
+draw: Re1e8
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: Você está em xeque da torre. A primeira saída: leve o rei para um lugar seguro.
+claim: moves:king
+wrong: Be3 | Isso bloqueia o xeque, o que também é permitido. Desta vez, mova o rei.
+done: O rei saiu da coluna e, que a torre ataca.
+
+## do
+fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
+ask: A segunda saída: coloque uma peça no caminho.
+claim: blocks:e8-e1
+done: O bispo fica no caminho e protege o rei.
+
+## do
+fen: 4r1k1/8/8/1B6/8/8/8/4K3 w - - 0 1
+ask: A terceira saída: capture a peça que dá xeque.
+claim: captures:e8
+wrong: Be2 | Isso bloqueia o xeque. Mas olhe de novo: há algo melhor.
+done: Sem torre, sem xeque. Se você pode capturar com segurança, geralmente é a melhor saída.
+
+## say
+fen: 4r1k1/8/8/8/8/8/4B3/4K3 w - - 0 1
+text: Você nunca pode fazer um lance que deixe o próprio rei em xeque. Este bispo protege o rei contra a torre, então não pode se mover de jeito nenhum.
+fact: pinned:e2
+fact: not legal:Bd3
+draw: Re8e2
+
+## do
+fen: 4k3/8/8/8/8/8/8/R4K2 w - - 0 1
+ask: Agora é a sua vez de dar xeque. Ataque o rei preto com a torre.
+claim: check
+done: As pretas precisam responder. Um xeque só ajuda se levar a algo, então não dê xeque só porque pode.
+
+# rules-mate | Xeque-mate
+goal: Vença a partida encurralando o rei.
+
+## say
+fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
+text: O rei está em xeque e não tem saída. Ele não pode se mover, nada pode bloquear e a torre não pode ser capturada. Isso é xeque-mate, e as brancas venceram.
+fact: mate
+draw: Re8g8
+
+## choose
+fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
+ask: Isso é xeque-mate?
+right: Não, o rei nem está em xeque | not check
+wrong: Sim, o rei está encurralado | mate | O rei ainda pode ir para f8, e agora nada ataca essa casa.
+done: O xeque-mate é sempre primeiro um xeque. Aqui as pretas simplesmente continuam.
+
+## choose
+fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
+ask: A torre dá xeque. É xeque-mate?
+right: Não, o rei pode ir para h7 | legal:Kh7
+wrong: Sim, não há saída alguma | mate | Olhe h7. Não há peão ali, então o rei pode sair.
+done: Um pequeno buraco como este salva muitas partidas. Sempre procure uma última casa.
+
+## find
+fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
+ask: As brancas jogam. Dê xeque-mate em um lance.
+line: Rd8#
+claim: mate
+done: O rei está preso pelos próprios peões. Este é o mate na última fileira, e você vai vê-lo muitas vezes.
+
+## find
+fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1
+ask: As brancas jogam. Dê xeque-mate em um lance.
+line: Rb8#
+claim: mate
+wrong: Ra8+ | O rei vai para g7 ou h7, porque nenhuma torre controla mais essa fileira.
+done: Uma torre controla a sétima fileira e a outra dá xeque na oitava. O rei não tem para onde ir.
+
+## find
+fen: 7k/8/6K1/8/8/1Q6/8/8 w - - 0 1
+ask: As brancas jogam. Dê xeque-mate em um lance.
+line: Qb8#
+claim: mate
+wrong: Qf7 | Agora o rei preto não está em xeque, mas também não pode se mover. Isso é empate. A próxima lição explica.
+done: O seu rei ajuda. Ele controla as casas na frente do rei preto, e a dama faz o resto.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: Nem toda partida vai até o mate. Quem não vê esperança pode abandonar, ou seja, desistir. E numa partida com relógio, quem fica sem tempo geralmente perde.
+
+# rules-stalemate | Afogamento
+goal: Conheça o empate que salva partidas perdidas e não o entregue de graça.
+
+## say
+fen: 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+text: É a vez das pretas. O rei não está em xeque, mas todas as casas para onde poderia ir estão atacadas, e não há outra peça para mover. Isso é afogamento, e a partida está empatada.
+fact: stalemate
+
+## choose
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+ask: As pretas jogam. O que é isto?
+right: Afogamento, então é empate | stalemate
+wrong: Xeque-mate, então as brancas vencem | mate | O rei preto não está atacado, então não pode ser xeque-mate.
+wrong: Nenhum dos dois, as pretas têm lance | not stalemate | a7, b7 e b8 estão todas atacadas pela dama.
+done: Não há xeque, mas também não há lance legal. Uma dama inteira a mais, e mesmo assim só empate.
+
+## find
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: As brancas podem vencer na hora. Dê xeque-mate e cuidado com o afogamento.
+line: Qg7#
+claim: mate
+wrong: Qg6 | Agora o rei preto não está em xeque e não pode se mover. Isso é afogamento, empate.
+done: A dama dá xeque e o seu rei a protege. Um xeque nunca é afogamento, mas verifique se a dama não pode ser capturada.
+
+## do
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: A mesma posição. Cometa o erro de propósito: faça o lance que dá afogamento.
+claim: stalemate
+done: Agora você sabe como ele é. Antes de todo lance sem xeque, pergunte o que o outro lado ainda pode jogar.
+
+## choose
+fen: 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1
+ask: Você tem uma grande vantagem. O que você confere antes de cada lance?
+right: É xeque ou as pretas têm lance | not stalemate
+wrong: As pretas ficam sem lances | stalemate | Sem xeque, isso seria afogamento, e a vitória iria embora.
+done: Dê xeque ou deixe um lance para o outro lado fazer.
+
+# rules-castling | Roque
+goal: Proteja o rei e ponha a torre em jogo num só lance.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+text: Uma vez por partida, você pode mover duas peças de uma vez. O rei anda duas casas em direção a uma torre, e a torre salta para o outro lado dele.
+fact: legal:O-O
+draw: Ge1g1 Bh1f1
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1
+ask: Faça o roque. Mova o rei duas casas para a direita.
+claim: castles
+done: O rei se esconde atrás dos peões, e a torre vem para o meio. Tente rocar cedo em toda partida.
+
+## do
+fen: 4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1
+ask: Também funciona do outro lado. Faça o roque para lá.
+claim: castles
+done: Este é o roque grande. O rei anda de novo duas casas, e a torre para ao lado dele.
+
+## say
+fen: 4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1
+text: O rei e essa torre não podem ter se movido antes, e não pode haver nada entre eles. O rei não pode estar em xeque, passar por uma casa atacada nem parar numa. Aqui o bispo precisa sair do caminho primeiro.
+fact: not legal:O-O
+draw: Rf1
+
+## choose
+fen: 4kr2/8/8/8/8/8/6PP/4K2R w K - 0 1
+ask: As brancas podem rocar agora?
+right: Não, o rei passaria por f1 | not legal:O-O
+wrong: Sim, não há nada no caminho | legal:O-O | A torre preta ataca f1, e o rei não pode passar por uma casa atacada.
+done: Todas as outras condições estão cumpridas. Assim que a torre sair da coluna f, as brancas podem rocar.
+
+## choose
+fen: 1r2k3/8/8/8/8/8/P1P5/R3K3 w Q - 0 1
+ask: A torre preta ataca b1, por onde a sua torre vai passar. As brancas podem fazer o roque grande?
+right: Sim, isso é permitido | legal:O-O-O
+wrong: Não, a torre impede | not legal:O-O-O | Só contam as casas do rei. Ele vai de e1, passando por d1, até c1.
+done: O rei nunca toca em b1. Não importa se a torre passa por uma casa atacada.
+
+# rules-en-passant | En passant
+goal: Use a captura mais rara do xadrez e saiba quando ela é permitida.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+text: As pretas acabaram de avançar o peão duas casas, de d7 para d5, passando direto pelo seu peão. Você pode capturá-lo como se ele tivesse andado só uma. Isso se chama en passant, “de passagem” em francês.
+fact: legal:exd6
+draw: Ge5d6 Rd5
+
+## do
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
+ask: Capture o peão en passant.
+claim: captures:d5
+done: O seu peão vai para d6, e o peão em d5 some. É a única captura que funciona assim.
+
+## say
+fen: 4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5
+text: Só um peão pode fazer isso, e só na hora, no seu lance seguinte. Se você jogar outra coisa antes, a chance passa. Aqui o peão preto andou já faz um tempo.
+fact: not legal:exd6
+draw: Rd5
+
+## do
+fen: 4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1
+ask: Agora você joga de pretas. As brancas acabaram de avançar o peão de e2 para e4. Capture-o.
+claim: captures:e4
+done: Funciona do mesmo jeito para os dois lados.
+
+## choose
+fen: 4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1
+ask: As pretas acabaram de avançar o peão de c7 para c5. Você pode capturá-lo?
+right: Sim, indo para c6 | legal:dxc6
+wrong: Sim, indo para c5 | legal:dxc5 | O peão captura uma casa na diagonal, para a frente. c5 está bem ao lado dele.
+wrong: Não, é tarde demais | not legal:dxc6 | Ele acabou de andar, então este é exatamente o momento.
+done: O seu peão vai para a casa que foi pulada.
+
+# rules-draws | Quando ninguém vence
+goal: Conheça as formas de uma partida terminar empatada.
+
+## say
+fen: 8/8/4k3/8/8/3KN3/8/8 w - - 0 1
+text: As brancas têm rei e cavalo, as pretas só o rei. Ninguém nunca poderá dar xeque-mate, então a partida empata na hora. O mesmo vale para rei e um único bispo contra rei.
+fact: dead
+
+## choose
+fen: 8/8/4k3/8/8/3KP3/8/8 w - - 0 1
+ask: As brancas ainda têm um peão. Isso já é empate?
+right: Não, o peão pode virar dama | not dead
+wrong: Sim, um peão não dá mate | dead | Sozinho ele não consegue. Mas pode andar até a última fileira e ser promovido.
+done: Enquanto há um peão, há esperança de uma dama.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Se a mesma posição aparecer três vezes, a partida é empate. Se passarem cinquenta lances de cada lado sem captura nem lance de peão, também é empate. Neste aplicativo, os dois acontecem sozinhos.
+
+## say
+fen: 8/5pkp/6p1/8/8/6P1/r4PKP/1R6 w - - 0 1
+text: Dois jogadores também podem simplesmente combinar o empate. Se o seu tempo acabar, mas o outro lado nunca puder dar mate, também é empate. E existe o afogamento, que você já conhece.
+
+## choose
+fen: 7k/8/8/8/8/2n5/8/K6n b - - 0 1
+ask: As pretas têm dois cavalos contra um rei sozinho. A partida acabou?
+right: Não, ela continua | not dead
+wrong: Sim, é empate | dead | As brancas podem cair num mate por engano, então a partida continua.
+done: Poucas peças só encerram a partida quando não há mate possível de jeito nenhum. Dois cavalos não conseguem forçar o mate, mas o outro lado pode cair num.
+
+# rules-notation | Lendo os lances
+goal: Leia e entenda lances como Nf3 e exd5.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: Os lances podem ser anotados. Cada peça tem uma letra: K, Q, R, B e N para o cavalo. Depois vem a casa para onde a peça vai. O peão não tem letra, então e4 é um lance de peão.
+
+## do
+fen: 4k3/pppppppp/8/8/8/8/PPPPPPPP/4K1N1 w - - 0 1
+ask: Jogue Nf3.
+claim: lands:f3
+claim: moves:knight
+wrong: f3 | Um lance sem letra é feito por um peão. N é o cavalo.
+done: A letra é a peça, e o resto é a casa para onde ela vai.
+
+## do
+fen: 4k3/8/8/3p4/4P3/8/8/4K1N1 w - - 0 1
+ask: Um x indica captura. Jogue exd5.
+claim: captures:d5
+done: Quando um peão captura, a primeira letra é a coluna de onde ele veio. Aqui é a coluna e.
+
+## choose
+fen: 4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1
+ask: O sinal de mais indica xeque. Qual destes lances está escrito corretamente?
+right: Ra8+ | legal:Ra8+
+wrong: Ra7+ | legal:Ra7+ | Em a7, a torre não ataca o rei, então não há sinal de mais.
+done: O sinal # no lugar do mais indica xeque-mate.
+
+## do
+fen: 4k3/8/8/8/8/8/5PPP/R3K2R w KQ - 0 1
+ask: O roque se escreve O-O no lado curto e O-O-O no lado longo. Jogue O-O.
+claim: castles
+claim: lands:g1
+done: Há duas casas entre o rei e a torre no lado curto, três no lado longo. É um jeito fácil de lembrar.
+
+## say
+fen: 8/8/8/8/8/5N2/8/1N6 w - - 0 1
+text: Às vezes duas peças do mesmo tipo podem ir para a mesma casa. Aí se acrescenta a coluna de origem, ou a fileira se a coluna for a mesma. Nbd2 é o cavalo da coluna b.
+fact: attacks:b1-d2
+fact: attacks:f3-d2
+draw: Gb1d2 Yf3d2
+
+## do
+fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
+ask: O sinal de igual mostra no que o peão se transforma. Jogue d8=Q+.
+claim: promotes:queen
+done: Agora você sabe ler todos os lances deste aplicativo.

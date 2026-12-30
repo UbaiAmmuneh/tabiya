@@ -1,0 +1,1162 @@
+group: strategy | Estrategia | Encuentra un buen plan cuando no hay nada que capturar.
+
+# strategy-activity | Piezas activas
+goal: Compara lo que hacen las piezas y mejora la que menos hace.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+text: Los dos bandos tienen una torre y cinco peones, pero las torres no son igual de buenas. La torre negra ataca a dos peones. La blanca está en la esquina y defiende uno. Una pieza que hace mucho se llama activa; una que hace poco, pasiva.
+fact: ahead:white=0
+fact: attacks:d2-a2,f2
+fact: attacks:a1-a2
+draw: Rd2a2 Rd2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
+ask: Toca todas las casillas a las que puede ir la torre negra.
+squares: moves d2
+done: Doce casillas, y dos de ellas son capturas. La torre blanca tiene solo cinco.
+
+## choose
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Aquí no hay nada que ganar enseguida. ¿Qué pieza blanca hace menos?
+right: El caballo de b1 | not attacks:b1-d5
+wrong: La torre de d1 | not attacks:d1-d6 | Apunta por la columna d y ataca al alfil de d6.
+wrong: El alfil de b3 | not attacks:b3-f7 | Ataca al peón de f7, justo al lado del rey negro.
+done: El caballo sigue donde empezó. Cuando no sepas qué jugar, busca tu pieza menos activa.
+
+## do
+fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
+ask: Ahora acerca ese caballo al centro.
+claim: moves:knight
+claim: controls:e4
+wrong: Na3 | En el borde un caballo ve pocas casillas, y en a3 el alfil negro puede tomarlo.
+done: Desde aquí el caballo ayuda a defender e4 y la próxima vez puede ir más lejos. Una jugada tranquila, y se ha sumado una pieza entera.
+
+## do
+fen: 6k1/pp4pp/8/8/8/4K3/PP4PP/8 w - - 0 1
+ask: La última parte de una partida, con pocas piezas, es el final. Lleva tu rey hacia el centro.
+claim: moves:king
+claim: controls:e5
+done: Al principio de una partida el rey se esconde. En un final queda poco que pueda atacarlo, así que haz de él una pieza activa.
+
+## choose
+fen: 3r1rk1/ppb2ppp/2pq1n2/8/8/2P2N2/PPB1QPPP/R4RK1 w - - 0 1
+ask: Tu caballo podría saltar a g5 y atacar h7 junto con el alfil. ¿Qué pasa?
+right: Las negras dan mate en h2 | loses:Ng5
+wrong: Las blancas ganan un peón en h7 | not loses:Ng5 | El caballo defendía h2. Ahora la dama toma allí, y el alfil de c7 la protege.
+done: Una casilla activa no vale nada si la pieza tenía una tarea más importante. Antes de mover una pieza, pregunta qué defiende.
+
+# strategy-centre | El centro
+goal: Usa dos peones centrales para ganar espacio y tiempo.
+
+## say
+fen: rnbqkb1r/ppp2ppp/4pn2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6
+text: Las blancas tienen peones en d4 y e4, juntos en el centro. Quitan cuatro casillas a las piezas negras, y las propias piezas blancas pueden moverse con libertad detrás de ellos.
+fact: attacks:d4-c5,e5
+fact: attacks:e4-d5,f5
+draw: Gd4c5 Gd4e5 Ge4d5 Ge4f5
+
+## tap
+fen: 8/8/8/8/3PP3/8/8/8 w - - 0 1
+ask: Aquí solo están los dos peones. Toca todas las casillas que atacan.
+squares: attacked white
+done: Cuatro casillas seguidas. A un caballo o un alfil que caiga en una de ellas lo puede tomar un peón.
+
+## do
+fen: rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4
+ask: El caballo negro está en el centro. Avanza un peón para que ataque al caballo.
+claim: moves:pawn
+claim: attacks:d5
+done: El caballo tiene que moverse otra vez, y tú tienes dos peones en el centro. Mejorar tu posición con una amenaza se llama ganar tiempo.
+
+## find
+fen: rnbqk2r/ppp2ppp/3bpn2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7
+ask: Las negras acaban de poner el alfil en d6. Que responda tu centro.
+line: e5
+claim: forks:d6,f6
+wrong: Bd3 | Una buena jugada de desarrollo, pero deja pasar la oportunidad. Las negras se retiran con ...Be7, y se acaba el ataque doble.
+done: El peón ataca a dos piezas a la vez, y las negras solo pueden salvar una. Lo protegen el peón de d4 y el caballo.
+
+## tap
+fen: r1bq1rk1/pp3ppp/2n1p3/8/2BPP3/5N2/P2Q1PPP/R3K2R w KQ - 3 12
+ask: La dama negra y el caballo atacan a tu peón de d4. Toca todas las piezas blancas que lo defienden.
+squares: attackers d4 white
+done: El caballo y la dama, o sea, dos contra dos. Un centro amplio solo es fuerte mientras tus piezas puedan apoyarlo.
+
+## choose
+fen: rnbqkb1r/ppp2ppp/4p3/3nP3/3P4/2N5/PP3PPP/R1BQKBNR w KQkq - 1 7
+ask: Aquí las blancas han avanzado pronto el peón de e. ¿Qué cambió eso para el caballo de d5?
+right: Ningún peón blanco puede ahuyentarlo ya | outpost:d5=black
+wrong: Un peón blanco todavía puede ahuyentarlo | not outpost:d5=black | El peón de c ya no está, y el de e ya pasó de largo.
+done: En e4 el peón defendía d5. En e5 no, y los peones nunca vuelven atrás. Mantén los dos juntos hasta que un avance gane algo.
+
+# strategy-development | Ventaja en desarrollo
+goal: Fíjate en cuándo tienes más piezas fuera, y abre el juego a tiempo.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: Juegas con negras. Has sacado un caballo y un alfil, y has enrocado. Las blancas solo han movido peones. Se dice que las negras van por delante en desarrollo.
+fact: attacks:f6-e4
+fact: attacks:c5-f2
+draw: Gf6 Gc5 Gg8
+
+## tap
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Toca todos los caballos y alfiles blancos que siguen en su primera casilla.
+squares: square b1 c1 f1 g1
+done: Los cuatro. Si ahora empieza la lucha, las negras tienen más piezas preparadas que las blancas.
+
+## do
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+ask: Abre el centro mientras vas por delante. Ataca al peón de e4 con un peón.
+claim: moves:pawn
+claim: attacks:e4
+done: Si ahora se cambian peones, se abren líneas en el centro. Eso ayuda al bando que tiene las piezas preparadas, y el rey blanco sigue allí.
+
+## choose
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: Las blancas tienen un peón de más, pero solo han sacado la dama. ¿Está seguro el rey blanco?
+right: No, no hay ningún peón en su columna | open:e
+wrong: Sí, un peón en su columna lo protege | not open:e | Mira la columna e de arriba abajo. No hay ningún peón, y la dama negra apunta por ella.
+done: Una columna así, sin peones, funciona como una carretera. La dama negra ya está en ella, con un solo alfil en medio.
+
+## find
+fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
+ask: El alfil de e6 está entre tu dama y el rey blanco. Aprovéchalo.
+line: Bxc4+ Be3 Bxb3
+from: U3ZuN
+claim: check
+claim: Bxb3 captures:b3
+wrong: O-O | Es segura en la mayoría de las partidas, pero aquí Ba3 ataca a tu dama, con la torre detrás en la misma diagonal.
+done: Al apartarse el alfil, la dama dio jaque, y después el alfil tomó la dama blanca. Ir por delante te da oportunidades así cuando hay líneas abiertas.
+
+## say
+fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
+text: La ventaja en desarrollo no dura. Con cada jugada lenta el otro bando se pone al día, así que úsala pronto. Y si eres tú quien va por detrás, haz lo contrario: mantén el centro cerrado y saca antes tus piezas.
+
+# strategy-king-safety | Los peones delante del rey
+goal: Conserva la cobertura de peones de tu rey y usa los huecos de la del otro.
+
+## say
+fen: 5rk1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1
+text: Después de enrocar, hay tres peones delante del rey. Mientras no se han movido, defienden las casillas que tienen justo delante, así que a las piezas enemigas les cuesta instalarse ahí.
+fact: attacks:f7-g6
+fact: attacks:g7-f6,h6
+fact: attacks:h7-g6
+draw: Gg7f6 Gg7h6 Gf7g6 Gh7g6
+
+## tap
+fen: 5rk1/5p1p/6p1/8/8/8/5PPP/5RK1 w - - 0 1
+ask: El peón de g ha avanzado un paso. Toca las dos casillas que antes defendía.
+squares: square f6 h6
+done: Ahora ningún peón negro defiende f6 ni h6, y el peón no puede volver atrás. A casillas así se les llama huecos.
+
+## find
+fen: r4rk1/pp3p1p/qnp2Bp1/3p4/3P4/P1P4P/1P1Q1PP1/R2R2K1 w - - 0 1
+ask: Tu alfil ya está en un hueco. Lleva una segunda pieza.
+line: Qh6
+claim: threatens:Qg7#
+wrong: Qg5 | Cerca, pero desde aquí la dama todavía no amenaza mate, y las negras ganan tiempo para ahuyentar al alfil con ...Nd7.
+done: Ahora viene Qg7#, y las negras solo pueden retrasarlo. Con el peón todavía en g7, ninguna de las dos piezas habría podido estar ahí con seguridad.
+
+## choose
+fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
+ask: El peón de g2 podría ir a g4 y atacar al alfil. ¿Es una buena idea?
+right: No, abre a tu propio rey | loses:g4
+wrong: Sí, el alfil tiene que retirarse | not loses:g4 | El alfil toma en g4. Si el peón de h retoma, la dama negra también toma, con jaque.
+done: Cada jugada de peón delante de tu rey abandona la defensa de una casilla, y el peón no puede volver atrás. Haz una solo por una buena razón.
+
+## say
+fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
+text: Un paso con el peón de h suele tener una razón así. Da aire al rey contra un mate del pasillo. Y cuando ya se han cambiado las damas, un rey abierto corre mucho menos peligro. Entonces incluso puede salir a ayudar.
+
+## puzzles
+theme: exposedKing
+rating: 600-1000
+count: 4
+
+# strategy-open-file | Columnas abiertas
+goal: Pon una torre en una columna sin peones y úsala para entrar en el campo enemigo.
+
+## say
+fen: r5k1/pp3ppp/4p3/3p4/3P4/4P3/PP3PPP/R5K1 w - - 0 1
+text: En la columna c no hay ningún peón, ni blanco ni negro. Una columna así se llama abierta. Las torres necesitan columnas abiertas, porque detrás de sus propios peones apenas pueden moverse.
+fact: open:c
+draw: Gc1c8
+
+## choose
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: ¿Qué columna está abierta aquí?
+right: La columna d | open:d
+wrong: La columna e | open:e | En ella están los peones de e4 y e5.
+wrong: La columna c | open:c | Hay un peón blanco en c2 y uno negro en c7.
+done: Solo la columna d no tiene ningún peón. Busca una columna así siempre que se hayan cambiado peones.
+
+## do
+fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
+ask: Pon una torre en la columna abierta.
+claim: moves:rook
+claim: lands:d1
+done: Las negras quieren la misma columna, así que importa quién llega primero. La torre de d1 ataca ahora todas las casillas hasta d8.
+
+## do
+fen: 2rr2k1/1p3ppp/p3p3/3p4/3P4/4P3/PPR2PPP/3R2K1 w - - 0 1
+ask: Los dos bandos quieren la columna c, y tu torre está atacada. Pon la otra torre detrás.
+claim: moves:rook
+claim: lands:c1
+claim: defends:c2
+wrong: Rdd2 | Eso también protege a la torre, pero de lado. En c1 la segunda torre además trabaja por la columna c.
+done: Dos torres en una columna se llaman dobladas. Si las negras cambian en c2, tu segunda torre retoma y la columna sigue siendo tuya.
+
+## find
+fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
+ask: La columna abierta es un camino de entrada. Úsalo antes de que la torre negra llegue a c8.
+line: Rc7
+claim: attacks:b7,f7
+wrong: Kf1 | Útil en un final, pero las negras responden con ...Rc8 y comparten la columna.
+done: La torre ataca al alfil y al peón de f7. Las negras pueden defenderse, pero desde ahora la torre negra tiene que cuidar del alfil.
+
+## tap
+fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
+ask: Aquí la columna e está abierta. Toca las casillas de esa columna, de e5 a e8, que defienden las negras.
+squares: square e5 e6 e7 e8
+done: Las cuatro, así que la torre no tiene por dónde entrar. Una columna abierta solo te ayuda si tu torre puede llegar a una buena casilla en ella.
+
+# strategy-seventh | La séptima fila
+goal: Lleva una torre a la fila donde empezaron los peones enemigos.
+
+## say
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+text: Juegas con negras. Tu torre está en la fila donde empezaron los peones blancos. Vista desde tu lado es la séptima, así que se dice que la torre está en la séptima fila. Lo mismo sería una torre blanca en la fila de tus peones.
+fact: attacks:c2-a2,f2
+draw: Gc2a2 Gc2f2
+
+## tap
+fen: 6k1/p4pp1/1p5p/8/8/1P5P/P1r2PP1/R5K1 b - - 0 1
+ask: Toca todos los peones blancos que ataca tu torre.
+squares: square a2 f2
+done: Dos a la vez, de lado, donde los peones no pueden protegerse entre sí. La torre y el rey blancos tienen que quedarse a defenderlos.
+
+## do
+fen: 3r2k1/p4pp1/1p5p/8/8/1P5P/P4PP1/R5K1 b - - 0 1
+ask: La columna d está abierta. Lleva tu torre a la séptima fila.
+claim: moves:rook
+claim: lands:d2
+wrong: Rd1+ | Un jaque, pero la torre blanca toma la tuya sin más.
+done: La torre ataca a2 y f2. Eso todavía no gana un peón, pero desde ahora las blancas tienen que cuidar los dos.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/4PN2/PP3PPP/3R2K1 b - - 0 1
+ask: La torre blanca te ha dejado la columna c. Úsala.
+line: Rc2
+claim: attacks:b2,f2
+wrong: Kf8 | No es mala en sí, pero las blancas ganan tiempo para Ne1. Desde allí el caballo defiende c2, y tu torre no puede entrar.
+done: La torre ataca b2 y f2, y tu caballo puede saltar a e4 para atacar f2 otra vez. Las blancas no pueden defenderlo todo.
+
+## choose
+fen: 2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3KR3 b - - 0 1
+ask: Aquí el rey blanco está en d1. ¿Debe ir tu torre a c2?
+right: No, el rey la tomaría | loses:Rc2
+wrong: Sí, ataca b2 y f2 | not loses:Rc2 | Desde d1 el rey defiende c2, y nada protege allí a tu torre.
+done: Un rey cercano quita mucha fuerza a la torre en esta fila. Funciona mejor cuando el rey está encerrado al otro lado del tablero.
+
+## play
+fen: 8/5pk1/6p1/7p/p7/7P/1r3PP1/5RK1 b - - 0 1
+ask: Las blancas tienen que defender f2 contra tu torre, y tú tienes un peón en la columna a. Gana la partida.
+goal: win
+done: La torre en la séptima mantuvo ocupadas a las blancas, y el peón pudo seguir avanzando. Por eso el primero que llega suele estar mejor.
+
+# strategy-half-open | Columnas semiabiertas
+goal: Ataca a un peón por una columna en la que no tienes peón propio.
+
+## say
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+text: Juegas con negras. En la columna c no tienes peón, pero las blancas sí tienen uno. Para ti esta columna está semiabierta. Desde c8 tu torre apuntaría directo al peón de c3, así que ese peón es tu objetivo.
+fact: half-open:c=black
+draw: Gc8c3 Rc3
+
+## choose
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Las blancas también tienen una columna semiabierta. ¿Cuál?
+right: La columna b | half-open:b=white
+wrong: La columna a | half-open:a=white | Los dos bandos conservan un peón ahí.
+wrong: La columna e | half-open:e=white | El propio peón blanco de e3 estorba.
+done: Las blancas no tienen peón de b, y el tuyo está en b7. Busca las columnas semiabiertas de los dos bandos.
+
+## do
+fen: r5k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/4R1K1 b - - 0 1
+ask: Ahora ataca al peón de c3 con una de tus piezas.
+claim: attacks:c3
+wrong: b5 | Defiende c4 una vez más, pero no ataca nada. Las blancas ganan tiempo para defender c3.
+done: Ningún peón blanco puede proteger c3, porque el peón de b ya no está. Así que una pieza blanca tiene que quedarse cerca y defenderlo.
+
+## find
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+ask: Las blancas defienden una vez. Ataca por segunda vez.
+line: Ne4
+claim: attacks:c3,f2
+wrong: Kf8 | Las blancas ganan tiempo para jugar el caballo a d2. Desde allí defiende e4, y tu caballo no puede sumarse.
+done: Dos atacantes contra un defensor. Este es el plan habitual en una columna semiabierta: primero la torre, y luego una pieza más de las que el otro bando puede traer.
+
+## say
+fen: 2r3k1/pp3ppp/4pn2/3p4/3P4/2P1PN2/P4PPP/2R3K1 b - - 2 2
+text: Mira tu peón de d5. Defiende c4, así que el peón blanco no puede avanzar sin que lo tomen. Eso es lo que debilita c3. Si un peón puede avanzar con seguridad o cambiarse, la presión por la columna sirve de poco.
+fact: attacks:d5-c4
+draw: Gd5c4 Rc3c4
+
+# strategy-outpost | Puestos avanzados para el caballo
+goal: Encuentra una casilla donde ningún peón pueda ahuyentar a tu caballo y llévalo allí.
+
+## say
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+text: Mira d5. Tu peón de e4 la defiende. El peón de c negro ya no está y el de e ha pasado de largo, así que ningún peón puede atacarla ya. Una casilla así, cerca del campo enemigo, se llama puesto avanzado.
+fact: outpost:d5=white
+draw: Gd5 Ge4d5
+
+## tap
+fen: 8/8/8/3N4/8/8/8/8 w - - 0 1
+ask: Toca todas las casillas que ataca un caballo en d5.
+squares: attacks d5
+done: Ocho casillas, y cuatro de ellas en plena mitad negra. Desde c3 solo llegaría a dos casillas de esa mitad.
+
+## do
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: Pon tu caballo en el puesto avanzado.
+claim: moves:knight
+claim: lands:d5
+done: Un peón lo protege, y ningún peón puede echarlo. El alfil negro ni siquiera puede llegar a d5, porque va por casillas oscuras.
+
+## choose
+fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: El peón de e4 también defiende f5. ¿Es f5 un puesto avanzado?
+right: No, un peón negro puede atacarla | not outpost:f5=white
+wrong: Sí, ningún peón negro puede atacarla | outpost:f5=white | Mira g7. Ese peón puede ir a g6 y atacar a un caballo en f5.
+done: Mira siempre las columnas a los dos lados de la casilla. Si un peón enemigo todavía puede llegar por ahí, puede que el caballo tenga que irse.
+
+## find
+fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
+ask: El caballo negro defiende d5, y un peón ataca a tu alfil. ¿Y ahora qué?
+line: Bxf6
+margin: 80
+claim: captures:f6
+wrong: Bh4 | El alfil está a salvo por un momento, pero el caballo de f6 sigue defendiendo d5.
+done: Cambia la pieza que defiende la casilla. Cuando el alfil negro retome, solo la dama y las torres podrán defender d5, y tu caballo irá allí después.
+
+## find
+fen: 2rq1rk1/1p3ppp/p2p1b2/3np3/4P3/1B6/PPP2PPP/R2QR1K1 w - - 0 1
+ask: A veces un caballo se cambia en el puesto avanzado. Retoma de forma que la casilla siga siendo tuya.
+line: Bxd5
+also: Qxd5
+claim: captures:d5
+wrong: exd5 | Ahora tu propio peón bloquea la casilla y la columna d, y el débil peón de d6 está a salvo detrás.
+done: Retoma con una pieza si puedes. Una pieza mantiene la casilla en uso; un peón la llena.
+
+# strategy-bishop | Alfiles buenos y malos
+goal: Distingue un alfil libre de uno encerrado por sus propios peones.
+
+## say
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+text: Compara los alfiles. El blanco está en una casilla oscura, igual que los peones blancos de c3 y e3, justo en su camino. Los peones negros están todos en casillas claras, así que el alfil negro se mueve con libertad. Al primero se le llama malo y al segundo bueno.
+fact: dark:d2
+fact: dark:c3
+fact: dark:e3
+fact: attacks:e7-a3,h4
+draw: Ge7a3 Ge7h4 Rd2c3 Rd2e3
+
+## tap
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Toca todos los peones blancos en casillas oscuras, el color del alfil blanco.
+squares: square b2 c3 d4 e3 f4 h2
+done: Seis de ocho. Cada uno le quita una casilla al alfil.
+
+## choose
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Si todavía pudieras elegir, ¿en qué color pondrías tus peones aquí?
+right: En casillas claras | dark:d2
+wrong: En casillas oscuras | light:d2 | Tu alfil necesita las casillas oscuras para él. Los peones ahí lo bloquean, como ahora.
+done: Así el alfil puede moverse entre ellos, y juntos defienden casillas de los dos colores. Es una buena regla cuando te queda un solo alfil.
+
+## do
+fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
+ask: Los peones no pueden volver atrás, pero el alfil sí puede moverse. Encuentra el camino que sale a h4.
+claim: moves:bishop
+claim: controls:h4
+done: Desde e1 puede salir por delante de sus propios peones. Un alfil malo fuera de los peones ya no es tan malo. Otro remedio es cambiarlo.
+
+## find
+fen: 8/8/2B2p1p/p1p1pP1b/PkP1P2P/1P6/1K6/8 b - - 3 48
+ask: Ahora juegas con negras. Los dos alfiles van por casillas claras, pero solo el tuyo está libre. Úsalo.
+line: Bd1
+from: IGtI9
+claim: attacks:b3
+wrong: Bf7 | Ataca c4, pero el peón de b3 protege a ese. Ve tras el propio b3.
+done: El rey y el alfil atacan b3, y solo el rey lo defiende. El alfil blanco no puede ayudar, porque sus propios peones de c4 y e4 le cierran el paso.
+
+## say
+fen: 6k1/pp3ppp/2p1p3/3p1b2/3P4/2P1PN2/PP3PPP/6K1 b - - 0 1
+text: El color de los peones no lo es todo. Este alfil negro también tiene peones en su propio color, pero está delante de ellos y apunta muy lejos en el campo blanco. Pregunta siempre adónde puede llegar de verdad el alfil.
+fact: light:f5
+fact: light:d5
+fact: attacks:f5-b1,h3
+draw: Gf5b1 Gf5h3
+
+# strategy-bishop-pair | La pareja de alfiles
+goal: Reconoce cuándo dos alfiles son más fuertes que dos caballos, o que un alfil y un caballo.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Las blancas tienen los dos alfiles, las negras tienen dos caballos. Un alfil solo ve casillas claras, el otro solo oscuras, así que juntos llegan a todo. Esto se llama la pareja de alfiles. En un tablero abierto es una ventaja pequeña que dura.
+fact: light:d3
+fact: dark:e3
+fact: ahead:white=0
+draw: Gd3a6 Gd3h7 Be3a7 Be3h6
+
+## choose
+fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
+ask: Las blancas también tienen aquí la pareja de alfiles. ¿Ayuda mucho?
+right: No, hay peones que estorban | not attacks:e2-b5
+wrong: Sí, dos alfiles siempre ayudan | attacks:e2-b5 | Mira el alfil de e2. Sus propios peones de c4 y f3 lo frenan por los dos lados.
+done: Los alfiles necesitan líneas abiertas. Cuando los peones están trabados así, los caballos son al menos igual de buenos, porque pueden saltar por encima.
+
+## do
+fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
+ask: Tienes la pareja de alfiles, así que quieres líneas abiertas. Cambia una pareja de peones.
+claim: captures:d5
+done: Tu peón de e4 ya no está, y el alfil de d3 ahora apunta hasta h7. Con dos alfiles, busca cambios de peones en el centro.
+
+## find
+fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
+ask: El alfil de f1 puede usar ahora una diagonal larga y abierta. Gana el caballo.
+line: Bh3 Kd6 Bxg4
+from: umvbp
+claim: pins:g4-d7
+wrong: Be2 | Ataca al caballo, pero el caballo es libre de irse, por ejemplo a f2 o e5.
+done: El caballo no podía moverse, porque el rey estaba detrás. Un alfil golpea de un lado al otro del tablero, y con dos cada línea cuenta.
+
+## say
+fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
+text: Así que no des un alfil por un caballo sin motivo. Buenos motivos son un peón, una estructura de peones dañada o el cambio de un defensor importante. Y cuando el otro bando tiene la pareja, intenta cambiar uno de los dos.
+
+## play
+fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
+ask: Tienes la pareja de alfiles, líneas abiertas y un peón de más. Gana la partida.
+goal: win
+done: Dos alfiles pueden atacar peones en los dos flancos, y los caballos son demasiado lentos para estar en todas partes.
+
+# strategy-knight-or-bishop | ¿Caballo o alfil?
+goal: Mira los peones y decide cuál de los dos quieres.
+
+## say
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+text: Un caballo y un alfil valen más o menos lo mismo, pero depende de la posición. El alfil es rápido y puede vigilar a la vez los dos lados de un tablero abierto. El caballo es lento, pero puede saltar por encima de los peones y llegar a casillas de los dos colores.
+fact: value:knight=3
+fact: value:bishop=3
+
+## tap
+fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
+ask: Tú tienes el alfil. Toca todas las casillas a las que podría saltar el caballo blanco.
+squares: moves a4
+done: Solo tres, y tu alfil las defiende todas. En un tablero abierto un alfil puede encerrar a un caballo que está en el borde.
+
+## choose
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Aquí tienes el caballo, y los peones del centro están trabados. ¿Hasta qué punto es bueno el alfil blanco?
+right: Sus propios peones le cierran el paso | not attacks:d3-h7
+wrong: Apunta muy lejos por el tablero | attacks:d3-h7 | Los peones blancos de c4 y e4 están justo delante de él.
+done: Los peones del centro se bloquean entre sí, así que al alfil le faltan casillas. En estas posiciones cerradas el caballo suele ser la mejor pieza.
+
+## collect
+fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
+ask: Ningún peón blanco puede ahuyentar a un caballo de f4. Lleva allí el tuyo. Las blancas no mueven mientras tanto.
+piece: e8
+stars: f4
+moves: 3
+done: Un buen camino es f6, h5, f4, donde ningún peón blanco puede tomarlo. El alfil blanco tampoco puede atacar f4, porque es una casilla oscura. En una posición trabada suele haber tiempo para un paseo así.
+
+## find
+fen: 8/5p2/3n1Pp1/4k1Pp/7P/5K2/8/1B6 b - - 10 63
+ask: El débil peón blanco está en h4, una casilla oscura. El alfil blanco solo ve las claras. ¿Qué juegas?
+line: Nf5 Ba2 Nxh4+
+from: aEG82
+claim: attacks:h4
+claim: Nxh4+ captures:h4
+wrong: Nb5 | Desde allí el caballo no ataca a ningún peón blanco. Acércalo más a h4.
+done: El alfil no puede defender h4. Si toma tu caballo, retoma con el rey, que luego va tras el peón. Un caballo cambia en cada jugada el color que ataca; un alfil, nunca.
+
+## play
+fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
+ask: Ahora tienes el alfil, peones en los dos flancos y un peón de más. Gana la partida.
+goal: win
+done: Con peones en los dos flancos el alfil ayuda en dos sitios a la vez. Antes de cambiar uno por el otro, mira los peones: abiertos para el alfil, trabados para el caballo.
+
+# strategy-isolated | Peones aislados
+goal: Encuentra los peones sin vecinos y aprende a jugar contra ellos.
+
+## say
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+text: Mira el peón negro de d5. Las negras no tienen peón en la columna c ni en la e, así que ningún peón puede protegerlo. Está aislado. Tienen que defenderlo las piezas, y eso las mantiene ocupadas.
+fact: isolated:d5
+draw: Rd5
+
+## tap
+fen: 6k1/1p1p2pp/p3p3/8/2P1P3/P4P2/6PP/6K1 w - - 0 1
+ask: Toca todos los peones aislados de este tablero.
+squares: square a3 c4
+done: Las blancas no tienen peón de b ni peón de d, así que a3 y c4 están solos. El peón de e4 tiene un vecino en f3, y todos los peones negros tienen uno también.
+
+## do
+fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
+ask: Primero frena al peón. Pon tu caballo en la casilla que está justo delante de él.
+claim: moves:knight
+claim: lands:d4
+done: Ahora el peón no puede moverse, y ningún peón negro puede ahuyentar al caballo. Primero frena un peón aislado y luego atácalo.
+
+## choose
+fen: r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1
+ask: Un peón aislado también tiene un lado bueno. ¿Qué consiguen aquí las negras?
+right: La columna e semiabierta para una torre | half-open:e=black
+wrong: Un peón al lado que lo apoye | not isolated:d5 | No hay ningún peón negro en la columna c ni en la columna e.
+done: Con muchas piezas en el tablero, las líneas abiertas y las casillas libres pueden compensar el peón débil. Así que no esperes ganarlo enseguida.
+
+## find
+fen: 8/1b6/3k1p2/6p1/1pBP2P1/1P4K1/6P1/8 b - - 4 47
+ask: Ahora juegas con negras, y quedan pocas piezas. El peón blanco de d4 está aislado. ¿Cómo lo ganas?
+line: Bd5 Bxd5 Kxd5
+from: 7Je39
+claim: attacks:c4
+wrong: Bc6 | No pasa nada. El rey blanco gana tiempo para acercarse a d4.
+done: Los alfiles se van, y tu rey toma d4 después. Ningún peón blanco puede protegerlo. Cuantas menos piezas hay, más débil es un peón aislado.
+
+# strategy-backward | Peones retrasados
+goal: Descubre un peón que se ha quedado atrás y presiónalo.
+
+## say
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+text: Juegas con negras. Los peones blancos de c4 y e4 se han adelantado, y el peón de d3 se ha quedado atrás. Ya no pueden protegerlo, y tus peones le impiden avanzar. Un peón así se llama retrasado.
+fact: backward:d3
+fact: half-open:d=black
+draw: Rd3 Gd8d3
+
+## choose
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: ¿Por qué el peón de c4 no está retrasado?
+right: Hay peones blancos que pueden protegerlo | not backward:c4
+wrong: Ningún peón negro puede frenarlo | passed:c4 | Mira c5. Tu peón está justo en su camino.
+done: El peón de d3 ya lo protege, y el de b2 puede ir a b3. El propio peón de d3 no tiene ningún ayudante así.
+
+## tap
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Al peón de d3 le gustaría ir a d4. Toca todo lo tuyo que defiende d4.
+squares: attackers d4 black
+done: Dos peones, el caballo y la torre de d8. Las blancas no pueden avanzar el peón sin perderlo, así que sigue siendo un objetivo.
+
+## do
+fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
+ask: Sube la torre por la columna d a una casilla segura, para que la otra torre pueda ir a d8 detrás de ella.
+claim: moves:rook
+claim: attacks:d3
+claim: safe
+done: Después viene la segunda torre. Las piezas blancas tienen que quedarse cerca de d3 para defenderlo, y las tuyas pueden elegir otro objetivo en cualquier momento.
+
+## do
+fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
+ask: Las blancas han defendido bien d3. Entonces usa la casilla que tiene delante.
+claim: moves:knight
+claim: lands:d4
+done: En d4 ningún peón blanco puede ahuyentar al caballo, y el peón que está detrás queda atascado. La casilla delante de un peón retrasado suele valer más que el peón.
+
+## do
+fen: 3r1rk1/1p3ppp/p2pbn2/4p3/4P3/2N1BP2/PPP3PP/R4RK1 b - - 0 1
+ask: Esta vez el peón retrasado es tuyo, en d6. Líbrate del problema.
+claim: moves:pawn
+claim: lands:d5
+done: El mejor remedio es avanzar el peón en cuanto sea seguro. Cuenta antes los defensores de d5: aquí tienes suficientes, y el peón débil se cambia.
+
+## choose
+fen: 3rr1k1/pp3ppp/2np4/2p1p3/2P1P3/3P1N2/PP3PPP/3R1RK1 b - - 0 1
+ask: Otra vez el peón blanco de d3 está retrasado. ¿Puede atacarlo tu torre de d8?
+right: No, tu propio peón estorba | not half-open:d=black
+wrong: Sí, directo por la columna d | half-open:d=black | Tu propio peón de d6 está en esa columna.
+done: Un peón retrasado solo es una debilidad si puedes llegar a él. Sin una columna semiabierta, las blancas pueden vivir bastante bien con él.
+
+# strategy-doubled | Peones doblados
+goal: Ve cuándo dos peones en una columna son débiles y qué consigues a cambio.
+
+## say
+fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
+text: Las blancas tomaron un caballo en c6, y las negras retomaron con el peón de d. Ahora hay dos peones negros en la columna c. Se llaman doblados. Los peones doblados no pueden protegerse entre sí, y el de delante bloquea al de detrás.
+fact: doubled:c6
+draw: Rc6 Rc7
+
+## tap
+fen: 6k1/pp3p2/4pp1p/8/2P5/P1P3P1/5P1P/6K1 w - - 0 1
+ask: Toca todos los peones doblados de este tablero.
+squares: square c3 c4 f6 f7
+done: Aquí los blancos son más débiles. No tienen vecino en la columna b ni en la d, mientras que los peones negros de la columna f tienen uno en e6.
+
+## choose
+fen: r1bq1rk1/ppp2ppp/2np1n2/1B2p3/4P3/2PP1N2/P1P2PPP/R1BQ1RK1 w - - 0 8
+ask: Los peones de c blancos están doblados, porque el peón de b tomó un alfil en c3. ¿Qué consiguieron las blancas a cambio?
+right: La columna b semiabierta para una torre | half-open:b=white
+wrong: Un peón de c que nada puede frenar | passed:c3 | Las negras todavía tienen peones en b7, c7 y d6 que pueden frenarlo.
+done: Las blancas además tienen los dos alfiles, y el peón de c3 defiende d4. Con piezas en el tablero, eso puede valer tanto como el daño.
+
+## do
+fen: r4rk1/pp3ppp/4pn2/3p4/2P5/2P1PN2/P4PPP/R4RK1 w - - 0 1
+ask: Tus peones de c están doblados. Líbrate de uno de ellos.
+claim: captures:d5
+done: Un peón doblado se cambia por un peón negro sano, y ahora el otro puede ir él mismo a c4. Busca un cambio así cuando tengas peones doblados.
+
+## find
+fen: 5b2/2p2kp1/p1p1p3/2P1P1B1/PP1P2K1/8/8/8 w - - 2 42
+ask: Los peones de c negros están doblados, y ningún peón negro puede protegerlos. Ataca al de detrás.
+line: Bd8 Ke8 Bxc7
+from: LOASp
+claim: attacks:c7
+wrong: Be3 | Desde allí el alfil defiende d4, pero no ataca nada. Las negras ganan tiempo para llevar el rey a los peones de c.
+done: El peón de c7 no podía avanzar, porque el otro peón de c estorbaba. En un final, los peones doblados suelen ser objetivos fáciles.
+
+## play
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: Los dos bandos tienen seis peones, pero dos de los peones negros están doblados. Gana la partida.
+goal: win
+done: Tus tres peones de la izquierda pueden frenar a los cuatro negros, gracias a los doblados. Así que en el otro lado en realidad tenías un peón de más.
+
+# strategy-passed | Peones pasados
+goal: Reconoce un peón que ningún peón enemigo puede frenar y ayúdalo a avanzar.
+
+## say
+fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
+text: Mira d5. Las negras no tienen ningún peón delante de él en la columna d, ni ninguno en la columna c o la e que pueda tomarlo por el camino. Es un peón pasado. Las negras necesitan una pieza para frenarlo. Este además está protegido por un peón, lo que lo hace aún más fuerte.
+fact: passed:d5
+fact: attacks:e4-d5
+draw: Gd5d8 Ge4d5
+
+## tap
+fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
+ask: Toca todos los peones pasados, blancos y negros.
+squares: square c5 e5
+done: El peón blanco de e5 y el negro de c5. Para cada uno, mira su propia columna y las columnas de los dos lados.
+
+## find
+fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
+ask: Tu peón pasado tiene una torre detrás. Aprovecha bien tu jugada.
+line: c5
+from: GHk3b
+wrong: g3 | Da aire a tu rey, pero las negras ganan tiempo para poner el rey o la torre delante del peón.
+done: El peón corre, y con cada paso la torre que está detrás tiene más espacio. Por eso las torres van detrás de los peones pasados.
+
+## choose
+fen: 6k1/5ppp/8/8/1P6/8/r4PPP/1R4K1 w - - 0 1
+ask: ¿Qué hace la torre de b1 por el peón pasado de b4?
+right: Protege al peón desde atrás | attacks:b1-b4
+wrong: Defiende la última casilla, b8 | attacks:b1-b8 | El peón está en medio. Desde b1 la torre solo ve hasta b4.
+done: Si el peón avanza, la torre lo sigue protegiendo. Una torre delante de su propio peón tendría que acabar apartándose.
+
+## find
+fen: 8/p6p/1k4p1/p1p2P2/K1P4P/8/8/8 w - - 1 52
+ask: Las negras atacan a tu peón de f5. Podrías tomar en g6. ¿Hay algo mejor?
+line: f6
+from: sTLAR
+claim: passed:f6
+wrong: fxg6 | Las negras retoman con el peón de h, y no tienes peón pasado.
+done: Ahora el peón está pasado, y el rey negro está demasiado lejos. Un peón que se cuela entre los demás puede valer más que una captura.
+
+## say
+fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
+text: Un peón pasado también puede correr demasiado pronto. Si este va ahora a d6, el rey negro va a d7 y pronto lo gana. Avanza un peón pasado cuando tus piezas puedan apoyarlo, o cuando el rey y las piezas enemigas estén demasiado lejos.
+fact: passed:d5
+draw: Rd5d6 Re8d7
+
+## puzzles
+theme: advancedPawn
+rating: 600-1000
+count: 4
+
+# strategy-majority | Mayoría de peones
+goal: Convierte tres peones contra dos en un peón pasado.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Cuenta los peones de cada lado del tablero. A la izquierda las blancas tienen tres contra dos, a la derecha las negras tienen cuatro contra tres. Esto se llama mayoría de peones. Si una mayoría avanza bien, puede crear un peón pasado.
+fact: ahead:white=0
+
+## choose
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Uno de los tres peones blancos de la izquierda debe abrir la marcha. ¿Cuál?
+right: El peón de c | half-open:c=black
+wrong: El peón de b | half-open:b=black | Las negras tienen un peón en b7, justo delante.
+wrong: El peón de a | half-open:a=black | Las negras tienen un peón en a7, justo delante.
+done: Las negras no tienen peón en la columna c. Primero avanza el peón que tiene la columna libre delante, y los demás lo ayudan.
+
+## find
+fen: 6k1/1p3ppp/p3p3/2P5/PP6/8/5PPP/6K1 w - - 0 1
+ask: El peón de c se ha adelantado, y el rey negro está lejos. ¿Cómo consigues más rápido un peón pasado?
+line: b5
+margin: 100
+claim: attacks:a6
+wrong: a5 | Todavía gana, pero más despacio. El peón de a hacía falta para retomar en b5.
+wrong: c6 | Demasiado pronto. Las negras toman con el peón de b, y tu mayoría desaparece.
+done: Si las negras toman, tu peón de a retoma, y luego sigue c6. Si las negras toman también allí, no retomes. Avanza el peón de b a b6, y se cuela, porque el rey negro está demasiado lejos.
+
+## choose
+fen: 8/1pp1k1pp/p1p5/4P3/4KP2/8/PPP3P1/8 w - - 0 1
+ask: A la izquierda las negras tienen cuatro peones contra tres. ¿Por qué es difícil crear allí un peón pasado?
+right: Dos de ellos están doblados | doubled:c6
+wrong: Uno de ellos está aislado | isolated:b7 | El peón de b7 tiene vecinos a los dos lados.
+done: El segundo peón de una pareja doblada aporta poco. Así que mira qué peones pueden avanzar de verdad, no solo cuántos hay.
+
+## say
+fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
+text: Una mayoría cuenta más en un final, sobre todo en el flanco donde no está el rey enemigo. Con damas en el tablero, no tengas prisa. Los peones que se adelantan dejan huecos detrás, y un ataque a tu rey puede llegar antes.
+
+## play
+fen: 6k1/pp3ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1
+ask: Tres contra dos a la izquierda, y lo mismo a la derecha. Gana la partida.
+goal: win
+done: En estos finales el peón pasado mantiene ocupado al rey enemigo en un lado, y tu rey queda libre para ir al otro.
+
+# strategy-chain | Ataca una cadena de peones
+goal: Encuentra el peón que mantiene unida una cadena y ataca a ese.
+
+## say
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+text: Juegas con negras en la Defensa Francesa. Los peones blancos de d4 y e5 están en una diagonal, y uno protege al otro. Esto es una cadena de peones. El peón de delante quita a tu caballo la casilla f6.
+fact: attacks:d4-e5
+fact: attacks:e5-f6
+draw: Gd4e5 Re5f6
+
+## choose
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: ¿Qué peón mantiene unida la cadena?
+right: El de d4, porque defiende e5 | attacks:d4-e5
+wrong: El de e5, porque defiende d4 | attacks:e5-d4 | Los peones solo defienden las casillas de delante, nunca las de detrás.
+done: El peón de atrás es la base de la cadena. Si cae la base, el peón de delante pierde su apoyo.
+
+## do
+fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3
+ask: Ataca la base con un peón.
+claim: moves:pawn
+claim: attacks:d4
+done: Esta es la idea principal de la Defensa Francesa. Las blancas suelen proteger d4 con el peón de c, y entonces tus piezas se suman al ataque.
+
+## do
+fen: r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/2N2N2/PP2BPPP/R1BQK2R b KQkq - 2 8
+ask: Tu dama y un caballo ya atacan d4. Lleva el otro caballo.
+claim: moves:knight
+claim: attacks:d4
+done: Ahora tres piezas atacan la base, y las blancas tienen que mantener suficientes defensores cerca. Por eso este caballo fue antes a e7.
+
+## choose
+fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
+ask: Otro orden de jugadas. Atacas d4 dos veces, y solo lo defiende el caballo. ¿Puedes tomarlo ahora?
+right: No, eso costaría la dama | loses:Nxd4
+wrong: Sí, eso ganaría un peón sin riesgo | not loses:Nxd4 | Después de los cambios en d4 el alfil blanco da jaque en b5, y la dama blanca toma la tuya.
+done: Juega antes el alfil a d7. Entonces no hay jaque en b5, y la amenaza contra d4 es real. No basta con contar atacantes, busca también los jaques.
+
+## find
+fen: 8/5pk1/4p1p1/3pP1P1/2pP4/R1P2KP1/1r6/8 b - - 7 45
+ask: Aquí la cadena va de c3 a e5. Ve tras su base.
+line: Rb3
+from: 0IUHG
+claim: attacks:c3
+wrong: Rd2 | Esto ataca d4, pero el peón de c3 protege a ese.
+done: Solo la torre blanca defiende c3. Si toma en b3, tu peón de c retoma y corre a b1. Si no lo hace, tomas en c3, y entonces d4 también queda débil.
+
+## say
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+text: Aquí los dos bandos tienen una cadena. La blanca va de e4 a d5, así que la atacas con ...f5. La tuya va de c7 a e5, y las blancas jugarán c5. Pero mira antes a tu propio rey. Un ataque con ...f5 también abre líneas cerca de él.
+fact: attacks:e4-d5
+fact: attacks:d6-e5
+draw: Gf7f5 Rc4c5
+
+# strategy-queen-pawn | El peón de dama aislado
+goal: Busca actividad cuando lo tienes, y cambios cuando lo tiene el rival.
+
+## say
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+text: El peón blanco de d4 no tiene vecinos, así que está aislado. Un peón así en el centro aparece en muchas aperturas, y tiene dos caras. Da espacio y líneas abiertas a las piezas blancas, pero ningún otro peón puede protegerlo.
+fact: isolated:d4
+fact: half-open:e=white
+draw: Rd4 Ge1e8
+
+## tap
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Primero el lado bueno. Toca las dos casillas de la mitad negra que defiende este peón.
+squares: attacks d4
+done: Estas casillas son buenos sitios para tus piezas. Un caballo en e5 es el más habitual, una vez que el peón de d4 está bien protegido.
+
+## do
+fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
+ask: Tienes además una columna semiabierta. Pon una torre en ella.
+claim: moves:rook
+claim: lands:e1
+done: Desde e1 la torre apoya a un caballo en e5. Y si el peón negro deja alguna vez e6, apunta directo a la posición negra.
+
+## do
+fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
+ask: Tu dama y tu alfil apuntan a h7, y hay una torre en la columna e. Usa el peón para abrir líneas.
+claim: moves:pawn
+claim: lands:d5
+done: Este avance es la idea principal con un peón de dama aislado. Si las negras toman, la columna e queda abierta y el peón débil desaparece. Después tu otro alfil va a g5, contra el caballo que defiende h7.
+
+## choose
+fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
+ask: Ahora ya se han cambiado casi todas las piezas. ¿Qué es aquí el peón de d4?
+right: Una debilidad, ningún peón puede defenderlo | isolated:d4
+wrong: Una fortaleza, es un peón pasado | passed:d4 | El peón negro de e6 defiende d5, así que no está pasado.
+done: Con tan pocas piezas las blancas apenas pueden atacar, y tienen que vigilar el peón. Así que mantén piezas en el tablero mientras tengas uno.
+
+## choose
+fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
+ask: Ahora son las negras las que tienen el peón aislado, en d5. ¿Qué casilla deben ocupar tus piezas?
+right: d4, justo delante del peón | outpost:d4=white
+wrong: c5, en la columna de al lado | outpost:c5=white | Las negras pueden jugar el peón de b7 a b6 y ahuyentar tu pieza.
+done: Una pieza en d4 frena al peón, y ningún peón negro puede atacarla allí. Contra un peón aislado, primero frénalo, luego cambia piezas y después atácalo.
+
+# strategy-weak-squares | Casillas débiles
+goal: Ve qué casillas ya no puede defender ningún peón y pon tus piezas allí.
+
+## say
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+text: Mira e5. Los peones negros de d5 y f5 están a su altura, y los peones nunca vuelven atrás, así que ya no pueden defenderla. Eso la convierte en una casilla débil.
+fact: outpost:e5=white
+draw: Ge5 Gd4e5
+
+## tap
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Toca todos los peones negros que están en una casilla clara.
+squares: square c6 d5 e6 f5 h7
+done: Cinco de ocho, con los cuatro en el centro. Solo defienden casillas claras, así que las oscuras quedan para las piezas, sobre todo para el alfil de d6.
+
+## do
+fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
+ask: Ese alfil es el mejor defensor de las casillas oscuras. Ofrece un cambio, en una casilla que tu peón proteja.
+claim: moves:bishop
+claim: attacks:d6
+claim: lands:f4
+done: Si las negras toman en f4, tu peón de g retoma y además defiende e5. Cambiar al defensor hace aún más débil una casilla débil.
+
+## do
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+ask: Los alfiles de casillas oscuras se han cambiado. Ahora usa la casilla débil.
+claim: moves:knight
+claim: lands:e5
+done: Ningún peón puede ahuyentar al caballo, y el último alfil negro va por casillas claras. Para librarse de él, las negras tienen que cambiar su propio caballo.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+ask: Tus propias jugadas de peón también dejan casillas débiles. ¿Qué dos pierden un defensor si juegas g4?
+right: f3 y h3 | attacks:g2-f3,h3
+wrong: f4 y h4 | attacks:g2-f4,h4 | El peón de g2 no defiende esas. Solo defiende un paso hacia delante, a izquierda y derecha.
+done: Un peón en g2 defiende f3 y h3, cerca de tu rey. Antes de cada jugada de peón, pregunta qué deja de defender.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+ask: El peón de g negro está en g6, así que f6 y h6 son débiles. Tu dama ya está en h6. ¿Qué viene después?
+line: Bf6
+from: WkQNQ
+claim: threatens:Qg7#
+wrong: h3 | No hay tiempo para eso. Las negras pueden traer una pieza para defender al rey.
+done: Si el caballo toma el alfil, tu peón de e retoma, y Qg7 sigue siendo mate. Las casillas débiles junto a un rey son las más peligrosas.
+
+## say
+fen: 6k1/5p1p/6p1/8/8/8/5PPP/6K1 w - - 0 1
+text: Una casilla débil solo importa si una pieza puede usarla. Aquí las negras tienen huecos en f6 y h6, pero a las blancas no les queda ninguna pieza para ir allí. Así que pregunta primero cuál de tus piezas puede llegar a la casilla, y quién puede todavía defenderla.
+
+# strategy-blockade | El bloqueo
+goal: Frena un peón pasado con una pieza puesta justo delante de él.
+
+## say
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Juegas con negras. El peón blanco de d5 está pasado, así que ningún peón negro puede frenarlo. Una pieza sí. Tiene que ponerse justo delante del peón, en d6. Esto se llama bloqueo.
+fact: passed:d5
+draw: Rd5 Gd6
+
+## do
+fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: Monta el bloqueo con tu caballo.
+claim: moves:knight
+claim: lands:d6
+done: El peón está frenado, y hasta te ayuda. Está delante de tu caballo como un escudo, así que la torre blanca no puede atacar al caballo por la columna d.
+
+## tap
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: El caballo bloquea al peón. Toca todas las casillas a las que todavía puede saltar.
+squares: moves d6
+done: Seis casillas. Un caballo salta por encima del peón, así que sigue activo mientras hace su trabajo.
+
+## choose
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+ask: ¿Qué pieza sería la peor para este trabajo?
+right: La dama, porque vale muchísimo | value:queen=9
+wrong: El caballo, porque queda atascado ahí | not attacks:d6-b5 | Salta por encima del peón. Acabas de tocar seis casillas para él.
+done: Cualquier pieza menor puede ahuyentar a una dama, y entonces el peón corre. Buenos bloqueadores son el caballo, el alfil y, en un final, el rey.
+
+## find
+fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
+ask: El peón de e da jaque, y el peón de f quiere seguir. ¿Dónde debe estar tu rey?
+line: Ke6
+from: 1dNRT
+wrong: Ke7 | Entonces sigue f5, y los peones blancos avanzan juntos.
+wrong: Kd7 | Entonces sigue f5, y los peones blancos avanzan juntos.
+done: Tu rey está delante del peón pasado, y f5 también está controlada. A dos peones juntos hay que frenarlos antes de que sigan avanzando.
+
+## choose
+fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
+ask: Tu torre frena al peón en d7. ¿Puede ir ahora a otra columna?
+right: No, el peón coronaría | loses:Rb8
+wrong: Sí, el peón puede esperar | not loses:Rb8 | Después de ...Rb8 el peón corona con jaque, y la torre blanca da mate en d8 tras el cambio.
+done: Un bloqueador no es libre de irse. Lleva el rey con ...Kf8 y ...Ke7, y el peón cae.
+
+## say
+fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
+text: Un bloqueo dura solo mientras no se pueda ahuyentar al bloqueador. Aquí las blancas pueden atacarlo con el caballo, así que mantenlo protegido. Y frenar el peón es solo la primera mitad. La segunda es atacarlo y ganarlo.
+fact: defended:d6
+draw: Gd8d6 Rd5
+
+# strategy-minority | El ataque de minorías
+goal: Ataca a tres peones con dos y deja al otro bando con uno débil.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: A la izquierda las blancas tienen dos peones y las negras tres. Aun así las blancas pueden atacar allí, con el peón de b. Va a b4 y b5 para cambiarse, y lo que queda en c6 es un peón débil. Esto se llama ataque de minorías.
+fact: half-open:c=white
+draw: Gb2b4 Gb4b5 Rc6
+
+## choose
+fen: r1bqr1k1/5ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 1
+ask: Esto es lo que las blancas esperan tras los cambios. ¿Qué tiene de malo el peón de c6?
+right: Ningún peón puede protegerlo | backward:c6
+wrong: Es un peón doblado | doubled:c6 | Es el único peón negro de la columna c.
+done: El peón de a y el de b han desaparecido, y d5 ya está adelantado. Tus piezas pueden atacar c6 por la columna c durante mucho tiempo.
+
+## do
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+ask: Empieza el ataque con el peón de b.
+claim: moves:pawn
+claim: lands:b4
+done: Para eso está la torre en b1. Si las negras frenan el peón de b con ...a6, juegas antes a4 y luego b5.
+
+## do
+fen: r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14
+ask: Todo está preparado. Ataca c6.
+claim: moves:pawn
+claim: attacks:c6
+done: Si el peón de c toma alguna vez en b5, el peón de d5 pierde su apoyo. Si las negras lo dejan, tomas tú en c6, y ahí está el peón débil.
+
+## do
+fen: 2r3k1/5ppp/2p2n2/3p4/3P4/2N1P3/5PPP/1R4K1 w - - 0 1
+ask: Más adelante en una partida así. La casilla c5 también es débil. Manda tu caballo a donde pueda saltar a c5 después.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+done: En c5 el caballo frenaría al peón, y ningún peón negro podría ahuyentarlo. Un peón débil suele tener delante una casilla débil.
+
+## find
+fen: 2r3k1/3n1ppp/2p5/3p4/3P4/2N1P3/5PPP/2R3K1 w - - 0 1
+ask: El peón de c6 parece defender d5. ¿Lo hace de verdad?
+line: Nxd5
+claim: captures:d5
+wrong: Na4 | Un buen plan en general, pero aquí puedes ganar un peón enseguida.
+done: Si el peón de c toma tu caballo, tu torre toma en c8 con jaque. La presión sobre un peón débil permite oportunidades así.
+
+## say
+fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
+text: El plan encaja cuando las negras tienen peones en b7, c6 y d5 y tú no tienes peón de c. Es lento. Mientras, las negras usan la columna e semiabierta y atacan por la derecha, así que detente a defender tu rey cuando haga falta.
+fact: half-open:e=black
+draw: Re8e3 Gb2b5
+
+# strategy-space | Más espacio, menos espacio
+goal: Aprende qué hacer cuando tus piezas tienen poco sitio y cuando tienen mucho.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Juegas con negras. Los peones blancos están en c4 y e4, los tuyos en d6 y e7. Las piezas blancas tienen más sitio detrás de sus peones. Se dice que las blancas tienen más espacio, y que tu posición está un poco apretada.
+
+## tap
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Toca las casillas de tu mitad que defienden los peones de c4 y e4.
+squares: square b5 d5 f5
+done: Tres casillas, y d5 está defendida dos veces. Eso te hace difícil jugar ...d5 y liberar tu juego.
+
+## do
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+ask: Tus piezas se estorban entre sí. Cambia un par.
+claim: captures:d4
+done: Las blancas retoman, y tu alfil puede ir a d7 y c6. Con menos espacio, busca cambios. Con más espacio, evítalos.
+
+## do
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: Otra salida es una jugada de peón contra el centro. Ataca e4.
+claim: moves:pawn
+claim: attacks:e4
+done: Tu torre de f8 se pone a trabajar, y tus peones recuperan algo de espacio. Con poco sitio, no te limites a esperar. Busca la jugada de peón que te abra la posición.
+
+## choose
+fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
+ask: El espacio tiene su precio. ¿Qué casilla te han dejado atrás los peones blancos?
+right: d4, ningún peón blanco puede defenderla | outpost:d4=black
+wrong: f4, ningún peón blanco puede defenderla | outpost:f4=black | El peón de g blanco todavía puede ir a g3 y defenderla.
+done: El peón de c y el de e han pasado de largo por d4. Cuanto más espacio ganas, más casillas detrás de tus peones tienes que defender con piezas.
+
+## find
+fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+ask: Aquí tienes más espacio a la izquierda, y el alfil de b3 no tiene sitio. Usa tus peones.
+line: c5 Qc3 c4
+claim: attacks:d4
+claim: c4 attacks:b3
+wrong: Nf6 | Una buena jugada de desarrollo, pero las blancas ganan tiempo para hacer espacio al alfil.
+done: Al alfil no le queda ninguna casilla segura. Es una vieja celada de apertura, llamada celada del Arca de Noé. Los peones que ganan espacio también pueden encerrar a una pieza.
+
+## say
+fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
+text: Así que con menos espacio, cambia piezas o golpea el centro con un peón. Con más espacio, mantén las piezas y no tengas prisa. Pero no avances los peones más allá de donde tus piezas puedan protegerlos, o serán un objetivo.
+
+# strategy-trades | Qué cambios te convienen
+goal: Antes de cada cambio, decide quién saldrá ganando después.
+
+## say
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+text: Tienes un caballo de más. Si se cambian las torres, a las negras no les queda ninguna pieza para luchar contra él, así que el caballo cuenta aún más. Cuando tengas ventaja, cambia piezas. Pero conserva algunos peones, porque un caballo solo no puede dar mate.
+fact: ahead:white=3
+
+## choose
+fen: r5k1/pp3ppp/2n5/8/8/8/PP3PPP/R5K1 w - - 0 1
+ask: Ahora eres tú quien tiene un caballo de menos. ¿Qué te gustaría cambiar?
+right: Peones, para que queden pocos | ahead:white=-3
+wrong: Torres, para que sea sencillo | ahead:white=0 | No hay igualdad: tienes un caballo de menos. Sin torres eso cuenta aún más.
+done: Si desaparecen todos los peones, un caballo solo no puede ganar. Así que el bando que va por detrás cambia peones y conserva las piezas.
+
+## find
+fen: 8/6p1/2pk4/1p1b2P1/1P2BK2/2P5/8/8 w - - 9 47
+ask: Los peones están igualados, y se pueden cambiar los alfiles. Mira los reyes antes de decidir.
+line: Bxd5
+from: vBt2B
+claim: captures:d5
+wrong: Bc2 | El alfil negro se queda, y puede defender las casillas por donde tu rey quiere entrar.
+done: Tu rey va después a f5, y desde allí a g6 o a e5. El rey negro no puede defender en los dos lados. Un cambio es bueno si lo que queda es bueno para ti.
+
+## find
+fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
+ask: Torre contra torre, y las negras tienen un peón de más. ¿Debes cambiar?
+line: Rxd4 Kxd4 g5
+from: K8ETJ
+claim: captures:d4
+wrong: Re3 | Ataca e6, pero las torres se quedan, y la torre negra puede frenar tu peón.
+done: Para retomar, el rey negro tuvo que ir a d4. Desde allí llega demasiado tarde, porque tu propio rey ayuda al peón de g. Cuenta los pasos antes de cambiar.
+
+## do
+fen: r4rk1/pp1nbppp/2p5/3p4/P2P4/2P1PN2/1B3PPP/R4RK1 w - - 0 1
+ask: Tu alfil está encerrado detrás de c3 y d4. El negro está libre. Ofrece cambiarlos.
+claim: moves:bishop
+claim: attacks:e7
+done: Los puntos son iguales, pero das tu peor pieza y te llevas una mejor. Cambia lo que hace poco y conserva lo que hace mucho.
+
+## say
+fen: r2q1rk1/pb4pp/1pp1pn2/3p1p2/2PP1P2/1P3N2/P3PPBP/R2Q1RK1 w - - 0 1
+text: Más reglas de este tipo. Si atacas al rey, conserva las damas. Si tu rey está en peligro, cámbialas. Si tienes poco espacio, cambia. Y no tomes solo porque puedes; mira antes qué pieza retoma.
+
+## play
+fen: r5k1/pp3ppp/8/8/8/2N5/PP3PPP/R5K1 w - - 0 1
+ask: Otra vez tienes un caballo de más. Cambia las torres si tienes la oportunidad y gana la partida.
+goal: win
+done: Con una pieza de más puedes atacar un peón con una pieza más de las que las negras tienen para defenderlo. Con menos piezas eso es más fácil.
+
+# strategy-prophylaxis | ¿Qué quiere el otro bando?
+goal: Pregúntate qué planea tu rival y frénalo a tiempo.
+
+## say
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+text: Las blancas acaban de avanzar un peón a h4. Antes de pensar en tu jugada, pregunta qué harían las blancas si no hicieras nada. Aquí es h5, contra tu alfil. Frenar un plan antes de que ocurra se llama profilaxis.
+draw: Rh4h5 Rh5g6
+
+## tap
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: ¿Es un peligro? Toca todas las casillas a las que puede ir ahora tu alfil de g6.
+squares: moves g6
+done: Cinco casillas, y las blancas pueden tomar el alfil en todas ellas. Después de h5 estaría en un verdadero apuro.
+
+## do
+fen: rn1qkbnr/pp2pppp/2p3b1/8/3P3P/6N1/PPP2PP1/R1BQKBNR b KQkq - 0 6
+ask: Avanza el peón de h un paso, para que el alfil consiga la casilla h7.
+claim: moves:pawn
+claim: lands:h6
+wrong: e6 | Una jugada normal, pero las blancas juegan h5, y el alfil no tiene ninguna buena casilla.
+done: Si ahora llega h5, tu alfil va a h7 y está a salvo. Una jugada pequeña, y el plan blanco ha perdido su sentido.
+
+## do
+fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
+ask: Un caballo en c5 sería bueno para ti, pero las blancas podrían ahuyentarlo con b4. Usa tu peón de a para ponérselo más difícil.
+claim: moves:pawn
+claim: lands:a5
+done: Ahora un peón blanco en b4 se puede tomar. Las blancas tienen que prepararlo más tiempo, y tu caballo puede ir a a6 y luego a c5.
+
+## choose
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+ask: El peón de a2 es débil. ¿Puede tu torre ir a a3 y atacarlo ya mismo?
+right: No, las blancas dan mate en d8 | loses:Ra3
+wrong: Sí, las blancas no tienen amenaza | not loses:Ra3 | Pregunta qué quieren las blancas. La torre llega a d8, y tu rey no tiene salida.
+done: Primero da a tu rey una casilla, por ejemplo con ...g6, y después ve a por el peón. Un buen plan puede esperar una jugada.
+
+## find
+fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53
+ask: A las blancas les gustaría jugar b4 y frenar tus peones de la izquierda. ¿Qué juegas?
+line: a5
+from: m4VbJ
+claim: controls:b4
+wrong: Ke7 | Las blancas juegan b4, y tus peones de la izquierda quedan atascados.
+done: Después viene ...a4, y consigues un peón pasado lejos del rey blanco. Las mejores jugadas de este tipo frenan un plan y ayudan al tuyo.
+
+## say
+fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
+text: No te pases. Si el plan blanco es lento o no hace daño, sigue con el tuyo. Si puedes ganar algo por la fuerza, hazlo primero. La pregunta cuesta unos segundos, y puedes hacértela antes de cada jugada.
+
+# strategy-plan | De los peones a un plan
+goal: Lee los peones, elige un objetivo y lleva tus piezas hasta él.
+
+## say
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+text: Aquí no se puede ganar nada enseguida, así que necesitas un plan. Empieza por los peones, porque cambian despacio. Pregunta tres cosas. ¿Qué peones son débiles? ¿Qué columnas están abiertas para mis torres? ¿Qué casillas pueden usar mis piezas?
+
+## tap
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Primera pregunta. Toca los dos peones negros sin vecino.
+squares: square a7 c6
+done: Los dos están aislados. El de c6 está en una columna donde tú tienes una torre y ningún peón, así que es el mejor objetivo.
+
+## choose
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Ahora, una casilla para tu caballo. ¿Dónde no puede atacarlo ningún peón negro?
+right: En c5, delante del peón débil | outpost:c5=white
+wrong: En e5, en medio del tablero | outpost:e5=white | Las negras pueden jugar el peón de f7 a f6 y ahuyentarlo.
+done: Tu peón de d4 defiende c5. Ese peón también está aislado, así que las negras también tienen un objetivo. Pocos planes salen gratis.
+
+## do
+fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
+ask: Lleva el caballo a una casilla donde nada lo ataque y desde donde pueda ir a c5.
+claim: moves:knight
+claim: controls:c5
+claim: safe
+wrong: Ne4 | Lo defiende tu peón de f, pero las negras pueden cambiarlo allí con ...Nxe4. Quieres conservar este caballo para c5.
+done: Además el caballo ha dejado la columna c, así que tu torre ahora apunta a c6. Una jugada que sirve dos veces al plan.
+
+## do
+fen: 2r2rk1/p2n1ppp/2p1p3/8/N2P4/5P2/PP4PP/2R2RK1 w - - 0 1
+ask: Tercer paso. Sube la torre de c1 por la columna a una casilla segura, para que la otra pueda ponerse detrás.
+claim: moves:rook
+claim: attacks:c6
+claim: safe
+done: Después la otra torre va a c1. Las negras todavía pueden defender, pero tienen que mantener piezas cerca de c6. Entonces puedes buscar un segundo objetivo.
+
+## do
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+ask: Otros peones, otro plan. El centro está trabado, y tienes más espacio a la izquierda. Prepara c5.
+claim: moves:pawn
+claim: controls:c5
+done: La meta es c5, contra el peón de d6. Puede que haga falta alguna jugada más. Cuando el centro está trabado, juega en el flanco donde tus peones están más avanzados.
+
+## say
+fen: r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+text: Las negras también tienen un plan aquí. El caballo de f6 se apartará, y luego el peón de f atacará e4. Así que comprueba antes de cada jugada si algo está atacado o a punto de estarlo. Un plan te dice qué hacer cuando no pasa nada urgente. No sustituye a mirar.

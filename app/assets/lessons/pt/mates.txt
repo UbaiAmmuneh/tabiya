@@ -1,0 +1,846 @@
+group: mates | Padrões de mate | Como as peças trabalham juntas para prender um rei, uma imagem de cada vez.
+
+# mates-back-rank | A última fileira
+goal: Dê mate num rei preso pelos próprios peões, mesmo quando a última fileira está defendida.
+
+## say
+fen: 3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: A última fileira é a fileira em que o rei começa. Este rei se esconde atrás de três peões, e eles não lhe deixam saída quando uma torre ou uma dama dá xeque de lado. Então sempre pergunte quem defende a última fileira.
+fact: mate
+fact: attacks:d8-f8
+draw: Rd8g8 Yf7 Yg7 Yh7
+
+## tap
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: As brancas gostariam de chegar a e8. Toque em todas as peças pretas que controlam essa casa.
+squares: attackers e8 black
+expect: d8
+done: Só a torre. A dama em b6 não alcança e8. As brancas têm duas peças na coluna e.
+
+## find
+fen: 3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 31
+ask: Jogam as brancas. Mate em dois lances.
+line: Qe8+ Rxe8 Rxe8#
+from: cvJTN
+claim: Rxe8# mate
+wrong: Qe7 | As pretas respondem ...Rf8, e a última fileira resiste.
+wrong: Rd1 | As torres são trocadas, e uma dama sozinha não passa.
+done: Dois atacantes contra um defensor. A dama vai primeiro e é perdida, mas a torre atrás dela dá mate.
+
+## choose
+fen: 8/4R2p/6p1/kP6/8/8/5PPP/2r3K1 w - - 0 1
+ask: Agora as brancas estão em xeque na última fileira. É mate?
+right: Não, a torre pode ir a e1 | legal:Re1
+wrong: Sim, o rei não pode se mover | mate | O rei não pode, mas outra peça ainda pode ficar no caminho.
+done: Uma peça no caminho só ajuda se estiver defendida. Aqui nada defende e1, então as pretas capturam a torre, e isso é mate.
+
+## find
+fen: 6k1/5p2/6pp/8/2r1R3/5P2/6PP/7K b - - 0 38
+ask: Jogam as pretas. Mate em dois lances.
+line: Rc1+ Re1 Rxe1#
+from: EoWwi
+claim: Rxe1# mate
+wrong: Rxe4 | O peão em f3 retoma. É uma troca igual, e a chance passou.
+done: Procure um xeque antes de trocar. A torre branca só conseguiria adiar o mate em um lance.
+
+## puzzles
+theme: backRankMate
+rating: 500-800
+count: 5
+
+# mates-helper | A dama e sua ajudante
+goal: Dê mate com a dama colada no rei, protegida por outra peça.
+
+## say
+fen: 5rk1/5pQp/5P2/8/8/8/6PP/6K1 b - - 0 1
+text: A dama pode dar mate colada no rei se uma ajudante a proteger. Aqui a ajudante é o peão em f6, então o rei não pode capturar. A dama controla h8, e há peças pretas nas outras casas.
+fact: mate
+fact: defended:g7
+fact: attacks:g7-h8
+draw: Gf6g7 Rg7g8
+
+## choose
+fen: 5rk1/5ppp/8/6Q1/8/8/6PP/6K1 w - - 0 1
+ask: O peão em f6 sumiu. A dama pode capturar em g7 agora?
+right: Não, o rei a captura | loses:Qxg7+
+wrong: Sim, é mate de novo | not loses:Qxg7+ | Nada protege g7, então o rei captura a dama.
+done: A dama ao lado do rei precisa de uma ajudante. Procure primeiro a ajudante, depois a casa.
+
+## tap
+fen: r4rk1/pp3ppp/7B/8/8/8/1Q3PPP/6K1 w - - 0 1
+ask: Toque nas duas peças brancas que atacam g7.
+squares: attackers g7 white
+expect: b2 h6
+done: A dama vai a g7, e o bispo a protege lá. A ajudante pode estar longe ou perto.
+
+## find
+fen: 4q1k1/1b3pp1/2p5/1p3NQ1/8/7P/6P1/6K1 w - - 2 43
+ask: Jogam as brancas. Mate em um.
+line: Qxg7#
+from: mGRrE
+claim: mate
+wrong: Nh6+ | O rei vai para h7, e o seu cavalo já não protege g7.
+wrong: Ne7+ | A dama preta captura o cavalo.
+done: Desta vez a ajudante é o cavalo em f5.
+
+## find
+fen: 8/6pk/p1q3rp/5Q2/7P/8/5PP1/4R1K1 b - - 0 34
+ask: Jogam as pretas. Mate em um.
+line: Qxg2#
+from: C6nOG
+claim: mate
+claim: attacks:f2
+done: A torre em g6 é a ajudante. Ela escuda o próprio rei e não poderia sair, mas ainda protege a dama.
+
+## find
+fen: 6k1/p1p3pp/1p1q4/8/6P1/4RbP1/2Q2P1K/8 b - - 0 27
+ask: Jogam as pretas. Ache a ajudante e dê mate em dois.
+line: Qh6+ Kg1 Qh1#
+from: 7h7B4
+claim: Qh1# mate
+wrong: Qxg3+ | O peão em f2 captura a dama. O bispo não protege g3.
+done: O bispo em f3 controla g2 e protege h1. O primeiro xeque só leva o rei ao lugar certo.
+
+## puzzles
+theme: mateIn1
+rating: 600-800
+count: 5
+
+# mates-opera | O mate da ópera
+goal: Dê mate num rei no centro com torre e bispo.
+
+## say
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+text: A torre dá xeque colada no rei. O bispo faz duas tarefas: protege a torre e controla e7. A própria torre controla d7. Isso se chama mate da ópera.
+fact: mate
+fact: attacks:g5-d8,e7
+fact: attacks:d8-e8,d7
+draw: Rd8e8 Gg5d8 Ge7 Gd7
+
+## tap
+fen: 3Rkb1r/5ppp/p7/4p1B1/8/8/PP3PPP/2K5 b - - 0 1
+ask: Toque nas duas peças pretas que atrapalham o próprio rei.
+squares: square f7 f8
+expect: f7 f8
+done: Um rei que não rocou costuma ficar entre as próprias peças. Por isso este mate tende a aparecer cedo.
+
+## choose
+fen: 3Rkb1r/5ppp/p7/4p3/8/8/PP3PPP/2K5 b - - 0 1
+ask: A mesma posição sem o bispo. Ainda é mate?
+right: Não, o rei captura a torre | legal:Kxd8
+wrong: Sim, o rei continua preso | mate | Agora nada protege a torre, então o rei pode capturá-la.
+done: Torre e bispo precisam trabalhar juntos. Um deles sozinho não basta aqui.
+
+## find
+fen: 2kr1b1r/ppp1pp2/7p/6p1/2P1N1b1/P3P1B1/2R2PPP/4KB1R b K - 0 15
+ask: Jogam as pretas. Mate em um.
+line: Rd1#
+from: Cxjet
+claim: mate
+wrong: Bg7 | As brancas respondem Be2. Então o bispo protege d1 e bloqueia o seu próprio bispo.
+wrong: Bf5 | Agora o seu bispo ataca o cavalo, mas deixa de mirar d1.
+done: O bispo em g4 protege a torre e controla e2. Há peças brancas em f1 e f2.
+
+## find
+fen: 2r1kb1r/5ppp/p1q5/4pPB1/B7/2p5/1P4PP/2KR4 w k - 0 23
+ask: Jogam as brancas. Mate em dois lances.
+line: Bxc6+ Rxc6 Rd8#
+from: uBNOQ
+claim: Rd8# mate
+wrong: Rd8+ | A torre em c8 controla essa casa e captura.
+done: A torre teve que sair da oitava fileira para retomar. Agora só o rei toca d8, e o bispo protege a torre lá.
+
+## find
+fen: 4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16
+ask: Paul Morphy teve esta posição na ópera de Paris em 1858. Jogam as brancas. Mate em dois.
+line: Qb8+ Nxb8 Rd8#
+claim: Rd8# mate
+wrong: Qxe6+ | O peão retoma. As damas saíram, e o ataque também.
+done: A dama atrai o cavalo para longe da coluna d, e a torre vai a d8. Esta partida deu nome ao padrão.
+
+## puzzles
+theme: operaMate
+rating: 500-800
+count: 4
+
+# mates-smothered | O mate sufocado
+goal: Dê mate com um único cavalo quando as próprias peças não deixam o rei respirar.
+
+## say
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+text: O cavalo dá xeque, e o rei não pode se mover. Nada pode ficar no caminho, porque o cavalo salta, e nenhuma peça preta pode capturá-lo. Este é o mate sufocado.
+fact: mate
+fact: attacks:f7-h8
+fact: not attacked:f7=black
+draw: Rf7h8
+
+## tap
+fen: 6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1
+ask: Toque em todas as casas ao lado do rei preto.
+squares: attacks h8
+expect: g8 g7 h7
+done: Uma torre e dois peões, todos pretos. O rei está sem ar por causa das próprias peças.
+
+## find
+fen: 8/p4ppk/7p/8/8/3n1P2/P3N1PP/6RK b - - 0 32
+ask: Jogam as pretas. Mate em um.
+line: Nf2#
+from: s0Ojk
+claim: mate
+wrong: Nf4 | O cavalo branco captura o seu.
+wrong: Nb4 | Você vai atrás de um peão e esquece o rei no canto.
+done: A torre em g1 e os peões em g2 e h2 prendem o rei, e um cavalo é tudo de que você precisa.
+
+## find
+fen: 3N3k/p5pp/8/8/2b5/4q3/P5PP/5R1K w - - 0 25
+ask: Jogam as brancas. Ainda há uma casa livre ao lado do rei. Mate em dois.
+line: Rf8+ Bg8 Nf7#
+from: rTdfy
+claim: Nf7# mate
+wrong: Nf7+ | O rei vai para g8, a casa que ainda está livre. O bispo poderia até capturar o cavalo.
+done: O xeque obrigou as pretas a ocupar a última casa livre com um bispo. Ele não pode capturar em f7, porque escuda o rei contra a torre.
+
+## say
+fen: 5rk1/6pp/7N/8/2Q5/8/5PPP/6K1 b - - 0 1
+text: Dama e cavalo dão xeque ao mesmo tempo. É um xeque duplo. As pretas não podem impedir os dois com um lance, então o rei tem que sair: capturar o cavalo com o peão nem é legal.
+fact: check
+fact: attacks:c4-g8
+fact: attacks:h6-g8
+fact: legal:Kh8
+fact: not legal:gxh6
+draw: Rc4g8 Rh6g8
+
+## find
+fen: 5rk1/p4Npp/4Qp2/2q1p3/8/7P/5PPK/8 w - - 4 45
+ask: Jogam as brancas. Comece com um xeque duplo e deixe as pretas ocuparem a última casa. Mate em três.
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+from: ACPsa
+claim: Nf7# mate
+wrong: Nxe5+ | Ganha um peão, mas só a dama dá xeque. Um xeque duplo não deixa escolha às pretas.
+done: Entregar uma peça de propósito se chama sacrifício. A dama vai para g8, a torre tem que capturá-la, e o rei fica emparedado.
+
+## puzzles
+theme: smotheredMate
+rating: 600-1000
+count: 4
+
+# mates-anastasia | O mate de Anastácia
+goal: Dê mate num rei na borda do tabuleiro com torre e cavalo.
+
+## say
+fen: 5r2/4Nppk/8/7R/8/8/5PPP/6K1 b - - 0 1
+text: Este é o mate de Anastácia. A torre dá xeque pela coluna h. O cavalo em e7 controla g8 e g6, e o peão preto em g7 fecha a última saída.
+fact: mate
+fact: attacks:e7-g8,g6
+fact: attacks:h5-h7,h6
+draw: Rh5h7 Ge7g8 Ge7g6 Yg7
+
+## tap
+fen: 5r2/4Nppk/8/2R5/8/8/5PPP/6K1 b - - 0 1
+ask: Aqui a torre ainda não está na coluna h. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves h7
+expect: h8 h6
+done: As duas ficam na coluna h. Um xeque de torre por ali tira as duas de uma vez.
+
+## find
+fen: r7/pp2N1pk/1b6/8/4n3/5R2/PPP5/1K6 w - - 6 26
+ask: Jogam as brancas. Mate em um.
+line: Rh3#
+from: OSAL2
+claim: mate
+wrong: Rg3 | O cavalo em e4 captura a torre.
+wrong: Rf7 | A torre ataca g7, mas o rei não está em xeque, e as pretas ganham um lance.
+done: O cavalo já tinha feito o trabalho dele. Só faltava a coluna h.
+
+## find
+fen: 8/pp4Q1/1k6/7P/3n1r2/8/PP4P1/6K1 b - - 0 35
+ask: Jogam as pretas. Mate em dois lances.
+line: Ne2+ Kh2 Rh4#
+from: WvoDu
+claim: Rh4# mate
+wrong: Nf3+ | O peão em g2 captura o cavalo.
+wrong: Rf1+ | O rei captura a torre, porque nada a protege.
+done: O cavalo em e2 controla g1 e g3, e o peão branco bloqueia g2. A mesma imagem, vista do outro lado.
+
+## find
+fen: 5rk1/5ppp/2N5/3R3Q/8/5P2/qr3PKP/8 w - - 2 29
+ask: Jogam as brancas. A coluna h está fechada. Abra-a e dê mate em três.
+line: Ne7+ Kh8 Qxh7+ Kxh7 Rh5#
+from: ZUa1R
+claim: Rh5# mate
+wrong: Qxh7+ | O rei captura e, com o xeque da torre, escapa para g6 e ataca a torre. Antes o cavalo precisa controlar g6 e g8.
+wrong: Qxf7+ | A torre captura a sua dama, e não há mate depois.
+done: Primeiro o cavalo tira g8 e g6. Depois a dama se entrega para abrir a coluna para a torre.
+
+## puzzles
+theme: anastasiaMate
+rating: 600-1000
+count: 4
+
+# mates-arabian | O mate árabe
+goal: Prenda o rei no canto com torre e cavalo.
+
+## say
+fen: 7k/pp5R/5N2/8/8/8/5PPP/6K1 b - - 0 1
+text: Torre e cavalo prendem o rei no canto. O cavalo em f6 faz duas tarefas: protege a torre em h7 e controla g8. A torre controla g7. Este é o mate árabe.
+fact: mate
+fact: attacks:f6-h7,g8
+fact: attacks:h7-h8,g7
+draw: Rh7h8 Gf6h7 Gf6g8
+
+## do
+fen: 7k/1R6/p7/1p6/4N3/8/5PPP/6K1 w - - 0 1
+ask: Leve o cavalo à casa de onde ele protege h7 e controla g8.
+claim: moves:knight
+claim: controls:h7,g8
+claim: threatens:Rh7#
+wrong: Ng5 | De g5, o cavalo protege h7, mas o rei pode ir a g8.
+done: Agora a torre ameaça mate em h7. Com um rei preto em h8, um cavalo branco em f6 é sempre perigoso.
+
+## find
+fen: 7k/2R5/5N2/1p5p/2b4K/8/6rP/8 w - - 0 48
+ask: Jogam as brancas. Mate em um.
+line: Rh7#
+from: pFoje
+claim: mate
+wrong: Rc8+ | O rei escapa para g7, bem ao lado do seu cavalo.
+done: A torre vai para o lado do rei, porque o cavalo a protege lá.
+
+## find
+fen: 8/1p1N1p1k/7p/pr6/8/8/7r/2K3R1 w - - 8 53
+ask: Jogam as brancas. Mate em dois lances.
+line: Nf6+ Kh8 Rg8#
+from: xUNzC
+claim: Rg8# mate
+wrong: Nf8+ | O rei vai para h8. De f8, o cavalo não protege g8, então a torre fica sem apoio ali.
+wrong: Rg7+ | O rei captura a torre.
+done: As mesmas duas peças, só que desta vez a torre está em g8. O cavalo em f6 a protege e controla h7.
+
+## find
+fen: 8/5k2/5p2/5B2/4PN2/4rn1P/6R1/7K b - - 6 55
+ask: Jogam as pretas. O seu cavalo já está no lugar. Mate em dois.
+line: Re1+ Rg1 Rxg1#
+from: yYE4v
+claim: Rxg1# mate
+wrong: Rxe4 | Você ganha um peão, e as brancas ganham a torre: o bispo retoma.
+done: As brancas tiveram que colocar a torre no caminho, e a sua a captura. O cavalo em f3 protege g1 e controla h2.
+
+## puzzles
+theme: arabianMate
+rating: 600-1000
+count: 4
+
+# mates-hook | O mate do gancho
+goal: Monte uma cadeia de peão, cavalo e torre que termina em mate.
+
+## say
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+text: Peão, cavalo e torre formam uma cadeia: o peão em g5 protege o cavalo, e o cavalo protege a torre. Assim a torre pode dar mate colada no rei. Este é o mate do gancho.
+fact: mate
+fact: attacks:g5-f6,h6
+fact: attacks:f6-g8,h7
+draw: Gg5f6 Gf6g8 Rg8g7
+
+## choose
+fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
+ask: Qual peça branca impede o rei de ir a h7?
+right: O cavalo | attacks:f6-h7
+wrong: A torre | attacks:g8-h7 | A torre olha pela fileira e pela coluna, não na diagonal.
+wrong: O peão | attacks:g5-h7 | O peão controla f6 e h6.
+done: Cada elo da cadeia tem uma segunda tarefa. O peão controla h6, o cavalo h7, e a torre f8 e h8.
+
+## find
+fen: 8/p7/2R5/4pk2/4Nb2/1r3P2/8/4K3 w - - 0 43
+ask: Jogam as brancas. A cadeia também funciona no meio do tabuleiro. Mate em um.
+line: Rf6#
+from: hNliR
+claim: mate
+wrong: Ng3+ | O bispo captura o cavalo.
+wrong: Nd6+ | O cavalo deixa o peão que o protege, e o rei foge andando.
+done: O peão em f3 protege o cavalo, e o cavalo protege a torre. O peão e o bispo pretos bloqueiam e5 e f4.
+
+## find
+fen: 5r1k/1b6/5Np1/6P1/4PR2/p5K1/1q6/8 w - - 0 43
+ask: Jogam as brancas. Mate em dois lances.
+line: Rh4+ Kg7 Rh7#
+from: f2UFV
+claim: Rh7# mate
+wrong: e5 | A dama preta captura o peão, e a sua torre não pode sair: ela escuda o seu rei.
+done: O peão em g5 controla h6, e o cavalo controla g8. A torre e o peão pretos estão em f8 e g6.
+
+## find
+fen: 8/5k2/3R4/5p2/5B1p/7P/6P1/3r1n1K b - - 3 47
+ask: Jogam as pretas. Mate em dois lances.
+line: Ng3+ Kh2 Rh1#
+from: bNIEV
+claim: Rh1# mate
+wrong: Rxd6 | O bispo retoma, e do seu ataque só resta uma troca.
+wrong: Ne3+ | As brancas capturam a sua torre em d1, e o seu cavalo retoma. É só uma troca, e o mate se foi.
+done: O peão em h4 protege o cavalo, e o cavalo protege a torre em h1. Os peões brancos bloqueiam g2 e h3.
+
+## puzzles
+theme: hookMate
+rating: 600-1000
+count: 4
+
+# mates-boden | O mate de Boden
+goal: Use dois bispos cruzados para dar mate num rei que fez o roque grande.
+
+## say
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+text: As diagonais dos dois bispos se cruzam diante de um rei que fez o roque grande. Um bispo dá xeque de a6, o outro controla c7 e b8. Há peças pretas em d7 e d8. Este é o mate de Boden.
+fact: mate
+fact: attacks:a6-c8,b7
+fact: attacks:f4-c7,b8
+draw: Ra6c8 Gf4b8 Yd7 Yd8
+
+## tap
+fen: 2kr4/p2n4/B1p5/8/5B2/8/5PPP/6K1 b - - 0 1
+ask: Toque nas três casas ao lado do rei preto que os bispos brancos atacam.
+squares: square b7 b8 c7
+expect: b7 b8 c7
+done: O bispo em a6 controla b7, o de f4 controla b8 e c7. Quando o peão sai de b7, um rei desse lado precisa ter cuidado.
+
+## find
+fen: 2r5/1p1k1p2/p2bpp1p/5b2/2P5/4P3/P2N1PPP/2KR3R b - - 2 20
+ask: Jogam as pretas. Mate em um.
+line: Ba3#
+from: 5vMeo
+claim: mate
+wrong: Rxc4+ | O cavalo captura a torre.
+done: O bispo em f5 controla b1 e c2, o de a3 controla b2. A torre e o cavalo brancos estão em d1 e d2.
+
+## find
+fen: 2kr3r/pp1n4/2q2bp1/P7/5B2/5Q1P/1PP2P2/R4BK1 w - - 0 26
+ask: Jogam as brancas. Um peão atrapalha o seu bispo em f1. Mate em dois.
+line: Qxc6+ bxc6 Ba6#
+from: 3t8c4
+claim: Ba6# mate
+wrong: Ba6 | As pretas capturam a sua dama em f3. O peão em b7 ainda protege o rei delas.
+done: O peão em b7 teve que capturar a dama, e isso abriu a diagonal de a6 a c8.
+
+## find
+fen: 2r4r/pp2bpkp/8/1B3b2/8/2P5/PP1N1P1P/2KR3R b - - 0 18
+ask: Jogam as pretas. Mate em dois lances.
+line: Rxc3+ bxc3 Ba3#
+from: 5LPRw
+claim: Ba3# mate
+wrong: Ba3 | O peão em b2 captura o bispo. Primeiro atraia esse peão para longe.
+done: A mesma ideia com uma torre em vez da dama. O sacrifício atrai o peão-b para longe do rei.
+
+## puzzles
+theme: bodenMate
+rating: 700-1100
+count: 4
+
+# mates-epaulette | O mate das dragonas
+goal: Dê mate num rei que tem as próprias torres dos dois lados.
+
+## say
+fen: 3rkr2/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+text: A dragona é um enfeite no ombro de um uniforme. Este rei usa duas: as próprias torres. A dama controla as três casas da frente. Ela não precisa de ajudante, porque o rei não a alcança.
+fact: mate
+fact: attacks:e6-d7,e7,f7
+draw: Re6e8 Ge6d7 Ge6f7 Yd8 Yf8
+
+## choose
+fen: 3rk3/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1
+ask: Uma das torres sumiu. Ainda é mate?
+right: Não, o rei vai para f8 | legal:Kf8
+wrong: Sim, a dama é suficiente | mate | Olhe para f8. A dama não controla essa casa, e já não há torre lá.
+done: Eram as próprias torres que prendiam o rei. A dama em e6 não controla nem d8 nem f8.
+
+## find
+fen: 2rkr3/8/p6Q/q7/3P2Pp/2P1P3/3n1P2/2R2RK1 w - - 3 29
+ask: Jogam as brancas. Mate em um.
+line: Qd6#
+from: 5wTJN
+claim: mate
+wrong: Qf6+ | De f6, a dama não controla c7 e d7, então o rei foge andando.
+wrong: Qg5+ | A dama preta captura a sua.
+done: O lugar da dama é bem na frente do rei, com uma casa entre os dois.
+
+## find
+fen: 5r1k/ppp3pp/3pB3/8/2P1Qq1P/5P2/PP2P3/5RKR b - - 0 23
+ask: Jogam as pretas. Mate em um.
+line: Qg3#
+from: g1tCv
+claim: mate
+wrong: Qg4+ | O peão em f3 captura a dama.
+wrong: Qxe4 | O peão em f3 retoma. É uma troca, e o rei branco está em segurança de novo.
+done: As torres brancas estão em f1 e h1, bem ao lado do rei, e a dama controla f2, g2 e h2.
+
+## find
+fen: 7r/p4b1k/q5r1/1p2B1Qp/2pP4/2P5/4BKPP/8 w - - 12 31
+ask: Jogam as brancas. Um rei na borda também pode usar dragonas. Mate em dois.
+line: Qxh5+ Rh6 Qxf7#
+from: d2fNW
+claim: Qxf7# mate
+wrong: Qxg6+ | As pretas retomam, e você deu uma dama por uma torre.
+done: Agora as torres estão em h8 e h6, acima e abaixo do rei. A dama controla g6, g7 e g8.
+
+## puzzles
+theme: epauletteMate
+rating: 700-1100
+count: 4
+
+# mates-dovetail | O rabo de pombo e a cauda de andorinha
+goal: Saiba quais duas casas uma dama colada no rei deixa livres.
+
+## say
+fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
+text: A dama toca o rei pela quina, protegida pelo peão em g2. Ao lado do rei, só d4 e e5 ficam fora do alcance dela, e há peças pretas ali. Este é o mate do rabo de pombo. Ele nem precisa da borda do tabuleiro.
+fact: mate
+fact: defended:f3
+fact: not attacks:f3-d4
+fact: not attacks:f3-e5
+draw: Gg2f3 Rf3e4 Yd4 Ye5
+
+## tap
+fen: 8/8/8/3k4/2Q5/1P6/8/6K1 b - - 0 1
+ask: Aqui nada atrapalha o rei. Toque em todas as casas para onde ele pode ir.
+squares: moves d5
+expect: d6 e5
+done: A dama está abaixo e à esquerda do rei. Ela não alcança a casa acima do rei nem a da direita. Com peças pretas nas duas, isto seria mate.
+
+## find
+fen: 6q1/5k2/5p2/8/4PK2/5Q2/6P1/8 b - - 4 51
+ask: Jogam as pretas. Mate em um.
+line: Qg5#
+from: J9NTN
+claim: mate
+wrong: Qg4+ | A dama branca ou o rei captura a sua. Nada protege g4.
+wrong: Qb8+ | O rei escapa para g4.
+done: O peão em f6 protege a dama. A dama e o peão brancos estão nas duas casas que sobram.
+
+## say
+fen: 8/5r1p/6k1/6Q1/6K1/7P/8/8 b - - 0 1
+text: Agora a dama está bem na frente do rei. As duas casas que ela não alcança são as diagonais atrás do rei, f7 e h7. As duas estão bloqueadas, então isto também é mate: a cauda de andorinha.
+fact: mate
+fact: defended:g5
+fact: not attacks:g5-f7
+fact: not attacks:g5-h7
+draw: Gg4g5 Rg5g6 Yf7 Yh7
+
+## find
+fen: 8/8/6pk/8/2P5/4bP1P/1P2Q1K1/1q6 b - - 9 54
+ask: Jogam as pretas. Mate em um.
+line: Qg1#
+from: Vufgn
+claim: mate
+wrong: Qxb2 | A dama branca captura a sua.
+wrong: Qh1+ | O rei captura a dama, porque nada a protege ali.
+done: O bispo em e3 protege a dama. Os peões brancos em f3 e h3 formam a cauda.
+
+## find
+fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
+ask: Jogam as brancas. Rabo de pombo ou cauda de andorinha? Mate em dois.
+line: Qg8+ Kf5 Qg4#
+from: exHVn
+claim: Qg4# mate
+wrong: Qxd4 | O bispo em e5 captura a dama.
+wrong: Qd3+ | A torre em e3 captura a dama.
+done: Um rabo de pombo: a dama toca o rei pela quina, e o bispo e o peão pretos estão em e5 e f6.
+
+## puzzles
+theme: dovetailMate
+rating: 800-1200
+count: 4
+
+# mates-pillsbury | O mate de Pillsbury e o de Morphy
+goal: Dê mate com uma torre na coluna g e um bispo numa diagonal de canto a canto.
+
+## say
+fen: 5rk1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: O peão-g das pretas sumiu, e isso abre duas linhas de uma vez. A torre dá xeque pela coluna g. O bispo controla g7 e h8, e as peças pretas bloqueiam o resto. Este é o mate de Pillsbury.
+fact: mate
+fact: attacks:g4-g8
+fact: attacks:f6-g7,h8
+draw: Rg4g8 Gf6h8 Yf8 Yf7 Yh7
+
+## say
+fen: 5r1k/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+text: As mesmas peças, mas agora o rei está no canto. Desta vez o bispo dá xeque, e a torre controla g7 e g8. Este é o mate de Morphy. Quem dá o xeque depende de onde o rei está.
+fact: mate
+fact: attacks:f6-h8
+fact: attacks:g4-g7,g8
+draw: Rf6h8 Gg4g8 Yh7
+
+## tap
+fen: 6k1/5p1p/5B2/8/6R1/8/5PPP/6K1 b - - 0 1
+ask: Aqui falta a torre em f8. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves g8
+expect: f8
+done: O rei escapa por f8. Então olhe para essa casa antes de contar com este mate.
+
+## find
+fen: r4rk1/p4p1p/1ppn1B2/8/6b1/6R1/P4PPP/5RK1 w - - 3 24
+ask: Jogam as brancas. Mate em um.
+line: Rxg4#
+from: wZtyp
+claim: mate
+wrong: Be7 | O bispo ataca duas peças, mas já não controla g7 e h8.
+done: O bispo preto era a única coisa entre a torre e o rei.
+
+## find
+fen: r2k4/6r1/pR6/3p4/3P2b1/P1P5/P2B3P/4R2K b - - 0 35
+ask: Jogam as pretas. Mate em um.
+line: Bf3#
+from: mJb6t
+claim: mate
+wrong: Bh3 | O bispo controla g2, mas o rei não está em xeque, e as brancas ganham um lance.
+done: A torre controla g1 e g2, o bispo dá xeque, e o peão branco bloqueia h2. Este é o mate de Morphy.
+
+## find
+fen: 2r3k1/4Bp1p/2p5/2R4p/p7/6K1/r5P1/8 w - - 0 32
+ask: Jogam as brancas. Mate em dois lances.
+line: Rg5+ Kh8 Bf6#
+from: xCFQW
+claim: Bf6# mate
+wrong: Bf6 | O rei ainda não está em xeque, então as pretas dão xeque primeiro com ...h4+.
+done: A torre toma a coluna g e leva o rei para o canto, e ali o bispo dá mate.
+
+## puzzles
+theme: pillsburysMate
+rating: 800-1100
+count: 3
+
+## puzzles
+theme: morphysMate
+rating: 900-1200
+count: 3
+
+# mates-two-bishops | Dois bispos lado a lado
+goal: Dê mate num rei no canto com dois bispos em diagonais vizinhas.
+
+## say
+fen: 7k/7p/8/8/2BB4/8/5PPP/6K1 b - - 0 1
+text: No mate de Boden as duas diagonais se cruzam. Aqui elas correm lado a lado. Um bispo dá xeque de d4 e controla g7, o outro controla g8. O peão preto bloqueia h7.
+fact: mate
+fact: attacks:d4-h8,g7
+fact: attacks:c4-g8
+draw: Rd4h8 Gc4g8 Yh7
+
+## tap
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Um bispo ainda não está no lugar. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves h8
+expect: g7
+done: Só g7. Um bispo na diagonal de a1 a h8 controlaria essa casa e daria xeque ao mesmo tempo.
+
+## choose
+fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
+ask: Qual bispo pode dar xeque num rei em h8?
+right: O das casas escuras | dark:h8
+wrong: O das casas claras | light:h8 | h8 é uma casa escura, então este bispo nunca pode atacá-la.
+done: O bispo das casas escuras dá xeque. O outro controla g8, que é uma casa clara.
+
+## find
+fen: 7k/4B2p/3pB1p1/3P4/2n5/1r4bP/6P1/6K1 w - - 8 48
+ask: Jogam as brancas. Mate em um.
+line: Bf6#
+from: PewnQ
+claim: mate
+wrong: Bxd6 | Agora as pretas dão mate primeiro, com a torre em b1.
+done: O bispo em e6 já controlava g8, e o peão em h7 fez o resto.
+
+## find
+fen: 7k/4B3/4p1b1/1N6/3b4/8/7P/7K b - - 2 41
+ask: Jogam as pretas. Mate em um.
+line: Be4#
+from: t4gbC
+claim: mate
+wrong: Bd3 | Você ataca o cavalo, mas ele simplesmente captura o seu outro bispo em d4.
+done: O cavalo ainda ataca d4, mas as brancas estão em xeque, vindo de e4, e precisam responder a isso primeiro. Nada pode impedir o xeque.
+
+## find
+fen: 7k/4b2p/3B2p1/3B1p2/7P/8/1r4P1/3K4 w - - 0 48
+ask: Jogam as brancas. Mate em dois lances.
+line: Be5+ Bf6 Bxf6#
+from: f0W4T
+claim: Bxf6# mate
+wrong: Bxe7 | Você ganha um bispo, mas o rei escapa para g7.
+done: As pretas só podiam colocar o bispo no caminho. O outro bispo branco controlou g8 o tempo todo.
+
+## puzzles
+theme: doubleBishopMate
+rating: 800-1200
+count: 4
+
+# mates-blind-swine | Duas torres na sétima
+goal: Dê mate com duas torres lado a lado na frente do rei.
+
+## say
+fen: 5rk1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+text: Duas torres na sétima fileira se protegem. Juntas, controlam f7 e h8, e a torre preta bloqueia f8. Os jogadores chamam essas torres de porcos, porque devoram o que está na fileira. O mate se chama mate dos porcos cegos.
+fact: mate
+fact: defended:g7
+fact: defended:h7
+fact: attacks:g7-g8,f7
+fact: attacks:h7-h8
+draw: Rg7g8 Gg7f7 Gh7h8 Yf8
+
+## tap
+fen: 6k1/p5RR/1p6/8/8/8/5PPP/6K1 b - - 0 1
+ask: Aqui falta a torre em f8. Toque em todas as casas para onde o rei preto pode ir.
+squares: moves g8
+expect: f8
+done: Em f8, o rei sai da rede. Por isso este mate precisa de uma peça preta nessa casa, ou de uma branca que a controle.
+
+## find
+fen: 2krr3/pR3R2/8/4p3/8/6p1/P4PK1/8 w - - 2 39
+ask: Jogam as brancas. Também funciona do outro lado do tabuleiro. Mate em um.
+line: Rfc7#
+from: sEv9f
+claim: mate
+wrong: Rbc7+ | O rei vai para b8. A torre em b7 tem que ficar e controlar essa casa.
+done: As torres se protegem em b7 e c7, e a torre preta bloqueia d8.
+
+## find
+fen: r4rk1/1R1R3p/p7/8/8/8/5PPP/6K1 w - - 0 1
+ask: Jogam as brancas. Dê xeque em todos os lances. Mate em três.
+line: Rg7+ Kh8 Rxh7+ Kg8 Rbg7#
+claim: Rbg7# mate
+wrong: Rxh7 | Isso não é xeque, então as pretas têm tempo para ...Rf6, e o rei pode ir a f8.
+done: Uma torre dá dois xeques e tira o peão do caminho. Depois a segunda torre ocupa o lugar dela em g7.
+
+## find
+fen: 8/p5kp/2p3p1/8/8/1N6/P3rr2/1RKR4 b - - 25 41
+ask: Jogam as pretas. A segunda fileira é a sétima das pretas, vista do outro lado. Mate em um.
+line: Rc2#
+from: vSHso
+claim: mate
+wrong: Rxa2 | Você ganha um peão, mas o rei não está em xeque, e as brancas ganham um lance.
+done: A torre em f2 protege a de c2. As torres brancas estão dos dois lados do próprio rei.
+
+## find
+fen: 3Q4/5Pkp/6p1/8/7P/6P1/rr3n2/5RK1 b - - 0 34
+ask: Jogam as pretas. As brancas ameaçam promover em f8, então todo lance precisa ser um xeque. Mate em dois.
+line: Nh3+ Kh1 Rh2#
+from: 07uNx
+claim: Rh2# mate
+wrong: Kxf7 | As brancas respondem Qd7+. Agora a dama também protege h3, e o seu xeque de cavalo ali já não funciona.
+done: Torres nesta fileira precisam de pouca ajuda. Aqui o cavalo controla g1, e as torres fazem o resto.
+
+## puzzles
+theme: blindSwineMate
+rating: 900-1300
+count: 4
+
+# mates-greek-gift | O presente grego
+goal: Saiba quando um bispo pode se entregar em h7, e quando não.
+
+## say
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+text: Entregar o bispo em h7 é tão comum que tem nome, o presente grego. As brancas precisam de um bispo que ataque h7, de um cavalo que possa saltar para g5 e de uma dama que possa seguir para h5. Aqui só o rei defende h7.
+fact: attacks:d3-h7
+fact: attacks:f3-g5
+fact: attacks:g8-h7
+draw: Rd3h7 Gf3g5 Gd1h5
+
+## choose
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Um cavalo preto em f6 protegeria h7 e h5. Qual peça branca afasta os cavalos dali?
+right: O peão em e5 | attacks:e5-f6
+wrong: O cavalo em f3 | attacks:f3-f6 | Ele controla g5 e h4, entre outras, mas não f6.
+wrong: O bispo em c1 | attacks:c1-f6 | A diagonal dele passa por f4 e g5 até h6.
+done: Então o peão em e5 faz parte do ataque, mesmo sem nunca se mover. O bispo em c1 também ajuda: ele vai proteger o cavalo em g5 contra a dama preta.
+
+## find
+fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Jogam as brancas. Faça os três lances na ordem certa.
+line: Bxh7+ Kxh7 Ng5+ Kg8 Qh5
+claim: captures:h7
+claim: Ng5+ check
+wrong: Ng5 | Sem um xeque, as pretas têm tempo para ...g6, e nada acontece em h7.
+done: A dama ameaça mate em h7. O melhor que as pretas têm é entregar a dama pelo cavalo em g5.
+
+## find
+fen: r1bqr1k1/pp3pp1/1bn1p3/3pP1NQ/3P4/8/PP3PPP/R1B2RK1 w - - 3 15
+ask: Em vez disso, as pretas abriram espaço em f8 para o rei. Dê xeque em todos os lances. Mate em cinco.
+line: Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#
+claim: Qxf7+ captures:f7
+claim: Qxg7# mate
+wrong: Qh7+ | O rei corre por f8 até e7. Ali o peão em f7 ainda o escuda.
+done: A dama capturou em f7 primeiro, para que nenhum peão escude o rei do último xeque pela fileira.
+
+## find
+fen: r1bq1r2/pp3pp1/1bn1p1k1/3pP1N1/3P4/8/PP3PPP/R1BQ1RK1 w - - 2 14
+ask: Aqui o rei foi para g6 depois do xeque de cavalo. O lance mais forte é de um peão. Qual?
+line: h4
+wrong: Qg4 | Também é bom para as brancas, mas as pretas respondem ...f5 e podem continuar lutando. Um lance de peão é muito mais forte.
+wrong: Qd3+ | Também é bom para as brancas, mas as pretas respondem ...f5, e o rei ganha espaço. Um lance de peão é muito mais forte.
+done: A ameaça é seguir para h5 com xeque. Ao calcular um presente grego, olhe bem para este lance de rei: muitas vezes é a melhor defesa.
+
+## choose
+fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
+ask: Desta vez não há peão em e5, e há um cavalo em f6. Capturar em h7 é uma boa ideia?
+right: Não, o cavalo retoma | loses:Bxh7+
+wrong: Sim, o rei é puxado para fora | not loses:Bxh7+ | O rei não precisa se mover. O cavalo em f6 captura o bispo.
+done: Com um defensor a mais, o presente é só um bispo perdido. Olhe primeiro f6, depois g5 e h5.
+
+## puzzles
+theme: kingsideAttack
+rating: 1100-1400
+count: 4
+
+# mates-mate-in-two | Mate em dois
+goal: Procure primeiro um xeque e depois um lance silencioso que não deixe resposta.
+
+## say
+fen: k7/6R1/1K6/P6p/8/6pr/8/8 b - - 0 1
+text: O rei branco acabou de ir para b6. É um lance silencioso: nem xeque nem captura. Mas agora a torre ameaça mate em g8, e as pretas não podem fazer nada. Muitos mates em dois começam com um xeque, mas alguns começam assim.
+fact: attacks:b6-a7,b7
+fact: attacks:g7-g8
+draw: Gg7g8 Gb6a7 Gb6b7
+
+## find
+fen: 8/8/5Q2/6pk/8/6PP/4p1K1/4q3 w - - 0 51
+ask: Jogam as brancas. Comece com um xeque. Mate em dois lances.
+line: g4+ Kh4 Qh6#
+from: ctv0b
+claim: Qh6# mate
+wrong: Qf3+ | As pretas colocam o peão no caminho em g4.
+wrong: Qxg5+ | O rei captura a dama.
+done: As brancas tinham sete xeques. O modesto, com o peão, manda o rei para h4, e lá ele fica preso.
+
+## tap
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Uma nova posição. Toque em todas as casas para onde o rei preto poderia ir agora.
+squares: moves h4
+expect: g3
+done: Só g3. O bispo em c1 controla g5, e os peões controlam g4 e h3.
+
+## find
+fen: 8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47
+ask: Jogam as brancas. Um xeque não funciona aqui. Mate em dois lances.
+line: Kh2 Bf1 g3#
+from: 02kCY
+claim: g3# mate
+wrong: g3+ | O rei captura em g3 ou em h3. Nada protege esses peões ainda.
+wrong: Bg5+ | O rei captura o bispo.
+done: O rei tirou g3 e protegeu o peão que vai para lá. As pretas só podiam mover o bispo, e isso não ajudou.
+
+## find
+fen: 8/8/2k5/K1p5/2P3r1/1PR3P1/8/8 b - - 8 44
+ask: Jogam as pretas. Ache o lance silencioso. Mate em dois.
+line: Rg8 b4 Ra8#
+from: 5X0vr
+claim: Ra8# mate
+wrong: Rg7 | Quase. Mas as brancas jogam Ka6, e uma torre em a7 seria capturada.
+wrong: Rxg3 | A torre branca captura a sua.
+done: O rei preto controla b5 e b6. De g8, a torre chega à coluna a numa casa que o rei branco não pode atacar.
+
+## find
+fen: 4r1k1/1p3pB1/5Pp1/8/2n1b3/R7/5KPP/8 w - - 1 39
+ask: Jogam as brancas. As pretas têm muitas respostas, mas nenhuma ajuda. Mate em dois.
+line: Rh3 g5 Rh8#
+from: CuCf9
+claim: Rh8# mate
+wrong: Ra8 | A torre preta captura a sua.
+done: O bispo em g7 já controlava f8 e protegia h8. Pergunte o que falta para o mate e então traga exatamente isso.
+
+## puzzles
+theme: mateIn2
+rating: 1200-1500
+count: 5

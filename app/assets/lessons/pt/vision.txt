@@ -1,0 +1,254 @@
+group: vision | Visão do tabuleiro | Exercícios curtos para enxergar casas, linhas e saltos sem esforço.
+
+# vision-names | Os nomes das casas
+goal: Encontre qualquer casa na hora, do lado das brancas e do lado das pretas.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Quando você sabe as casas pelo nome, consegue acompanhar uma partida sem contar. Comece com alguns pontos fixos: os quatro cantos, a1, h1, a8 e h8, e as quatro casas do centro, d4, e4, d5 e e5.
+draw: Ga1 Gh1 Ga8 Gh8 Yd4 Ye4 Yd5 Ye5
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toque em c3, f3, c6 e f6.
+squares: square c3 f3 c6 f6
+done: Cada uma delas encosta num canto do centro. Os cavalos costumam ir para lá no primeiro lance.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toque em todas as casas da quinta fileira.
+squares: rank 5
+done: De a5 até h5. A metade do tabuleiro das brancas termina logo abaixo, na quarta fileira.
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Comece em e4. Suba duas casas e vá uma para a direita. Onde você está?
+right: Em f6 | dark:f6
+wrong: Em f5 | dark:f5 | Isso é só uma casa para cima e uma para a direita.
+wrong: Em e6 | dark:e6 | Isso são duas casas para cima, mas falta o passo para a direita.
+done: Subir muda o número, e ir para a direita muda a letra. É também assim que o cavalo salta.
+
+## collect
+fen: 8/8/8/8/8/8/8/R7 w - - 0 1
+ask: Leve a torre até as três estrelas. Diga o nome de cada casa antes de ir até lá.
+piece: a1
+stars: a5 d5 d8
+moves: 3
+done: a5, d5, d8. Cada lance mudou a letra ou o número, nunca os dois.
+
+## do
+fen: 4k3/8/8/2r5/8/8/8/4K3 b - - 0 1
+ask: Agora você joga de pretas, e o tabuleiro está virado. Leve a torre para f5.
+claim: moves:rook
+claim: lands:f5
+wrong: Rc4 | Essa é a coluna c, um passo na direção das brancas. É a letra que tem que mudar, não o número.
+done: Os nomes continuam os mesmos, mas daqui a coluna h fica à esquerda e a primeira fileira fica no alto.
+
+# vision-colours | Clara ou escura
+goal: Saiba a cor de uma casa sem olhar para ela.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Os cantos a1 e h8 são escuros, h1 e a8 são claros. A partir daí dá para deduzir o resto: um passo para cima, para baixo ou para o lado muda a cor, e um passo na diagonal a mantém.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1 Gh8 Yh1 Ya8
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Toque em todas as casas claras da primeira fileira.
+squares: square b1 d1 f1 h1
+expect: b1 d1 f1 h1
+done: Clara e escura se alternam, então é uma casa sim, outra não, começando em b1.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Aqui vai um truque para quando não há tabuleiro à vista. Troque a letra por um número, de a como 1 até h como 8, e some a fileira. Soma par é casa escura, soma ímpar é casa clara. Para c5, isso é 3 mais 5, ou seja, 8: escura.
+fact: dark:c5
+draw: Gc5
+
+## choose
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Desvie os olhos do tabuleiro e calcule. De que cor é g4?
+right: Clara | light:g4
+wrong: Escura | dark:g4 | A coluna g é a número 7, e 7 mais 4 dá 11. Soma ímpar é casa clara.
+done: 7 mais 4 é 11, uma soma ímpar, então g4 é clara.
+
+## choose
+fen: 8/8/8/4N3/8/8/8/8 w - - 0 1
+ask: Este cavalo está numa casa escura. E as casas para onde ele pode saltar?
+right: São todas claras | light:g6
+wrong: São todas escuras | dark:g6 | Experimente uma delas: g6 é uma casa clara.
+wrong: Há das duas cores | dark:c4 | Experimente c4 e g6. As duas são claras, e as outras seis também.
+done: O cavalo muda de cor a cada salto. O bispo, nunca.
+
+## choose
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: A qual destas casas este bispo pode chegar um dia?
+right: h5 | light:h5
+wrong: h4 | light:h4 | 8 mais 4 é par, então h4 é escura. Este bispo começou numa casa clara.
+wrong: a3 | light:a3 | 1 mais 3 é par, então a3 é escura. Este bispo começou numa casa clara.
+done: b1 é clara, então o bispo fica nas casas claras durante a partida toda.
+
+## collect
+fen: 8/8/8/8/8/8/8/1B6 w - - 0 1
+ask: Agora vá até lá. De quantos lances você precisa, no mínimo?
+piece: b1
+stars: h5
+moves: 2
+done: Num tabuleiro vazio, o bispo precisa de no máximo dois lances para chegar a qualquer casa da própria cor.
+
+# vision-diagonals | Enxergar diagonais
+goal: Enxergue uma diagonal de uma borda do tabuleiro até a outra.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Colunas e fileiras são fáceis de ver, diagonais são mais difíceis. As duas mais longas vão de canto a canto: de a1 a h8 nas casas escuras, e de h1 a a8 nas claras. Uma peça distante numa linha dessas passa fácil despercebida.
+fact: dark:a1
+fact: dark:h8
+fact: light:h1
+fact: light:a8
+draw: Ga1h8 Yh1a8
+
+## tap
+fen: 8/8/8/8/8/8/8/2B5 w - - 0 1
+ask: Toque em todas as casas que este bispo ataca.
+squares: attacks c1
+expect: a3 b2 d2 e3 f4 g5 h6
+done: Uma linha curta até a3 e uma longa até h6. Siga as duas até a borda.
+
+## tap
+fen: 4r1k1/1b3ppp/3q4/8/8/2N5/5PPP/2R3K1 w - - 0 1
+ask: Uma peça preta ataca o peão em g2. Toque nela.
+squares: attackers g2 black
+expect: b7
+done: O bispo em b7 enxerga o tabuleiro inteiro. A dama em d6 também tem uma diagonal longa, mas ela termina em h2.
+
+## choose
+fen: 8/8/8/8/8/8/8/5B2 w - - 0 1
+ask: Onde a diagonal deste bispo encontra a coluna a?
+right: Em a6 | attacks:f1-a6
+wrong: Em a5 | attacks:f1-a5 | Vá passo a passo: e2, d3, c4, b5, e então a6.
+wrong: Em a7 | attacks:f1-a7 | Vá passo a passo: e2, d3, c4, b5, e então a6.
+done: Cinco colunas para a esquerda e cinco fileiras para cima. Numa diagonal, os dois números são sempre iguais.
+
+## tap
+fen: 8/6b1/8/8/8/8/8/2B5 w - - 0 1
+ask: Dois bispos, quatro diagonais. Toque nas duas casas que os dois bispos atacam ao mesmo tempo.
+squares: square b2 h6
+expect: b2 h6
+done: Uma fica perto do bispo branco, a outra perto do preto. Siga cada linha até o fim, as curtas também.
+
+## collect
+fen: 8/8/8/8/8/8/1P6/2B5 w - - 0 1
+ask: O peão bloqueia o caminho curto. Leve o bispo até a estrela no menor número de lances possível.
+piece: c1
+stars: a3
+moves: 3
+done: Saia pela diagonal longa, atravesse e volte. Quando uma diagonal está fechada, procure a que a cruza.
+
+# vision-knight-routes | Rotas do cavalo
+goal: Veja de quantos saltos o cavalo precisa e por onde ele vai.
+
+## say
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+text: O cavalo é desajeitado a curta distância. Ele não cobre nenhuma das casas que o tocam, e algumas casas próximas demoram mais que outras bem distantes. Nesta lição você descobre quais são.
+fact: not attacks:d4-d5
+fact: not attacks:d4-e5
+draw: Yd5 Ye5 Yf6
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: A estrela está bem ao lado do cavalo. De quantos lances você precisa, no mínimo?
+piece: d4
+stars: d5
+moves: 3
+done: Três saltos para um único passo à frente. Não podem ser dois, porque depois de dois saltos o cavalo volta à primeira cor.
+
+## collect
+fen: 8/8/8/8/3N4/8/8/8 w - - 0 1
+ask: Agora a estrela está a dois passos na diagonal. De quantos lances você precisa, no mínimo?
+piece: d4
+stars: f6
+moves: 4
+done: Quatro saltos, mais do que para a maioria das casas do tabuleiro. Um rei a dois passos na diagonal fica a salvo do cavalo por um tempo.
+
+## tap
+fen: 8/8/8/8/8/8/8/6N1 w - - 0 1
+ask: O cavalo quer chegar a f4 em dois lances. Toque nas duas casas onde ele pode parar no caminho.
+squares: square e2 h3
+expect: e2 h3
+done: Pense de trás para a frente: quais casas um cavalo em f4 cobre, e a quais delas ele consegue chegar saindo de g1?
+
+## collect
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: Leve o cavalo até as três estrelas no menor número de lances possível.
+piece: b1
+stars: c3 d5 f6
+moves: 3
+done: De b1 para c3, d5 e f6, um salto de cada vez. É um cavalo a caminho do rei inimigo.
+
+## tap
+fen: r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1
+ask: De uma certa casa, o cavalo atacaria o rei e a torre ao mesmo tempo. Toque nela.
+squares: square c7
+expect: c7
+done: O cavalo em d5 pode ir para lá na hora. Procure primeiro a casa, e depois o caminho até ela.
+
+## choose
+fen: 8/8/8/8/8/8/8/1N6 w - - 0 1
+ask: O cavalo quer ir de b1 até b8. Dá para fazer isso num número par de lances?
+right: Não, sempre um número ímpar | dark:b8
+wrong: Sim, por exemplo quatro | light:b8 | b1 é clara e b8 é escura. Depois de quatro saltos, o cavalo está de novo numa casa clara.
+done: A cor muda a cada salto, então ir de clara para escura exige um número ímpar. O caminho mais rápido leva cinco.
+
+# vision-without-board | Sem o tabuleiro
+goal: Imagine peças que são apenas descritas e responda a perguntas sobre elas.
+
+## say
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+text: Para pensar adiante, você precisa ver peças em casas onde elas ainda não estão. Dá para treinar isso. A partir de agora, as peças são apenas descritas. Imagine-as no tabuleiro vazio e depois responda.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine um cavalo em f3. Toque em todas as casas para onde ele pode saltar.
+squares: square d2 d4 e1 e5 g1 g5 h2 h4
+expect: d2 d4 e1 e5 g1 g5 h2 h4
+done: Oito casas, como um círculo em volta de f3. Numa partida de verdade, é comum o cavalo ficar ali.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine um bispo branco em g2 e um peão preto em c6. Toque em todas as casas para onde o bispo pode ir.
+squares: square c6 d5 e4 f1 f3 h1 h3
+expect: c6 d5 e4 f1 f3 h1 h3
+done: Ele pode capturar em c6, mas não pode seguir para trás do peão. Os três passos curtos para f1, h1 e h3 são fáceis de esquecer.
+
+## choose
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Só os reis aparecem. As brancas têm um bispo em d3, as pretas um peão em g6. O bispo ataca h7?
+right: Não, o peão está no caminho | light:g6
+wrong: Sim, a diagonal está aberta | dark:g6 | A diagonal passa por e4, f5 e g6. O peão está bem em cima dela.
+done: d3, e4, f5, g6, h7: percorra a linha na cabeça e pare na primeira peça.
+
+## tap
+fen: 6k1/8/8/8/8/8/8/6K1 w - - 0 1
+ask: Uma nova posição: as pretas têm peões em f7, g7 e h6, e uma torre branca dá xeque em a8. Para onde o rei pode ir?
+squares: square h7
+expect: h7
+done: A torre cobre f8 e h8, e os peões bloqueiam f7 e g7. O peão em h6 deixou uma saída.
+
+## tap
+fen: 8/8/8/8/8/8/8/8 w - - 0 1
+ask: Imagine uma torre em e1 e um bispo em b2, os dois brancos. Toque em todas as casas que ambos atacam.
+squares: square a1 c1 e5
+expect: a1 c1 e5
+done: e5 é fácil de achar. a1 e c1 estão na primeira fileira, para onde a torre também mira.
+
+## tap
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Uma partida começa com 1. e4 e5 2. Nf3. Toque na casa onde um peão preto está sendo atacado agora.
+squares: square e5
+expect: e5
+done: O peão foi para e5, e o cavalo em f3 o ataca. Acompanhe assim os lances de uma partida, cada vez um pouco mais longe.

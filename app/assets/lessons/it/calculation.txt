@@ -1,0 +1,387 @@
+group: calculation | Calcolo | Guarda cosa succede dopo, prima di toccare un pezzo.
+
+# calculation-candidates | Raccogli le mosse candidate
+goal: Trova due o tre mosse che meritano uno sguardo più attento prima di calcolarne una.
+
+## say
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+text: Una candidata è una mossa che merita uno sguardo più attento. Non seguire la prima buona mossa che vedi. Raccogline due o tre, e solo allora guarda più a fondo. Qui il tuo cavallo è tra la tua donna e il re nero, quindi ogni mossa di cavallo dà scacco.
+fact: attacks:d5-e6,f7
+draw: Gd5g8
+
+## find
+fen: r4rk1/5Nbp/8/p2Q4/3P4/2q4P/5PPK/8 w - - 4 34
+from: mmwDW
+ask: Il cavallo può andare in sei case, sempre con scacco. Guardale una per una. Quale porta al matto?
+line: Nh6+ Kh8 Qg8+ Rxg8 Nf7#
+wrong: Nd8+ | Dopo 1. Nd8+ Kh8 lo scacco è finito. Dopo 2. Qxa8 Qc7+ 3. f4 Rxd8 il cavallo è perso, e il Bianco ha una torre e un alfiere in meno.
+wrong: Nh8+ | Dopo 1. Nh8+ Kxh8 il cavallo è perso, e non si è guadagnato niente.
+done: Solo da h6 il cavallo dà scacco insieme alla donna. Il re deve andare in h8, e lì la sua stessa torre gli toglie l’ultima casa libera.
+
+## choose
+fen: 3q3k/p3rQp1/1p6/8/3R4/6P1/P4PP1/6K1 b - - 0 36
+ask: Muove il Nero e ha tre mosse candidate. Segui ogni variante. Quale guadagna qualcosa?
+right: 1...Re1+ 2. Kh2 Qxd4 | not loses:Re1+
+wrong: 1...Rxf7 2. Rxd8+ Kh7 | not loses:Rxf7 | Le due donne sono sparite, e tutti e due hanno ancora una torre. Non si guadagna niente.
+wrong: 1...Qxd4 2. Qxe7 | not loses:Qxd4 | Tutti e due hanno preso una torre. Non si guadagna niente.
+done: La torre in e7 era attaccata. Se ne va con uno scacco, e la mossa dopo prende una torre gratis. Chi si ferma alla prima cattura non lo vede mai.
+
+## find
+fen: 4k1r1/3R4/2p2p2/7p/1p2r3/5K2/1P4R1/8 w - - 0 37
+from: Qm4ny
+ask: Tutte e quattro le torri sono attaccate. Raccogli le catture, guarda la risposta a ognuna, poi scegli.
+line: Rxg8+ Kxd7 Kxe4
+wrong: Kxe4 | Dopo 1. Kxe4 Rxg2 ognuno ha una torre, e il Nero ha molti più pedoni.
+done: Una cattura è arrivata con scacco, quindi il Nero non ha avuto tempo di prendere in g2. Alla fine hai una torre in più.
+
+## puzzles
+theme: advantage
+rating: 1000-1150
+count: 5
+
+# calculation-forcing | Prima le mosse forzanti
+goal: Guarda scacchi, catture e minacce prima di ogni altra cosa.
+
+## say
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+text: Una mossa forzante lascia all’avversario poche risposte. Gli scacchi forzano di più, poi le catture, poi le minacce. Meno sono le risposte, più lontano puoi vedere. Quindi comincia da quelle, in quest’ordine, anche quando una mossa sembra assurda.
+
+## find
+fen: 6rk/6pp/2q5/8/p2Qr3/8/2N2RR1/6K1 w - - 0 57
+from: kHElu
+ask: Il Bianco qui ha un solo scacco, e sembra assurdo. Seguilo fino alla fine.
+line: Qxg7+ Rxg7 Rf8+
+wrong: Qxe4 | Dopo 1. Qxe4 Qxe4 hai perso la donna per una torre.
+done: Il Nero ha ogni volta una sola risposta: 1. Qxg7+ Rxg7 2. Rf8+ Rg8 3. Rgxg8#. Con così poche risposte puoi vedere fino al matto.
+
+## find
+fen: 5r1k/6pp/8/8/4Q3/8/2q3PP/4R1K1 b - - 0 31
+from: XUjf2
+ask: Hai il Nero, e la tua donna è attaccata. Non salvarla ancora. Guarda prima ogni scacco.
+line: Qf2+ Kh1 Qf1+ Rxf1 Rxf1#
+wrong: Qxe4 | Dopo 1...Qxe4 2. Rxe4 le donne sono sparite, e la partita è pari. C’era di più.
+wrong: Rf1+ | Dopo 1...Rf1+ 2. Rxf1 hai perso una torre, e dopo 2...Qxe4 3. Rf8# il Bianco dà perfino matto.
+done: Ogni mossa era uno scacco, e il Bianco non ha mai avuto una scelta che aiutasse. La donna valeva meno dell’ultima traversa aperta.
+
+## find
+fen: r4rk1/pp3p2/4b1pQ/3nP1B1/8/3q4/P5PP/6RK w - - 2 23
+from: WkQNQ
+ask: Questa volta gli scacchi non portano a niente. Trova una mossa che minaccia subito matto.
+line: Bf6 Nxf6 exf6
+wrong: Qh7+ | Il re prende la donna e basta.
+wrong: Bh4 | Questo prepara solo Bf6, e il Nero ha il tempo di fermarlo: 1. Bh4 f6.
+done: La minaccia era matto in g7. Il Nero ha preso l’alfiere, ma ora un pedone sta in f6 e minaccia di nuovo lo stesso matto. Una minaccia di matto può forzare quanto uno scacco.
+
+## choose
+fen: 7R/8/6kp/5p2/5P2/6K1/8/r7 w - - 0 1
+ask: Il Bianco può dare scacco in g8. Vale sempre la pena dare uno scacco?
+right: No, può aiutare l’avversario | attacks:g6-h7
+wrong: Sì, si guadagna sempre qualcosa | not attacks:g6-h7 | Dopo 1. Rg8+ Kh7 il re attacca la tua torre, e non hai guadagnato niente.
+done: Le mosse forzanti vengono prime quando guardi, non sempre quando giochi. Dopo 1. Rg8+ Kh7 la torre deve scappare.
+
+## puzzles
+theme: sacrifice
+rating: 1050-1250
+count: 5
+
+# calculation-see-ahead | Vedi le mosse non giocate
+goal: Segui una variante nella testa mentre la scacchiera resta ferma.
+
+## say
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+text: Quando muovi un pezzo nella testa, cambiano due cose: la nuova casa è occupata, e quella vecchia è vuota. Molti errori vengono da un pezzo che vedi ancora sulla vecchia casa. Allenati con varianti brevi, e di’ tra te ogni nuova casa.
+
+## tap
+fen: k2r4/p7/4p3/8/P7/5q2/6P1/3R3K w - - 0 46
+ask: Pensa: 1. Rxd8+ Kb7 2. gxf3 Kc7. Ora un pezzo bianco è attaccato. Tocca la sua casa.
+squares: square d8
+done: La torre bianca è andata in d8, e il re nero ha camminato fino a c7, proprio accanto. La torre sulla scacchiera sta ancora in d1, ma nella tua testa si è mossa.
+
+## tap
+fen: 8/4Nppk/6bp/8/8/1nP1RN2/1r6/5K2 w - - 2 42
+ask: Pensa: 1. Ng5+ hxg5 2. Rh3+ Bh5. Ora la torre dà matto. Tocca la casa in cui va.
+squares: square h5
+done: Il cavallo aveva lasciato f3, quindi la torre poteva passare in h3. Il pedone aveva lasciato h6, quindi la colonna h era aperta. Il cavallo in e7 difende g6 e g8, quindi il re non ha dove andare.
+
+## choose
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+ask: Il Bianco vorrebbe prendere il cavallo. Cosa risponde il Nero a 1. cxb5?
+right: La torre in c6 prende in c1 | loses:cxb5
+wrong: Niente, si guadagna un cavallo | not loses:cxb5 | Il pedone ha lasciato c4, quindi la colonna c è aperta. Dopo 1. cxb5 Rxc1 il Bianco ha perso una torre per un cavallo.
+done: Nella testa il pedone in c4 deve sparire da c4. Allora vedi che le due torri si guardano in faccia.
+
+## find
+fen: 8/5p2/2r2k2/1n2p3/2P1P3/3P2PK/8/2R5 w - - 0 36
+from: 0VzzL
+ask: La stessa posizione. Come guadagni il cavallo senza perdere la torre?
+line: Rf1+ Ke7 cxb5
+wrong: c5 | Il cavallo non è più attaccato, e sarà felice di saltare in d4.
+done: Prima la torre lascia la colonna c con uno scacco, e poi il pedone prende. Ora il pedone attacca perfino la torre nera.
+
+## choose
+fen: 8/pp6/6P1/1k6/1P1K1N2/1b6/8/8 b - - 2 49
+ask: Il Nero pensa a 1...Kxb4 2. Nd5+ Bxd5 3. Kxd5. Cosa decide allora la partita?
+right: Il pedone g bianco viene promosso | loses:Kxb4
+wrong: I due pedoni neri vincono | not loses:Kxb4 | Al pedone g servono solo altri due passi. I pedoni neri non sono nemmeno partiti.
+done: L’alfiere in b3 era l’unico pezzo che poteva fermare il pedone g. Alla fine della variante non c’è più. Guarda sempre tutta la scacchiera ancora una volta alla fine di una variante.
+
+## puzzles
+theme: mateIn3
+rating: 1100-1300
+count: 5
+
+# calculation-reply | Cerca la risposta migliore
+goal: Chiediti cosa giocherà davvero l’avversario, non quello che speri.
+
+## say
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+text: È facile vedere la risposta che speri. Ma l’avversario cerca quella che non ti piace. Quindi dopo ogni idea gira la scacchiera nella testa e cerca scacchi, catture e minacce con gli occhi dell’altro.
+
+## choose
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: Hai il Nero e potresti prendere un pedone con 1...Rxh4. Qual è la migliore risposta del Bianco?
+right: La torre va in d8 | loses:Rxh4
+wrong: Il pedone va in e6 | not loses:Rxh4 | Ti piacerebbe. Ma dopo 1...Rxh4 2. Rd8# è subito matto.
+done: Il re bianco difende f7, g7 e h7. Quindi ogni scacco sull’ultima traversa può essere matto.
+
+## find
+fen: 6k1/3R4/6K1/4P2p/5r1P/8/8/8 b - - 0 54
+ask: E allora cosa giochi invece? Trova la mossa che ferma il matto e tiene ancora.
+line: Kf8
+wrong: Rf8 | Dopo 1...Rf8 2. e6 la tua torre è legata all’ultima traversa, e il pedone continua a marciare.
+wrong: Rg4+ | Dopo 1...Rg4+ 2. Kxh5 il re ha preso un pedone e attacca la tua torre.
+done: Ora uno scacco in d8 è innocuo: dopo 1...Kf8 2. Rd8+ Ke7 il tuo re attacca la torre. E il pedone in h4 è ancora debole.
+
+## tap
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Il Nero vorrebbe prendere in d3. Dove dà matto allora la torre bianca? Tocca la casa.
+squares: square a8
+done: Il re bianco difende b5 e b6, il tuo pedone sta in b4, e la torre difenderebbe tutta la colonna a. Quindi il Bianco minaccia questo matto proprio ora, qualunque cosa prenda il Nero.
+
+## find
+fen: 1R6/8/8/k1K5/1p1p4/1r1P4/8/8 b - - 0 53
+ask: Hai il Nero. Ferma il matto.
+line: Rc3+
+also: Ka6
+wrong: Rxd3 | Dopo 1...Rxd3 2. Ra8# è matto. Il pedone non contava.
+wrong: Rb1 | Dopo 1...Rb1 2. Ra8# è matto. La torre doveva fare qualcosa contro la minaccia.
+done: Lo scacco allontana il re bianco da c5, e il tuo re può respirare di nuovo. Tiene anche portarlo subito in a6.
+
+## choose
+fen: 1r4k1/5pp1/7p/1P2q3/8/7P/6P1/1QR4K b - - 0 40
+ask: La donna e la torre attaccano tutte e due il pedone in b5. Il Nero può prenderlo con la donna?
+right: No, segue uno scacco in c8 | loses:Qxb5
+wrong: Sì, la torre protegge la donna | not loses:Qxb5 | Dopo 1...Qxb5 2. Rc8+ Rxc8 3. Qxb5 la torre è dovuta andare via, e la donna è persa.
+done: La torre in b8 aveva due compiti, l’ultima traversa e la donna. La risposta migliore attacca uno dei due.
+
+## puzzles
+theme: crushing
+rating: 1200-1350
+count: 5
+
+# calculation-defend | L’unica mossa
+goal: Salvati scartando le mosse che non funzionano.
+
+## say
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+text: Chi difende ha un vantaggio: ci sono poche mosse da controllare. Quando hai lo scacco, conta le mosse legali: prendi il pezzo, metti qualcosa in mezzo, o muovi il re. Poi scarta quello che non funziona. Quello che resta va giocato, anche se sembra strano.
+fact: check
+draw: Rd4f6
+
+## find
+fen: 1r6/4p2p/3p1kpb/1B3p2/3BnP2/1N2K3/6PP/2R5 b - - 2 29
+from: BjFF6
+ask: Hai il Nero. Ci sono tre mosse legali: una mossa di pedone e due mosse di re. Scartane due.
+line: e5
+wrong: Ke6 | Dopo 1...Ke6 2. Bc4+ l’altro alfiere sfugge alla tua torre con uno scacco.
+wrong: Kf7 | Dopo 1...Kf7 2. Bc4+ l’altro alfiere sfugge alla tua torre con uno scacco.
+done: Il pedone attacca un alfiere, la tua torre attacca l’altro, e il Bianco non può salvarli entrambi. Il pedone f non può prendere in e5, perché l’alfiere in h6 lo inchioda al re.
+
+## find
+fen: 2rk4/1p2b3/1Q6/3b4/3P4/6Pq/P1P2P1P/R3R1K1 b - - 2 31
+from: ctAWu
+ask: Minacci matto in g2, ma hai lo scacco. Di nuovo ci sono tre risposte. Qual è quella giusta?
+line: Rc7
+wrong: Kd7 | Dopo 1...Kd7 2. Qb5+ il Bianco ha un altro scacco e con quello il tempo di fermare il matto.
+wrong: Ke8 | Dopo 1...Ke8 2. Qb5+ Bc6 3. Qf1 la donna difende g2, e il tuo attacco è finito.
+done: La torre copre lo scacco ed è protetta dal tuo re. Il Bianco non ha più un buon scacco e deve fare qualcosa contro il matto.
+
+## choose
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+ask: Tutti e due hanno un pedone, e il Nero ha lo scacco. Chi promuove prima dopo 1...Ka8 2. Kc7?
+right: Il Bianco, con scacchi lungo la strada | loses:Ka8
+wrong: Il Nero, il pedone g è più veloce | not loses:Ka8 | Dopo 1...Ka8 2. Kc7 g3 3. b7+ Ka7 4. b8=Q+ il Bianco ha una donna, e il tuo pedone è in g3.
+done: Quindi questa risposta è scartata. Ne restano altre due.
+
+## find
+fen: 8/k7/1PK5/8/6p1/8/8/8 b - - 0 59
+from: iHfIW
+ask: Ora trova l’unica mossa che non perde.
+line: Kb8
+wrong: Ka6 | Dopo 1...Ka6 2. b7 niente ferma il pedone, e il tuo è troppo lento.
+wrong: Ka8 | Dopo 1...Ka8 2. Kc7 il pedone va in b7 con scacco e viene promosso.
+done: Il re sta davanti al pedone e lo ferma. Ora il re bianco deve correre dietro al tuo pedone g, e arriva troppo tardi. L’unica mossa vince perfino.
+
+## find
+fen: 8/8/6p1/6R1/5P2/5k2/2r5/5K2 w - - 6 76
+ask: Hai il Bianco. Non toccare il pedone g prima di sapere cosa minaccia il Nero. Poi trova una difesa.
+line: Ke1
+also: Kg1
+wrong: Rxg6 | Dopo 1. Rxg6 Rc1# è matto.
+wrong: Rg1 | Dopo 1. Rg1 Rc1# è matto lo stesso.
+done: La minaccia era matto in c1. Ora il re può farsi da parte. Quando non hai lo scacco, chiediti prima cosa è minacciato.
+
+## puzzles
+theme: defensiveMove
+rating: 1300-1500
+count: 5
+
+# calculation-counter | Rispondi a una minaccia con una più grande
+goal: Usa una mossa intermedia prima di riprendere o scappare.
+
+## say
+fen: r5k1/R7/1p6/8/1r3R2/8/5PP1/6K1 b - - 0 43
+text: Tutte e quattro le torri sono attaccate. Se il Nero ne prende una, ne prende una anche il Bianco. Ma il Nero ha una mossa intermedia: 1...Rb1+ 2. Kh2 Rxa7. Allo scacco si doveva rispondere, e il Bianco non ha avuto tempo di prendere. Prima lo scacco, poi la cattura.
+draw: Rb4b1 Ra8a7
+
+## find
+fen: 3r1qk1/5p2/5Q1p/8/1R6/7P/2P2PP1/6K1 b - - 0 31
+from: QY6ny
+ask: Hai il Nero. Il Bianco attacca la tua torre, e la torre bianca in b4 non è protetta. Cosa viene prima?
+line: Rd1+ Kh2 Qxb4
+wrong: Qxb4 | Dopo 1...Qxb4 2. Qxd8+ le torri sono cambiate, e il Bianco ha due pedoni in più.
+done: La torre attaccata si è spostata con scacco. Solo dopo la donna ha preso.
+
+## choose
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+ask: La torre nera in d1 non è protetta. Il Bianco deve prenderla subito?
+right: No, arriva uno scacco di cavallo | loses:Kxd1
+wrong: Sì, una torre è una torre | not loses:Kxd1 | Dopo 1. Kxd1 Nc3+ il cavallo fa forchetta a re e torre, e anche la tua torre è persa.
+done: Il Nero ha dato la torre per questa forchetta. Funziona solo mentre la tua torre sta in b5.
+
+## find
+fen: 8/6p1/5k2/1R1p4/3Pn3/4P3/4K3/3r4 w - - 0 51
+from: GzpiY
+ask: E allora cosa giochi prima di prendere la torre?
+line: Rb6+ Kf5 Kxd1
+wrong: Rb1 | Dopo 1. Rb1 Rxb1 la torre è persa.
+done: La torre ha lasciato la casa della forchetta con uno scacco, e intanto la torre nera non è potuta scappare.
+
+## find
+fen: 8/kp6/p3P2R/8/K1R5/Pr6/1P1n4/8 b - - 0 42
+from: w3DM9
+ask: Hai il Nero. La tua torre è attaccata, e anche quella bianca in c4. Cerca qualcosa di più grande.
+line: b5+ Ka5 Nxc4#
+wrong: Nxc4 | Dopo 1...Nxc4 2. Kxb3 il Bianco ha preso anche la tua torre, e ora il re attacca il tuo cavallo.
+done: Prima è venuto lo scacco, e poi la cattura era matto. Prima di riprendere, cerca uno scacco intermedio.
+
+## find
+fen: 8/5p2/6p1/7p/3N3P/2k1K1P1/5n2/8 w - - 0 45
+from: viLuL
+ask: Hai il Bianco. Tutti e due i cavalli sono attaccati. Guadagnane uno senza perdere l’altro.
+line: Ne2+ Kb3 Kxf2
+wrong: Kxf2 | Dopo 1. Kxf2 Kxd4 i due cavalli sono spariti, e il pedone in più del Nero decide.
+done: Il cavallo è andato in una casa protetta e strada facendo ha dato scacco. La mossa intermedia più forte è uno scacco, perché bisogna rispondere subito.
+
+## puzzles
+theme: intermezzo
+rating: 1300-1550
+count: 5
+
+# calculation-compare | Due varianti, una scelta
+goal: Segui due buone mosse fino alla fine e confronta quello che resta sulla scacchiera.
+
+## say
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+text: Spesso due mosse sembrano buone. Non confrontare le mosse, confronta le posizioni alla fine delle due varianti: chi ha più pezzi, quale re è più al sicuro, quale pedone corre? Segui ogni variante finché niente è più attaccato, poi decidi.
+
+## find
+fen: 8/1nk5/P7/1K6/8/8/8/8 w - - 1 47
+from: CZwgz
+ask: Il pedone può prendere il cavallo o passargli accanto. Confronta quello che resta alla fine.
+line: a7 Nd6+ Ka6
+wrong: axb7 | Dopo 1. axb7 Kxb7 restano solo i due re. È patta.
+done: Il tuo re tiene il re nero lontano da b7, quindi niente ferma il pedone. La mossa che prende qualcosa era la peggiore.
+
+## choose
+fen: 2R5/5p1k/p4Pp1/3r2Qp/8/3q4/P5PP/7K w - - 2 35
+ask: Il Bianco può sacrificare la torre o la donna. Segui tutte e due le varianti. Qual è quella giusta?
+right: 1. Rh8+ Kxh8 2. Qh6+ Kg8 3. Qg7# | not loses:Rh8+
+wrong: 1. Qh6+ Kxh6 2. Rh8+ Kg5 | not loses:Qh6+ | Il re nero esce passando da g5, e il Bianco non ha più la donna.
+done: Le stesse due mosse in un altro ordine. In una variante il re è chiuso dentro, nell’altra esce.
+
+## find
+fen: 8/4Kpk1/5R2/4P3/5r2/8/8/8 b - - 4 79
+from: 1cBp8
+ask: Hai il Nero. Cambi le torri in f6, o porti la tua al sicuro? Confronta le due varianti.
+line: Rxf6 exf6+ Kg6
+wrong: Ra4 | Dopo 1...Ra4 2. Rxf7+ il pedone è perso, e resta solo una patta.
+done: Alla fine di questa variante muove il Bianco, e il re deve lasciare il pedone in f6. Lo prendi, e il tuo pedone viene promosso.
+
+## choose
+fen: 8/2R5/r1P4p/3k4/6K1/7P/8/8 b - - 2 42
+ask: Hai il Nero. Dopo 1...Rxc6 2. Rxc6 Kxc6 3. Kh5 restano solo pedoni. È un bene per te?
+right: No, si perde il pedone h | loses:Rxc6
+wrong: Sì, è una patta facile | not loses:Rxc6 | Poi il Bianco prende in h6, e il tuo re è troppo lontano per fermare il pedone bianco.
+done: Il cambio delle torri di prima era buono, e questo è cattivo. Con le torri sulla scacchiera il Nero tiene la patta. Solo la fine della variante ti dice quale è quale.
+
+## find
+fen: 6k1/6pp/4pB2/8/8/1b2R1PK/7P/2r5 w - - 0 29
+from: VJwgm
+ask: Il tuo alfiere è attaccato, e anche quello nero in b3. Confronta la presa immediata con una mossa più tranquilla.
+line: Bb2 Rc2 Rxb3
+wrong: Rxb3 | Dopo 1. Rxb3 gxf6 tutti e due hanno preso un alfiere. Non si guadagna niente.
+wrong: Bxg7 | Dopo 1. Bxg7 Kxg7 2. Rxb3 tutti e due hanno perso un alfiere, e i pedoni sono pari.
+done: L’alfiere si è messo al sicuro e intanto ha attaccato la torre. Il Nero non poteva salvare la torre e l’alfiere con una sola mossa.
+
+## puzzles
+theme: crushing
+rating: 1500-1650
+count: 5
+
+# calculation-check-list | L’ultimo sguardo
+goal: Fatti tre domande prima di ogni mossa, e quasi tutti i gravi errori spariscono.
+
+## say
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+text: Hai trovato la tua mossa. Prima di giocarla, fatti tre domande. La nuova casa è sicura? Cosa difendeva o bloccava il pezzo sulla vecchia casa? Quali scacchi, catture e minacce ha ora l’avversario?
+
+## tap
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Il Bianco vuole prendere in a3 con il pedone b2. Tocca le case che questo pedone difende ora.
+squares: attacks b2
+done: Difende a3 e c3. Se prende in a3, nessuno difende più c3.
+
+## choose
+fen: 8/1k6/2p3P1/3n4/1P2Q3/p7/1PP5/1KB3q1 w - - 0 43
+ask: Allora il Bianco può prendere in a3 senza rischi?
+right: No, una forchetta guadagna la donna | loses:bxa3
+wrong: Sì, il pedone in a3 è gratis | not loses:bxa3 | Dopo 1. bxa3 Nc3+ 2. Kb2 Nxe4 la donna è persa.
+done: La seconda domanda trova l’errore: il pedone aveva un compito in b2. Un pedone che prende lascia sempre qualcosa dietro di sé.
+
+## find
+fen: 8/8/8/R7/8/p2k4/r1N5/3K4 w - - 6 43
+ask: Hai il Bianco. Il pedone in a3 sembra gratis. Fatti le tre domande, poi gioca la mossa migliore.
+line: Nb4+
+wrong: Nxa3 | Dopo 1. Nxa3 Ra1+ 2. Nb1 Rxb1# è matto.
+wrong: Rxa3+ | Dopo 1. Rxa3+ Rxa3 2. Nxa3 resta solo il cavallo, ed è patta.
+done: La terza domanda mostra lo scacco in a1. E mentre cerchi gli scacchi, vedi il tuo: il cavallo fa forchetta a re e torre.
+
+## choose
+fen: 8/1R6/3k4/1p1p3r/1P6/2K5/8/8 w - - 0 51
+ask: Il Bianco può prendere il pedone in b5?
+right: No, una mossa di pedone apre la traversa | loses:Rxb5
+wrong: Sì, il pedone in d5 blocca la torre | not loses:Rxb5 | Dopo 1. Rxb5 d4+ il pedone dà scacco, e la torre nera ora attacca la tua.
+done: Un pezzo che è in mezzo può muoversi, e con uno scacco si muove gratis. Guarda attraverso questi pezzi quando ti fai la terza domanda.
+
+## choose
+fen: r7/4N1pk/7p/6P1/2KB4/3P4/p5r1/4R3 b - - 0 39
+ask: Hai il Nero. Cosa c’è che non va in 1...hxg5?
+right: Apre la colonna h | loses:hxg5
+wrong: Niente, guadagna un pedone | not loses:hxg5 | Dopo 1...hxg5 2. Rh1+ Rh2 3. Rxh2# è matto.
+done: Il pedone in h6 bloccava la colonna davanti al tuo re. Tre domande brevi richiedono dieci secondi, e salvano molte partite.
+
+## puzzles
+theme: crushing
+rating: 1600-1800
+count: 5

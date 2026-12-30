@@ -1,0 +1,363 @@
+group: first-skills | Le prime abilità | Vedi che cosa è attaccato, cambia bene e vinci con una donna o due torri.
+
+# first-skills-attacked | Attacco e difesa
+goal: Vedi a colpo d’occhio quali pezzi si possono prendere gratis.
+
+## say
+fen: 4k3/8/8/3n4/8/8/8/3RK3 w - - 0 1
+text: La torre attacca il cavallo, e nessun pezzo nero lo difende. Il Bianco può prenderlo senza perdere nulla. Si dice che un pezzo così è in presa.
+fact: loose:d5
+draw: Rd1d5
+
+## say
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+text: Ora un pedone difende il cavallo. Se la torre prende, il pedone riprende, e il Bianco ha dato una torre per un cavallo.
+fact: defended:d5
+draw: Rd1d5 Gc6d5
+
+## tap
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Muove il Bianco. Tocca ogni pezzo nero in presa.
+squares: loose black
+expect: d5 h4
+done: L’alfiere e la torre sono attaccati e non hanno difensori. Il pedone in b7 difende il cavallo.
+
+## tap
+fen: 4k3/8/3b4/8/1P3N2/4P3/4Q3/4K3 b - - 0 1
+ask: Ora guarda la tua parte, col Bianco. Tocca ciò che è in presa.
+squares: loose white
+expect: b4
+done: L’alfiere attacca b4, e nessuno difende quel pedone. Il cavallo ha dietro il pedone in e3.
+
+## choose
+fen: 4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1
+ask: La torre deve prendere il cavallo?
+right: No, riprende un pedone | defended:d5
+wrong: Sì, il cavallo è in presa | loose:d5 | Guarda c6. Quel pedone cattura in diagonale, proprio in d5.
+done: Un pezzo attaccato non è per forza in presa. Cerca sempre il difensore.
+
+# first-skills-free | Prendi ciò che è gratis
+goal: Prima di ogni cattura, chiediti se l’avversario può riprendere.
+
+## say
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+text: Qui il Bianco può prendere due pezzi. Prima di catturare, fatti una domanda: possono riprendere?
+fact: defended:c6
+fact: loose:d5
+draw: Yc1c6 Yb3d5
+
+## find
+fen: 4k3/1p6/2n5/3r4/8/1B6/8/2R1K3 w - - 0 1
+ask: Muove il Bianco. Prendi il pezzo gratis.
+line: Bxd5
+claim: captures:d5
+wrong: Rxc6 | Il pedone in b7 riprende. Guadagni un cavallo e perdi una torre.
+done: Nessuno difendeva la torre. Hai guadagnato l’equivalente di cinque pedoni per niente.
+
+## find
+fen: 3qk3/8/8/8/3N3B/2P5/8/4K3 b - - 0 1
+ask: Ora hai il Nero. Prendi il pezzo gratis.
+line: Qxh4+
+claim: captures:h4
+wrong: Qxd4 | Il pedone in c3 prende la tua donna. Un cavallo non vale tanto.
+done: L’alfiere attaccava la tua donna, ma toccava prima a te, e nessuno lo difendeva.
+
+## choose
+fen: 4k3/1p3p2/2n5/3b4/7r/1B3N2/P5P1/2R1K3 w - - 0 1
+ask: Due pezzi neri sono in presa. Quale vale di più?
+right: La torre in h4 | value:rook=5
+wrong: L’alfiere in d5 | value:bishop=5 | Un alfiere vale circa tre pedoni, una torre circa cinque.
+done: Quando puoi scegliere, guarda prima il pezzo che vale di più.
+
+## puzzles
+theme: hangingPiece
+rating: 400-700
+count: 4
+
+# first-skills-save | Salva il tuo pezzo
+goal: Impara quattro risposte quando attaccano un tuo pezzo.
+
+## say
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+text: La torre nera attacca il tuo cavallo. Ci sono quattro risposte da cercare: sposta il pezzo, difendilo, mettici qualcosa in mezzo o cattura chi attacca. Non sempre sono tutte possibili.
+fact: loose:d4
+draw: Rd8d4
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Difendi il cavallo con un pedone.
+claim: defends:d4
+claim: moves:pawn
+done: Se ora la torre prende, il tuo pedone riprende, e il Nero perde una torre per un cavallo.
+
+## do
+fen: 3r2k1/8/8/8/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Stessa posizione. Stavolta porta il cavallo in una casa non attaccata.
+claim: moves:knight
+claim: safe
+done: Spostarsi funziona se la nuova casa è sicura e dietro il pezzo non c’era niente di più prezioso. Controlla entrambe le cose prima di lasciare il pezzo.
+
+## do
+fen: 3r2k1/8/8/6B1/3N4/7P/2P2PP1/6K1 w - - 0 1
+ask: Ora hai anche un alfiere. Elimina chi attacca.
+claim: captures:d8
+done: La difesa migliore di tutte. La torre era in presa, e il tuo cavallo è di nuovo salvo.
+
+## choose
+fen: 4k3/8/8/3p4/4N3/3P4/8/4K3 w - - 0 1
+ask: Un pedone attacca il tuo cavallo, e un tuo pedone lo difende. Basta?
+right: No, perdo un cavallo per un pedone | value:pawn=1
+wrong: Sì, posso riprendere il pedone | value:pawn=3 | Avresti un pedone in cambio di un cavallo che ne vale tre. Sposta il cavallo.
+done: Quando chi attacca vale meno del tuo pezzo, difendere non serve.
+
+# first-skills-trades | Cambi buoni e cattivi
+goal: Conta quello che dai e quello che ricevi.
+
+## say
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+text: Cambiare vuol dire che tutti e due catturano qualcosa. Confronta i valori: un pedone 1, un cavallo o un alfiere 3, una torre 5, una donna 9.
+fact: value:pawn=1
+fact: value:knight=3
+fact: value:bishop=3
+fact: value:rook=5
+fact: value:queen=9
+draw: Yb4e1
+
+## find
+fen: r4rk1/pp3ppp/8/8/1b6/6N1/PP3PPP/R3R1K1 b - - 0 1
+ask: Muove il Nero. Fai un buon cambio.
+line: Bxe1
+claim: captures:e1
+done: L’altra torre riprende, ma hai dato tre e ricevuto cinque. Guadagnare una torre per un alfiere o un cavallo si chiama guadagnare la qualità.
+
+## choose
+ask: Puoi dare una torre e ricevere un cavallo e un pedone. È un buon cambio?
+right: No, do 5 e ricevo 4 | value:rook=5
+wrong: Sì, due pezzi per uno | value:rook=3 | Il numero dei pezzi non conta. Somma i loro valori.
+done: 3 e 1 fanno 4, un po’ meno di 5. I numeri sono una guida, non una legge, ma una buona guida.
+
+## choose
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+ask: Tutti e due hanno tre pedoni e un cavallo. Chi è in vantaggio?
+right: Il Bianco, di una torre | ahead:white=5
+wrong: Nessuno, è pari | ahead:white=0 | Conta di nuovo: il Bianco ha una torre in d2, e il Nero non ne ha.
+done: Chi è in vantaggio cambia volentieri. Con meno pezzi in gioco, una torre in più conta di più.
+
+## say
+fen: 4k3/ppp5/2n5/8/8/2N5/PPPR4/4K3 w - - 0 1
+text: Ricorda quindi due cose. Cambia quando ricevi più di quanto dai. E quando sei in vantaggio, anche un cambio alla pari ti conviene.
+fact: ahead:white=5
+
+# first-skills-count | Conta prima di catturare
+goal: Impara chi vince quando più pezzi si contendono una casa.
+
+## say
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+text: Spesso più pezzi attaccano la stessa casa e più pezzi la difendono. Allora conta. Se hai più attaccanti che difensori, di solito la cattura funziona.
+fact: attacks:d4-e5
+fact: attacks:f3-e5
+fact: attacks:d6-e5
+draw: Gd4e5 Gf3e5 Rd6e5
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Tocca ogni pezzo bianco che attacca il pedone in e5.
+squares: attackers e5 white
+done: Due attaccanti: un pedone e un cavallo.
+
+## tap
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Ora tocca ogni pezzo nero che lo difende.
+squares: attackers e5 black
+done: Un solo difensore, il pedone in d6. Due contro uno: il Bianco può guadagnare un pedone.
+
+## find
+fen: 6k1/ppp2ppp/3p3n/4p3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1
+ask: Muove il Bianco. Guadagna il pedone.
+line: dxe5
+margin: 60
+claim: captures:e5
+wrong: Nxe5 | Il pedone in d6 riprende, e un cavallo vale più di due pedoni.
+done: Comincia dal pezzo che vale meno. Così perdi il meno possibile se l’avversario riprende.
+
+## choose
+fen: 4r1k1/p1p2pp1/2np3p/4p3/8/2PP1N1P/PP3PP1/4R1K1 w - - 0 1
+ask: La tua torre e il tuo cavallo attaccano e5. Il cavallo può prendere il pedone?
+right: No, lo difendono troppi pezzi | loses:Nxe5
+wrong: Sì, lo attaccano due pezzi | not loses:Nxe5 | Lo difendono un pedone, un cavallo e una torre. Perderesti un cavallo per un pedone.
+done: Tre difensori contro due attaccanti. E uno è un pedone, sempre felice di prendere un cavallo.
+
+# first-skills-opening | Le prime dieci mosse
+goal: Inizia ogni partita con un piano, anche senza conoscere aperture.
+
+## say
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+text: All’inizio contano tre cose: mettere un pedone al centro, far uscire cavalli e alfieri, e arroccare. Il centro sono le quattro case in mezzo.
+draw: Ge4 Gd4 Ge5 Gd5
+
+## do
+fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+ask: Prendi il centro con il pedone davanti al tuo re. Spingilo di due case.
+claim: lands:e4
+done: Il pedone occupa una casa centrale, e ora la donna e un alfiere possono uscire.
+
+## do
+fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2
+ask: Il Nero ha fatto lo stesso. Fai uscire un cavallo che attacchi il pedone in e5.
+claim: moves:knight
+claim: attacks:e5
+done: Una mossa che fa uscire un pezzo e attacca qualcosa vale doppio. Far uscire i pezzi si chiama sviluppo.
+
+## do
+fen: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+ask: Il Nero difende. Fai uscire l’alfiere e puntalo sul pedone in f7.
+claim: moves:bishop
+claim: attacks:f7
+done: Prima che i re abbiano arroccato, f7 ed f2 sono deboli, perché li difende solo il re.
+
+## do
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+ask: Non c’è più nulla tra il tuo re e la torre. Metti il re al sicuro.
+claim: castles
+done: Quattro buone mosse. Non muovere lo stesso pezzo due volte senza motivo, e per ora tieni la donna a casa.
+
+## say
+fen: r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+text: Aspetta con la donna. Ogni pezzo più debole può scacciarla, e ogni volta perdi una mossa mentre l’avversario fa uscire qualcosa di nuovo.
+
+# first-skills-four-moves | Il matto in quattro mosse
+goal: Ferma il tranello più comune contro i principianti.
+
+## say
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+text: Donna e alfiere guardano entrambi f7. Se il Nero non se ne accorge, il Bianco gioca Qxf7# e la partita finisce dopo quattro mosse.
+fact: attacks:h5-f7
+fact: attacks:c4-f7
+draw: Rh5f7 Rc4f7
+
+## tap
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Tocca l’unico pezzo nero che difende f7.
+squares: attackers f7 black
+done: Solo il re. E non può prendere una donna in f7, perché l’alfiere difende quella casa.
+
+## find
+fen: r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3
+ask: Muove il Nero. Ferma il matto.
+line: g6
+also: Qe7 Qf6 Nh6
+wrong: Nf6 | Attacca la donna, ma al Bianco non importa: 4. Qxf7# è matto.
+wrong: d6 | f7 è ancora difesa solo dal re, quindi 4. Qxf7# è matto.
+done: La spinta di pedone in g6 è la più semplice: blocca la donna e la attacca. Funziona anche difendere f7 una seconda volta. Resta in guardia: da f3 la donna guarderebbe di nuovo f7.
+
+## find
+fen: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4
+ask: Ora hai il Bianco, ed è il Nero ad aver attaccato la tua donna. Chiudi la partita.
+line: Qxf7#
+claim: mate
+done: Impara il tranello, ma non contarci. Contro chi lo vede, la donna è uscita troppo presto.
+
+# first-skills-two-rooks | Matto con due torri
+goal: Spingi il re al bordo, una traversa alla volta.
+
+## say
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+text: La torre in h4 difende tutta la quarta traversa, quindi il re non può scendere. L’altra torre gli toglierà la traversa successiva. Così il re viene spinto in su passo dopo passo.
+fact: attacks:h4-e4,d4,c4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
+ask: Ricaccia il re. Dai scacco con la torre che non difende la quarta traversa.
+claim: check
+claim: lands:g5
+wrong: Rd1+ | Anche questo è scacco, ma spinge il re solo di lato, non verso l’alto.
+wrong: Rh5+ | Questa torre deve restare sulla quarta traversa, o il re torna giù.
+done: Il re deve salire. La prossima volta darà scacco l’altra torre.
+
+## find
+fen: 8/2k5/7R/6R1/8/8/8/K7 w - - 0 1
+ask: Il re è quasi al bordo. Matto in due mosse.
+line: Rg7+ Kd8 Rh8#
+claim: Rh8# mate
+done: Una torre chiude la settima traversa, l’altra dà matto sull’ottava.
+
+## say
+fen: 8/6k1/7R/1R6/8/8/8/K7 w - - 0 1
+fact: attacked:h6=black
+text: Se il re si avvicina a una torre, può attaccarla. Allora porta quella torre dall’altra parte della scacchiera, sulla stessa traversa, e continua.
+draw: Gh6a6
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+ask: Ora gioca fino in fondo. Dai scacco matto al re solo.
+goal: win
+done: Due torri non hanno bisogno dell’aiuto del loro re. Vincerai molte partite così.
+
+# first-skills-queen | Matto con la donna
+goal: Vinci con re e donna contro il re solo, senza stallo.
+
+## say
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+text: La donna da sola non può dare matto, quindi il tuo re deve venire ad aiutare. Prima la donna restringe lo spazio del re nero. Poi il tuo re si avvicina.
+draw: Gd4d8 Gd4h4
+
+## tap
+fen: 8/8/4k3/8/3Q4/8/8/4K3 b - - 0 1
+ask: Tocca ogni casa in cui il re nero può ancora andare.
+squares: moves e6
+done: La donna gli toglie già la maggior parte della scacchiera.
+
+## find
+fen: 3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1
+ask: Il tuo re è arrivato. Dai matto in una mossa.
+line: Qa8#
+claim: mate
+wrong: Qe6 | Ora il Nero non ha mosse e non è sotto scacco. È stallo, soltanto patta.
+wrong: Qc6 | Ora il Nero non ha mosse e non è sotto scacco. È stallo, soltanto patta.
+done: Il tuo re difende le case davanti, e la donna prende tutta l’ultima traversa.
+
+## say
+fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+text: Il pericolo è lo stallo. Quando il re è al bordo, non togliergli l’ultima casa, a meno di dare scacco.
+fact: stalemate
+
+## play
+fen: 8/8/8/4k3/8/8/8/3QK3 w - - 0 1
+ask: Ora gioca fino in fondo. Dai scacco matto al re solo.
+goal: win
+done: Questo è il finale che ti servirà di più. Un pedone che diventa donna vince la partita così.
+
+# first-skills-look | Guarda prima di muovere
+goal: Abituati a tre domande che salvano più partite di qualsiasi apertura.
+
+## say
+fen: 3r2k1/5ppp/8/8/8/2N5/5PPP/4R1K1 w - - 0 1
+text: Prima di ogni mossa chiediti: che cosa ha fatto l’ultima mossa avversaria? Che cosa può attaccare, catturare o mettere sotto scacco ora? La casa dove vado è sicura?
+
+## find
+fen: 6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w - - 0 1
+ask: Guarda prima il re nero. Muove il Bianco.
+line: Rb8#
+claim: mate
+done: Un’ultima traversa dimenticata. Può succedere anche a te, quindi guarda anche il tuo re.
+
+## choose
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: La torre nera attacca la tua. Che cosa succede se la porti in a2?
+right: Il Nero dà matto in d1 | loses:Ra2
+wrong: Niente, è tutto sicuro | not loses:Ra2 | I tre pedoni chiudono il tuo re, quindi una torre in d1 dà matto.
+done: Una casa può essere sicura per la torre e perdere comunque la partita. In un momento tranquillo spingi il pedone h di un passo, così il re respira.
+
+## find
+fen: 3r2k1/5ppp/8/8/8/8/3R1PPP/6K1 w - - 0 1
+ask: Allora cosa giochi?
+line: Rxd8#
+claim: captures:d8
+claim: mate
+done: La torre nera era in presa, e prenderla dava anche matto. Guarda sempre le catture prima di ritirarti.
+
+## puzzles
+theme: mateIn1
+rating: 400-600
+count: 5

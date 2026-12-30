@@ -1,0 +1,905 @@
+group: endgames | Oyun sonları | Az taş kaldığında kazanılmış olanı kazan, kurtarılabileni kurtar.
+
+# endgames-rook-mate | Kale ile mat
+goal: Şah ve kale ile yalnız şaha karşı kazan.
+
+## say
+fen: 8/8/8/4k3/7R/8/8/4K3 w - - 0 1
+text: Kale bir duvardır. h4’ten bütün dördüncü yatayı tutar, böylece siyah şah aşağı inemez. Ama h5’te çekilen bir şah, onun yanından aşağı geçmesine izin verirdi. Kale tek başına mat yapamaz. Şahın gelip yardım etmeli.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4,a4
+draw: Rh4a4
+
+## do
+fen: 8/8/8/4k3/7R/4K3/8/8 w - - 0 1
+ask: Şimdi şahlar karşı karşıya. Bir şah çekerek siyah şahı bir yatay geri it.
+claim: lands:h5
+wrong: Re4+ | Kale orada güvende, ama siyah şah d5’e veya f5’e geçer ve aynı yatayda kalır.
+done: Şahın d4, e4 ve f4’ü tutuyor, bu yüzden siyah şah öne gelemez. Altıncı yataya geri dönmek zorunda ve duvar yukarı çıkar.
+
+## do
+fen: 8/k7/2K5/1R6/8/8/8/8 w - - 0 1
+ask: Şahlar henüz karşı karşıya değil. Kale ile bir bekleme hamlesi yap: b hattından aşağı in.
+claim: moves:rook
+claim: controls:b5,b6,b7
+claim: safe
+wrong: Ra5+ | Bu da mat eder: 1. Ra5+ Kb8 2. Ra1 Kc8 3. Ra8#. Ama burada bekleme hamlesini çalış ve kaleyi b hattında tut.
+done: Siyah şahının karşısına çıkmak zorunda: 1. Rb1 Ka6 2. Ra1# mat eder, 1. Rb1 Ka8 2. Kc7 Ka7 3. Ra1# de öyle. Şahlar karşı karşıyayken şah çekmek işe yarar.
+
+## do
+fen: 8/8/8/8/6k1/7R/8/3K4 w - - 0 1
+ask: Siyah şah kalene saldırıyor. Duvarı üçüncü yatayda tut, ama şahın sana ulaşamayacağı yere git.
+claim: moves:rook
+claim: controls:g3,h3
+claim: safe
+wrong: Rh8 | Kale orada güvende, ama duvar yıkıldı ve siyah şah aşağı inebilir.
+done: Duvar hâlâ ayakta. Kale ne kadar uzaktaysa, şahın ona yeniden saldırması o kadar uzun sürer.
+
+## find
+fen: 7k/R7/5K2/8/8/8/8/8 w - - 0 1
+ask: Şah köşede. İki hamlede mat et.
+line: Kg6 Kg8 Ra8#
+claim: Ra8# mate
+wrong: Rg7 | Şimdi Siyah şah altında değil ve hamlesi yok. Bu pat, yalnızca beraberlik.
+done: Siyah’ın tek bir hamlesi vardı ve o da şahının karşısındaki kareye götürüyordu. Sonra son yatayda çekilen şah mattı.
+
+## play
+fen: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+ask: Şaha karşı şah ve kale. Onun alanını daralt, şahını yaklaştır ve mat et.
+goal: win
+done: Duvar, şah, şah çekme. Şah çekme anı henüz gelmediyse, sessiz bir kale hamlesi sırayı Siyah’a verir.
+
+# endgames-bishops-mate | İki fille mat
+goal: Yalnız şahı iki fil ve şahınla bir köşeye sür.
+
+## say
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+text: Yan yana iki fil, birbirine komşu çaprazları tutar. Siyah şah böyle bir duvarı geçemez. Tek bir fil, ona öbür renkteki bütün kareleri bırakırdı.
+fact: attacks:d4-c5,b6,a7,e5,f6,g7,h8
+fact: attacks:e4-d5,c6,b7,a8,f5,g6,h7
+draw: Gd4a7 Gd4h8 Ye4a8 Ye4h7
+
+## tap
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Siyah şahın gidebileceği her kareye dokun.
+squares: moves e6
+done: Dört kare ve hiçbiri dışarı çıkmıyor. Ama filler gerisini tek başına yapamaz, bu yüzden beyaz şah yukarı gelir.
+
+## say
+fen: k7/8/1K6/8/4BB2/8/8/8 b - - 0 1
+text: Hedefin bu. Şah köşede. Bir fil şah çekiyor, öteki b8’i tutuyor, şahın da a7 ve b7’yi tutuyor. Her renk için bir filin olduğundan her köşe işe yarar.
+fact: mate
+fact: attacks:f4-b8
+fact: attacks:b6-a7,b7
+draw: Re4a8 Gf4b8
+
+## find
+fen: 6k1/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: c5’teki fil zaten f8’i tutuyor. İki hamlede mat et.
+line: Bc4+ Kh8 Bd4#
+claim: Bd4# mate
+wrong: Bd4 | Şimdi f8’i tutan yok ve siyah şah oradan kaçıyor.
+done: Önce bir fil şahı köşeye sürer, sonra öteki mat eder.
+
+## choose
+fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
+ask: Şah zaten köşede. Sessiz Bc4 hamlesi neye yol açar?
+right: Hemen beraberlik olur | loses:Bc4
+wrong: Bu şah mat | mate | c4’teki fil g8’i tutuyor, ama h8’deki şaha saldıran yok.
+wrong: Siyah kayıp, mat geliyor | not loses:Bc4 | Siyah artık hiç oynayamaz ve şah altında değil. Bu pat.
+done: g7, h7 ve g8’in hepsi tutuluyor, h8’e ise saldırılmıyor. Köşede şaha her zaman bir kare bırak ya da şah çek.
+
+## play
+fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
+ask: Şaha karşı şah ve iki fil. Duvarı koru, şahını getir ve siyah şahı bir köşeye sür.
+goal: win
+done: Önce duvar, sonra şah, sonra köşe. Her renk için bir filin olunca hiçbir kare erişilmez kalmaz.
+
+# endgames-square | Piyonun karesi
+goal: Bir şahın yalnız bir piyonu yakalayıp yakalayamayacağını bir bakışta gör.
+
+## say
+fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
+text: Bu piyon tek başına koşuyor ve sıra Siyah’ta. Piyondan son yataya bir kare çiz, yana doğru da o kadar uzat: b4, b8, f8, f4. Şimdi kareye girebilen bir şah piyonu yakalar. Burada bunu f4’te yapabiliyor.
+draw: Yb4 Yb8 Yf8 Yf4 Gg3f4
+
+## tap
+fen: 8/8/8/2P5/8/8/8/8 w - - 0 1
+ask: Bu piyonun gideceği üç adım var. Sağa doğru çizilen karesinin dört köşesine dokun.
+squares: square c5 c8 f8 f5
+done: Üç yatay yukarı, yani üç hat yana. Piyon ilerledikçe kare küçülür.
+
+## find
+fen: 8/8/8/1P6/5k2/8/8/7K b - - 0 1
+ask: Siyah sende. Piyonu yakala.
+line: Ke5
+claim: lands:e5
+wrong: Ke4 | Hâlâ dışarıda. 2. b6 Kd5 3. b7 Kc6 4. b8=Q sonrasında şah bir adım geç kalıyor.
+wrong: Kf5 | Hâlâ dışarıda. 2. b6 Ke6 3. b7 Kd7 4. b8=Q sonrasında şah bir adım geç kalıyor.
+done: Kare: b5, b8, e8, e5. 1...Ke5 2. b6 Kd6 3. b7 Kc7 oynanırsa şah zamanında yetişir.
+
+## find
+fen: 8/8/8/7k/8/8/1P6/7K w - - 0 1
+ask: Beyaz sende. Piyon hâlâ ilk karesinde. Yarışı kazan.
+line: b4
+claim: lands:b4
+wrong: b3 | 1. b3 Kg5 sonrasında siyah şah karenin içinde ve piyonu yakalıyor.
+done: İkinci yataydaki piyon bir hamlede iki adım gidebilir. Bu yüzden karesini üçüncü yataydan çiz: b3, b8, g8, g3. h5’teki şah dışarıda.
+
+## say
+fen: 8/8/2p5/P2k4/8/8/8/7K w - - 0 1
+text: Yola da bak. d5’teki şah a5, a8, d8, d5 karesinin içinde. Ama c6’daki kendi piyonu yolunu tıkıyor. 1. a6 Kd6 2. a7 Kc7 3. a8=Q sonrasında çok geç kalıyor.
+draw: Rc6 Yd5
+
+## find
+fen: 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+ask: Piyonun düşecek ve siyah piyon kaçıp gidiyor. Beraberliği yine de kurtaran bir fikir var.
+line: Kg7 h4 Kf6 Kb6 Ke5
+wrong: Kh7 | Kenar boyunca giden şahın yalnızca h piyonunun peşinden koşar ve onu hiç yakalayamaz. Kendi piyonunun da ona ihtiyacı var.
+done: Şah iki amaçla yürür. Siyah ...Kxc6 ile alırsa Kf4 piyonu yakalar. ...h3 ile koşmaya devam ederse Kd6 kendi piyonunu hedefe götürür. Çapraz yol, düz yol kadar hızlıdır.
+
+## play
+fen: 7k/6p1/8/8/K7/8/8/8 b - - 0 1
+ask: Şaha karşı şah ve piyon, Siyah sende. Beyaz şah karenin dışında: vezir çıkar ve mat et.
+goal: win
+done: Önce kareye bak, sonra koş. Şah ve vezirle matı zaten biliyorsun.
+
+# endgames-opposition | Opozisyon
+goal: Şahın en güçlü silahını kullan: yüz yüze durmak.
+
+## say
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+text: Şahlar aralarında bir kare varken karşı karşıya. İkisi de daha yaklaşamaz. Oynaması gereken taraf yol vermek zorunda, öbür tarafın ise opozisyonu var denir. Burada sıra Siyah’ta, yani opozisyon Beyaz’da.
+fact: attacks:e6-d7,e7,f7
+fact: attacks:e8-d7,e7,f7
+draw: Yd7 Ye7 Yf7
+
+## tap
+fen: 4k3/8/4K3/4P3/8/8/8/8 b - - 0 1
+ask: Sıra Siyah’ta. Siyah şahın gidebileceği her kareye dokun.
+squares: moves e8
+done: Her iki durumda da şahın öbür yandan geçer: 1...Kd8 2. Kf7 veya 1...Kf8 2. Kd7. Sonra piyonu hiçbir şey durduramaz.
+
+## find
+fen: 8/8/4k3/8/3K4/6P1/8/8 w - - 0 1
+ask: Beyaz sende. Şahını piyonun önüne geçir ve opozisyonu tekrar tekrar al.
+line: Ke4 Kf6 Kf4 Kg6 Kg4
+wrong: g4 | 1. g4 Kf6 sonrasında siyah şah piyonun önüne geçer ve beraberlik olur.
+wrong: Ke3 | 1. Ke3 Ke5 sonrasında opozisyon Siyah’ta ve şimdi sen yol vermek zorundasın.
+done: Her seferinde Siyah oynamak ve yol vermek zorunda kaldı. Şahın öncülük eder, piyon arkadan gelir.
+
+## find
+fen: 8/3k4/8/3PK3/8/8/8/8 b - - 0 1
+ask: Şimdi Siyah sende ve beraberlik istiyorsun. Şahın için tek kareyi bul.
+line: Ke7
+wrong: Kd8 | Beyaz 2. Kd6 ile yanıt verir ve opozisyonu alır. Şahın yol vermek zorunda.
+wrong: Kc7 | Beyaz 2. Ke6 ile yanıt verir ve şah piyonu d8’e kadar götürür.
+done: Şimdi Beyaz oynamak zorunda. 1...Ke7 2. d6+ Kd7 3. Kd5 Kd8 4. Ke6 Ke8 sonrasında yine şahın karşısındasın.
+
+## find
+fen: 4k3/8/8/8/8/2P2K2/8/8 w - - 0 1
+ask: Şahlar aralarında üç kare varken uzaktan da karşı karşıya gelebilir. Beyaz sende ve kazanmak istiyorsun.
+line: Ke4
+wrong: Ke3 | Siyah 1...Ke7 ile yanıt verir ve şahların arasında yine üç kare olur. Şimdi oynama sırası sende.
+done: Bu uzak opozisyondur. Şahların arasında bir, üç veya beş kare varken, oynamak zorunda olmayan taraf ona sahiptir.
+
+## play
+fen: 8/8/8/4k3/8/5PK1/8/8 w - - 0 1
+ask: Şaha karşı şah ve piyon. Opozisyonu al, şahın öncülük etsin ve piyonu vezire dönüştür.
+goal: win
+done: Bu tür oyun sonlarında her şah hamlesinden önce sor: şahlar karşı karşıya geldiğinde kim oynamak zorunda?
+
+# endgames-key-squares | Kilit kareler
+goal: Piyonun kesin terfi etmesi için şahının nereye gitmesi gerektiğini bil.
+
+## say
+fen: 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1
+text: Her piyonun kilit kareleri vardır. Şahın bunlardan birine ulaşırsa, sıra kimde olursa olsun piyon vezir olur. İkinci, üçüncü veya dördüncü yataydaki bir piyon için üç tane vardır. Piyonun iki yatay önündedirler.
+draw: Gd6 Ge6 Gf6 Ye4
+
+## tap
+fen: 4k3/8/8/8/8/2P5/8/4K3 w - - 0 1
+ask: Bu piyonun üç kilit karesine dokun.
+squares: square b5 c5 d5
+done: İki yatay ileride: kendi hattındaki kare ve iki yanındakiler. Yalnız bir şey önce gelir: siyah şah piyonu almak üzereyse onu kurtar.
+
+## choose
+fen: 4k3/8/8/4K3/8/4P3/8/8 w - - 0 1
+ask: Şahın bu piyonun bir kilit karesinde. Piyon şimdi e4’e gitmeli mi?
+right: Hayır, galibiyeti elden kaçırır | loses:e4
+wrong: Evet, e8’e daha çok yaklaşır | not loses:e4 | 1. e4 Ke7 sonrasında kilit kareler d6, e6 ve f6’ya çıktı ve Siyah hepsini tutuyor.
+done: Piyon ilerlerse kilit kareleri de ilerler. Önce şah, sonra piyon. Yedek bir piyon hamlesini saklamaya değer.
+
+## find
+fen: 8/5k2/8/8/2P5/8/3K4/8 w - - 0 1
+ask: Kilit kareler b6, c6 ve d6. Siyah şahtan uzak olan tarafa git.
+line: Kc3 Ke6 Kb4 Kd6 Kb5 Kc7 Kc5
+wrong: Kd3 | 1. Kd3 Ke6 sonrasında siyah şah bu tarafta da aynı hızda ve kilit kareleri tutuyor.
+wrong: c5 | 1. c5 Ke6 2. Kc3 Kd5 3. Kb4 Kc6 sonrasında siyah şah piyonun önünde durur ve beraberlik olur.
+done: Siyah yol vermek zorunda. ...Kd7 sonrasında Kb6, ...Kb7 sonrasında Kd6 oynarsın ve şahın bir kilit karede durur.
+
+## say
+fen: 3k4/8/8/4P3/8/8/8/4K3 w - - 0 1
+text: Beşinci yataydaki piyonun altı kilit karesi vardır: hemen önündeki yatay da sayılır. Altıncı yatayda da aynısı geçerlidir. a ve h hattındaki piyonlar başka kurallara uyar ve onların ayrı bir dersi var.
+draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
+
+## play
+fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
+ask: Şaha karşı şah ve piyon. Şahını f piyonunun bir kilit karesine götür, sonra terfi ettir ve kazan.
+goal: win
+done: Kilit karelerle hamle saymana gerek kalmaz. Yalnızca hangi şahın oraya önce ulaştığını sorarsın.
+
+# endgames-pawn-draw | Şah ve piyona karşı şahı tut
+goal: Son piyon rakibinde olduğunda beraberliği kurtar.
+
+## say
+fen: 8/3k4/8/3P4/3K4/8/8/8 b - - 0 1
+text: Bir piyon geridesin, ama yalnız şah burayı tutabilir. Olabildiğince uzun süre piyonun önünde kal. Geri çekilmen gerekirse, piyonun hattında dümdüz geri git. Böylece beyaz şah nereden gelirse gelsin karşısına çıkabilirsin.
+draw: Gd7d8 Yd5
+
+## find
+fen: 8/4k3/8/4PK2/8/8/8/8 b - - 0 1
+ask: Siyah sende. Beyaz şah öne gelmek istiyor. Beraberliği koru.
+line: Kf7
+wrong: Ke8 | Dümdüz geri, ama çok erken. 2. Ke6 sonrasında opozisyon Beyaz’da ve Beyaz kazanıyor.
+wrong: Kd7 | 2. Kf6 sonrasında beyaz şah piyonun yolunun yanında durur ve onu hedefe götürür.
+done: Şimdi şahlar karşı karşıya ve Beyaz oynamak zorunda. 1...Kf7 2. e6+ Ke7 3. Ke5 sonrasında sıradaki soru gelir.
+
+## find
+fen: 8/4k3/4P3/4K3/8/8/8/8 b - - 0 1
+ask: Şimdi geri çekilmen gerekiyor. Üç kare var ve yalnız biri yeterli.
+line: Ke8
+wrong: Kd8 | 2. Kd6 Ke8 3. e7 Kf7 4. Kd7 sonrasında piyon geçer.
+wrong: Kf8 | 2. Kf6 Ke8 3. e7 Kd7 4. Kf7 sonrasında piyon geçer.
+done: Dümdüz geri. 1...Ke8 2. Kd6 Kd8 veya 1...Ke8 2. Kf6 Kf8 ile beyaz şahın karşısına zamanında çıkarsın.
+
+## find
+fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
+ask: Beyaz şah bir taraf seçti. Ona yanıt ver.
+line: Kd8
+wrong: Kf8 | 2. Kd7 sonrasında beyaz şah e8’i tutar ve piyon yürümeye devam eder.
+done: 1...Kd8 2. e7+ Ke8 sonrasında Beyaz piyonu ancak 3. Ke6 ile koruyabilir ve bu pat olur.
+
+## choose
+fen: 4k3/8/3KP3/8/8/8/8/8 w - - 0 1
+ask: Aynı konum, ama bu kez sıra Beyaz’da. Siyah yine de tutabilir mi?
+right: Hayır, piyon geçiyor | not loses:e7
+wrong: Evet, tıpkı önceki gibi | loses:e7 | 1. e7 Kf7 2. Kd7 sonrasında piyon terfi eder. Siyah onun önündeki kareyi bırakmak zorundaydı.
+done: Beyaz şah piyonunun yanındayken iyi bir işaret: piyon yedinci yataya şah çekerek varırsa beraberlik olur. Şah çekmeden varırsa kazanır.
+
+## play
+fen: 8/8/3k4/3P4/3K4/8/8/8 b - - 0 1
+ask: Şah ve piyona karşı şah, Siyah sende. Piyonun önünde kal ve beraberliği koru.
+goal: draw
+done: Piyonun önünde dur, dümdüz geri git, sonra şahın karşısına çık. Üç kural beraberliği tekrar tekrar kurtarır.
+
+# endgames-rook-pawn | Kenar piyonu
+goal: Kenardaki bir piyonun neden bu kadar az kazandığını öğren.
+
+## say
+fen: k7/P7/K7/8/8/8/8/8 b - - 0 1
+text: a ve h hattındaki piyonlara kenar piyonu denir. Yanlarında tahta biter, bu yüzden saldıran şah öbür taraftan dolaşamaz. Savunan şah piyonun önündeki köşeye ulaşırsa beraberlik olur. Burada bu pat.
+fact: stalemate
+
+## find
+fen: 8/8/4k3/P7/1K6/8/8/8 b - - 0 1
+ask: Siyah sende. Beyaz şah seni dışarıda bırakmadan köşeye koş.
+line: Kd7
+also: Kd6
+wrong: Ke7 | Piyonun karesinin dışında. 2. a6 Kd7 3. a7 Kc7 4. a8=Q sonrasında çok geç kalırsın.
+wrong: Kd5 | 2. Kb5 sonrasında beyaz şah yolunu keser ve b6 ile b7’ye ilerler.
+done: d7’den veya d6’dan köşeye zamanında ulaşırsın. Beyaz şah kendi piyonunun önüne geçerse de onu c7’den içeri kapatırsın.
+
+## say
+fen: K7/P1k5/8/8/8/8/8/8 w - - 0 1
+text: Bu, beraberliğe giden öteki yol. Beyaz şah köşeye, kendi piyonunun önüne kendisi girdi ve siyah şah c7’de kapıyı kilitledi. Beyaz’ın hamlesi kalmadı. Bu da pat.
+fact: stalemate
+fact: attacks:c7-b8,b7
+draw: Yc7b8 Yc7b7
+
+## find
+fen: 8/8/K2k4/P7/8/8/8/8 w - - 0 1
+ask: Şimdi Beyaz sende. Siyah şahı köşeden uzak tut.
+line: Kb7
+also: Kb6
+wrong: Ka7 | 1. Ka7 Kc7 sonrasında kendi şahın piyonun önünde sıkışır ve beraberlik olur.
+wrong: Kb5 | 1. Kb5 Kc7 sonrasında siyah şah b8’e veya a8’e ulaşır.
+done: Kenar piyonunun yalnızca iki kilit karesi vardır, burada b7 ve b8. Şah oralardan a8’i tutar ve piyon yürüyebilir.
+
+## find
+fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
+from: K5jYf
+ask: Siyah sende ve bir piyon kazanıyorsun. Sonra beyaz şahı a1 köşesinden uzak tut.
+line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
+wrong: a5 | Beyaz geçerken alır: 1...a5 2. bxa6 Kb6 3. a7 Kxa7 ve yalnız şahlar kalır.
+done: Önce şah gider, piyonun yanındaki hattan aşağı. b2’den a1’i tutar ve piyon yürüyebilir.
+
+## play
+fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
+ask: Şah ve kenar piyonuna karşı şah, Siyah sende. Piyonun önündeki köşeye koş ve beraberliği koru.
+goal: draw
+done: Beraberliğe iki yol: köşeye kendin ulaş ya da beyaz şahı kendi piyonunun önünde içeri kapat.
+
+# endgames-outside | Uzaktaki geçer piyon
+goal: Ötekilerden uzaktaki bir piyonu, öbür tarafta kazanmak için kullan.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Geçer piyonun ne kendi hattında ne de yanındaki hatlarda önünde bir rakip piyon vardır. a5’teki piyon geçer piyon ve ötekilerin hepsinden uzakta. Buna uzaktaki geçer piyon denir.
+fact: passed:a5
+draw: Ga5a8
+
+## tap
+fen: 8/p4p2/4k1p1/7p/4KP1P/6P1/2P5/8 w - - 0 1
+ask: Burada iki tarafın da bir geçer piyonu var. Öteki piyonlardan daha uzakta olana dokun.
+squares: square a7
+done: a7’deki piyon. Onu durdurmak zorunda olan şah, öbür taraftaki piyonlardan çok uzakta kalır.
+
+## say
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+text: Piyonun vezir olması gerekmiyor. O bir yem. 1. a6 Kc6 sonrasında siyah şah a hattına yürümek zorunda. Şahın ise öbür yöne, artık kimsenin korumadığı piyonlara yürür.
+draw: Rd6c6 Gd4e5
+
+## do
+fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Siyah a piyonunu almak üzere. Bırak alsın. Şahınla siyah piyonlara doğru adım at.
+claim: moves:king
+claim: controls:d6,e6
+wrong: Kc4 | Bu yine kazanır, ama yanlış yöne gidiyor. a piyonu işini yaptı ve siyah piyonlar öbür tarafta.
+done: Siyah piyonu alırken sen yaklaşırsın: 1. Ke5 Kxa6 2. Kf6 Kb5 3. Kxf7 ve sırada g6’daki piyon düşer.
+
+## find
+fen: 8/8/2k3pp/p3p3/1PK1P2P/6P1/8/8 b - - 0 44
+from: syV3l
+ask: Siyah sende ve Beyaz a5’te almak istiyor. Piyonu yem olarak kullan.
+line: a4 b5+ Kb6 Kb4 a3 Kxa3 Kxb5
+wrong: axb4 | 1...axb4 2. Kxb4 sonrasında yemin gitti ve beyaz şah ortadan ilerliyor.
+done: Adımları say: beyaz şah a3’te, seninki b5’te. e4 ve g3’teki piyonlara önce sen ulaşırsın.
+
+## play
+fen: 8/5p2/3k2p1/P6p/3K1P1P/6P1/8/8 w - - 0 1
+ask: Uzaktaki geçer piyonlu piyon sonu. Siyah şahı uzağa çek, öteki piyonları al ve terfi ettir.
+goal: win
+done: Bir tarafta yem, öbür tarafta hasat. Uzaktaki geçer piyon bu yüzden bu kadar değerlidir.
+
+# endgames-breakthrough | Yarma
+goal: Üçüncüsü vezir olsun diye iki piyon feda et.
+
+## say
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+text: Üçe üç piyon ve hiçbiri geçer piyon değil. Ama beyaz piyonlar tahtada çok ileride ve siyah şah uzakta. İki piyon kendini feda ederse üçüncüsü geçer. Buna yarma denir.
+draw: Ga5 Gb5 Gc5
+
+## find
+fen: 8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1
+ask: Sıra Beyaz’da. Önce hangi piyon gitmeli? Sonuna kadar takip et.
+line: b6 axb6 c6 bxc6 a6
+wrong: a6 | 1. a6 bxa6 2. bxa6 sonrasında piyonların takılır ve siyah şah onları toplamaya gelir.
+wrong: c6 | 1. c6 bxc6 2. bxc6 sonrasında piyonların takılır ve siyah şah onları toplamaya gelir.
+done: a7’den gelen siyah piyon alırken hattından ayrıldı ve senin piyonun o hatta koşuyor. g7’deki şah karenin dışında.
+
+## find
+fen: 8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 1
+ask: Bu kez Siyah b6’da c piyonu ile aldı. Şimdi hangi piyon geçer?
+line: a6 bxa6 c6
+wrong: axb6 | 1. axb6 axb6 2. cxb6 sonrasında son piyonun b7’nin önünde takılır.
+done: Şimdi c hattı boş kaldı, bu yüzden c piyonu koşar. Önce öbür taraftaki piyonu feda et.
+
+## find
+fen: 6k1/8/4K3/8/ppp5/8/PPP5/8 b - - 0 42
+from: XrqwA
+ask: Şimdi Siyah sende ve Beyaz’ın şahı senin piyonlarına, seninkinin onun piyonlarına olduğundan daha yakın. Yarıp geç.
+line: b3 axb3 c3 bxc3 a3
+wrong: a3 | 1...a3 2. b3 sonrasında beyaz piyonlar tutunur ve şah seninkileri toplamaya döner.
+done: Aynı kalıp öbür taraftan. Terfiye üç adım kalmış bir piyon iki fedaya değer.
+
+## find
+fen: 7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1
+ask: Siyah sende, ama bu kez savunman gerekiyor. Yarmayı durdur.
+line: b6
+wrong: a6 | 2. c6 sonrasında beyaz piyonlardan biri geçer.
+wrong: c6 | 2. a6 sonrasında beyaz piyonlardan biri geçer.
+done: Yarma b6’da başlıyor, o yüzden önce kendi piyonunu oraya koy. Sonra aynı hattaki piyonla geri al: 1...b6 2. axb6 axb6 veya 1...b6 2. cxb6 cxb6. Öteki piyonla alsan Beyaz’ı içeri bırakırdın.
+
+## say
+fen: 8/ppp1k3/8/PPP5/4K3/8/8/8 w - - 0 1
+text: Başlamadan önce rakip şaha bak. Burada yakın ve fikir işlemiyor: 1. b6 cxb6 2. a6 bxa6 3. c6 Kd6 sonrasında şah son piyonu da alır ve Siyah’ın üç piyonu kalır.
+draw: Re7d6
+
+## play
+fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
+ask: Üçe üç piyon, Siyah sende. Yarıp geç, vezir çıkar ve kazan.
+goal: win
+done: Önce ortadaki piyon, sonra hangi hattın açık kaldığına bak. Kalıbı bilirsen saniyeler içinde bulursun.
+
+# endgames-triangulation | Bilerek hamle kaybetmek
+goal: Aynı konuma yeniden ulaş, ama sıra rakibinde olsun.
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1
+text: Sıra Siyah’ta ve pas geçmeyi tercih ederdi. 1...Kc7 2. Kc5 sonrasında Beyaz b6’ya gider ve a piyonunu alır. 1...Kd8 veya 1...Kb8 2. Kd6 Kc8 3. c7 sonrasında c piyonu kazanır. Her hamle durumu kötüleştiriyorsa buna zugzwang denir.
+draw: Gd5c5 Gd5d6
+
+## say
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+text: Aynı konum, ama sıra Beyaz’da. Doğrudan yollar işlemiyor: 1. Kd6 Kd8 2. c7+ Kc8 3. Kc6 pat olur, 1. Kc5 Kc7 sonrasında ise Beyaz geri dönmek zorunda. Keşke sıra Siyah’ta olsaydı.
+
+## do
+fen: 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+ask: Dolambaçlı git. c5’e de d5’e de bir adım uzaklıktaki bir kareye geri çekil.
+claim: moves:king
+claim: controls:c5,d5,d3
+wrong: c7 | 1. c7 Kxc7 sonrasında piyon gider, galibiyet de onunla birlikte.
+done: Siyah şah şimdi c7’ye geçerse Kc5 hemen güçlü olur. Bu yüzden ancak son yatayda bekleyebilir.
+
+## do
+fen: 3k4/8/p1P5/P7/2K5/8/8/8 w - - 0 1
+ask: Beyaz’ın şahı c4’te, Siyah’ınki d8’de. Henüz d5’e dönme: üçgenin ikinci kenarını çiz.
+claim: lands:d4
+wrong: Kd5 | 1. Kd5 Kc8 sonrasında sıra yine sende ve hiçbir şey kazanılmadı.
+done: d4’ten c5’e ve d5’e hâlâ ulaşırsın. Siyah yine oynamak zorunda ve yalnız son yatay güvenli.
+
+## do
+fen: 2k5/8/p1P5/P7/3K4/8/8/8 w - - 0 1
+ask: Siyah c8’e döndü. Üçgeni tamamla.
+claim: lands:d5
+wrong: Kc5 | 1. Kc5 Kc7 sonrasında siyah şah seni uzak tutar ve baştan başlaman gerekir.
+done: Baştaki konum, ama şimdi sıra Siyah’ta. Sen d5’e üç hamlede döndün, siyah şaha iki hamle gerekti. Buna üçgenleme denir.
+
+## play
+fen: 8/8/8/8/p2k4/P1p5/8/2K5 b - - 0 1
+ask: Piyon sonu, Siyah sende ve sıra sende. Bir üçgenle hamle kaybet, sonra kazan.
+goal: win
+done: Şahının gidebileceği kare sayısı öbür şahınkinden fazlaysa işe yarar. Denemeden önce onları say.
+
+# endgames-queen-pawn | Vezir, yedinci yataydaki piyona karşı
+goal: Terfiye bir adım kalmış piyonu durdur ve bunun ne zaman yapılamayacağını bil.
+
+## say
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+text: Siyah piyon kendi yedinci yatayında, terfiye bir adım uzakta ve şahı onu koruyor. Beyaz basit bir fikirle kazanır: siyah şah kendi piyonunun önüne geçmek zorunda kalana kadar şah çek. O zaman piyon ilerleyemez ve şahın yaklaşabilir.
+draw: Re2e1 Ga1
+
+## do
+fen: 8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1
+ask: Siyah şahın ya piyonunun önünü kapatmak ya da onu kaybetmek zorunda kalacağı şahı bul.
+claim: lands:f3
+wrong: Qxe2+ | Şah veziri alır ve yalnız iki şah kalır.
+wrong: Qf4+ | O şah g2’yi açık bırakır. Şah oraya çıkar ve baştan başlaman gerekir.
+done: e1’de şah kendi piyonunu tıkıyor. Bunun yerine g1’e giderse vezirin piyonu bedavaya alır.
+
+## do
+fen: 8/8/8/8/8/5Q2/4p3/K3k3 w - - 0 1
+ask: Piyon tıkandı, yani serbest bir hamlen var. Şahını piyona yaklaştır.
+claim: moves:king
+claim: controls:c1,c2
+wrong: Qxe2+ | Şah veziri alır ve yalnız iki şah kalır.
+done: Sonra her şey tekrarlanır: siyah şah dışarı çıkar, vezir onu e1’e geri sürer ve şahın bir adım daha atar. Sonunda şah ve vezir piyonu kazanır ya da mat eder.
+
+## find
+fen: 8/8/8/8/8/1Q6/2p5/1k5K b - - 0 1
+ask: Siyah sende, bir c piyonun var ve beyaz vezir şah çekiyor. Beraberliği kurtar.
+line: Ka1
+wrong: Kc1 | Beyaz’ın umduğu bu. Şah piyonu tıkıyor ve beyaz şahın yaklaşmak için zamanı oluyor.
+done: Piyonu rahat bırak. 1...Ka1 2. Qxc2 sonrasında Siyah’ın hamlesi yok ve şah altında değil: pat. Aksi halde Beyaz şah çekmeyi sürdürmek zorunda ve kendi şahı yaklaşmaya hiç zaman bulamaz.
+
+## say
+fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
+text: Kenar piyonu da berabere yapar. Siyah şah köşede duruyor ve hamlesi yok, bu yüzden Beyaz onu hemen yine dışarı bırakmak zorunda ve şah için hiç zaman bulamaz. Beyaz şah uzaktaysa a, c, f ve h piyonları böyle berabere olur.
+fact: attacks:b3-a2,b2,b1
+draw: Yb3b1 Yb3a2
+
+## choose
+fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
+ask: Şimdi piyon b hattında ve siyah şah yine köşeye saklanıyor. Bu da beraberlik mi?
+right: Hayır, Beyaz Qa4+ ile sürdürür | not loses:Qa4+
+wrong: Evet, aynı numara | loses:Qa4+ | Burada pat yok, çünkü şah her zaman b1’e gidebilir.
+done: 1. Qa4+ Kb1 sonrasında şah piyonunun önünde ve 2. Kg2 bir adım yaklaşır. b, d, e ve g piyonları kural olarak kaybeder.
+
+## play
+fen: 8/8/8/8/Q7/8/4p1k1/K7 w - - 0 1
+ask: Yedinci yataydaki piyona karşı vezir. Şaha piyonunun önünde şah çek, bir adım yaklaş ve tekrarla.
+goal: win
+done: Şah, kapatma, şahla bir adım. Önce piyonun hattına bak, sonucu bilirsin.
+
+# endgames-lucena | Köprü kur
+goal: Şahın piyonun önündeyken kale ve piyonla kaleye karşı kazan.
+
+## say
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+text: Piyon terfiye bir adım uzakta, ama kendi şahın yolunda duruyor. Siyah kale a hattını, siyah şah da c7 ve c8’i tutuyor, bu yüzden dışarı çıkamıyor. Bu Lucena konumu ve Beyaz onu ezbere bilmeye değer bir planla kazanır.
+fact: attacks:a2-a7,a8
+fact: attacks:d8-c7,c8
+draw: Ra2a8 Rd8c7
+
+## do
+fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+ask: Önce siyah şahı bir hat daha uzağa sür.
+claim: lands:d1
+wrong: Rc8+ | 1. Rc8+ Kd7 sonrasında siyah şah eskisi kadar yakın.
+done: Siyah şah e7’ye veya e8’e gitmek zorunda. Artık c7 boş ve şahın dışarı çıkabilir.
+
+## say
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+text: Ama acele etme. Şah hemen çıkarsa siyah kale onu kovalar: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+ ve hiçbir yerde sığınak yok. Bu yüzden kalen bir sığınak hazırlamalı.
+draw: Ra2c2 Ra2b2
+
+## do
+fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+ask: Sığınağı hazırla. Kaleni dördüncü yataya koy.
+claim: lands:d4
+done: Gösterişsiz görünüyor, ama kilit hamle bu. Bu planın adı köprü kurmak. Kalenin orada ne yaptığını birazdan göreceksin.
+
+## say
+fen: 1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1
+text: Şimdi şah dışarı çıkar ve şahlar başlar: 1. Kc7 Rc1+ 2. Kb6 Rb1+ 3. Kc6 Rc1+ 4. Kb5 Rb1+. Şah adım adım kendi kalesine doğru indi.
+draw: Gb8c7 Gc7b6 Gb6c6 Gc6b5
+
+## do
+fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
+ask: Siyah kale bir şah daha çekiyor. Buna bir son ver.
+claim: blocks:b1-b5
+wrong: Kc6 | Bu hata değil, ama şahlar sürer. Daha iyisi mümkün.
+done: Köprü tamam. 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q sonrasında piyon geçti. a veya h piyonuyla bu plan genellikle işlemez, çünkü şah yalnız bir taraftan çıkabilir.
+
+## play
+fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
+ask: Kaleye karşı kale ve piyon, şah piyonun önünde. Köprüyü kur, terfi ettir ve kazan.
+goal: win
+done: Şahın yolunu kes, kaleyi dördüncü yataya koy, şahı çıkar ve son şahı kapat.
+
+# endgames-philidor | Philidor’un duvarı
+goal: Şahın piyonun önündeyken kaleyle kale ve piyona karşı tut.
+
+## say
+fen: 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
+text: Siyah bir piyon geride ama kaybetmiyor. Siyah şah piyonun önünde duruyor ve kale bütün altıncı yatayı tutuyor, bu yüzden beyaz şah öne gelemiyor. Bu düzen, adını 18. yüzyılın ustalarından Philidor’dan alır.
+fact: attacks:a6-b6,c6,d6,e6,f6,g6,h6
+draw: Ra6h6
+
+## do
+fen: 4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1
+ask: Siyah sende. Beyaz şah öne gelmeden duvarı kur.
+claim: lands:a6
+wrong: Ra8 | Kale orada güvende değil. 2. Rh8+ Ke7 3. Rxa8 sonrasında gider.
+done: Piyon e5’te kaldığı sürece kaleyi altıncı yatay boyunca, şahın erişemeyeceği yerde gezdirmen yeter. Beyaz hiçbir yere varamaz.
+
+## do
+fen: 4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+ask: Beyaz piyonu sürdü. Şimdi arkasına geç: kaleni a hattında gidebildiği kadar aşağı götür.
+claim: lands:a1
+wrong: Rxe6 | Şah kaleyi alıverir.
+done: Piyon e6’ya gelince beyaz şahın arkasına saklanacak bir şeyi kalmaz. Kale arkaya geçmeden bu anı beklemenin nedeni bu.
+
+## find
+fen: 4k3/7R/3KP3/8/8/8/8/r7 b - - 0 1
+ask: Beyaz h8’de mat tehdit ediyor. Ne yaparsın?
+line: Rd1+
+also: Ra6+
+wrong: Kf8 | 2. e7+ Kg8 3. e8=Q+ Kxh7 sonrasında Beyaz’ın kalene karşı veziri olur ve bu kaybedilmiştir.
+wrong: Kd8 | 2. Rh8# ile hemen mat olur.
+done: Şah çek, yine şah çek. Beyaz şah sığınak bulamaz: uzağa giderse e6’daki piyonu kazanırsın.
+
+## find
+fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
+ask: Bu kez duvarı unuttun. Beyaz şah e6’da ve a8’de mat tehdidi var. Kendini kurtar.
+line: Rc6+
+wrong: Rc8 | Bu matı önler, ama kalen son yataya bağlanır ve beyaz şah ile piyon ilerler.
+wrong: Kd8 | 2. Ra8+ Kc7 3. Kf7 sonrasında şahın piyonun önünden uzağa sürüldü.
+done: Şah çekmek şahı e6’dan uzaklaştırır ve altıncı yataydaki duvar yeniden kurulur. Bu şah olmasa Siyah kaybederdi.
+
+## play
+fen: 3k4/R7/8/3PK3/8/8/7r/8 b - - 0 1
+ask: Kale ve piyona karşı kale, Siyah sende. Duvarı kur, bekle, sonra arkadan şah çek. Beraberliği koru.
+goal: draw
+done: Piyon oraya gelene kadar altıncı yatayda duvar. Sonra kale arkaya geçer ve şah çeker.
+
+# endgames-rook-behind | Kalenin yeri geçer piyonun arkasıdır
+goal: Kaleni piyonun her adımının ona yaradığı yere koy.
+
+## say
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+text: Beyaz kale geçer piyonunun arkasında duruyor. Piyonun her adımıyla ona daha çok yer açılır. Siyah kale önde duruyor ve her adımla yeri azalıyor. Kalelerin yeri bu yüzden geçer piyonların arkasıdır.
+fact: passed:a5
+draw: Ga1a5 Ra6a5
+
+## do
+fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
+ask: Sıra Beyaz’da. Kurala uy: kaleni geçer piyonunun arkasına koy.
+claim: lands:a1
+done: Piyonun arkası. Buradan piyonun basacağı her kareyi tutar.
+
+## find
+fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
+ask: Kural rakip piyonlara karşı da bir o kadar iyidir. Beyaz sende. h piyonunu kazan.
+line: Rh7
+wrong: Kd4 | 1. Kd4 h3 2. Ke3 h2 sonrasında siyah şah piyonu korur ve kalen çok geç kalır.
+wrong: Rf4 | 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2 sonrasında siyah şah piyonu destekler ve sonunda kaleni onun için vermek zorunda kalırsın.
+done: Kale arkadan piyonu baştan sona gözünden kaçırmaz: 1. Rh7 h3 2. Rxh3+.
+
+## do
+fen: 6k1/5pp1/7p/P2R4/8/7P/2r2PP1/6K1 b - - 0 1
+ask: Şimdi Siyah sende. Beyaz geçer piyonun arkasına geç.
+claim: lands:a2
+done: Kalen piyona saldırır ve nereye giderse peşinden gider. Beyaz kale onu korumak zorunda ve serbest değil.
+
+## say
+fen: R7/P5k1/8/8/2K5/8/8/r7 w - - 0 1
+text: Tersi olunca ne olduğuna bak. Beyaz kale kendi piyonunun önünde gömülü kalmış. Ayrılırsa piyon düşer. Şah yardıma gelirse siyah kale arkadan şah çeker. Beyaz bunu kazanamaz.
+fact: attacks:a1-a7
+draw: Ra1a7
+
+## play
+fen: 8/6k1/r7/P7/2K5/8/8/R7 w - - 0 1
+ask: Kaleye karşı kale ve piyon, kalen piyonun arkasında. Şahı piyona götür, terfi ettir ve kazan.
+goal: win
+done: Kale arkadan çalışır, şah önde yolu temizler. Kenar piyonu bile böyle kazanır.
+
+# endgames-rook-cut | Şahın yolunu kes
+goal: Kaleni, rakip şahı piyonundan uzak tutan bir duvar olarak kullan.
+
+## say
+fen: 8/8/6k1/2KP4/8/8/3r4/5R2 w - - 0 1
+text: f1’deki kale bütün f hattını tutuyor. Siyah şah onu geçemez, bu yüzden piyonun önüne hiç geçemez. Buna şahın yolunu kesmek denir ve kale sonlarında çoğu zaman oyunu bu belirler.
+fact: attacks:f1-f2,f3,f4,f5,f6,f7,f8
+fact: passed:d5
+draw: Gf1f8
+
+## find
+fen: 8/5k2/8/2KP4/8/8/3r4/7R w - - 0 1
+ask: Siyah şah piyonunun önünde durmak istiyor. Hangi kale hamlesi bunu önler?
+line: Re1
+wrong: Kc6 | 1. Kc6 Ke7 sonrasında siyah şah tam zamanında yetişir.
+wrong: Rf1+ | 1. Rf1+ Ke7 sonrasında şah çekmek, şahı yalnızca gitmek istediği yere sürmüş olur.
+done: Duvar şimdi e hattında, şah ile piyonun tam arasında. Sessiz bir hamle şah çekmekten daha güçlüydü.
+
+## tap
+fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
+ask: Sıra Siyah’ta. Siyah şahın gidebileceği her kareye dokun.
+squares: moves f7
+done: Hiçbiri e hattında değil. Şah duvarın yanlış tarafından bakakalmak zorunda.
+
+## find
+fen: 8/8/5k2/2KP4/8/8/3r4/7R b - - 0 1
+ask: Şimdi Siyah sende ve duvar henüz kurulmadı. Hemen ne yapmalısın?
+line: Ke7
+wrong: Kf5 | 2. Re1 sonrasında duvar kurulur ve şahın yanlış tarafında kalır.
+wrong: Rc2+ | 2. Kd6 sonrasında beyaz şah piyonunu destekler ve kendi şahın hâlâ dışarıda kalır.
+done: Philidor’un duvarından bildiğin gibi, şahın piyonun önündeyken beraberliği korur.
+
+## say
+fen: 8/8/8/K7/1P5R/3k4/8/1r6 w - - 0 1
+text: Duvar bir yatay boyunca da uzanabilir. Siyah şah piyonun arkasında sıkıştı ve Beyaz kazanır. Bir şeyi daha unutma: piyonunun daha uzun yolu varsa, yalnız bir hatla yolu kesilen şah çoğu zaman tutunur. İki veya üç hat daha iyidir.
+fact: attacks:h4-g4,f4,e4,d4,c4,b4
+draw: Gh4b4
+
+## play
+fen: 8/6k1/2KP4/8/8/8/3r4/5R2 w - - 0 1
+ask: Kaleye karşı kale ve piyon, siyah şahın yolu kesik. Piyonu sür, köprü kur ve kazan.
+goal: win
+done: Önce duvar, sonra piyon, sonra köprü. Tek piyonlu kazanılan birçok kale sonu bu sırayı izler.
+
+# endgames-vancura | Kenar piyonunu yandan tut
+goal: Piyona yandan saldırarak kaleyle kale ve kenar piyonuna karşı berabere yap.
+
+## say
+fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
+text: Beyaz’ın kalesi kendi piyonunun önünde duruyor. Siyah kale piyona yandan saldırdığı için beyaz kale ayrılamıyor. Siyah şah g7’de veya h7’de bekliyor. Bu Vancura konumu ve beraberliktir.
+fact: attacks:f6-e6,d6,c6,b6,a6
+fact: passed:a6
+draw: Rf6a6
+
+## find
+fen: R7/6k1/P7/8/3K4/8/8/4r3 b - - 0 1
+ask: Siyah sende. Beyaz şah piyona doğru yolda. Kalenin yeri neresi?
+line: Re6
+wrong: Ra1 | 2. Kc5 Kf6 3. Kb6 Rb1+ 4. Ka7 sonrasında şah piyonunun önüne saklanır ve sonra beyaz kale dışarı çıkar.
+wrong: Rd1+ | 2. Kc5 Rc1+ 3. Kb6 Rb1+ 4. Ka7 sonrasında şah piyonunun önüne saklanır ve artık şahın kalmaz.
+done: Kale yandan piyona sürekli saldırır. Beyaz’ın kalesi a8’de kalıp onu korumak zorunda.
+
+## find
+fen: R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1
+ask: Artık piyonu beyaz şah koruyor, bu yüzden a8’deki kale ayrılmakta serbest. Ne yaparsın?
+line: Rf5+
+wrong: Kh7 | 2. Rb8 sonrasında beyaz kale dışarıda ve piyonu artık hiçbir şey durduramaz.
+done: 1...Rf5+ 2. Kb6 Rf6+ sonrasında şahlar sürer. Yandan geldikleri için piyon şaha sığınak olmaz. Şah uzaklaşırsa piyona yine saldırırsın.
+
+## find
+fen: R7/P5k1/5r2/8/2K5/8/8/8 b - - 0 1
+ask: Bu kez piyon a7’ye gitti. Kalenin yeri şimdi neresi?
+line: Ra6
+also: Rf4+
+wrong: Kf7 | 2. Rh8 Ra6 3. a8=Q Rxa8 4. Rxa8 sonrasında Beyaz bir kale önde.
+done: Artık kalenin yeri piyonun arkası. Piyonun kendisi a7’de, bu yüzden beyaz şah oraya saklanamaz ve arkadan çektiğin şahlar hiç bitmez.
+
+## choose
+fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
+ask: Siyah bir hamle yapmak zorunda. f7 şah için iyi bir kare mi?
+right: Hayır, tuzağa doğru yürür | loses:Kf7
+wrong: Evet, daha çok yaklaşır | not loses:Kf7 | 1...Kf7 2. Rh8 Rxa7 3. Rh7+ sonrasında Beyaz kaleyi kazanır.
+done: Rh8 terfi etmeyi tehdit eder ve kale piyonu alırsa yedinci yatay boyunca çekilen bir şah onu kazanır. Şah g7’de veya h7’deyken h8’i tutar ve numara kalmaz.
+
+## play
+fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
+ask: Kale ve a piyonuna karşı kale, Siyah sende. Piyona yandan saldır, şah çek ve beraberliği koru.
+goal: draw
+done: Kale yanda, şah g7’de veya h7’de ve beyaz şah piyonu koruduğu her seferde bir şah.
+
+# endgames-opposite-bishops | Hiç karşılaşmayan filler
+goal: Filin öbür rengin sahibi olduğu için iki piyon gerideyken beraberliği koru.
+
+## say
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+text: Bir fil açık karelerde, öteki koyu karelerde koşar. Bunlar farklı renkli fillerdir ve hiç karşılaşamazlar. Siyah iki piyon önde, ama Beyaz’ı açık kare olan d3 ve e4’ten hiçbir şey uzaklaştıramaz. Bu beraberlik.
+fact: light:e4
+fact: light:d3
+fact: dark:f8
+fact: ahead:black=2
+
+## tap
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Siyah filin gidebileceği her kareye dokun.
+squares: moves f8
+done: Hepsi koyu ve bu hiç değişmez. Açık kareler Beyaz’ındır.
+
+## find
+fen: 2B2b2/8/3k4/3pp3/8/4K3/8/8 w - - 0 1
+ask: Siyah piyonlar yan yana ilerlemek istiyor. Filin bunu nerede önler?
+line: Bf5
+wrong: Kd3 | 1. Kd3 e4+ sonrasında d piyonu e piyonunu tutar ve ikisi de koyu karelerden ilerler; filin onları orada durduramaz.
+done: Fil e4’ü tutuyor. 1. Bf5 d4+ 2. Kd3 sonrasında şahın ve filin, önceki gibi, piyonların önündeki açık kareleri tutar.
+
+## do
+fen: 8/8/8/8/1b6/2kp4/8/3K1B2 w - - 0 1
+ask: Siyah’ın tek piyonu kaldı. Bütün tehlikeye hemen son ver.
+claim: captures:d3
+done: Şah ve fil tek başlarına mat yapamaz. Rakibinin yalnız bir fili ve bir piyonu kaldıysa, filini o piyon için vermeye değer.
+
+## say
+fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
+text: Ama dikkat et. Burada iki piyon birbirinden uzakta ve şah ile fil ikisini birden durduramaz. Beyaz kaybeder. Tahtada vezir veya kale varken de farklı renkli filler saldırana yarar, çünkü savunan fil aynı kareleri tutamaz.
+fact: light:f1
+fact: dark:d6
+fact: passed:b4
+fact: passed:f4
+draw: Rb4b1 Rf4f1
+
+## play
+fen: 5b2/8/3k4/4p3/3pB3/3K4/8/8 w - - 0 1
+ask: Farklı renkli filler ve Siyah iki piyon önde. Şahı ve fili açık karelerde tut ve beraberliği koru.
+goal: draw
+done: Siyah piyonlar açık kareleri hiç geçemedi. Yan yana iki piyon her zaman yetmez.
+
+# endgames-wrong-bishop | Yanlış fil
+goal: Bir fil ve bir kenar piyonunun ne zaman kazanamadığını bil.
+
+## say
+fen: 7k/8/6KP/8/8/3B4/8/8 b - - 0 1
+text: Beyaz’ın bir fili ve bir piyonu fazla, yine de beraberlik. Piyon h8’de terfi etmek zorunda. Orası koyu bir kare ve fil açık karelerde koşuyor, bu yüzden şahı köşeden hiç çıkaramaz. Bu yanlış fil.
+fact: light:d3
+fact: dark:h8
+draw: Rh8
+
+## choose
+fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
+ask: Beyaz’ın bu piyonla kazanması için hangi file ihtiyacı olurdu?
+right: Koyu karelerde koşan bir file | dark:h8
+wrong: Açık karelerde koşan bir file | light:h8 | h8’e hiç saldıramaz ve siyah şah köşede kalıverir.
+done: Fil, piyonun terfi ettiği köşeyi tutabilmeli. Bu yalnız a ve h piyonları için önemlidir. Öteki piyonlarda bir fil fazlalığı neredeyse her zaman kazanır.
+
+## find
+fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
+ask: Siyah sende. Beyaz’da yanlış fil var, ama henüz köşede değilsin. Ne oynarsın?
+line: Kg7
+also: Kf7
+wrong: Ke7 | 2. h6 Kf7 3. Bh7 sonrasında köşeye giden yol kapanır.
+done: Artık seni h8’den kimse uzak tutamaz. Şahın oraya vardığında Beyaz ilerleyemez.
+
+## find
+fen: 8/5k2/7P/8/5K2/3B4/8/8 w - - 0 1
+ask: Şimdi Beyaz sende. Siyah şah bir adım geç. Nasıl kazanırsın?
+line: Bh7
+wrong: h7 | 1...Kg7 sonrasında şah h8’e ulaşır ve beraberlik olur.
+wrong: Kg5 | 1...Kg8 sonrasında şah köşeye ulaşır ve beraberlik olur.
+done: Piyon g7’yi, fil g8’i tutuyor, bu yüzden siyah şah köşeye giremiyor. Şimdi kendi şahın piyona yardıma gelir.
+
+## find
+fen: 8/6k1/4n3/6PP/6K1/3B4/8/8 b - - 0 1
+ask: Siyah sende ve iki piyon geridesin. Beraberliğe giden yolu bul.
+line: Nxg5
+wrong: Nf4 | 2. Kxf4 sonrasında Beyaz’ın iki piyonu da kalır ve g piyonu kazanır.
+done: 1...Nxg5 2. Kxg5 sonrasında yalnız h piyonu ve yanlış fil kalır, şahın da köşenin yanında. Kaybederken bu oyun sonunu ara.
+
+## play
+fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
+ask: Beyaz’ın bir h piyonu ve h8’i tutamayan bir fili var. Şahını köşeye getir ve beraberliği koru.
+goal: draw
+done: Köşeden h8 ile yanındaki kareler arasında gidip gelmen yeter. Beyaz kareleri elinden alabilir, ama bu yalnızca pata götürür.
+
+# endgames-knight-pawn | At piyonu durdurur
+goal: Terfi etmek üzere olan piyonu yalnız bir atla tut.
+
+## say
+fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
+text: Beyaz’ın şahı uzakta, ama at b1’i tutuyor. Piyon terfi ederse at yeni veziri alır ve iki yalnız şah beraberlik demektir. Yani bir at çoğu zaman bir piyonu tek başına durdurabilir. Her şeyden önce onun önündeki bir kareyi tutmalı.
+fact: attacks:a3-b1
+draw: Ga3b1
+
+## tap
+fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
+ask: Bir piyon daha, c2’de. At c1’i hangi karelerden tutabilir? Hepsine dokun.
+squares: square a2 b3 d3 e2
+done: Dört tane var. Bir şah atı bunlardan birinden kovarsa at başka birine giden yolu bulmalı ve bir şah çekmek çoğu zaman ona bu zamanı verir.
+
+## find
+fen: 8/8/8/8/2k5/8/1pN5/7K w - - 0 1
+ask: Beyaz sende ve piyon terfi etmek üzere. Onu atınla durdur.
+line: Na3+ Kb3 Nb1
+wrong: Ne3+ | 1...Kd3 sonrasında atın b1’e dönüş yolu kalmaz ve piyon terfi eder.
+wrong: Kg2 | Şahın çok fazla uzakta. Piyon terfi ediverir.
+done: Şah çekmek zaman kazandırdı ve at b1’de piyonu tıkıyor. Şah ona saldırmak için c2’ye gelirse at bir şah daha çekerek a3’e döner.
+
+## find
+fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
+ask: Kenar piyonu daha zordur, çünkü atın kenarda daha az yeri var. Onu durdur.
+line: Nb3+ Kc3 Nc1 Kb2 Nd3+
+wrong: Nb1 | 1...a2 sonrasında piyon ata saldırır ve a1’de ya da b1’de terfi eder.
+done: At c1’den a2’yi tutar. Şah ona saldırınca şah çekerek ayrıldı. Şah c3’e dönerse at da c1’e döner.
+
+## choose
+fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
+ask: Burada kenar piyonu zaten a2’de. Sıra Siyah’ta. At onu tutuyor mu?
+right: Hayır, şah atı kovar | not loses:Kb3
+wrong: Evet, a1’i tutuyor | loses:Kb3 | 1...Kb3 2. Na1+ Kb2 sonrasında at köşede yakalanır.
+done: a1’e yalnız c2 ve b3 bir at sıçraması uzakta. Bu yüzden yedinci yatayındaki bir kenar piyonu genellikle tek atı yener. Onu daha önce durdurmalısın.
+
+## play
+fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
+ask: Piyona karşı at ve şahın uzakta. Piyonu atla tut ve berabere yap.
+goal: draw
+done: Piyonun önündeki kareyi tut ve zaman kazanmak için şah çek. Yapabildiğinde atı piyon için ver.
+
+# endgames-simplify | Takasla kazanılan bir oyun sonuna geç
+goal: Son taşları ancak piyon sonu kazanılıyorsa takas et.
+
+## say
+fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
+text: Beyaz kaleleri takas edebilir: 1. Rxa5 Kxa5 2. f5. Siyah şah piyonun karesinin dışında, bu yüzden piyon terfi eder. Kaleler tahtada kalsa Siyah tutunurdu. Piyon sonuna götüren takas geri alınamaz, o yüzden önce sonuna kadar say.
+fact: passed:f4
+draw: Ga2a5 Gf4f8
+
+## find
+fen: 8/8/3B4/1p6/1P2kn2/2K5/8/8 w - - 16 58
+from: 9qzAj
+ask: Ata karşı fil ve birer piyon. Kazanmanın yolunu bul.
+line: Bxf4 Kxf4 Kd4
+wrong: Bc5 | Fil güvende, ama siyah şah ve at birlikte tutunuyor. Daha iyisi mümkün.
+done: Taşlar gidince yalnız şahlar sayılır ve seninki piyonlara daha yakın. b5’te alır ve kendi piyonunu hedefe götürür.
+
+## choose
+fen: 5rk1/8/8/2P5/5R2/6K1/8/8 b - - 0 1
+ask: Siyah sende, bir piyon geridesin. f4’teki kaleleri takas etmeli misin?
+right: Hayır, piyon sonu kaybedilir | loses:Rxf4
+wrong: Evet, takas savunana yarar | not loses:Rxf4 | 1...Rxf4 2. Kxf4 Kf7 3. Ke5 Ke7 4. c6 Kd8 5. Kd6 sonrasında piyon geçer.
+done: Piyonu az olan taraf taş değil, piyon takas etmeli. Kaleler tahtadayken Siyah hâlâ tutunabilir, örneğin şah çekerek ve bir duvarla.
+
+## find
+fen: 8/p7/5k2/8/8/r5R1/5KP1/8 b - - 5 48
+from: 3m3pS
+ask: Siyah sende, birer piyon var. Takas edip kazanabilir misin? Kareyi düşün.
+line: Rxg3 Kxg3 a5
+wrong: Ra2+ | Şah çekmek bir şeyi değiştirmez. Kaleler tahtadayken Beyaz tutunur.
+done: 2...a5 sonrasında beyaz şah a piyonunun karesinin dışında ve Beyaz’ın kendi piyonu çok yavaş.
+
+## find
+fen: 8/8/r1p3k1/8/8/P2K1R2/8/8 b - - 2 42
+from: 1AGmg
+ask: Siyah sende. İki alış kazanılan bir piyon sonuna götürür. Sonuna kadar gör.
+line: Rxa3+ Ke2 Rxf3 Kxf3 Kf5
+wrong: Ra4 | Bu piyonu durdurur, ama Beyaz tutunur. a3’teki piyon şah çekerek alınabilir.
+done: Şahlar karşı karşıya ve Beyaz oynamak zorunda. Opozisyon sende, şahın c piyonunun önüne geçer ve piyon terfi eder.
+
+## play
+fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
+ask: Birer kale var ve bir piyonun fazla. Kaleleri takas et, şahını piyonun önünde tut ve kazan.
+goal: win
+done: Takastan sonra şaha karşı şah ve piyon kaldı; bunu kazanmayı biliyorsun. Basit oyun sonlarını bilmeye bu yüzden değer: hangi takasların iyi olduğunu söylerler.
