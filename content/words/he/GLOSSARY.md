@@ -24,7 +24,7 @@ One choice per term. Follow it everywhere.
 - check שח; give check: נותן שח · checkmate / mate מט · stalemate פט · draw תיקו · resign להיכנע
 - castle להצריח (הצריחו) · castling הצרחה · short הצרחה קצרה · long הצרחה ארוכה
 - capture / take להכות (הכו) · "take back" after a capture: להכות בחזרה (הכו בחזרה) · undo your own move: להחזיר את המהלך
-- "hit / strike" with a move that captures nothing: לתקוף (never להכות); "strike back / hit back": להשיב מכה
+- "hit / strike" with a move that captures nothing: לתקוף (never להכות); "strike back / hit back": להשיב מכה or להחזיר מכה
 - "win back": לזכות ב... בחזרה (זכו ברגלי בחזרה). להחזיר רגלי means to give it back
 - "trade": החלפה, להחליף (החליפו) · "exchange" (rook for minor piece): איכות · Exchange Variation: וריאציית ההחלפה
 - sacrifice הקרבה · gambit גמביט · en passant אן פסאן · promotion הכתרה · underpromotion תת-הכתרה
