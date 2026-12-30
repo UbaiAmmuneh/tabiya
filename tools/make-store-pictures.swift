@@ -87,6 +87,8 @@ func picture(_ words: String, _ page: Page, _ screen: String, _ path: String, _ 
 
 for (number, page) in pages.enumerated() {
   picture(page.words, page, page.phone, "store/apple/iphone-\(number + 1).png", 1320, 2868, unit: 1)
+  // The App Store asks for the medium size and takes the large one too.
+  picture(page.words, page, page.phone, "store/apple/iphone-medium-\(number + 1).png", 1206, 2622, unit: 1206 / 1320)
   picture(page.words, page, page.phone, "store/play/phone-\(number + 1).png", 1080, 1920, unit: 0.72)
 }
 for (number, page) in pages.filter({ $0.tablet != nil }).enumerated() {

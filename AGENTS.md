@@ -53,7 +53,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
   the app. A name comes off that list once the file passed its check and somebody else has read it.
 - After editing database tables: `dart run build_runner build` in `app`
 
-The remote is `origin`, a private repository in the owner's personal GitHub account. The owner wants it up to date
+The remote is `origin`, since 2026-12-30 a public repository in the owner's personal GitHub account: every commit is
+published at once, so nothing private may go into one. The owner wants it up to date
 at all times: `tools/hooks/post-commit` pushes after every commit. In a new clone, switch it on with
 `git config core.hooksPath tools/hooks`. If it says `NOT PUSHED`, push by hand.
 

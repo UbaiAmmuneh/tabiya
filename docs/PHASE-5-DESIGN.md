@@ -57,7 +57,8 @@ A rail in place of the bottom bar from 840 points. Text columns stop at 640 poin
 words wherever there is room. `Info.plist` allows every orientation on an iPad, as the store requires.
 
 ## Store
-- Icon and launch screen: a station on a line, on a board square. Light, dark and tinted for iOS, adaptive
+- Icon and launch screen: one line of the map that draws a knight, with a station as its eye (since
+  2026-12-30; before that a station on a line, on a board square). Light, dark and tinted for iOS, adaptive
   and themed for Android.
 - Texts in English in `store/`: name, subtitle, description, keywords, what is new. Pictures made from
   the app by a script, for each size the stores ask for.

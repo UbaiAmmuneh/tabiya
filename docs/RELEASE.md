@@ -4,9 +4,7 @@ What only the owner can do is marked **Owner**. Everything else is a command.
 
 ## Once
 1. **Owner: make the source public.** The GPL gives everyone who gets the app a right to its source, so this
-   comes before the first tester. The source is at `github.com/UbaiAmmuneh/tabiya`, private until then: change it in
-   the settings of the repository. Look through `git log` first. What becomes public too is the name on the commits
-   and the number of the Apple developer team in the iOS project.
+   comes before the first tester. Done on 2026-12-30: `github.com/UbaiAmmuneh/tabiya`.
 2. The About page names that address (`sourceAddress` in `app/lib/settings/about_page.dart`). The release check
    reminds you as long as nobody else can open it.
 3. **Owner: a place for the privacy page.** `store/privacy.md` in the public repository is enough. Both stores
