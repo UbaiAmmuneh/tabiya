@@ -27,12 +27,17 @@ def move(uci):
 def picture(name): phone.picture(f'build/shots/release-{name}.png')
 def answer(level):
     text, _ = wait_for(r'(Black|White) played'); print(f'ANSWER {level}: {text!r}', flush=True)
+    return text
 
 run('shell', 'am', 'start', '-W', '-n', f'{app}/.MainActivity')
 phone.skip_first_run(); tap('^Play')
 tap('^White'); tap('^Start the game')
-wait_for('Your move'); move('e2e4'); answer('level 3, Maia')
-# Whatever Black played, the bishop on a6 or the queen on h5, g4 or a4 may be lost for nothing.
+wait_for('Your move'); move('e2e4')
+# The bishop is lost for nothing on a6, unless Black has put a knight there.
+for _ in range(6):
+    if 'Na6' not in answer('level 3, Maia'): break
+    tap('^Take back'); time.sleep(1); move('e2e4')
+else: sys.exit('FAIL: Black always plays Na6')
 move('f1a6'); time.sleep(4)
 text, _ = wait_for('is a mistake here|Black played'); print(f'COACH: {text!r}', flush=True); picture('coach')
 if 'mistake' not in text: sys.exit('FAIL: the coach said nothing about a lost bishop')
