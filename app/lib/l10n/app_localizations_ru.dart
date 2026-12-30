@@ -308,7 +308,7 @@ class StringsRu extends Strings {
       other: 'Снова через $days дня',
       many: 'Снова через $days дней',
       few: 'Снова через $days дня',
-      one: 'Снова через $days день',
+      one: 'Снова завтра',
     );
     return '$_temp0';
   }

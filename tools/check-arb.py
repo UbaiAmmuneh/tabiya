@@ -94,6 +94,10 @@ def check(language):
                     missing -= {'two'}
                 if missing:
                     issues.append(f'{name} has no {sorted(missing)}')
+                # Flutter knows only one of the two, and takes the later one without a word.
+                for number, word in (('=0', 'zero'), ('=1', 'one'), ('=2', 'two')):
+                    if number in cases and word in cases:
+                        issues.append(f'{name} has both {number} and {word}')
         for name in {n for n, kind, _ in chosen if kind == 'select'}:
             ours = [c for n, kind, c in choices if n == name and kind == 'select']
             theirs = [c for n, kind, c in chosen if n == name and kind == 'select']

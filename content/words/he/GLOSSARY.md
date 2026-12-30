@@ -32,10 +32,13 @@ One choice per term. Follow it everywhere.
 - "step back": היסוגו or חזרו אחורה (נסוגו is past tense) · "push past": להתקדם הלאה · "by force": באופן כפוי
 - "free" (nothing protects it): בחינם, לא מוגן. רגלי חופשי is only a passed pawn
 - "You have Black / White": אתם משחקים בשחור / בלבן (or אתם בצד השחור)
-- a pawn "looks at" a square: שולט על · a piece "looks at": מכוון אל
+- a pawn "looks at" a square: שולט על · a piece "looks at": מכוון אל · the instruction "look at f7" for a piece: כוונו אל f7 (הסתכלו על only when the learner should look)
+- "From f6 it did / would / will": מ-f6 כן (on f6: ב-f6 כן)
+- "ask the bishop with ...h6": שאלו עם ...h6 את הרץ מה הוא רוצה
 
 ## Structure and strategy
-- open file טור פתוח · half-open file טור חצי פתוח
+- open file טור פתוח · half-open file טור חצי פתוח · a named file always with ה-: טור ה-c, also for "a half-open c-file" (טור ה-c חצי פתוח לכם, את טור ה-c החצי פתוח)
+- "doubled c-pawns": רגלים כפולים בטור ה-c · "no b-pawn": אין רגלי בטור ה-b · "a lone d-pawn": רגלי בודד בטור ה-d (never רגלי c)
 - passed pawn רגלי חופשי · isolated pawn רגלי מבודד · backward pawn רגלי מפגר · doubled pawns רגלים כפולים
 - pawn chain שרשרת רגלים · pawn structure מבנה רגלים · space מרחב · weak חלש
 - tempo טמפו ("costs time" = עולה בזמן) · development פיתוח · setup מערך

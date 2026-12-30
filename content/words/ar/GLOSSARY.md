@@ -9,6 +9,9 @@ One choice per term. Use these and no others.
   the learner to act use the imperative (ابدأ، تابع، العب). Keep tanwin (ًا); other vowel marks only
   where a word would be misread (بيّت، طوّر، تثبّت، ابنِ for build, أنهِ for end).
 - Two pawns, knights or squares take the dual: بيدقاك على d4 وe3 يقفان. Plural only from three on.
+- Three or more pieces, pawns or squares take the feminine singular: الوزير والملك والفيل تفعل ذلك، البيادق تحميه.
+  Masculine plural (يلعبون، هم) only for people.
+- ل and ب before a square or a move: with ـ and a space: لـ d4، لـ ...d5، بـ e4.
 - All six pieces are masculine, so verbs and adjectives about a piece are masculine.
 - A move (النقلة) is feminine: `{move} تكسب ...`.
 - Never use the apostrophe or straight quotes. Quotation marks, if needed: « »
@@ -32,6 +35,10 @@ One choice per term. Use these and no others.
 - check كش / to give check: يعطي كشًا / in check: في كش / checkmate كش مات / mate مات
 - mate in 2: مات في نقلتين / back-rank mate مات الصف الأخير / smothered mate المات المخنوق
 - Bare مات also reads "he died": write يعطي المات، تكون كش مات، كان ماتًا, never يعطي مات or إنه مات.
+- Names of mates: epaulette مات الكتفيات / dovetail مات ذيل الحمامة / swallow's tail مات ذيل السنونو
+- Boden's مات بودن / Anastasia's مات أناستاسيا / hook مات الخطاف / Arabian المات العربي / opera مات الأوبرا
+- Pillsbury's مات بيلسبري / Morphy's مات مورفي / two-bishop مات الفيلين
+- blind swine مات الخنازير العمياء (its title in the lesson and the app: الرخان على الصف السابع)
 - stalemate الجمود / draw التعادل
 - castling التبييت / to castle: بيّت (imperative), التبييت / castle short: التبييت القصير / long: الطويل
 - promotion الترقية / en passant الأخذ بالمرور
@@ -81,7 +88,7 @@ Write ل + verbal noun. All about equally short. Never a finite verb.
 - It wins a pawn. = لكسب بيدق.
 - It pins the knight on c3. = لتثبيت الحصان على c3.
 - It opens the way for the bishop on f8. = لفتح الطريق أمام الفيل على f8.
-- It makes room for ... = لإفساح المجال لـ... / It develops ... = لتطوير ...
+- It makes room for ... = لإفساح المجال لـ ... / It develops ... = لتطوير ...
 - It gives check. = لإعطاء كش. / It gives you a passed pawn on d4. = لمنحك بيدقًا حرًا على d4.
 - It is checkmate. = لأنها كش مات.
 An "It ..." line that says why a move is wrong (third field of %wrong or NotPlan) is a plain statement:

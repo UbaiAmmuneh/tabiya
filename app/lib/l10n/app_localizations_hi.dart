@@ -203,7 +203,7 @@ class StringsHi extends Strings {
 
   @override
   String get doneExplained =>
-      'आपकी चालें सही समय पर दोबारा आएँगी। ओपनिंग में जाकर कभी भी और सीख सकते हैं।';
+      'आपकी चालें सही समय पर दोबारा आएँगी। ओपनिंग में जाकर कभी भी और सीखें।';
 
   @override
   String get startSession => 'शुरू करें';
@@ -255,15 +255,15 @@ class StringsHi extends Strings {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days दिन अभ्यास',
-      one: '1 दिन अभ्यास',
+      other: '$days दिन का अभ्यास',
+      one: '1 दिन का अभ्यास',
       zero: 'सिलसिला शुरू करने के लिए आज अभ्यास करें',
     );
     return '$_temp0';
   }
 
   @override
-  String get streakExplained => 'हफ़्ते में दो दिन आराम से सिलसिला नहीं टूटता।';
+  String get streakExplained => 'हफ़्ते में दो दिन आराम करने से सिलसिला नहीं टूटता।';
 
   @override
   String get practise => 'अभ्यास करें';
@@ -307,7 +307,7 @@ class StringsHi extends Strings {
 
   @override
   String get chooseOpeningsExplained =>
-      'नई लाइनें इन्हीं से आती हैं। एक सफ़ेद से, एक 1. e4 और एक 1. d4 के खिलाफ़: हर बाज़ी पूरी।';
+      'नई लाइनें इन्हीं से आती हैं। एक सफ़ेद से, एक 1. e4 के खिलाफ़ और एक 1. d4 के खिलाफ़: इतने में हर बाज़ी आ जाती है।';
 
   @override
   String get learning => 'सीखना जारी';
@@ -662,7 +662,7 @@ class StringsHi extends Strings {
   String levelAbout(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'beginner': 'यह नौसिखिए जैसी गलतियाँ करता है, और बहुत सारी।',
-      'casual': 'यह आम लोगों की तरह कुछ धमकियाँ देख लेता है, कुछ चूक जाता है।',
+      'casual': 'यह सीधी-सादी धमकियाँ देख लेता है और बाकी चूक जाता है, जैसे आम लोग।',
       'club': 'यह क्लब खिलाड़ी की तरह खेलता है, गलतियों समेत।',
       'held': 'थोड़ा रोका हुआ इंजन। यह ज़्यादातर गलतियों की सज़ा देता है।',
       'other': 'बिना किसी रोक का इंजन, बस थोड़ी देर सोचता है।',
@@ -1075,7 +1075,7 @@ class StringsHi extends Strings {
       'queen': 'वज़ीर',
       'other': 'राजा',
     });
-    return '$move $_temp0 पर हमला करती है। उसके हटते ही पीछे का $_temp1 चला जाता है।';
+    return '$move $_temp0 पर हमला करती है। उसके हटते ही पीछे का $_temp1 मारा जाता है।';
   }
 
   @override
@@ -1379,7 +1379,7 @@ class StringsHi extends Strings {
   String get allLessonsDone => 'आपने हर पाठ पूरा कर लिया है।';
 
   @override
-  String get allLessonsDoneExplained => 'कोई भी पाठ दोहराएँ, या पहेलियाँ हल करते रहें।';
+  String get allLessonsDoneExplained => 'कोई भी पाठ दोहराएँ, या पहेलियाँ हल करना जारी रखें।';
 
   @override
   String get startLesson => 'पाठ शुरू करें';
@@ -1846,18 +1846,18 @@ class StringsHi extends Strings {
       'mateIn2': 'दो चालों में मात',
       'mateIn3': 'तीन चालों में मात',
       'mateIn4': 'चार चालों में मात',
-      'backRankMate': 'आखिरी रैंक की मात',
+      'backRankMate': 'बैक रैंक की मात',
       'smotheredMate': 'स्मदर्ड मात',
-      'operaMate': 'ऑपेरा मात',
-      'anastasiaMate': 'अनास्तासिया मात',
+      'operaMate': 'ओपेरा मात',
+      'anastasiaMate': 'अनास्तासिया की मात',
       'arabianMate': 'अरेबियन मात',
-      'bodenMate': 'बोडन मात',
+      'bodenMate': 'बोडेन की मात',
       'hookMate': 'हुक मात',
       'epauletteMate': 'एपॉलेट मात',
       'dovetailMate': 'डवटेल मात',
       'swallowstailMate': 'स्वैलोटेल मात',
-      'pillsburysMate': 'पिल्सबरी मात',
-      'morphysMate': 'मॉर्फ़ी मात',
+      'pillsburysMate': 'पिल्सबरी की मात',
+      'morphysMate': 'मॉर्फ़ी की मात',
       'doubleBishopMate': 'दो ऊँटों की मात',
       'blindSwineMate': 'सातवीं रैंक पर दो हाथी',
       'kingsideAttack': 'राजा की तरफ़ हमला',
@@ -2808,7 +2808,7 @@ class StringsHi extends Strings {
   String get playSounds => 'आवाज़ें';
 
   @override
-  String get playSoundsAbout => 'चाल, मार और चेक। डिवाइस साइलेंट हो तो आवाज़ नहीं।';
+  String get playSoundsAbout => 'चाल, मोहरा मारना और चेक। डिवाइस साइलेंट हो तो आवाज़ नहीं।';
 
   @override
   String get vibrateSetting => 'वाइब्रेशन';
@@ -2962,7 +2962,7 @@ class StringsHi extends Strings {
 
   @override
   String milestoneDays(int count) {
-    return '$count दिन अभ्यास';
+    return '$count दिन का अभ्यास';
   }
 
   @override
@@ -3355,7 +3355,7 @@ class StringsHi extends Strings {
   @override
   String replyMet(String side, String move) {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'सफ़ेद ने', 'other': 'काले ने'});
-    return '$_temp0 $move खेलकर आपकी लाइन छोड़ी। इसका जवाब सीख सकते हैं।';
+    return '$_temp0 $move खेलकर आपकी लाइन छोड़ी। अब इसका जवाब सीखें।';
   }
 
   @override
