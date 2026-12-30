@@ -132,6 +132,7 @@ class Chapter {
     required this.plan,
     required this.structure,
     required this.moves,
+    this.shortPlan = '',
     this.planMoves = const [],
     this.wrongPlans = const [],
     this.risky = false,
@@ -153,7 +154,7 @@ class Chapter {
   final String plan;
 
   /// The first sentence of the plan, short enough to stand among other answers.
-  String get shortPlan => shorten(plan);
+  final String shortPlan;
 
   static String shorten(String text) => sentencesOf(text).first;
 
@@ -190,6 +191,7 @@ class Chapter {
     side: side,
     idea: idea,
     plan: plan,
+    shortPlan: shortPlan,
     planMoves: planMoves,
     wrongPlans: wrongPlans,
     risky: risky,

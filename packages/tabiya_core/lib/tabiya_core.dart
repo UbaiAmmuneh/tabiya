@@ -21,6 +21,7 @@ export 'src/move_tree.dart';
 export 'src/opening_family.dart';
 export 'src/opening_stats.dart';
 export 'src/own_lines.dart';
+export 'src/pgn_comment.dart';
 export 'src/placement.dart';
 export 'src/player_rating.dart';
 export 'src/position_key.dart';

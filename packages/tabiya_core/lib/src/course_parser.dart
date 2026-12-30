@@ -163,8 +163,11 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     prose('wrong plan ${plan.uci}', plan.text, [free, tried]);
     prose('wrong plan ${plan.uci}', plan.whyNot, [tried]);
   }
-  final plan = h['Plan'] ?? '';
-  if (_standsOut(Chapter.shorten(plan), [for (final p in wrongPlans) p.text])) {
+  // A translation marks the end of the first sentence, because not every script ends it with a dot.
+  final parts = (h['Plan'] ?? '').split(' || ');
+  final plan = parts.join(' ');
+  final shortPlan = parts.length > 1 ? parts.first : Chapter.shorten(plan);
+  if (_standsOut(shortPlan, [for (final p in wrongPlans) p.text])) {
     issues.add(CourseIssue(id, 'the first sentence of the plan stands out by its length'));
   }
   return Chapter(
@@ -175,6 +178,7 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     side: side,
     idea: h['Idea'] ?? '',
     plan: plan,
+    shortPlan: shortPlan,
     planMoves: planMoves,
     wrongPlans: wrongPlans,
     risky: h['Risky'] == 'yes',
