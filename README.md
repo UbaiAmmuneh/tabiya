@@ -19,6 +19,27 @@ Learn chess on your phone or tablet with no internet connection. For iOS and And
   <img src="app/test/screens/analysis_engine_light.png" alt="Analysing a position with Stockfish" width="200">
 </p>
 
+## Get it
+
+**Android** (version 7 or newer, 64-bit): [download tabiya.apk](https://github.com/UbaiAmmuneh/tabiya/releases/latest/download/tabiya.apk)
+
+1. Open the link above on your phone and download the file.
+2. Open the downloaded file. The first time, Android asks whether your browser may install apps: tap **Settings**, turn on
+   **Allow from this source**, and go back.
+3. Tap **Install**. If Play Protect offers to scan the app, let it.
+
+To update, download the newest file and install it over the old one. Your progress stays. The app itself never goes online, so
+it cannot tell you about new versions: press **Watch**, **Custom**, **Releases** at the top of this page to hear about them.
+
+In Brazil, Indonesia, Singapore and Thailand, Android only installs apps of developers who are registered with Google. Tabiya
+is not registered yet, so there you need the
+[extra steps that Android offers](https://developer.android.com/developer-verification/guides).
+
+So far the Android version has been tested on emulators, not on a real phone. Please
+[tell us](https://github.com/UbaiAmmuneh/tabiya/issues) if something is wrong on yours.
+
+**iPhone and iPad**: not in the App Store yet.
+
 ## Building it
 The app is made with Flutter 3.50.4. In `app`, run `flutter run` with a device or simulator connected. The commands for
 tests and content are in `AGENTS.md`, how a release is made in `docs/RELEASE.md`, and the plan in `docs/PLAN.md`.

@@ -129,3 +129,7 @@ move, choose one, or leave the smaller gambit out and say so in the report.
 5. An idea card is what a coach would say in one breath. No history, no names of players, no praise.
 6. If the engine rejects a popular move, teach the better one and mention the popular one as an alternative with
    its problem. If a gambit is worth teaching although the engine is unhappy, mark it `Risky` and say so.
+
+## To look at again
+- `latvian-gambit`, 3. Nxe5 Qf6 4. d4: 7...exf3 is the usual move, but Stockfish likes 7...Nc6 and 7...Be7 better by about
+  two thirds of a pawn. The course calls the gambit unsound, so it can stay until the next time its text changes.

@@ -61,7 +61,15 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29
    and 1.0.0 (2) and (3) on 2026-12-30. (3) was submitted for review that day: in (1) the board can keep the pieces of the last puzzle, and (2) has
    the old icon.
-8. **Owner: test, then publish.** Try the uploaded build itself first, through TestFlight and through Play's
+8. The Android download, for people without Play: the APK that `release-check.sh android` built and `release-play.sh`
+   played, copied to `tabiya.apk`.
+
+       gh release create v1.1.0 tabiya.apk --verify-tag --latest --title "Tabiya 1.1.0" --notes-file notes.md
+
+   The README links to `releases/latest/download/tabiya.apk`, so the file keeps its name and the release is marked as
+   the latest. Always take this split build: its version code is 2000 higher than the number in `pubspec.yaml`, and
+   Android refuses to install a lower one over it. Then download it through the link and compare the checksum.
+9. **Owner: test, then publish.** Try the uploaded build itself first, through TestFlight and through Play's
    internal test.
 
 ## Known risk
