@@ -4,6 +4,8 @@
 /// facts, arrows and ids are never touched.
 library;
 
+import 'dart:math';
+
 import 'package:tabiya_core/tabiya_core.dart';
 
 /// Gives the translation of a sentence, or notes it down and gives it back.
@@ -130,6 +132,39 @@ final _tokens = RegExp(
 List<String> chessWords(String text) =>
     [for (final match in _tokens.allMatches(text)) match[0]!.replaceFirst(RegExp(r'[+#]$'), '')]
       ..sort();
+
+/// The words around them.
+String withoutMoves(String text) => text.replaceAll(_tokens, ' ');
+
+/// Reads numbered lines: a number, a tab and the text.
+Map<int, String> readLines(String text) => {
+  for (final line in text.split('\n'))
+    if (line.indexOf('\t') case final tab when tab > 0)
+      int.parse(line.substring(0, tab)): line.substring(tab + 1),
+};
+
+/// The lines of every file once those that are [needed] are in them. A line that was there keeps its file
+/// and number, a new one gets the next number of the first file that needs it.
+Map<String, Map<int, String>> addLines(
+  Map<String, Map<int, String>> files,
+  Map<String, Set<String>> needed,
+) {
+  final wanted = {for (final sentences in needed.values) ...sentences};
+  final result = {
+    for (final MapEntry(key: name, value: lines) in files.entries)
+      name: {
+        for (final MapEntry(key: number, value: line) in lines.entries)
+          if (wanted.remove(line)) number: line,
+      },
+  };
+  for (final MapEntry(key: name, value: sentences) in needed.entries) {
+    var next = files[name]?.keys.fold(0, max) ?? 0;
+    for (final sentence in sentences) {
+      if (wanted.remove(sentence)) (result[name] ??= {})[++next] = sentence;
+    }
+  }
+  return result;
+}
 
 /// One move or square, or several that belong together, such as `4...Qg5! 5. Nxf7 Qxg2`.
 final _run = RegExp(

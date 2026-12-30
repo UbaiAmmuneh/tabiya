@@ -164,9 +164,13 @@ class LineStyle {
   static LineStyle of(String id) => _known[id] ?? const LineStyle('?', Color(0xFF52667A));
 }
 
-const _family = 'Barlow';
+/// Barlow has only the Latin letters. The phone's own font has everything else, and moves look right next
+/// to it because they are set in the same one.
+String? _familyFor(String? language) =>
+    const {'ar', 'he', 'hi', 'ru'}.contains(language) ? null : 'Barlow';
 
-ThemeData buildTheme(Brightness brightness) {
+ThemeData buildTheme(Brightness brightness, {String? language}) {
+  final family = _familyFor(language);
   final colors = brightness == Brightness.light ? MapColors.light : MapColors.dark;
   final scheme = ColorScheme.fromSeed(
     seedColor: MapColors.light.ink,
@@ -179,7 +183,7 @@ ThemeData buildTheme(Brightness brightness) {
     outlineVariant: colors.rule,
   );
   TextStyle style(double size, FontWeight weight, double height, {Color? color}) => TextStyle(
-    fontFamily: _family,
+    fontFamily: family,
     fontSize: size,
     fontWeight: weight,
     height: height,
@@ -200,7 +204,7 @@ ThemeData buildTheme(Brightness brightness) {
     brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: colors.paper,
-    fontFamily: _family,
+    fontFamily: family,
     textTheme: text,
     extensions: [colors],
     splashFactory: InkRipple.splashFactory,

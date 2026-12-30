@@ -5,7 +5,6 @@ import 'dart:math';
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show basicLocaleListResolution;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
@@ -13,7 +12,6 @@ import '../engine/device.dart';
 import '../engine/effort_keeper.dart';
 import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
-import '../l10n/app_localizations.dart';
 import '../learn/learning_store.dart';
 import '../openings/own_lines_store.dart';
 import '../play/game_setup.dart';
@@ -22,9 +20,13 @@ import '../today/session.dart';
 import '../ui/look.dart';
 import 'content_database.dart';
 import 'database.dart';
+import 'language.dart';
+
+export 'language.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase(courses: () => ref.read(bundledCoursesProvider.future));
+  // The settings, and with them the language, can only be read once the database is up to date.
+  final database = AppDatabase(courses: () => readCourses('en'));
   ref.onDispose(database.close);
   return database;
 });
@@ -45,6 +47,7 @@ class AppSettings {
     this.reminds = false,
     this.remindsAt = 19 * 60,
     this.look = const Look(),
+    this.language,
   });
 
   factory AppSettings.from(Map<String, String> saved) => AppSettings(
@@ -63,6 +66,7 @@ class AppSettings {
     reminds: saved[_reminds] == 'true',
     remindsAt: int.tryParse(saved[_remindsAt] ?? '') ?? 19 * 60,
     look: Look.from(saved),
+    language: saved[_language]?.nullIfEmpty,
   );
 
   /// One opening as White, one against 1. e4 and one against 1. d4 cover every game.
@@ -78,6 +82,7 @@ class AppSettings {
   static const _welcomed = 'welcomed';
   static const _reminds = 'reminds';
   static const _remindsAt = 'remindsAt';
+  static const _language = 'language';
 
   /// The share of moves the learner should still know when they come back for review.
   final double recallTarget;
@@ -113,6 +118,9 @@ class AppSettings {
   final bool reminds;
   final int remindsAt;
   final Look look;
+
+  /// The code of the language that was chosen. Null follows the phone.
+  final String? language;
 }
 
 final settingsProvider = StreamProvider(
@@ -179,6 +187,9 @@ class SettingsWriter {
 
   Future<void> remindsAt(int minuteOfDay) =>
       _database.saveSetting(AppSettings._remindsAt, '$minuteOfDay');
+
+  /// Null follows the phone again.
+  Future<void> language(String? code) => _database.saveSetting(AppSettings._language, code ?? '');
 
   /// Ends the first run.
   Future<void> welcomed() => _database.saveSetting(AppSettings._welcomed, 'true');
@@ -247,20 +258,39 @@ class Now extends Notifier<DateTime> {
 
 final nowProvider = NotifierProvider<Now, DateTime>(Now.new);
 
-/// All files of one folder, asked for at once.
-Future<List<ByteData>> _bundled(String folder) async {
+/// All files of one folder in [language], asked for at once. English stands in where a translation is
+/// missing.
+Future<List<ByteData>> _bundled(String folder, String language) async {
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  final files = manifest.listAssets().where((file) => file.startsWith(folder)).toSet();
   return Future.wait([
-    for (final file in manifest.listAssets())
-      if (file.startsWith(folder)) rootBundle.load(file),
+    for (final file in files)
+      if (file.substring(folder.length) case final name when !name.contains('/'))
+        rootBundle.load(files.contains('$folder$language/$name') ? '$folder$language/$name' : file),
   ]);
 }
 
 String _textOf(ByteData file) => utf8.decode(Uint8List.sublistView(file));
 
+/// Waits for the settings, because reading everything in the wrong language first would take twice as long.
+Future<String> _language(Ref ref) async {
+  final phone = ref.watch(phoneLanguagesProvider);
+  String? chosen;
+  try {
+    chosen = await ref.watch(settingsProvider.selectAsync((settings) => settings.language));
+  } on Object {
+    // Whoever cannot read the settings says so.
+  }
+  return languageFor(chosen, phone).languageCode;
+}
+
 /// Every bundled course, in library order.
-final bundledCoursesProvider = FutureProvider<List<Course>>((ref) async {
-  final files = await _bundled('assets/courses/');
+final bundledCoursesProvider = FutureProvider<List<Course>>(
+  (ref) async => readCourses(await _language(ref)),
+);
+
+Future<List<Course>> readCourses(String language) async {
+  final files = await _bundled('assets/courses/', language);
   // Reading them plays through thousands of moves. Side by side it is done before anyone waits for it.
   const helpers = 3;
   final parts = await Future.wait([
@@ -268,13 +298,7 @@ final bundledCoursesProvider = FutureProvider<List<Course>>((ref) async {
       compute(_parseCourses, [for (var n = i; n < files.length; n += helpers) files[n]]),
   ]);
   return parts.expand((part) => part).toList()..sort((a, b) => a.order.compareTo(b.order));
-});
-
-/// The texts, for the few that are made outside a screen.
-final stringsProvider = Provider<Strings>((ref) {
-  final wanted = PlatformDispatcher.instance.locales;
-  return lookupStrings(basicLocaleListResolution(wanted, Strings.supportedLocales));
-});
+}
 
 /// The learner's own lines, as one course for each colour.
 final ownCoursesProvider = Provider<List<Course>>((ref) {
@@ -317,7 +341,7 @@ List<Course> _parseCourses(List<ByteData> files) => [
 
 /// Every bundled group of lessons, in the order they are meant to be learned.
 final lessonsProvider = FutureProvider<List<LessonGroup>>(
-  (ref) async => compute(_parseLessons, await _bundled('assets/lessons/')),
+  (ref) async => compute(_parseLessons, await _bundled('assets/lessons/', await _language(ref))),
 );
 
 List<LessonGroup> _parseLessons(List<ByteData> files) {
@@ -510,4 +534,8 @@ enum QuizMode {
 
   /// Everything learned, once a week.
   exam,
+}
+
+extension on String {
+  String? get nullIfEmpty => isEmpty ? null : this;
 }

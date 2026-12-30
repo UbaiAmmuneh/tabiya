@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
 
 const _channel = MethodChannel('tabiya/reminders');
 
@@ -29,7 +30,9 @@ class Reminders {
     // What was changed a moment ago is in the database, but not on the screens yet.
     final database = _ref.read(databaseProvider);
     final settings = AppSettings.from(await database.readSettings());
-    if (!settings.reminds) return _hand(const []);
+    final phone = _ref.read(phoneLanguagesProvider);
+    final strings = lookupStrings(languageFor(settings.language, phone));
+    if (!settings.reminds) return _hand(const [], strings);
     final cards = await database.readCards();
     final courses = _ref.read(coursesProvider).value;
     // Not read yet, so nothing can have been learned since the last time.
@@ -40,6 +43,7 @@ class Reminders {
         _ref.read(clockProvider)(),
         minuteOfDay: settings.remindsAt,
       ),
+      strings,
     );
   }
 
@@ -63,23 +67,21 @@ class Reminders {
     }
   }
 
-  Future<void> _hand(List<({DateTime at, int due})> reminders) {
-    final strings = _ref.read(stringsProvider);
-    return _channel.invokeMethod('plan', {
-      'group': _group,
-      'reminders': [
-        for (final (n, (:at, :due)) in reminders.indexed)
-          {
-            // The time on the clock, wherever the phone is by then.
-            'at': [at.year, at.month, at.day, at.hour, at.minute],
-            'title': strings.reminderTitle(due),
-            'text': n == reminders.length - 1
-                ? strings.reminderLast
-                : strings.reminderText((due * 9 / 60).ceil()),
-          },
-      ],
-    });
-  }
+  Future<void> _hand(List<({DateTime at, int due})> reminders, Strings strings) =>
+      _channel.invokeMethod('plan', {
+        'group': strings.reminders,
+        'reminders': [
+          for (final (n, (:at, :due)) in reminders.indexed)
+            {
+              // The time on the clock, wherever the phone is by then.
+              'at': [at.year, at.month, at.day, at.hour, at.minute],
+              'title': strings.reminderTitle(due),
+              'text': n == reminders.length - 1
+                  ? strings.reminderLast
+                  : strings.reminderText((due * 9 / 60).ceil()),
+            },
+        ],
+      });
 
   /// What the phone's settings call them.
   String get _group => _ref.read(stringsProvider).reminders;

@@ -93,6 +93,8 @@ def check(language):
             theirs = [c for n, kind, c in chosen if n == name and kind == 'select']
             if not ours or any(c != theirs[0] for c in ours):
                 issues.append(f'the cases of {name} differ from the English')
+        if "''" in text:
+            issues.append('one apostrophe is enough')
         if len(text) > len(english[key]) * 2.2 + 30:
             issues.append('much longer than the English')
         problems += [f'{key}: {issue}' for issue in issues]

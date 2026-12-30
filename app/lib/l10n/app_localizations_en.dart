@@ -2718,6 +2718,16 @@ class StringsEn extends Strings {
   String get settingsLook => 'Board and look';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageOfPhone => 'The phone\'s language';
+
+  @override
+  String get languageMoves =>
+      'Moves are written the same in every language: K is the king, Q the queen, R the rook, B the bishop and N the knight.';
+
+  @override
   String get settingsSound => 'Sound and input';
 
   @override

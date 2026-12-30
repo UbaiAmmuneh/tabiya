@@ -5,7 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_he.dart';
 
 // ignore_for_file: type=lint
 
@@ -84,7 +89,14 @@ abstract class Strings {
       <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('he'),
+  ];
 
   /// No description provided for @close.
   ///
@@ -3434,6 +3446,24 @@ abstract class Strings {
   /// **'Board and look'**
   String get settingsLook;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// The first choice in the list of languages, and its name in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s language'**
+  String get languageOfPhone;
+
+  /// No description provided for @languageMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves are written the same in every language: K is the king, Q the queen, R the rook, B the bishop and N the knight.'**
+  String get languageMoves;
+
   /// No description provided for @settingsSound.
   ///
   /// In en, this message translates to:
@@ -4002,7 +4032,8 @@ class _StringsDelegate extends LocalizationsDelegate<Strings> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'de', 'en', 'es', 'fr', 'he'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_StringsDelegate old) => false;
@@ -4011,8 +4042,18 @@ class _StringsDelegate extends LocalizationsDelegate<Strings> {
 Strings lookupStrings(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return StringsAr();
+    case 'de':
+      return StringsDe();
     case 'en':
       return StringsEn();
+    case 'es':
+      return StringsEs();
+    case 'fr':
+      return StringsFr();
+    case 'he':
+      return StringsHe();
   }
 
   throw FlutterError(

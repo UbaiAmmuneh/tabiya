@@ -38,16 +38,18 @@ class TabiyaApp extends ConsumerWidget {
       lookProvider,
       (_, look) => feel.follow(hasSounds: look.hasSounds, vibrates: look.vibrates),
     );
+    final language = ref.watch(languageProvider);
     return MaterialApp(
       title: 'Tabiya',
+      locale: language,
       localizationsDelegates: Strings.localizationsDelegates,
       supportedLocales: Strings.supportedLocales,
       builder: direction == null
           ? null
           : (_, child) => Directionality(textDirection: direction!, child: child!),
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, language: language?.languageCode),
+      darkTheme: buildTheme(Brightness.dark, language: language?.languageCode),
       themeMode: ref.watch(lookProvider.select((look) => look.theme)),
       home: home ?? const _Start(),
     );

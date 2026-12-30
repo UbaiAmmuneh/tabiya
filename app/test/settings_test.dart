@@ -4,6 +4,8 @@ import 'package:chessground/chessground.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tabiya/data/language.dart';
+import 'package:tabiya/l10n/app_localizations.dart';
 import 'package:tabiya/settings/about_page.dart';
 import 'package:tabiya/ui/feel.dart';
 import 'package:tabiya/ui/look.dart';
@@ -14,6 +16,7 @@ const _topics = [
   'Learning',
   'Openings you learn',
   'Board and look',
+  'Language',
   'Sound and input',
   'Reminders',
   'Your data',
@@ -42,6 +45,48 @@ void main() {
     await settle(tester);
     expect(find.text('About Tabiya'), findsOneWidget);
     await app.close(tester);
+  });
+
+  testWidgets('the app speaks the language that was chosen, and the one of the phone again', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.pump(tester);
+    await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    // The phone in tests is an English one.
+    expect(find.text("The phone's language"), findsOneWidget);
+    await openTopic(tester, 'Language');
+    for (final name in languageNames.values) {
+      expect(find.text(name, skipOffstage: false), findsAtLeast(1), reason: name);
+    }
+    final spanish = lookupStrings(const Locale('es'));
+    await tapText(tester, 'Español');
+    await settle(tester);
+    expect(find.widgetWithText(AppBar, spanish.settingsLanguage), findsOneWidget);
+    expect((await live(tester, app.database.readSettings))['language'], 'es');
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.text('Español'), findsOneWidget);
+    await openTopic(tester, spanish.settingsLanguage);
+
+    // Arabic is read from right to left, and the whole app turns with it.
+    await tapText(tester, 'العربية');
+    await settle(tester);
+    expect(Directionality.of(tester.element(find.byType(AppBar))), TextDirection.rtl);
+
+    await tapText(tester, lookupStrings(const Locale('ar')).languageOfPhone);
+    await settle(tester);
+    expect(find.widgetWithText(AppBar, 'Language'), findsOneWidget);
+    await app.close(tester);
+  });
+
+  test('a language the app does not have falls back to the ones of the phone', () {
+    const phone = [Locale('ja', 'JP'), Locale('fr', 'CA'), Locale('de')];
+    expect(languageFor(null, phone).languageCode, 'fr');
+    expect(languageFor('de', phone).languageCode, 'de');
+    expect(languageFor('xx', phone).languageCode, 'fr');
+    expect(languageFor(null, const [Locale('ja')]).languageCode, 'en');
   });
 
   testWidgets('a new look shows at once and stays', (tester) async {

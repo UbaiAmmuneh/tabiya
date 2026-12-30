@@ -44,52 +44,54 @@ String _nameOf(String path, {bool whole = false}) {
 String _translate(String path, String text, Say say) =>
     path.endsWith('.pgn') ? translateCourse(text, say) : translateLessons(text, say);
 
-/// The sentences of every file, each only where it comes first. Those in several files are in `common`.
-Map<String, List<String>> _sentences() {
+/// The sentences of every file, each only where it comes first.
+Map<String, Set<String>> _needed() {
   final found = <String, Set<String>>{};
-  final uses = <String, int>{};
+  final seen = <String>{};
   for (final MapEntry(key: path, value: text) in _sources().entries) {
     final here = found[_nameOf(path)] = {};
     _translate(path, text, (sentence) {
-      if (here.add(sentence)) uses.update(sentence, (n) => n + 1, ifAbsent: () => 1);
+      if (seen.add(sentence)) here.add(sentence);
       return sentence;
     });
   }
-  return {
-    'common': [
-      for (final MapEntry(:key, :value) in uses.entries)
-        if (value > 1) key,
-    ],
-    for (final MapEntry(:key, :value) in found.entries)
-      key: [
-        for (final sentence in value)
-          if (uses[sentence] == 1) sentence,
-      ],
-  };
+  return found;
 }
 
-String _numbered(List<String> lines) =>
-    [for (final (i, line) in lines.indexed) '${i + 1}\t$line\n'].join();
+/// The sentences to translate, by file and number.
+Map<String, Map<int, String>> _sentences() => {
+  for (final file in Directory(
+    '$_notes/en',
+  ).listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
+    _nameOf(file.path): readLines(file.readAsStringSync()),
+};
 
+/// Adds what is new and takes out what is no longer used. Everything else keeps its number, or every
+/// translation would have to be written again.
 int _extract() {
   final folder = Directory('$_notes/en')..createSync(recursive: true);
-  final sentences = _sentences();
-  for (final old in folder.listSync()) {
-    if (!sentences.containsKey(_nameOf(old.path))) old.deleteSync();
+  final needed = _needed();
+  final all = {for (final sentences in needed.values) ...sentences};
+  final files = addLines(_sentences(), needed);
+  for (final MapEntry(key: name, value: lines) in files.entries) {
+    final file = File('${folder.path}/$name.txt');
+    if (lines.isEmpty) {
+      if (file.existsSync()) file.deleteSync();
+      continue;
+    }
+    file.writeAsStringSync(
+      [for (final MapEntry(key: number, value: line) in lines.entries) '$number\t$line\n'].join(),
+    );
   }
-  for (final MapEntry(:key, :value) in sentences.entries) {
-    File('${folder.path}/$key.txt').writeAsStringSync(_numbered(value));
-  }
-  final all = sentences.values.expand((lines) => lines);
   stdout.writeln(
-    '${sentences.length} files, ${all.length} sentences, '
+    '${files.length} files, ${all.length} sentences, '
     '${all.fold(0, (sum, line) => sum + line.split(' ').length)} words',
   );
   return 0;
 }
 
 /// Reads one file of translations and says what is wrong with it.
-(Map<String, String>, List<String>) _read(String language, String name, List<String> english) {
+(Map<String, String>, List<String>) _read(String language, String name, Map<int, String> english) {
   final file = File('$_notes/$language/$name.txt');
   if (!file.existsSync()) return (const {}, ['$language/$name: missing']);
   final issues = <String>[];
@@ -99,10 +101,10 @@ int _extract() {
       if (line.trim().isNotEmpty)
         if (line.split('\t') case [final number, final text]) number: text else line: '',
   };
-  for (final (i, sentence) in english.indexed) {
-    final text = lines.remove('${i + 1}');
+  for (final MapEntry(key: number, value: sentence) in english.entries) {
+    final text = lines.remove('$number');
     final problem = text == null ? 'missing' : checkWords(sentence, text);
-    if (problem != null) issues.add('$language/$name ${i + 1}: $problem');
+    if (problem != null) issues.add('$language/$name $number: $problem');
     said[sentence] = text ?? sentence;
   }
   for (final extra in lines.keys) {
@@ -139,8 +141,7 @@ int _check(String language, List<String> names) {
 Iterable<(String, String)> _strayWords(String language, Map<String, String> said) sync* {
   if (!{'ar', 'he', 'hi', 'ru'}.contains(language)) return;
   for (final sentence in said.values) {
-    final rest = chessWords(sentence).fold(sentence, (text, word) => text.replaceFirst(word, ' '));
-    final stray = RegExp('[A-Za-z]{2,}').firstMatch(rest);
+    final stray = RegExp('[A-Za-z]{2,}').firstMatch(withoutMoves(sentence));
     if (stray != null) yield (stray[0]!, sentence);
   }
 }
@@ -159,7 +160,8 @@ int _build(List<String> chosen) {
     for (final MapEntry(key: path, value: text) in sources.entries) {
       final isCourse = path.endsWith('.pgn');
       final built = _translate(path, text, (sentence) {
-        final words = said[sentence]!;
+        final words = said[sentence] ?? sentence;
+        if (!said.containsKey(sentence)) issues.add('run extract, "$sentence" is new');
         return _rightToLeft.contains(language) ? holdMoves(words) : words;
       });
       final problem = isCourse ? _courseDiffers(text, built) : _lessonsDiffer(text, built);

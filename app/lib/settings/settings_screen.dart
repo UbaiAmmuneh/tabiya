@@ -7,6 +7,7 @@ import '../ui/page_list.dart';
 import '../ui/theme.dart';
 import 'about_page.dart';
 import 'data_page.dart';
+import 'language_page.dart';
 import 'learning_page.dart';
 import 'look_page.dart';
 import 'openings_page.dart';
@@ -55,6 +56,14 @@ class SettingsScreen extends ConsumerWidget {
           strings.settingsLook,
           '${boardName(strings, look.board)}, ${piecesName(strings, look.pieces)}',
           const LookPage(),
+        ),
+        topic(
+          Icons.language,
+          strings.settingsLanguage,
+          settings.language == null
+              ? strings.languageOfPhone
+              : languageNames[settings.language] ?? strings.languageOfPhone,
+          const LanguagePage(),
         ),
         topic(
           Icons.volume_up_outlined,
