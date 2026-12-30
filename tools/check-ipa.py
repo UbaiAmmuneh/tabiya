@@ -6,7 +6,9 @@ run=lambda *a:subprocess.run(a,capture_output=True)
 t=tempfile.mkdtemp(dir=os.path.dirname(ipa)); run('/usr/bin/ditto','-x','-k',ipa,t)
 app=f'{t}/Payload/Runner.app'; old=f'{archive}/Products/Applications/Runner.app'
 i=plistlib.load(open(f'{app}/Info.plist','rb'))
-say((i['CFBundleIdentifier'],i['CFBundleShortVersionString'],i['CFBundleVersion'])==('com.ubai.tabiya','1.0.0','1'),f"{i['CFBundleIdentifier']} {i['CFBundleShortVersionString']} ({i['CFBundleVersion']})")
+pubspec=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../app/pubspec.yaml')).read()
+wanted=re.search(r'^version: *([\d.]+)\+(\d+)',pubspec,re.M).groups()
+say((i['CFBundleIdentifier'],i['CFBundleShortVersionString'],i['CFBundleVersion'])==('com.ubai.tabiya',*wanted),f"{i['CFBundleIdentifier']} {i['CFBundleShortVersionString']} ({i['CFBundleVersion']})")
 v=run('codesign','--verify','--deep','--strict',app); say(v.returncode==0,'signature valid '+v.stderr.decode()[-150:].strip())
 for p in [app]+sorted(glob.glob(f'{app}/Frameworks/*')):
     d=run('codesign','-dvv',p).stderr.decode()
