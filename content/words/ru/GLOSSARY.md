@@ -35,6 +35,7 @@ One choice per term. Follow it in every file.
 - side pawn фланговая пешка; centre pawn центральная пешка; setup расстановка.
 - hole: weak square дыра, way out for a king or bishop форточка; "uncovers a check" вскрывает шах; weak point f7 слабый пункт f7.
 - blocker блокёр; minority attack атака пешечного меньшинства; "the other side" (wing) другой фланг.
+- mate patterns типовые маты; hook mate мат «крюк»; dovetail mate мат «голубиный хвост»; swallow's tail mate мат «ласточкин хвост».
 
 ## Verbs
 - attacks атакует; protects защищает; "Guard d4." / "It guards d4": защитите / защищает; "It guards the square d4" only: контролирует поле d4.
@@ -46,6 +47,7 @@ One choice per term. Follow it in every file.
 - "make room for" освободить место для. "takes control of" берёт под контроль.
 - "stands in between": стоит на пути. "is still in the way": всё ещё мешает. "stands in its way": стоит на пути (no pronoun).
 - "keeps X off / out of e4": не пускает X на e4. "clear the file" освободить вертикаль.
+- "when ...d5 comes": когда последует ...d5 (a move never «приходит»). "go after the bishop": нападите на слона (never «идите за слоном»). "to safety": в безопасное место.
 
 ## Training words
 - move ход; opening дебют; middlegame миттельшпиль; endgame эндшпиль; ending(s) окончание, окончания; reply ответ; game (played) партия; position позиция.

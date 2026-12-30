@@ -7,7 +7,8 @@ One choice per term. Use these and no others.
 - The learner: general masculine singular. Sentences and advice use the imperative (طور، احم، ضع، خذ).
   Tabs, titles, menu items and tool buttons use the verbal noun (اللعب، إغلاق، حفظ); buttons that invite
   the learner to act use the imperative (ابدأ، تابع، العب). Keep tanwin (ًا); other vowel marks only
-  where a word would be misread (بيّت، طوّر، تثبّت).
+  where a word would be misread (بيّت، طوّر، تثبّت، ابنِ for build, أنهِ for end).
+- Two pawns, knights or squares take the dual: بيدقاك على d4 وe3 يقفان. Plural only from three on.
 - All six pieces are masculine, so verbs and adjectives about a piece are masculine.
 - A move (النقلة) is feminine: `{move} تكسب ...`.
 - Never use the apostrophe or straight quotes. Quotation marks, if needed: « »
@@ -19,6 +20,7 @@ One choice per term. Use these and no others.
 
 ## Sides and board
 - White الأبيض / Black الأسود: "يلعب الأبيض"، "حصان الأبيض". Adjective: البيدق الأبيض، القطع السوداء.
+- You have Black. = أنت تلعب بالأسود. / Now you have Black. = الآن تلعب بالأسود.
 - opponent الخصم / square المربع (the square d4: المربع d4) / "on c6": على c6
 - file العمود: "the c-file": العمود c. "the e-pawn": بيدق e. "the b8 knight": الحصان الذي على b8
 - open file العمود المفتوح / half-open file العمود نصف المفتوح / rank الصف / diagonal القطر
@@ -29,6 +31,7 @@ One choice per term. Use these and no others.
 ## Rules
 - check كش / to give check: يعطي كشًا / in check: في كش / checkmate كش مات / mate مات
 - mate in 2: مات في نقلتين / back-rank mate مات الصف الأخير / smothered mate المات المخنوق
+- Bare مات also reads "he died": write يعطي المات، تكون كش مات، كان ماتًا, never يعطي مات or إنه مات.
 - stalemate الجمود / draw التعادل
 - castling التبييت / to castle: بيّت (imperative), التبييت / castle short: التبييت القصير / long: الطويل
 - promotion الترقية / en passant الأخذ بالمرور
@@ -36,15 +39,17 @@ One choice per term. Use these and no others.
 ## Verbs (keep them apart: wrong quiz answers depend on it)
 - attack يهاجم، الهجوم على / protect يحمي، حماية / guard يحرس، حراسة / support يدعم، دعم
 - look at ينظر إلى / aim at يصوب نحو / hit يضرب / chase يطارد / threaten يهدد
+- chase away, chase back, chase from a square (the piece has to leave it): يطرد، طرد (اطرد الفيل من b4)
 - control السيطرة على / block يسد / stands in between: يقف بينهما / in the way: في الطريق
-- take, capture أخذ (خذ) / win material كسب / lose خسارة / move حرك
+- take, capture أخذ (خذ) / a capture نقلة أخذ (pl. نقلات الأخذ) / win material كسب / lose خسارة / move حرك
 - take back (recapture) استرداد (استرد بالبيدق) / take back a move (undo) تراجع
 - trade تبادل (بادل) / develop طوّر / open يفتح / close يغلق / push دفع (ادفع) / jump قفز
 - make room أفسح المجال
 
 ## Ideas
 - pin التثبيت (يثبّت) / fork الشوكة / skewer السيخ / discovered attack الهجوم المكشوف
-- discovered check الكش المكشوف / double check الكش المزدوج
+- discovered check الكش المكشوف / double check الكش المزدوج / checks (pl.) الكشات
+- in-between move النقلة البينية (a check in between: كش بيني) / Noah's Ark trap فخ سفينة نوح
 - passed pawn البيدق الحر / isolated pawn البيدق المعزول / backward pawn البيدق المتأخر
 - doubled pawns البيادق المزدوجة / pawn chain سلسلة البيادق (title: سلسلة البيادق: ...)
 - tempo الوقت (win a tempo كسب وقت) / development التطوير / space المساحة / attack (noun) هجوم

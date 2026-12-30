@@ -182,7 +182,7 @@ class StringsHe extends Strings {
 
   @override
   String get firstDayExplained =>
-      'למדו היום כמה מהלכים. הם יחזרו לחזרה רגע לפני שתספיקו לשכוח אותם.';
+      'למדו היום כמה מהלכים. הם יעלו לחזרה רגע לפני שתספיקו לשכוח אותם.';
 
   @override
   String todaysSession(int minutes) {
@@ -590,7 +590,7 @@ class StringsHe extends Strings {
   }
 
   @override
-  String get speedNewBest => 'זה השיא הכי טוב שלכם עד עכשיו.';
+  String get speedNewBest => 'זו הריצה הכי טובה שלכם עד עכשיו.';
 
   @override
   String secondsLeft(int seconds) {
@@ -679,10 +679,10 @@ class StringsHe extends Strings {
   }
 
   @override
-  String get beatenWithCoach => 'ניצחתם אותו עם המאמן.';
+  String get beatenWithCoach => 'ניצחתם ברמה הזאת עם המאמן.';
 
   @override
-  String get beaten => 'ניצחתם אותו.';
+  String get beaten => 'ניצחתם ברמה הזאת.';
 
   @override
   String get youPlay => 'אתם משחקים';
@@ -859,7 +859,7 @@ class StringsHe extends Strings {
 
   @override
   String levelThinking(int number) {
-    return 'רמה $number בחשיבה';
+    return 'רמה $number חושבת';
   }
 
   @override
@@ -978,14 +978,14 @@ class StringsHe extends Strings {
       'other': 'מלך',
     });
     String _temp1 = intl.Intl.selectLogic(lost, {
-      'pawn': 'הרגלי',
-      'knight': 'הפרש',
-      'bishop': 'הרץ',
-      'rook': 'הצריח',
-      'queen': 'המלכה',
-      'other': 'המלך',
+      'pawn': 'הרגלי שאבד',
+      'knight': 'הפרש שאבד',
+      'bishop': 'הרץ שאבד',
+      'rook': 'הצריח שאבד',
+      'queen': 'המלכה שאבדה',
+      'other': 'המלך שאבד',
     });
-    return '⁨$move⁩ מכה בחזרה $_temp0 תמורת $_temp1 שאבד.';
+    return '⁨$move⁩ מכה בחזרה $_temp0 תמורת $_temp1.';
   }
 
   @override
@@ -1533,7 +1533,7 @@ class StringsHe extends Strings {
   String get winThis => 'נצחו. המחשב מתגונן כמיטב יכולתו.';
 
   @override
-  String get holdThis => 'החזיקו בתיקו. המחשב מנסה לנצח.';
+  String get holdThis => 'שמרו על התיקו. המחשב מנסה לנצח.';
 
   @override
   String movesSoFar(int count) {
@@ -1549,7 +1549,7 @@ class StringsHe extends Strings {
   }
 
   @override
-  String get computerThinks => 'המחשב בחשיבה';
+  String get computerThinks => 'המחשב חושב';
 
   @override
   String winSlips(String move) {
@@ -1667,7 +1667,7 @@ class StringsHe extends Strings {
   String get puzzleStreak => 'עד הטעות הראשונה';
 
   @override
-  String get puzzleStreakExplained => 'בלי שעון, אבל טעות אחת מסיימת.';
+  String get puzzleStreakExplained => 'בלי שעון, אבל טעות אחת מסיימת את הריצה.';
 
   @override
   String get puzzlesByTheme => 'לפי נושא';
@@ -1821,7 +1821,7 @@ class StringsHe extends Strings {
   String get endingWin => 'לנצח';
 
   @override
-  String get endingDraw => 'להחזיק בתיקו';
+  String get endingDraw => 'לשמור על התיקו';
 
   @override
   String endingWon(int moves) {
@@ -1836,7 +1836,7 @@ class StringsHe extends Strings {
   }
 
   @override
-  String get endingHeld => 'התיקו הוחזק';
+  String get endingHeld => 'התיקו נשמר';
 
   @override
   String themeKind(String kind) {
@@ -1881,7 +1881,7 @@ class StringsHe extends Strings {
       'anastasiaMate': 'המט של אנסטסיה',
       'arabianMate': 'מט ערבי',
       'bodenMate': 'המט של בודן',
-      'hookMate': 'מט הוו',
+      'hookMate': 'מט הקרס',
       'epauletteMate': 'מט הכותפות',
       'dovetailMate': 'מט זנב היונה',
       'swallowstailMate': 'מט זנב הסנונית',
@@ -1974,7 +1974,7 @@ class StringsHe extends Strings {
   String get goalAll => 'קצת מהכול';
 
   @override
-  String get goalAllAbout => 'פתיחות, שיעורים וחידות לפי תור.';
+  String get goalAllAbout => 'פתיחות, שיעורים וחידות לסירוגין.';
 
   @override
   String get goalOpenings => 'ללמוד פתיחות';
@@ -2172,7 +2172,7 @@ class StringsHe extends Strings {
 
   @override
   String engineThinks(int depth) {
-    return 'בחשיבה, עומק $depth';
+    return 'חושב, עומק $depth';
   }
 
   @override
@@ -2207,7 +2207,7 @@ class StringsHe extends Strings {
     String _temp1 = intl.Intl.selectLogic(degree, {
       'slightly': 'עומד קצת יותר טוב',
       'clearly': 'עומד בבירור טוב יותר',
-      'other': 'עומד לנצח',
+      'other': 'בעמדה מנצחת',
     });
     return '$_temp0 $_temp1';
   }
@@ -2215,7 +2215,14 @@ class StringsHe extends Strings {
   @override
   String evalMate(String side, int count) {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'הלבן', 'other': 'השחור'});
-    return '$_temp0 נותן מט ב-$count';
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ב-$count מהלכים',
+      two: 'בשני מהלכים',
+      one: 'במהלך אחד',
+    );
+    return '$_temp0 נותן מט $_temp1';
   }
 
   @override
@@ -2375,7 +2382,7 @@ class StringsHe extends Strings {
   String get pasteHint => '1. e4 e5 2. Nf3 ...';
 
   @override
-  String get openIt => 'פתיחה';
+  String get openIt => 'לפתוח';
 
   @override
   String get readingText => 'קריאה מתבצעת';
@@ -3027,7 +3034,7 @@ class StringsHe extends Strings {
   }
 
   @override
-  String get remindMe => 'להזכיר לי לחזור';
+  String get remindMe => 'להזכיר לי לחזור על המהלכים';
 
   @override
   String get remindMeAbout => 'בימים שבהם מהלכים מחכים לכם. בלי אימון זה נפסק אחרי שבועיים.';

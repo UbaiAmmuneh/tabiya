@@ -24,17 +24,22 @@ One choice per term. Follow it everywhere.
 - check שח; give check: נותן שח · checkmate / mate מט · stalemate פט · draw תיקו · resign להיכנע
 - castle להצריח (הצריחו) · castling הצרחה · short הצרחה קצרה · long הצרחה ארוכה
 - capture / take להכות (הכו) · "take back" after a capture: להכות בחזרה (הכו בחזרה) · undo your own move: להחזיר את המהלך
+- "win back": לזכות ב... בחזרה (זכו ברגלי בחזרה). להחזיר רגלי means to give it back
 - "trade": החלפה, להחליף (החליפו) · "exchange" (rook for minor piece): איכות · Exchange Variation: וריאציית ההחלפה
-- sacrifice הקרבה · gambit גמביט · en passant אן פסאן · promotion הכתרה
+- sacrifice הקרבה · gambit גמביט · en passant אן פסאן · promotion הכתרה · underpromotion תת-הכתרה
 - pin ריתוק, לרתק · fork מזלג · skewer שיפוד · discovered attack התקפה מגולה · discovered check שח מגולה · double check שח כפול
-- attack לתקוף / התקפה · protect, guard להגן על · defender מגן · threat איום · block לחסום · chase לגרש
+- attack לתקוף / התקפה · protect, guard להגן על · defender מגן · threat איום · block לחסום · chase לגרש · "in the way": עומד בדרך, חוסם את הדרך (never only בדרך: on its way)
+- "step back": היסוגו or חזרו אחורה (נסוגו is past tense) · "push past": להתקדם הלאה · "by force": באופן כפוי
+- "free" (nothing protects it): בחינם, לא מוגן. רגלי חופשי is only a passed pawn
+- "You have Black / White": אתם משחקים בשחור / בלבן (or אתם בצד השחור)
 - a pawn "looks at" a square: שולט על · a piece "looks at": מכוון אל
 
 ## Structure and strategy
 - open file טור פתוח · half-open file טור חצי פתוח
 - passed pawn רגלי חופשי · isolated pawn רגלי מבודד · backward pawn רגלי מפגר · doubled pawns רגלים כפולים
 - pawn chain שרשרת רגלים · pawn structure מבנה רגלים · space מרחב · weak חלש
-- tempo טמפו ("costs time" = עולה בזמן) · development פיתוח, לפתח (פתחו) · setup מערך
+- tempo טמפו ("costs time" = עולה בזמן) · development פיתוח · setup מערך
+- "develop": one move פתחו כלי; a plan (develop quickly, develop with ...) התפתחו; "White develops" הלבן מתפתח. Never פתחו or מפתח alone: that reads as "open"
 - line קו · main line הקו הראשי · move מהלך · turn תור · variation וריאציה · trap מלכודת
 - opening פתיחה · middlegame אמצע המשחק · endgame / ending סיום (pl. סיומים) · defence הגנה · attack (name) התקפה
 
@@ -70,4 +75,5 @@ The subject is the move. Start with the bare masculine present verb; no זה, no
 - Scotch Game המשחק הסקוטי · Semi-Slav Defence ההגנה החצי-סלאבית · Sicilian (Dragon, Kan, Najdorf, Sveshnikov, Taimanov) סיציליאנית דרקון / קאן / ניידורף / סבשניקוב / טאימנוב
 - Slav Defence ההגנה הסלאבית · Smith-Morra Gambit גמביט סמית׳-מורה · Trompowsky Attack התקפת טרומפובסקי · Vienna Game המשחק הווינאי
 - Traps White will try מלכודות שהלבן ינסה · 1. e4 / 1. d4: traps Black will try 1. e4: מלכודות שהשחור ינסה
-- Also: Sicilian ההגנה הסיציליאנית · Morra Gambit גמביט מורה · Maroczy Bind לפיתת מרוצי · Stonewall סטונוול
+- Also: Sicilian ההגנה הסיציליאנית · Morra Gambit גמביט מורה · Maroczy Bind לפיתת מרוצי · Stonewall סטונוול · Tarrasch טאראש · Meran מראן · Stafford סטפורד · Fajarowicz פאיארוביץ׳ · Blackburne בלקברן · Noah's Ark תיבת נח
+- Mates: Scholar's מט סנדלרים · smothered מט חנק · epaulette מט הכותפות · hook מט הקרס · opera מט האופרה · dovetail זנב היונה · swallow's tail זנב הסנונית
