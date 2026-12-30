@@ -1,5 +1,7 @@
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabiya/learn/learn_screen.dart';
@@ -33,6 +35,37 @@ Future<void> loadPieces(WidgetTester tester) async {
     () => ChessgroundImages.instance.loadAll(PieceSet.cburnettAssets, devicePixelRatio: 3),
   );
   await tester.pump();
+}
+
+/// Checks that the board on screen shows its position and nothing older: drawing everything again must
+/// not change the picture. Reading only the data would miss a board that was not drawn again.
+Future<void> expectBoardIsCurrent(WidgetTester tester, {String? reason}) async {
+  final board = find.byType(Chessboard);
+  if (board.evaluate().isEmpty) return;
+  final layer = tester.renderObject<RenderRepaintBoundary>(
+    find.descendant(of: board, matching: find.byType(RepaintBoundary)).first,
+  );
+  Future<List<int>> look() async => (await tester.runAsync(() async {
+    final image = await layer.toImage(pixelRatio: 0.5);
+    final bytes = await image.toByteData();
+    image.dispose();
+    return bytes!.buffer.asUint8List();
+  }))!;
+  void drawAgain(RenderObject object) {
+    object
+      ..markNeedsPaint()
+      ..visitChildren(drawAgain);
+  }
+
+  final before = await look();
+  drawAgain(layer);
+  await tester.pump();
+  final isSame = listEquals(before, await look());
+  expect(
+    isSame,
+    isTrue,
+    reason: 'the board shows an old position${reason == null ? '' : ': $reason'}',
+  );
 }
 
 Lesson lesson(String id) => allLessons.expand((g) => g.lessons).firstWhere((l) => l.id == id);

@@ -204,7 +204,8 @@ class HighlightsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(HighlightsPainter oldDelegate) {
-    return highlightImagesLoaded != oldDelegate.highlightImagesLoaded ||
+    return interactionNotifier != oldDelegate.interactionNotifier ||
+        highlightImagesLoaded != oldDelegate.highlightImagesLoaded ||
         squareSize != oldDelegate.squareSize ||
         orientation != oldDelegate.orientation ||
         showLastMove != oldDelegate.showLastMove ||
@@ -339,7 +340,10 @@ class PiecesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PiecesPainter oldDelegate) {
-    return imagesLoaded != oldDelegate.imagesLoaded ||
+    // Another controller brings another position. Without this the old one would stay on the screen
+    // until the new controller tells of a change.
+    return piecesNotifier != oldDelegate.piecesNotifier ||
+        imagesLoaded != oldDelegate.imagesLoaded ||
         squareSize != oldDelegate.squareSize ||
         orientation != oldDelegate.orientation ||
         blindfoldMode != oldDelegate.blindfoldMode ||
@@ -436,7 +440,8 @@ class FadingPiecesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(FadingPiecesPainter oldDelegate) {
-    return squareSize != oldDelegate.squareSize ||
+    return fadingPiecesNotifier != oldDelegate.fadingPiecesNotifier ||
+        squareSize != oldDelegate.squareSize ||
         orientation != oldDelegate.orientation ||
         blindfoldMode != oldDelegate.blindfoldMode ||
         pieceAssets != oldDelegate.pieceAssets ||
@@ -540,7 +545,8 @@ class TranslatingPiecesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(TranslatingPiecesPainter oldDelegate) {
-    return squareSize != oldDelegate.squareSize ||
+    return translatingPiecesNotifier != oldDelegate.translatingPiecesNotifier ||
+        squareSize != oldDelegate.squareSize ||
         orientation != oldDelegate.orientation ||
         blindfoldMode != oldDelegate.blindfoldMode ||
         pieceAssets != oldDelegate.pieceAssets ||

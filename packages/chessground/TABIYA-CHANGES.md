@@ -18,3 +18,6 @@ Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 - Board coordinates use the app font (Barlow) instead of Roboto, which iOS does not have.
 - The pieces a pawn can become have a spoken name (`Chessboard.promotionLabel`).
 - A screen reader gets the 64 squares of a board (`spoken_squares.dart`, `Chessboard.squareLabel`).
+- A board that gets another controller shows its position at once and forgets what was chosen or held.
+  Upstream kept the old picture until the new controller changed.
+- Pieces of a set that is chosen while another is still being read are no longer left out.

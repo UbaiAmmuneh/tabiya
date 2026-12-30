@@ -483,7 +483,8 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
   Future<void> _loadImages(PieceAssets assets) async {
     final dpr = WidgetsBinding.instance.platformDispatcher.implicitView?.devicePixelRatio;
     await ChessgroundImages.instance.loadAll(assets, devicePixelRatio: dpr);
-    if (mounted) setState(() => _imagesLoaded = true);
+    // The board may want another set by now. Saying that all is there would leave it without pieces.
+    if (mounted && assets == widget.settings.pieceAssets) setState(() => _imagesLoaded = true);
   }
 
   bool _areHighlightImagesLoaded() {
@@ -599,6 +600,8 @@ class _BoardState extends State<Chessboard> with TickerProviderStateMixin {
       _controller.premoveNotifier.addListener(_onPremoveChange);
       _lastSideToMove = _controller.game.sideToMove;
       _pendingPromotionViaDragAndDrop = false;
+      // What was chosen or held belongs to the position before.
+      _cancelGesture();
     }
 
     _syncHighlightNotifier();
