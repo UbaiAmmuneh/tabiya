@@ -4,7 +4,9 @@
 # Run it through guard.sh heavy. The phone has to be connected, unlocked and in developer mode.
 # Never run the device tests on that phone: they empty the app's database.
 cd "$(dirname "$0")/../app" || exit 1
-D=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /physical/ && /connected/' | grep -oE '[0-9A-F]{8}-[0-9A-F]{16}' | head -1)
+# A phone that is asleep, or only on the same network, is "available" until somebody talks to it.
+D=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /physical/ && !/unavailable/ && /connected|available/' | grep -oE '[0-9A-F]{8}-[0-9A-F]{16}' | head -1)
+[ -n "$D" ] && xcrun devicectl device info details --device "$D" --timeout 30 >/dev/null 2>&1
 [ -n "$D" ] || { echo "no iPhone is connected"; exit 1; }
 if [ "$1" != install ]; then ../../flutter-3.50.4/bin/flutter build ios --release --no-codesign || exit 1
   ../tools/sign-iphone.sh build/ios/iphoneos/Runner.app "$D" || exit 1
