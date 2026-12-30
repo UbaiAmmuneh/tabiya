@@ -5,7 +5,7 @@ goal: Confronta cosa fanno i pezzi, e migliora quello che fa di meno.
 
 ## say
 fen: 6k1/p4pp1/1p5p/8/8/1P5P/P2r1PP1/R5K1 w - - 0 1
-text: Tutti e due hanno una torre e cinque pedoni, ma le torri non valgono uguale. La torre nera attacca due pedoni. La torre bianca sta nell’angolo e ne difende uno. Un pezzo che fa molto si dice attivo, un pezzo che fa poco passivo.
+text: Tutti e due hanno una torre e cinque pedoni, ma le due torri non sono ugualmente buone. La torre nera attacca due pedoni. La torre bianca sta nell’angolo e ne difende uno. Un pezzo che fa molto si dice attivo, uno che fa poco si dice passivo.
 fact: ahead:white=0
 fact: attacks:d2-a2,f2
 fact: attacks:a1-a2
@@ -163,7 +163,7 @@ done: Ora arriva Qg7#, e il Nero può solo rimandarlo. Con il pedone ancora in g
 ## choose
 fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
 ask: Il pedone in g2 potrebbe andare in g4 e attaccare l’alfiere. È una buona idea?
-right: No, apre il tuo re | loses:g4
+right: No, scopre il tuo re | loses:g4
 wrong: Sì, l’alfiere deve ritirarsi | not loses:g4 | L’alfiere prende in g4. Se il pedone h riprende, prende anche la donna nera, con scacco.
 done: Ogni mossa di pedone davanti al tuo re smette di difendere una casa, e il pedone non può tornare indietro. Falla solo per un buon motivo.
 
@@ -189,7 +189,7 @@ draw: Gc1c8
 fen: r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1
 ask: Quale colonna è aperta qui?
 right: La colonna d | open:d
-wrong: La colonna e | open:e | I pedoni in e4 ed e5 stanno tutti e due su di lei.
+wrong: La colonna e | open:e | Ci stanno sia il pedone in e4 sia quello in e5.
 wrong: La colonna c | open:c | C’è un pedone bianco in c2 e uno nero in c7.
 done: Solo la colonna d non ha nessun pedone. Cerca una colonna così ogni volta che si sono cambiati dei pedoni.
 
@@ -207,7 +207,7 @@ claim: moves:rook
 claim: lands:c1
 claim: defends:c2
 wrong: Rdd2 | Anche questo protegge la torre, ma di lato. In c1 la seconda torre lavora anche lungo la colonna c.
-done: Due torri su una colonna si dicono doppiate. Se il Nero cambia in c2, la seconda torre riprende e tieni ancora la colonna.
+done: Due torri su una colonna si dicono raddoppiate. Se il Nero cambia in c2, la seconda torre riprende e tieni ancora la colonna.
 
 ## find
 fen: r5k1/pb3ppp/1p2p3/3p4/3P4/3BP3/PP3PPP/2R3K1 w - - 0 1
@@ -219,9 +219,9 @@ done: La torre attacca l’alfiere e il pedone in f7. Il Nero può difendersi, m
 
 ## tap
 fen: r4k2/pp1b1pp1/2pb3p/8/3P4/2PB4/PP1B1PP1/4R1K1 w - - 0 1
-ask: Qui la colonna «e» è aperta. Tocca le case su di lei, da e5 a e8, che il Nero difende.
+ask: Qui la colonna «e» è aperta. Tocca le case della colonna, da e5 a e8, che il Nero difende.
 squares: square e5 e6 e7 e8
-done: Tutte e quattro, quindi la torre non ha modo di entrare. Una colonna aperta ti aiuta solo se la torre può raggiungere una buona casa su di lei.
+done: Tutte e quattro, quindi la torre non ha modo di entrare. Una colonna aperta ti aiuta solo se lì la torre può raggiungere una buona casa.
 
 # strategy-seventh | La settima traversa
 goal: Porta una torre sulla traversa da cui sono partiti i pedoni avversari.
@@ -449,7 +449,7 @@ goal: Guarda i pedoni, e decidi quale dei due vuoi.
 
 ## say
 fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
-text: Un cavallo e un alfiere valgono più o meno uguale, ma dipende dalla posizione. L’alfiere è veloce e può tenere d’occhio i due lati di una scacchiera aperta insieme. Il cavallo è lento, ma può saltare i pedoni e raggiungere case di tutti e due i colori.
+text: Un cavallo e un alfiere valgono più o meno lo stesso, ma dipende dalla posizione. L’alfiere è veloce e può tenere d’occhio insieme i due lati di una scacchiera aperta. Il cavallo è lento, ma può saltare i pedoni e raggiungere case di tutti e due i colori.
 fact: value:knight=3
 fact: value:bishop=3
 
@@ -457,7 +457,7 @@ fact: value:bishop=3
 fen: 6k1/pp3ppp/8/8/N2b4/8/PP3PPP/6K1 b - - 0 1
 ask: Hai l’alfiere. Tocca tutte le case in cui il cavallo bianco potrebbe saltare.
 squares: moves a4
-done: Solo tre, e il tuo alfiere le difende tutte. Su una scacchiera aperta un alfiere può chiudere in gabbia un cavallo che sta sul bordo.
+done: Solo tre, e il tuo alfiere le controlla tutte. Su una scacchiera aperta un alfiere può chiudere in gabbia un cavallo che sta sul bordo.
 
 ## choose
 fen: 4n1k1/pp3p1p/3p4/2pPp3/2P1P3/3B1P2/PP5P/6K1 b - - 0 1
@@ -488,7 +488,7 @@ done: L’alfiere non può difendere h4. Se prende il cavallo, riprendi con il r
 fen: 6k1/pp3ppp/8/8/3b4/N7/P4PPP/6K1 b - - 0 1
 ask: Ora hai l’alfiere, pedoni sui due lati e un pedone in più. Vinci la partita.
 goal: win
-done: Con pedoni sui due lati l’alfiere aiuta in due posti insieme. Prima di cambiare l’uno per l’altro, guarda i pedoni: aperto per l’alfiere, bloccato per il cavallo.
+done: Con pedoni sui due lati l’alfiere aiuta in due posti insieme. Prima di cambiare l’uno con l’altro, guarda i pedoni: posizione aperta per l’alfiere, bloccata per il cavallo.
 
 # strategy-isolated | Pedoni isolati
 goal: Trova i pedoni senza vicini, e impara a giocare contro di loro.
@@ -547,7 +547,7 @@ done: Il pedone in d3 lo protegge già, e quello in b2 può venire in b3. Il ped
 
 ## tap
 fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
-ask: Il pedone in d3 vorrebbe andare in d4. Tocca tutto ciò che, tra i tuoi, difende d4.
+ask: Il pedone in d3 vorrebbe andare in d4. Tocca tutti i tuoi pezzi e pedoni che difendono d4.
 squares: attackers d4 black
 done: Due pedoni, il cavallo e la torre in d8. Il Bianco non può spingere il pedone senza perderlo, quindi resta un bersaglio.
 
@@ -561,7 +561,7 @@ done: Poi arriva la seconda torre. I pezzi bianchi devono restare vicini a d3 pe
 
 ## do
 fen: 3r2k1/pp3ppp/2nr4/2p1p3/2P1P3/3P4/PP1R1KPP/3R1B2 b - - 0 1
-ask: Il Bianco ha difeso bene d3. Allora usa la casa davanti a lui.
+ask: Il Bianco ha difeso bene d3. Allora usa la casa davanti al pedone.
 claim: moves:knight
 claim: lands:d4
 done: In d4 nessun pedone bianco può scacciare il cavallo, e il pedone dietro è bloccato. La casa davanti a un pedone arretrato spesso vale più del pedone.
@@ -772,7 +772,7 @@ fact: attacks:d6-e5
 draw: Gf7f5 Rc4c5
 
 # strategy-queen-pawn | Il pedone di donna isolato
-goal: Con quel pedone gioca per l’attività, contro di lui cerca i cambi.
+goal: Se è tuo, gioca per l’attività; se è dell’avversario, cerca i cambi.
 
 ## say
 fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
@@ -806,7 +806,7 @@ fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
 ask: Ora quasi tutti i pezzi sono stati cambiati. Cos’è qui il pedone in d4?
 right: Una debolezza, nessun pedone può difenderlo | isolated:d4
 wrong: Una forza, è un pedone passato | passed:d4 | Il pedone nero in e6 difende d5, quindi non è passato.
-done: Con così pochi pezzi il Bianco può attaccare a fatica, e deve badare al pedone. Quindi tieni i pezzi sulla scacchiera finché ne hai uno.
+done: Con così pochi pezzi il Bianco può attaccare a fatica, e deve badare al pedone. Quindi tieni i pezzi sulla scacchiera finché hai un pedone così.
 
 ## choose
 fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
@@ -892,7 +892,7 @@ fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
 ask: Quale pezzo sarebbe il peggiore per questo lavoro?
 right: La donna, perché vale tanto | value:queen=9
 wrong: Il cavallo, perché lì resta bloccato | not attacks:d6-b5 | Salta oltre il pedone. Hai appena toccato sei case per lui.
-done: Ogni pezzo minore può scacciare una donna, e allora il pedone corre. Buoni bloccatori sono un cavallo, un alfiere e, nel finale, il re.
+done: Ogni pezzo di minor valore può scacciare una donna, e allora il pedone corre. Buoni bloccatori sono un cavallo, un alfiere e, nel finale, il re.
 
 ## find
 fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
@@ -977,9 +977,9 @@ text: Hai il Nero. I pedoni bianchi stanno in c4 ed e4, i tuoi in d6 ed e7. I pe
 
 ## tap
 fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
-ask: Tocca le case nella tua metà che i pedoni in c4 ed e4 difendono.
+ask: Tocca le case nella tua metà che i pedoni in c4 ed e4 controllano.
 squares: square b5 d5 f5
-done: Tre case, e d5 è difesa due volte. Per questo è difficile giocare ...d5 e liberare il tuo gioco.
+done: Tre case, e d5 è controllata due volte. Per questo è difficile giocare ...d5 e liberare il tuo gioco.
 
 ## do
 fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
@@ -999,7 +999,7 @@ fen: r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10
 ask: Lo spazio ha un prezzo. Quale casa ti hanno lasciato i pedoni bianchi?
 right: d4, nessun pedone bianco può difenderla | outpost:d4=black
 wrong: f4, nessun pedone bianco può difenderla | outpost:f4=black | Il pedone g bianco può ancora andare in g3 e difenderla.
-done: Il pedone c e il pedone «e» hanno superato d4. Più spazio prendi, più case dietro i tuoi pedoni devi difendere con i pezzi.
+done: Il pedone c e il pedone «e» hanno superato d4. Più spazio guadagni, più case dietro i tuoi pedoni devi difendere con i pezzi.
 
 ## find
 fen: r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
@@ -1008,7 +1008,7 @@ line: c5 Qc3 c4
 claim: attacks:d4
 claim: c4 attacks:b3
 wrong: Nf6 | È una buona mossa di sviluppo, ma il Bianco ha il tempo di fare spazio all’alfiere.
-done: All’alfiere non resta una casa sicura. È una vecchia trappola d’apertura, chiamata trappola dell’arca di Noè. I pedoni che prendono spazio possono anche intrappolare un pezzo.
+done: All’alfiere non resta una casa sicura. È una vecchia trappola d’apertura, chiamata trappola dell’arca di Noè. I pedoni che guadagnano spazio possono anche intrappolare un pezzo.
 
 ## say
 fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
@@ -1111,7 +1111,7 @@ done: Poi arriva ...a4, e ottieni un pedone passato lontano dal re bianco. Le mo
 
 ## say
 fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
-text: Non esagerare. Se il piano del Bianco è lento o non fa danni, continua con il tuo. Se puoi vincere qualcosa per forza, fallo prima. La domanda costa pochi secondi, e puoi fartela prima di ogni mossa.
+text: Non esagerare. Se il piano del Bianco è lento o non fa danni, continua con il tuo. Se puoi guadagnare qualcosa in modo forzato, fallo prima. La domanda costa pochi secondi, e puoi fartela prima di ogni mossa.
 
 # strategy-plan | Dai pedoni a un piano
 goal: Leggi i pedoni, scegli un bersaglio e portaci i tuoi pezzi.

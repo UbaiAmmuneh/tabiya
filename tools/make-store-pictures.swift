@@ -22,7 +22,7 @@ let pages = [
     tablet: "tablet_upright_play", color: 0x17794A),
   Page(words: "Lessons from the first move", phone: "learn_light", tablet: "tablet_upright_learn", color: 0x1C5FB8),
   Page(words: "Puzzles that suit you", phone: "puzzle_light", tablet: nil, color: 0xA62C6E),
-  Page(words: "Any position explained", phone: "analysis_engine_light", tablet: "tablet_upright_analysis", color: 0x0F7F86),
+  Page(words: "Analyse any position", phone: "analysis_engine_light", tablet: "tablet_upright_analysis", color: 0x0F7F86),
   Page(words: "See what you remember", phone: "progress_light", tablet: nil, color: 0x52667A),
 ]
 

@@ -163,13 +163,13 @@ done: Ahora viene Qg7#, y las negras solo pueden retrasarlo. Con el peón todav�
 ## choose
 fen: r3r1k1/ppbq1ppp/2p2n2/3p1b2/3P4/2P2N1P/PP2BPP1/R1BQR1K1 w - - 0 1
 ask: El peón de g2 podría ir a g4 y atacar al alfil. ¿Es una buena idea?
-right: No, abre a tu propio rey | loses:g4
+right: No, expone a tu propio rey | loses:g4
 wrong: Sí, el alfil tiene que retirarse | not loses:g4 | El alfil toma en g4. Si el peón de h retoma, la dama negra también toma, con jaque.
 done: Cada jugada de peón delante de tu rey abandona la defensa de una casilla, y el peón no puede volver atrás. Haz una solo por una buena razón.
 
 ## say
 fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
-text: Un paso con el peón de h suele tener una razón así. Da aire al rey contra un mate del pasillo. Y cuando ya se han cambiado las damas, un rey abierto corre mucho menos peligro. Entonces incluso puede salir a ayudar.
+text: Un paso con el peón de h suele tener una razón así. Da aire al rey contra un mate del pasillo. Y cuando ya se han cambiado las damas, un rey expuesto corre mucho menos peligro. Entonces incluso puede salir a ayudar.
 
 ## puzzles
 theme: exposedKing
@@ -752,7 +752,7 @@ done: Ahora tres piezas atacan la base, y las blancas tienen que mantener sufici
 fen: r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7
 ask: Otro orden de jugadas. Atacas d4 dos veces, y solo lo defiende el caballo. ¿Puedes tomarlo ahora?
 right: No, eso costaría la dama | loses:Nxd4
-wrong: Sí, eso ganaría un peón sin riesgo | not loses:Nxd4 | Después de los cambios en d4 el alfil blanco da jaque en b5, y la dama blanca toma la tuya.
+wrong: Sí, eso gana un peón sin riesgo | not loses:Nxd4 | Después de los cambios en d4 el alfil blanco da jaque en b5, y la dama blanca toma la tuya.
 done: Juega antes el alfil a d7. Entonces no hay jaque en b5, y la amenaza contra d4 es real. No basta con contar atacantes, busca también los jaques.
 
 ## find
@@ -812,7 +812,7 @@ done: Con tan pocas piezas las blancas apenas pueden atacar, y tienen que vigila
 fen: r4rk1/pp3ppp/2n1bn2/3p4/8/2N1PN2/PP2BPPP/R4RK1 w - - 0 1
 ask: Ahora son las negras las que tienen el peón aislado, en d5. ¿Qué casilla deben ocupar tus piezas?
 right: d4, justo delante del peón | outpost:d4=white
-wrong: c5, en la columna de al lado | outpost:c5=white | Las negras pueden jugar el peón de b7 a b6 y ahuyentar tu pieza.
+wrong: c5, en la columna de al lado | outpost:c5=white | Las negras pueden jugar el peón de b7 a b6 y ahuyentar a tu pieza.
 done: Una pieza en d4 frena al peón, y ningún peón negro puede atacarla allí. Contra un peón aislado, primero frénalo, luego cambia piezas y después atácalo.
 
 # strategy-weak-squares | Casillas débiles
@@ -964,7 +964,7 @@ done: Si el peón de c toma tu caballo, tu torre toma en c8 con jaque. La presi�
 
 ## say
 fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
-text: El plan encaja cuando las negras tienen peones en b7, c6 y d5 y tú no tienes peón de c. Es lento. Mientras, las negras usan la columna e semiabierta y atacan por la derecha, así que detente a defender tu rey cuando haga falta.
+text: El plan encaja cuando las negras tienen peones en b7, c6 y d5 y tú no tienes peón de c. Es lento. Mientras, las negras usan la columna e semiabierta y atacan por la derecha, así que detente a defender a tu rey cuando haga falta.
 fact: half-open:e=black
 draw: Re8e3 Gb2b5
 
@@ -1098,7 +1098,7 @@ fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
 ask: El peón de a2 es débil. ¿Puede tu torre ir a a3 y atacarlo ya mismo?
 right: No, las blancas dan mate en d8 | loses:Ra3
 wrong: Sí, las blancas no tienen amenaza | not loses:Ra3 | Pregunta qué quieren las blancas. La torre llega a d8, y tu rey no tiene salida.
-done: Primero da a tu rey una casilla, por ejemplo con ...g6, y después ve a por el peón. Un buen plan puede esperar una jugada.
+done: Primero da a tu rey una casilla, por ejemplo con ...g6, y después ve tras el peón. Un buen plan puede esperar una jugada.
 
 ## find
 fen: 8/8/p4kp1/1p3p2/3P1K1P/1PP5/8/8 b - - 0 53

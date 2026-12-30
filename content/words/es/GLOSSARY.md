@@ -16,11 +16,13 @@ Neutral Spanish for Spain and Latin America. One choice per term; follow it ever
 - "the knight on c6" = "el caballo de c6"; "the e-pawn" = "el peón de e"; "the c-file" = "la columna c".
 - "She ..." (the queen) at the start of a quiz answer: no subject, like "It ..." ("Ataca al peón de b7."). Inside an explanation: "la dama".
 - square casilla; light/dark square casilla clara/oscura; file columna; rank, row fila; diagonal diagonal.
-- long diagonal gran diagonal; corner esquina; edge borde; board tablero; the back rank la primera fila / la última fila.
+- long diagonal gran diagonal; corner esquina; edge borde; board tablero.
+- the back rank: "la primera fila" (White's) / "la octava fila" (Black's); in general "su / tu primera fila".
+  English "the last row" = "la última fila": where a pawn promotes, a check mates or a king is pushed back.
 - open file columna abierta; half-open file columna semiabierta; open lines líneas abiertas.
 - centre centro; kingside flanco de rey; queenside flanco de dama.
 - centre pawn peón central; side pawn peón de flanco; passed peón pasado; isolated peón aislado;
-  backward peón retrasado; doubled peones doblados; pawn chain cadena de peones.
+  backward peón retrasado; doubled peones doblados; pawn chain cadena de peones; hole hueco (not agujero).
 
 ## Chess terms
 - castling enroque; to castle enrocar ("Enroca."); kingside/short enroque corto; queenside/long enroque largo.
@@ -28,9 +30,10 @@ Neutral Spanish for Spain and Latin America. One choice per term; follow it ever
 - pin clavada / clavar ("clavar X contra Y"); fork ataque doble; skewer enfilada.
 - discovered attack ataque a la descubierta; discovered check jaque a la descubierta; double check jaque doble.
 - tempo tiempo; development desarrollo; develop desarrollar; space espacio; initiative iniciativa.
-- exchange (rook for minor) calidad; Exchange Variation Variante del cambio; sacrifice sacrificio; gambit gambito.
+- exchange (rook for minor) calidad; Exchange Variation Variante del Cambio; sacrifice sacrificio; gambit gambito.
 - promotion coronación (coronar); en passant al paso; capture captura; material material.
-- back-rank mate mate del pasillo; smothered mate mate de la coz; trap (opening) celada; to trap a piece atrapar.
+- back-rank mate mate del pasillo; smothered mate mate de la coz; trap (opening) celada; to trap a piece atrapar;
+  desperado pieza desesperada; underpromotion coronación menor.
 - opening apertura; middlegame medio juego; endgame, ending final; line línea; variation variante.
 - "a bishop's line" = "la diagonal del alfil"; a rook's or queen's line = "la línea".
 - move (noun) jugada; to move mover; move order orden de jugadas.
@@ -46,7 +49,9 @@ Neutral Spanish for Spain and Latin America. One choice per term; follow it ever
 ## Verbs (keep them apart: quiz answers contrast them)
 - attack atacar; hit golpear; threaten amenazar; chase ahuyentar.
 - protect proteger; guard defender; support apoyar; control controlar; take control of tomar el control de.
-- look at, aim at apuntar a.
+- look at, aim at apuntar a, only where the English says that: "attacks c5" is "ataca c5", "guards c6" is "defiende c6".
+- go for ir contra; go after ir tras. Not "ir a por", which is used only in Spain.
+- open the king exponer al rey (not "abrir al rey"); protect X from Y proteger a X frente a Y.
 - take tomar; take back (recapture) retomar; capture capturar; trade cambiar (cambio); offer a trade ofrecer un cambio.
 - win ganar; lose perder; prepare preparar; get ready to prepararse para; block bloquear; bring sacar / llevar.
 - push (a pawn) avanzar; push past pasar de largo; jump saltar; step back retirar; step to a square ir (into the centre: entrar).
@@ -73,7 +78,7 @@ Neutral Spanish for Spain and Latin America. One choice per term; follow it ever
 - It wins a pawn. / It develops a new piece. = Gana un peón. / Desarrolla una pieza nueva.
 
 ## Openings and course titles
-Dragón acelerado; Contra la Inglesa y la Réti; Contra el Sistema Londres y similares; Siciliana Alapin;
+Dragón Acelerado; Contra la Inglesa y la Réti; Contra el Sistema Londres y similares; Siciliana Alapin;
 Contragambito Albin; Defensa Alekhine; Gambito Benko; Benoni Moderna; Gambito de Budapest; Defensa Caro-Kann;
 Apertura Catalana; Siciliana Cerrada y Ataque Grand Prix; Sistema Colle-Zukertort; Defensa Holandesa;
 Contra las otras defensas; Apertura Inglesa; Gambito Evans; Apertura de los Cuatro Caballos; Defensa Francesa;
@@ -84,4 +89,7 @@ Apertura Réti; Rossolimo y Moscú; Apertura Española; Defensa Escandinava; Ape
 Defensa Semieslava; Siciliana Dragón; Siciliana Kan; Siciliana Najdorf; Siciliana Sveshnikov; Siciliana Taimanov;
 Defensa Eslava; Gambito Smith-Morra (Gambito Morra); Ataque Trompowsky; Apertura Vienesa.
 - Traps White will try = Celadas que intentarán las blancas; "1. e4: traps Black will try" = "1. e4: celadas que intentarán las negras"; "1. d4: traps Black will try" = "1. d4: celadas que intentarán las negras".
+- Names of openings, variations and named traps take capitals everywhere: Apertura del Alfil, Apertura del Centro,
+  Ataque Fegatello, Ataque Torre, Ataque de los Cuatro Peones, Dos Caballos, Cuatro Caballos, Española Abierta / Cerrada,
+  Arca de Noé, Celada del Elefante, Gambito del Elefante, Estructura Maroczy.
 - Also: Gambito Englund; Variante Moscú; Variante Alapin; Grand Prix; Avance (Advance); Clásica; Defensa Siciliana.

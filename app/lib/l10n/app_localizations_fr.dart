@@ -41,7 +41,7 @@ class StringsFr extends Strings {
 
   @override
   String linesLearned(int learned, int total) {
-    return 'Variantes apprises : $learned sur $total';
+    return 'Variantes apprises : $learned sur $total';
   }
 
   @override
@@ -93,7 +93,7 @@ class StringsFr extends Strings {
 
   @override
   String someFromMemory(int clean, int total) {
-    return 'Coups joués sans aide : $clean sur $total.Les autres reviendront plus tôt.';
+    return 'Coups joués sans aide : $clean sur $total. Les autres reviendront plus tôt.';
   }
 
   @override
@@ -355,7 +355,7 @@ class StringsFr extends Strings {
 
   @override
   String taughtIn(String course) {
-    return 'À apprendre dans «$course »';
+    return 'À apprendre dans « $course »';
   }
 
   @override
@@ -542,7 +542,7 @@ class StringsFr extends Strings {
 
   @override
   String quizResult(int correct, int total) {
-    return 'Bonnes réponses : $correct sur $total';
+    return 'Bonnes réponses : $correct sur $total';
   }
 
   @override
@@ -634,6 +634,20 @@ class StringsFr extends Strings {
 
   @override
   String get recallHigh => 'Plus de révisions';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get helpAndContact => 'Aide et contact';
+
+  @override
+  String get opensInBrowser => 'S’ouvre dans le navigateur';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Impossible d’ouvrir cette page. Son adresse : $address';
+  }
 
   @override
   String get licences => 'Licences et crédits';
@@ -896,7 +910,7 @@ class StringsFr extends Strings {
 
   @override
   String coursePlays(String course, String move) {
-    return 'Dans «$course », on joue $move ici';
+    return 'Dans « $course », on joue $move ici';
   }
 
   @override
@@ -1188,13 +1202,13 @@ class StringsFr extends Strings {
 
   @override
   String get reviewWaitsForPhone =>
-      'L’appareil est trop chaud. Le bilan reprendra tout seul quand il aura refroidi.';
+      'L’appareil est trop chaud. Le bilan reprendra tout seul une fois l’appareil refroidi.';
 
   @override
   String reviewSlow(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
       'hot': 'L’appareil est chaud, le bilan prend donc son temps.',
-      'warm': 'L’appareil est tiède, le bilan prend donc son temps.',
+      'warm': 'L’appareil chauffe un peu,le bilan prend donc son temps.',
       'saving': 'L’appareil économise l’énergie, le bilan prend donc son temps.',
       'busy': 'L’appareil est occupé, le bilan prend donc son temps.',
       'other': 'La batterie est faible, le bilan prend donc son temps.',
@@ -1204,7 +1218,7 @@ class StringsFr extends Strings {
 
   @override
   String reviewProgress(int done, int total) {
-    return 'Positions : $done sur $total';
+    return 'Positions : $done sur $total';
   }
 
   @override
@@ -1256,7 +1270,7 @@ class StringsFr extends Strings {
 
   @override
   String leftOpening(String course, String move, String expected) {
-    return 'Tu as quitté «$course » avec $move. La variante joue $expected.';
+    return 'Tu as quitté « $course » avec $move. La variante joue $expected.';
   }
 
   @override
@@ -1397,7 +1411,7 @@ class StringsFr extends Strings {
 
   @override
   String lessonsDone(int done, int total) {
-    return 'Leçons terminées : $done sur $total';
+    return 'Leçons terminées : $done sur $total';
   }
 
   @override
@@ -1449,7 +1463,7 @@ class StringsFr extends Strings {
 
   @override
   String squaresFound(int found, int wanted) {
-    return 'Cases trouvées : $found sur $wanted';
+    return 'Cases trouvées : $found sur $wanted';
   }
 
   @override
@@ -1686,7 +1700,7 @@ class StringsFr extends Strings {
 
   @override
   String puzzlesSolvedOf(int solved, int total) {
-    return 'Résolus : $solved sur $total';
+    return 'Résolus : $solved sur $total';
   }
 
   @override
@@ -1790,7 +1804,7 @@ class StringsFr extends Strings {
 
   @override
   String endingsDone(int done, int total) {
-    return 'Finales terminées : $done sur $total';
+    return 'Finales terminées : $done sur $total';
   }
 
   @override
@@ -1835,17 +1849,17 @@ class StringsFr extends Strings {
       'discoveredAttack': 'Attaque à la découverte',
       'discoveredCheck': 'Échec à la découverte',
       'doubleCheck': 'Échec double',
-      'capturingDefender': 'Élimine le défenseur',
+      'capturingDefender': 'Élimination du défenseur',
       'deflection': 'Déviation du défenseur',
-      'attraction': 'Attire une pièce sur une mauvaise case',
-      'interference': 'Coupe une ligne de défense',
+      'attraction': 'Attraction sur une mauvaise case',
+      'interference': 'Interception d’une ligne',
       'clearance': 'Dégagement',
-      'xRayAttack': 'Attaque à travers une pièce',
+      'xRayAttack': 'Rayons X à travers une pièce',
       'intermezzo': 'Coup intermédiaire',
-      'trappedPiece': 'Enferme une pièce',
+      'trappedPiece': 'Pièce enfermée',
       'sacrifice': 'Sacrifice',
       'quietMove': 'Coup tranquille',
-      'defensiveMove': 'Trouve la défense',
+      'defensiveMove': 'Coup défensif',
       'mateIn1': 'Mat en un coup',
       'mateIn2': 'Mat en deux coups',
       'mateIn3': 'Mat en trois coups',
@@ -2271,7 +2285,7 @@ class StringsFr extends Strings {
 
   @override
   String inYourOpening(String course) {
-    return 'Dans ton cours «$course »';
+    return 'Dans ton cours « $course »';
   }
 
   @override
@@ -2408,7 +2422,7 @@ class StringsFr extends Strings {
   String engineSlow(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
       'hot': 'L’appareil est chaud, le moteur prend donc son temps.',
-      'warm': 'L’appareil est tiède, le moteur prend donc son temps.',
+      'warm': 'L’appareil chauffe un peu,le moteur prend donc son temps.',
       'saving': 'L’appareil économise l’énergie, le moteur prend donc son temps.',
       'busy': 'L’appareil est occupé, le moteur prend donc son temps.',
       'other': 'La batterie est faible, le moteur prend donc son temps.',
@@ -2760,7 +2774,7 @@ class StringsFr extends Strings {
 
   @override
   String get languageMoves =>
-      'Les coups s’écrivent de la même façon dans toutes les langues : K désigne le roi, Q la dame, R la tour, B le fou et N le cavalier.';
+      'Les coups s’écrivent de la même façon dans toutes les langues : K désigne le roi, Q la dame, R la tour, B le fou et N le cavalier.';
 
   @override
   String get settingsSound => 'Son et saisie';
@@ -2901,7 +2915,7 @@ class StringsFr extends Strings {
 
   @override
   String movesKnown(int known, int all) {
-    return 'Coups : $known sur $all';
+    return 'Coups : $known sur $all';
   }
 
   @override
@@ -2955,7 +2969,7 @@ class StringsFr extends Strings {
 
   @override
   String themeSolved(int solved, int tried) {
-    return 'Résolus : $solved sur $tried';
+    return 'Résolus : $solved sur $tried';
   }
 
   @override
@@ -2984,12 +2998,12 @@ class StringsFr extends Strings {
 
   @override
   String milestonePuzzles(int count) {
-    return 'Problèmes résolus : $count';
+    return 'Problèmes résolus : $count';
   }
 
   @override
   String milestoneDays(int count) {
-    return 'Jours d’entraînement : $count';
+    return 'Jours d’entraînement : $count';
   }
 
   @override
@@ -3178,7 +3192,7 @@ class StringsFr extends Strings {
 
   @override
   String replyTitle(String move) {
-    return 'Et si $move ?';
+    return 'Et si $move ?';
   }
 
   @override
@@ -3196,7 +3210,7 @@ class StringsFr extends Strings {
 
   @override
   String replyShare(int percent) {
-    return 'Joué à $percent %';
+    return 'Joué à $percent %';
   }
 
   @override
@@ -3219,12 +3233,12 @@ class StringsFr extends Strings {
 
   @override
   String replyTaught(String line) {
-    return 'Variante à part : $line';
+    return 'Variante à part : $line';
   }
 
   @override
   String replyIdeaShare(int percent) {
-    return 'Ce coup est choisi par $percent % des joueurs.';
+    return 'Ce coup est choisi par $percent % des joueurs.';
   }
 
   @override
@@ -3252,7 +3266,7 @@ class StringsFr extends Strings {
 
   @override
   String replyStands(String evaluation) {
-    return 'À la fin de cette variante : $evaluation.';
+    return 'À la fin de cette variante : $evaluation.';
   }
 
   @override
@@ -3395,7 +3409,7 @@ class StringsFr extends Strings {
 
   @override
   String get unsoundNote =>
-      'Soyons honnêtes : contre les meilleures réponses, ce gambit perd. Il gagne des parties parce que ces réponses sont difficiles à trouver.';
+      'Soyons honnêtes : contre les meilleures réponses, ce gambit perd. Il gagne des parties parce que ces réponses sont difficiles à trouver.';
 
   @override
   String get unsoundTag => 'Le moteur s’en méfie';

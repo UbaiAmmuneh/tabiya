@@ -60,7 +60,7 @@ draw: Rc3c6
 fen: 8/2p5/8/8/P1R1p3/8/2P5/8 w - - 0 1
 ask: Toque em todas as casas para onde esta torre pode ir. Capturas também contam.
 squares: moves c4
-done: Dois peões pretos podem ser capturados. A torre para ali, então não pode seguir para trás deles.
+done: Dois peões pretos podem ser capturados. A torre para ali, então não pode seguir além deles.
 
 ## collect
 fen: 8/8/8/8/8/8/8/R7 w - - 0 1
@@ -295,8 +295,8 @@ draw: Re8g8
 fen: 6k1/4Rppp/8/8/8/8/8/6K1 b - - 0 1
 ask: Isso é xeque-mate?
 right: Não, o rei nem está em xeque | not check
-wrong: Sim, o rei está encurralado | mate | O rei ainda pode ir para f8, e agora nada ataca essa casa.
-done: O xeque-mate é sempre primeiro um xeque. Aqui as pretas simplesmente continuam.
+wrong: Sim, o rei está encurralado | mate | O rei ainda pode ir para f8, e agora nada o ataca.
+done: O xeque-mate é sempre primeiro um xeque. Aqui as pretas podem simplesmente continuar.
 
 ## choose
 fen: 4R1k1/5pp1/8/8/8/8/8/6K1 b - - 0 1
@@ -310,7 +310,7 @@ fen: 6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1
 ask: As brancas jogam. Dê xeque-mate em um lance.
 line: Rd8#
 claim: mate
-done: O rei está preso pelos próprios peões. Este é o mate na última fileira, e você vai vê-lo muitas vezes.
+done: O rei está preso pelos próprios peões. Este é o mate do corredor, e você vai vê-lo muitas vezes.
 
 ## find
 fen: 7k/R7/8/8/8/8/8/1R4K1 w - - 0 1

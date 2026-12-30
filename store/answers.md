@@ -8,8 +8,9 @@
 - **Content of others**: yes, with the right to use it. The list is in the app under Settings, About Tabiya,
   Licences.
 - **Sign-in for the review**: not needed.
-- **Notes for the review**: "Everything works without a connection. The app downloads nothing. To see the
-  whole app at once, choose Skip on the first screen."
+- **Privacy policy**: `store/privacy.md` in the public repository. The app links to it under Settings, About Tabiya.
+- **Support**: `store/support.md` in the public repository, linked from the same place.
+- **Notes for the review**: the text in `store/apple/review-notes.txt`.
 
 ## Google Play
 - **Data safety**: collects no data, shares no data. Nothing to encrypt in transit, nothing to delete on

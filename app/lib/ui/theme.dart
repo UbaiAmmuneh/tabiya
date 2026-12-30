@@ -211,7 +211,7 @@ ThemeData buildTheme(Brightness brightness, {String? language}) {
     bodyMedium: style(15, FontWeight.w400, 1.4, color: colors.inkSoft),
     labelLarge: style(17, FontWeight.w600, 1.2),
   );
-  return ThemeData(
+  final theme = ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
@@ -226,7 +226,6 @@ ThemeData buildTheme(Brightness brightness, {String? language}) {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: text.titleMedium,
       systemOverlayStyle: brightness == Brightness.light
           ? SystemUiOverlayStyle.dark
           : SystemUiOverlayStyle.light,
@@ -245,6 +244,11 @@ ThemeData buildTheme(Brightness brightness, {String? language}) {
       selectedLabelTextStyle: style(13, FontWeight.w500, 1.2),
       unselectedLabelTextStyle: style(13, FontWeight.w500, 1.2),
     ),
+  );
+  // A bar takes its title's style as it is. Only the finished theme names the phone's own letters, for
+  // the languages that Barlow does not write.
+  return theme.copyWith(
+    appBarTheme: theme.appBarTheme.copyWith(titleTextStyle: theme.textTheme.titleMedium),
   );
 }
 

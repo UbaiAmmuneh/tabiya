@@ -629,6 +629,20 @@ class StringsHi extends Strings {
   String get recallHigh => 'ज़्यादा दोहराई';
 
   @override
+  String get privacyPolicy => 'निजता नीति';
+
+  @override
+  String get helpAndContact => 'मदद और संपर्क';
+
+  @override
+  String get opensInBrowser => 'ब्राउज़र में खुलता है';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'यह पेज नहीं खुल सका। इसका पता है: $address';
+  }
+
+  @override
   String get licences => 'लाइसेंस और श्रेय';
 
   @override

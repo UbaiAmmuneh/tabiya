@@ -127,7 +127,7 @@ goal: En güçlü taşını ve en önemli taşını oynat.
 
 ## say
 fen: 8/8/8/3Q4/8/8/8/8 w - - 0 1
-text: Vezir, kale ve fil gibi birlikte hareket eder: düz veya çapraz, istediği kadar. Yaklaşık dokuz piyon eder.
+text: Vezir, kale ile filin birleşimi gibi hareket eder: düz veya çapraz, istediği kadar. Yaklaşık dokuz piyon eder.
 fact: attacks:d5-d8,h5,a8,h1
 fact: value:queen=9
 draw: Gd5d8 Gd5h5 Gd5d1 Gd5a5 Gd5a8 Gd5g8 Gd5a2 Gd5h1
@@ -218,7 +218,7 @@ done: Bir adım veya iki adım. İlk hamlesinden sonra piyon her seferinde yaln�
 
 ## say
 fen: 8/8/8/3p1p2/4P3/8/8/8 w - - 0 1
-text: Piyonlar hareket ettiğinden farklı şekilde alır: çapraz ileri bir kare. Bunu yapan tek taş odur.
+text: Piyon, yürüdüğünden farklı şekilde alır: çapraz ileri bir kare. Bunu yapan tek taş odur.
 fact: attacks:e4-d5,f5
 draw: Re4d5 Re4f5
 
@@ -226,7 +226,7 @@ draw: Re4d5 Re4f5
 fen: 8/8/8/3ppp2/4P3/8/8/8 w - - 0 1
 ask: Bu piyonun gidebileceği her kareye dokun.
 squares: moves e4
-done: İki taraftan da alabilir. Düz ileride engellenmiş durumda ve ileri doğru alamaz.
+done: İki taraftan da alabilir. Düz ilerisi kapalı ve ileri doğru taş alamaz.
 
 ## do
 fen: 7k/3P4/8/8/8/8/8/K7 w - - 0 1
@@ -251,7 +251,7 @@ draw: Re1e8
 
 ## do
 fen: 4r1k1/8/8/8/8/8/3B1P2/4K3 w - - 0 1
-ask: Kaleden şah yedin. İlk çıkış yolu: şahını güvene al.
+ask: Kale sana şah çekiyor. İlk çıkış yolu: şahını güvene al.
 claim: moves:king
 wrong: Be3 | Bu şahı kapatır, buna da izin var. Bu sefer şahı oynat.
 done: Şah, kalenin saldırdığı e hattından çekildi.
@@ -287,7 +287,7 @@ goal: Şahı kıstırarak oyunu kazan.
 
 ## say
 fen: 4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1
-text: Şah altında ve çıkış yolu yok. Hareket edemez, hiçbir şey kapatamaz ve kale alınamaz. Bu mat ve Beyaz kazandı.
+text: Siyah’ın şahı şah altında ve çıkış yolu yok. Hareket edemez, hiçbir şey kapatamaz ve kale alınamaz. Bu mat ve Beyaz kazandı.
 fact: mate
 draw: Re8g8
 
@@ -415,7 +415,7 @@ goal: Satrancın en nadir alışını kullan ve ne zaman izin verildiğini öğr
 
 ## say
 fen: 4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1
-text: Siyah az önce piyonu d7’den d5’e iki kare sürdü, piyonunun tam yanından geçti. Onu yalnızca bir kare gitmiş gibi alabilirsin. Buna geçerken alma denir; Fransızcası en passant.
+text: Siyah az önce piyonu d7’den d5’e iki kare sürdü, senin piyonunun tam yanından geçti. Onu yalnızca bir kare gitmiş gibi alabilirsin. Buna geçerken alma denir; Fransızcası en passant.
 fact: legal:exd6
 draw: Ge5d6 Rd5
 

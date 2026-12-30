@@ -629,6 +629,20 @@ class StringsEn extends Strings {
   String get recallHigh => 'More reviews';
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get helpAndContact => 'Help and contact';
+
+  @override
+  String get opensInBrowser => 'Opens in your browser';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'This page could not be opened. Its address is $address';
+  }
+
+  @override
   String get licences => 'Licences and credits';
 
   @override

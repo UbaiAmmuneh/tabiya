@@ -109,7 +109,7 @@ class StringsRu extends Strings {
 
   @override
   String isAMistake(String move) {
-    return '$move здесь ошибка';
+    return '$move здесь — ошибка';
   }
 
   @override
@@ -525,7 +525,7 @@ class StringsRu extends Strings {
 
   @override
   String badMoveIndeed(String move, String reason) {
-    return '$move здесь ошибка. $reason';
+    return '$move здесь — ошибка. $reason';
   }
 
   @override
@@ -648,6 +648,20 @@ class StringsRu extends Strings {
   String get recallHigh => 'Чаще повторять';
 
   @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get helpAndContact => 'Помощь и связь';
+
+  @override
+  String get opensInBrowser => 'Откроется в браузере';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Не удалось открыть страницу. Её адрес: $address';
+  }
+
+  @override
   String get licences => 'Лицензии и благодарности';
 
   @override
@@ -660,7 +674,7 @@ class StringsRu extends Strings {
 
   @override
   String levelRating(int rating) {
-    return 'Около $rating очков.';
+    return 'Рейтинг около $rating.';
   }
 
   @override
@@ -852,10 +866,10 @@ class StringsRu extends Strings {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Определится после ещё $count партии всерьёз.',
-      many: 'Определится после ещё $count партий всерьёз.',
-      few: 'Определится после ещё $count партий всерьёз.',
-      one: 'Определится после ещё $count партии всерьёз.',
+      other: 'Определится ещё через $count партии всерьёз.',
+      many: 'Определится ещё через $count партий всерьёз.',
+      few: 'Определится ещё через $count партии всерьёз.',
+      one: 'Определится ещё через $count партию всерьёз.',
     );
     return '$_temp0';
   }
@@ -897,7 +911,7 @@ class StringsRu extends Strings {
   String get wouldBeDraw => 'Так партия закончится вничью.';
 
   @override
-  String get lookAgainExplained => 'Верните ход и поищите сильнее или играйте дальше.';
+  String get lookAgainExplained => 'Верните ход и поищите более сильный или играйте дальше.';
 
   @override
   String strongAnswer(String reply) {
@@ -1907,8 +1921,8 @@ class StringsRu extends Strings {
       'bodenMate': 'Мат Бодена',
       'hookMate': 'Мат «крюк»',
       'epauletteMate': 'Эполетный мат',
-      'dovetailMate': 'Мат «ласточкин хвост»',
-      'swallowstailMate': 'Мат «гнездо ласточки»',
+      'dovetailMate': 'Мат «голубиный хвост»',
+      'swallowstailMate': 'Мат «ласточкин хвост»',
       'pillsburysMate': 'Мат Пильсбери',
       'morphysMate': 'Мат Морфи',
       'doubleBishopMate': 'Мат двумя слонами',
@@ -2898,7 +2912,7 @@ class StringsRu extends Strings {
   String get playSounds => 'Звуки';
 
   @override
-  String get playSoundsAbout => 'Ходы, взятия и шахи. Молчит, когда молчит устройство.';
+  String get playSoundsAbout => 'Ходы, взятия и шахи. Если звук устройства выключен, их не слышно.';
 
   @override
   String get vibrateSetting => 'Вибрация';
@@ -2962,7 +2976,7 @@ class StringsRu extends Strings {
 
   @override
   String memorySpoken(String opening, int solid, int familiar, int learning, int unseen) {
-    return '$opening: ходов крепко $solid, знакомых $familiar, новых $learning, не выучено $unseen';
+    return '$opening: ходов крепко выучено $solid, знакомых $familiar, новых $learning, не выучено $unseen';
   }
 
   @override
@@ -3142,7 +3156,7 @@ class StringsRu extends Strings {
       'Если устройство делает резервные копии в iCloud или на компьютер, данные есть и там.';
 
   @override
-  String get yourDataNow => 'Сохранить копию или вернуть её';
+  String get yourDataNow => 'Сохранить копию или восстановить данные';
 
   @override
   String get saveCopy => 'Сохранить копию';
@@ -3152,7 +3166,7 @@ class StringsRu extends Strings {
       'Один файл со всем прогрессом, партиями и настройками. Куда его положить, выбираете вы.';
 
   @override
-  String get restoreCopy => 'Вернуть копию';
+  String get restoreCopy => 'Восстановить из копии';
 
   @override
   String get restoreCopyAbout => 'Выберите сохранённый ранее файл.';
@@ -3161,7 +3175,7 @@ class StringsRu extends Strings {
   String get copySaved => 'Копия сохранена.';
 
   @override
-  String get copyRestored => 'Копия восстановлена.';
+  String get copyRestored => 'Данные восстановлены из копии.';
 
   @override
   String get copyIsOther => 'Этот файл не является копией Tabiya.';
@@ -3177,7 +3191,7 @@ class StringsRu extends Strings {
       'Не получилось. Проверьте, достаточно ли свободного места, и попробуйте снова. Ничего не изменено.';
 
   @override
-  String get restoreQuestion => 'Вернуть эту копию?';
+  String get restoreQuestion => 'Восстановить из этой копии?';
 
   @override
   String copyHolds(int lines, int lessons, int puzzles, int games) {
@@ -3225,7 +3239,7 @@ class StringsRu extends Strings {
   String get restoreWarning => 'Она заменит всё на этом устройстве, включая настройки.';
 
   @override
-  String get replace => 'Вернуть';
+  String get replace => 'Восстановить';
 
   @override
   String sourceAt(String address) {

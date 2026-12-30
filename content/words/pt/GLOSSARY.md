@@ -26,7 +26,7 @@ One choice per term. Follow it in every file.
 
 ## Tactics and strategy
 - pin cravada, cravar; fork garfo, dar um garfo; skewer espeto; discovered attack ataque descoberto
-- discovered check xeque descoberto; double check xeque duplo; back-rank mate mate na última fileira
+- discovered check xeque descoberto; double check xeque duplo; back rank última fileira; back-rank mate mate do corredor
 - open file coluna aberta; half-open file coluna semiaberta
 - passed / isolated / backward / doubled pawn: peão passado / isolado / atrasado / dobrado
 - pawn chain cadeia de peões; bishop pair par de bispos; outpost posto avançado; space espaço
@@ -37,9 +37,13 @@ One choice per term. Follow it in every file.
 - block the check bloquear o xeque; "stop a check / a push" (prevent it): impedir
 - loose pawn or piece: sem defesa; "protector": protetor
 - side pawn peão lateral; centre pawn peão central; setup esquema
+- hanging: pendurado/a or sem defesa; helper (of the queen): o ajudante, masculine also for a rook; "pieces out": peças em jogo (never “fora”)
+- hole (weak square) buraco; hole on h7 for your own bishop: refúgio
+- mates: Anastácia, árabe, Boden, gancho, dragonas, cauda de pombo (dovetail), cauda de andorinha (swallow's tail), porcos cegos, sufocado, ópera; Greek gift presente de grego; Scholar's Mate Mate Pastor; Fried Liver Ataque Fegatello
 
 ## Verbs
-- attacks ataca; protects (a piece) protege; guards (a square) controla; looks at, aims at mira
+- attacks ataca; protects (a piece) protege; guards (a square) controla; looks at, aims at (a square, a piece) mira
+- "looks along / down the e-file", "looks the other way": olha pela coluna e, olha para o outro lado (never “mira pela” or “mira para”); as an order: ocupe a coluna e
 - chase (also "chase back / away") afugentar; push avançar; push past passar direto; go past (a pawn) ir além de
 - hit atacar; step back recuar; support apoiar; gain / take space ganhar espaço; take the centre ocupar o centro
 - at once na hora; a second time pela segunda vez; again de novo; a second guard um segundo defensor

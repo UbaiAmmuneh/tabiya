@@ -484,12 +484,12 @@ theme: epauletteMate
 rating: 700-1100
 count: 4
 
-# mates-dovetail | La coda di rondine e la coda di balestruccio
+# mates-dovetail | Il matto di Cozio e la coda di rondine
 goal: Impara quali due case lascia aperte una donna accanto al re.
 
 ## say
 fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
-text: La donna tocca il re in diagonale, protetta dal pedone in g2. Accanto al re le sfuggono solo d4 ed e5, e lì ci sono pezzi neri. Questo è il matto a coda di rondine. Non serve nemmeno il bordo della scacchiera.
+text: La donna tocca il re in diagonale, protetta dal pedone in g2. Accanto al re le sfuggono solo d4 ed e5, e lì ci sono pezzi neri. Questo è il matto di Cozio. Non serve nemmeno il bordo della scacchiera.
 fact: mate
 fact: defended:f3
 fact: not attacks:f3-d4
@@ -515,7 +515,7 @@ done: Il pedone in f6 protegge la donna. Nelle due case rimaste ci sono la donna
 
 ## say
 fen: 8/5r1p/6k1/6Q1/6K1/7P/8/8 b - - 0 1
-text: Ora la donna è proprio davanti al re. Le due case a cui non arriva sono quelle in diagonale dietro il re, f7 e h7. Sono entrambe bloccate, quindi anche questo è matto: la coda di balestruccio.
+text: Ora la donna è proprio davanti al re. Le due case a cui non arriva sono quelle in diagonale dietro il re, f7 e h7. Sono entrambe bloccate, quindi anche questo è matto: la coda di rondine.
 fact: mate
 fact: defended:g5
 fact: not attacks:g5-f7
@@ -534,13 +534,13 @@ done: L’alfiere in e3 protegge la donna. I pedoni bianchi in f3 e h3 formano l
 
 ## find
 fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
-ask: Muove il Bianco. Coda di rondine o di balestruccio? Matto in due.
+ask: Muove il Bianco. Matto di Cozio o coda di rondine? Matto in due.
 line: Qg8+ Kf5 Qg4#
 from: exHVn
 claim: Qg4# mate
 wrong: Qxd4 | L’alfiere in e5 prende la donna.
 wrong: Qd3+ | La torre in e3 prende la donna.
-done: Una coda di rondine: la donna tocca il re in diagonale, e l’alfiere e il pedone neri sono in e5 ed f6.
+done: Un matto di Cozio: la donna tocca il re in diagonale, e l’alfiere e il pedone neri sono in e5 ed f6.
 
 ## puzzles
 theme: dovetailMate
@@ -633,7 +633,7 @@ fen: 7k/7p/8/8/2B5/4B3/5PPP/6K1 b - - 0 1
 ask: Quale alfiere può dare scacco a un re in h8?
 right: Quello sulle case scure | dark:h8
 wrong: Quello sulle case chiare | light:h8 | h8 è una casa scura, quindi questo alfiere non può mai attaccarla.
-done: L’alfiere sulle case scure dà scacco. L’altro difende g8, che è una casa chiara.
+done: L’alfiere sulle case scure dà scacco. L’altro controlla g8, che è una casa chiara.
 
 ## find
 fen: 7k/4B2p/3pB1p1/3P4/2n5/1r4bP/6P1/6K1 w - - 8 48
@@ -650,7 +650,7 @@ ask: Muove il Nero. Matto in una.
 line: Be4#
 from: t4gbC
 claim: mate
-wrong: Bd3 | Attacchi il cavallo, ma lui prende e basta l’altro tuo alfiere in d4.
+wrong: Bd3 | Attacchi il cavallo, ma lui prende l’altro tuo alfiere in d4 e basta.
 done: Il cavallo attacca ancora d4, ma il Bianco è sotto scacco da e4 e deve prima rispondere a quello. Nulla può fermare lo scacco.
 
 ## find
@@ -776,7 +776,7 @@ done: La minaccia è proseguire in h5 con scacco. Quando calcoli un dono greco, 
 fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
 ask: Stavolta nessun pedone in e5, e un cavallo in f6. È una buona idea prendere in h7?
 right: No, il cavallo riprende | loses:Bxh7+
-wrong: Sì, il re viene trascinato fuori | not loses:Bxh7+ | Il re non deve muoversi. Il cavallo in f6 prende l’alfiere.
+wrong: Sì, il re viene trascinato fuori | not loses:Bxh7+ | Il re non è costretto a muoversi. Il cavallo in f6 prende l’alfiere.
 done: Basta un difensore in più, e il dono è solo un alfiere perso. Controlla prima f6, poi g5 e h5.
 
 ## puzzles

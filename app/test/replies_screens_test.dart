@@ -9,6 +9,7 @@ import 'package:tabiya/openings/replies_screen.dart';
 import 'package:tabiya/openings/reply_line.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
+import 'learn_support.dart' show loadPieces;
 import 'support.dart';
 
 /// The replies that are in the app.
@@ -82,6 +83,7 @@ void main() {
         chapter: trap.chapter(lookupStrings(const Locale('en')), taught),
       ),
     );
+    await loadPieces(tester);
     await settle(tester);
     await picture('replies_idea');
     await tester.tap(find.text('Start'));

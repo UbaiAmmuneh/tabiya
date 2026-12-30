@@ -30,7 +30,7 @@ One choice per term. Follow it in every file.
 - check şah (give check: şah çek; with check: şah çekerek; in check: şah altında); checkmate mat (never “şah mat”); stalemate pat
 - block the check: şahı kapat. "Stop a check / a push" (prevent): önle
 - draw beraberlik (berabere); capture, take al (alma); en passant geçerken alma
-- promotion terfi (terfi eder); resign terk et; legal move kurallı hamle
+- promotion terfi (terfi eder); underpromotion vezir dışı terfi; resign terk et; legal move kurallı hamle
 
 ## Tactics and strategy
 - pin açmaz (açmaza al; break the pin: açmazdan kurtul); fork çatal (çatal at); skewer şiş
@@ -38,9 +38,10 @@ One choice per term. Follow it in every file.
 - open file açık hat; half-open file yarı açık hat; open lines açık hatlar
 - passed / isolated / backward / doubled pawn: geçer piyon / izole piyon / geri piyon / çift piyon
 - pawn chain piyon zinciri; bishop pair fil çifti; outpost ileri karakol; space alan (take space: alan kazan)
-- tempo tempo (tempo kazan, tempo kaybet); development gelişim; develop (a piece) taş geliştir
+- tempo tempo (tempo kazan, tempo kaybet); development gelişim; develop (a piece) taş geliştir (never the bare imperative “geliş”)
+- pawn break: merkezi aç, or sürüş in a title (f5 sürüşü), never kırış; a hole for the bishop to retreat to: kaçış karesi (a weak square is delik)
 - exchange (rook for bishop or knight) kalite; to trade takas et (a trade: takas)
-- sacrifice feda (feda et); gambit gambit; trap tuzak; threat tehdit; defender savunucu; protector koruyucu
+- sacrifice feda (feda et); gambit gambit; trap tuzak; threat tehdit; defender savunucu; protector, guard (noun) koruyucu (never bekçi)
 - blunder büyük hata; mistake hata; inaccuracy küçük hata; material materyal; loose korumasız
 
 ## Verbs (one Turkish verb per English verb)
@@ -59,9 +60,11 @@ One choice per term. Follow it in every file.
 - pin to the queen: vezire karşı açmaza al; light- / dark-squared bishop: açık / koyu kare fili
 - A pawn push written as a square (...d5, b4) takes the square suffix: ...d5’i sür. A piece move (...Bg7) never does.
 - "your knight" when White, Black or a piece is the subject: say senin (Beyaz senin atını alır).
+- "Your pawns on c3 and d4 against Black's on c5 and e6": Senin c3 ve d4’teki piyonların Siyah’ın c5 ve e6’daki piyonlarına karşı. Say piyon both times.
+- "your own pawn on e4": e4’teki kendi piyonun. "keeps e5 protected": e5’i koruma altında tutuyor.
 
 ## Training words
-- move hamle; opening açılış; middlegame oyun ortası; endgame oyun sonu
+- move hamle; opening açılış; middlegame oyun ortası; endgame oyun sonu (rook ending: kale oyun sonu)
 - line (opening line), variation varyant; main line ana varyant; position konum
 - review (repetition) tekrar; game review oyun incelemesi; Analyse (tab) Analiz
 - quiz test; streak seri; coach antrenör; lesson ders; course kurs; puzzle bulmaca; exercise alıştırma; game oyun; rating puan
@@ -72,7 +75,7 @@ No subject (no “O”), present continuous, one short clause, same shape for si
 - f8’deki filin yolunu açıyor. / g7’deki file yer açıyor. / c8’deki fili dışarı çıkarıyor.
 - f3’teki atı açmaza alıyor. / Şah çekiyor. / Sana d4’te geçer piyon veriyor.
 - c piyonunu bir merkez piyonuyla takas ediyor. / Geri alıyor ve d5’i tutuyor. / Piyon kazanıyor.
-- "It is checkmate.": Bu şah mat.
+- "It is checkmate.": Bu mat. / "There is no check.": Şah yok.
 
 ## Openings (course titles)
 | English | Türkçe |

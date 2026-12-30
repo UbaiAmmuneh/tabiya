@@ -262,13 +262,13 @@ goal: Spingi il re al bordo, una traversa alla volta.
 
 ## say
 fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
-text: La torre in h4 difende tutta la quarta traversa, quindi il re non può scendere. L’altra torre gli toglierà la traversa successiva. Così il re viene spinto in su passo dopo passo.
+text: La torre in h4 controlla tutta la quarta traversa, quindi il re non può scendere. L’altra torre gli toglierà la traversa successiva. Così il re viene spinto in su passo dopo passo.
 fact: attacks:h4-e4,d4,c4
 draw: Rh4a4
 
 ## do
 fen: 8/8/8/3k4/7R/8/8/K5R1 w - - 0 1
-ask: Ricaccia il re. Dai scacco con la torre che non difende la quarta traversa.
+ask: Ricaccia il re. Dai scacco con la torre che non controlla la quarta traversa.
 claim: check
 claim: lands:g5
 wrong: Rd1+ | Anche questo è scacco, ma spinge il re solo di lato, non verso l’alto.
@@ -315,7 +315,7 @@ line: Qa8#
 claim: mate
 wrong: Qe6 | Ora il Nero non ha mosse e non è sotto scacco. È stallo, soltanto patta.
 wrong: Qc6 | Ora il Nero non ha mosse e non è sotto scacco. È stallo, soltanto patta.
-done: Il tuo re difende le case davanti, e la donna prende tutta l’ultima traversa.
+done: Il tuo re controlla le case davanti, e la donna prende tutta l’ultima traversa.
 
 ## say
 fen: k7/2Q5/8/8/8/8/8/K7 b - - 0 1

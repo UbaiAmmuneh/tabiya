@@ -93,7 +93,7 @@
 
 1. e4 { Prends le centre. } e5 2. Nf3 { Attaque e5. } d5
 3. exd5 { Prends ce pion. Cela ouvre à moitié la colonne e, et e5 reste attaqué. [%claim captures:d5] } e4 { [%threat exf3 | Le pion prend ton cavalier.] }
-4. Qe2 { Cloue le pion. Il ne peut pas prendre ton cavalier, car le roi derrière lui serait en échec. || Les Noirs doivent protéger e4, et tu l’attaques une fois de plus. [%cal Ge2e4,Ge4e8] [%claim attacks:e4 pins:e4-e8] [%right pins:e4-e8 | Il cloue le pion sur le roi.] [%wrong defends:d5 | Il protège le pion en d5. | De là, elle ne voit pas d5. Elle vise le long de la colonne e.] [%wrong develops | Il développe une nouvelle pièce et libère f1. | La dame bloque le fou en f1 pendant un moment. Le clouage en vaut la peine.] } Nf6
+4. Qe2 { Cloue le pion. Il ne peut pas prendre ton cavalier, car le roi derrière lui serait en échec. || Les Noirs doivent protéger e4, et tu l’attaques une fois de plus. [%cal Ge2e4,Ge4e8] [%claim attacks:e4 pins:e4-e8] [%right pins:e4-e8 | Il cloue le pion sur le roi.] [%wrong defends:d5 | Il protège le pion en d5. | De là, elle ne voit pas d5. Elle agit sur la colonne e.] [%wrong develops | Il développe une nouvelle pièce et libère f1. | La dame bloque le fou en f1 pendant un moment. Le clouage en vaut la peine.] } Nf6
 5. d3 { Attaque à nouveau le pion cloué. || Une pièce clouée ne peut pas fuir. Attaque-la aussi souvent que possible. [%cal Gd3e4] [%claim attacks:e4] [%right attacks:e4 | Il attaque encore le pion cloué.] [%wrong defends:d5 | Il protège le pion en d5. | Il n’atteint pas d5. La cible est e4.] [%wrong attacks:f6 | Il attaque le cavalier en f6. | Un pion en d3 attaque c4 et e4.] } Be7
 6. dxe4 { Gagne le pion. [%claim captures:e4] } *
 
@@ -129,7 +129,7 @@
 [Structure "Les Blancs ont un pion fort en d4 et sont en avance de développement"]
 
 1. e4 { Prends le centre. } e5 2. Nf3 { Attaque e5. } Bc5
-3. Nxe5 { Les Noirs ne l’ont pas protégé, prends-le donc. || Demande-toi toujours d’abord : un pion est-il offert ? Ici, rien ne protégeait e5. [%claim captures:e5] [%right captures:e5 | Il gagne un pion sans rien payer.] [%wrong check | Il donne échec. | Il n’y a pas d’échec. Tu gagnes simplement un pion.] [%wrong attacks:c5 | Il attaque le fou en c5. | Le pion en d4 le fera ensuite.] } Qe7 { [%threat Qxe5 | La dame prend ton cavalier.] }
+3. Nxe5 { Les Noirs ne l’ont pas protégé, prends-le donc. || Demande-toi toujours d’abord : un pion est-il offert ? Ici, rien ne protégeait e5. [%claim captures:e5] [%right captures:e5 | Il gagne un pion gratuitement.] [%wrong check | Il donne échec. | Il n’y a pas d’échec. Tu gagnes simplement un pion.] [%wrong attacks:c5 | Il attaque le fou en c5. | Le pion en d4 le fera ensuite.] } Qe7 { [%threat Qxe5 | La dame prend ton cavalier.] }
 4. d4 { Protège le cavalier et attaque le fou en un seul coup. [%cal Gd4c5,Gd4e5] [%claim defends:e5 attacks:c5] [%right attacks:c5 | Il attaque le fou en c5.] [%wrong attacks:e7 | Il attaque la dame en e7. | Le pion attaque c5 et e5. Un pion peut protéger et attaquer à la fois.] [%wrong defends:e4 | Il protège le pion en e4. | Non, mais ce pion coûte aux Noirs plus de temps qu’il ne vaut.] } Bb6
 5. Nc3 { Développe et protège e4. Ensuite, le cavalier saute en d5 et attaque la dame. [%cal Gc3d5,Gd5e7] [%claim develops defends:e4 controls:d5] } *
 
@@ -241,13 +241,13 @@
 [Idea "Les Noirs ouvrent le centre tôt. Ton roi est plus en sécurité, roque donc vite et mets la pression sur le pion e5."]
 [Plan "Attaque e5. || Ton cavalier a l’air cloué, mais Nxe5 marche : si les Noirs prennent ta dame, Nxc6 est un échec à la découverte qui frappe aussi la dame noire. Si les Noirs jouent ...Qd6, cette astuce disparaît : joue Nbd2, puis Ne4 contre la dame. Si les Noirs jouent ...Be7, la colonne e est fermée : chasse d’abord le fou avec g4, puis prends en e5."]
 [PlanMoves "Nxe5"]
-[NotPlan1 "Bxd5 | Échange ton fou contre le cavalier en d5. | La dame noire reprend et obtient une belle case sans rien payer. Ton fou vaut mieux que cela."]
+[NotPlan1 "Bxd5 | Échange ton fou contre le cavalier en d5. | La dame noire reprend et obtient gratuitement une belle case. Ton fou vaut mieux que cela."]
 [NotPlan2 "d4 | Pousse d4 pour ouvrir encore la position. | Il permet aux Noirs d’échanger le pion faible en e5. Attaque plutôt ce pion."]
 [Structure "Le pion noir en e5 est seul face à ta tour en e1"]
 
 1. e4 { Prends le centre. } e5 2. Nf3 { Attaque e5. } Nc6 3. Bc4 { Vise f7. } Nf6 4. d3 { Tiens e4. } d5 { Les Noirs ouvrent le jeu. [%threat dxc4 | Ton fou est attaqué.] }
 5. exd5 { Prends. Le cavalier noir doit venir au centre, où on peut le frapper. [%claim captures:d5] [%right captures:d5 | Il attire le cavalier noir au centre.] [%wrong attacks:e5 | Il attaque le pion en e5. | Depuis d5, ton pion vise c6 et e6. L’attaque sur e5 vient de ton cavalier.] [%wrong escapes | Le pion s’éloigne du cavalier en f6. | Il prend, mais il peut être repris en d5. Le but est de répondre à l’attaque sur ton fou.] } Nxd5
-6. O-O { Roque. La colonne e va s’ouvrir et ton roi ne doit pas y être. || Ta tour vient ensuite en e1 et vise droit e5. [%claim castles] } Bg4
+6. O-O { Roque. La colonne e va s’ouvrir et ton roi ne doit pas y être. || Ta tour vient ensuite en e1 et vise directement e5. [%claim castles] } Bg4
 7. h3 { Interroge le fou sur ses intentions. || S’il prend en f3, tu reprends avec la dame et tu frappes d5 et f7. S’il va en h5, tu gagnes un coup utile. [%claim attacks:g4] [%right attacks:g4 | Il oblige le fou en g4 à choisir.] [%wrong defends:g4 | Il protège la case g4. | Un fou noir s’y trouve. Tu l’attaques.] [%wrong attacks:d5 | Il attaque le cavalier en d5. | Ton fou en c4 s’en charge. Le pion attaque le fou en g4.] } Bh5
 8. Re1 { La tour attaque le long de la colonne e. Le pion e5 a maintenant besoin d’une vraie protection. || Le roi noir est encore en e8, derrière ce pion. Voilà pourquoi il faut roquer tôt. [%cal Ge1e5] [%csl Re5] [%claim controls:e4 reaches:e1-e5] [%right reaches:e1-e5 | Il met la pression sur le pion en e5.] [%wrong defends:f3 | Il protège le cavalier en f3. | La dame en d1 s’en charge. La tour est là pour attaquer e5.] [%wrong check | Il donne échec. | Le pion en e5 bloque encore la colonne. Une fois tombé, ce sera échec.] } *
 

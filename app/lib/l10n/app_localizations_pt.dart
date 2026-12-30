@@ -642,6 +642,20 @@ class StringsPt extends Strings {
   String get recallHigh => 'Mais revisões';
 
   @override
+  String get privacyPolicy => 'Política de privacidade';
+
+  @override
+  String get helpAndContact => 'Ajuda e contato';
+
+  @override
+  String get opensInBrowser => 'Abre no navegador';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Não foi possível abrir esta página. O endereço é $address';
+  }
+
+  @override
   String get licences => 'Licenças e créditos';
 
   @override
@@ -661,9 +675,9 @@ class StringsPt extends Strings {
   String levelAbout(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'beginner': 'Comete erros de iniciante, e muitos.',
-      'casual': 'Vê ameaças simples e perde outras, como as pessoas.',
+      'casual': 'Vê ameaças simples e deixa passar outras, como as pessoas.',
       'club': 'Joga como um jogador de clube, com erros e tudo.',
-      'held': 'Um motor contido. Pune a maioria dos erros.',
+      'held': 'Um motor com força reduzida. Pune a maioria dos erros.',
       'other': 'O motor sem nenhuma limitação, pensando pouco.',
     });
     return '$_temp0';
@@ -1870,7 +1884,7 @@ class StringsPt extends Strings {
       'mateIn2': 'Mate em dois',
       'mateIn3': 'Mate em três',
       'mateIn4': 'Mate em quatro',
-      'backRankMate': 'Mate na última fileira',
+      'backRankMate': 'Mate do corredor',
       'smotheredMate': 'Mate sufocado',
       'operaMate': 'Mate da ópera',
       'anastasiaMate': 'Mate de Anastácia',
@@ -3294,7 +3308,7 @@ class StringsPt extends Strings {
   String get factCheck => 'Dá xeque.';
 
   @override
-  String get factCastles => 'Leva o rei para a segurança e põe uma torre em jogo.';
+  String get factCastles => 'Leva o rei para um lugar seguro e põe uma torre em jogo.';
 
   @override
   String factPins(String piece, String square, String behind) {

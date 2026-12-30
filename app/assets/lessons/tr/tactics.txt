@@ -61,7 +61,7 @@ ask: Hamle sırası Beyaz’da. Bir piyonla iki siyah taşa çatal at.
 claim: moves:pawn
 claim: forks:d6,f6
 wrong: c5 | Bu yalnızca file saldırıyor ve o da kaçabilir.
-done: File ve ata ikisine de saldırılıyor. Fil piyonu alırsa d4’teki piyon geri alır. Her durumda Beyaz en fazla bir piyona karşılık bir taş kazanır.
+done: File de ata da saldırılıyor. Fil piyonu alırsa d4’teki piyon geri alır. Her durumda Beyaz en fazla bir piyona karşılık bir taş kazanır.
 
 ## choose
 fen: rnbq1rk1/pppp1ppp/3bpn2/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5
@@ -125,7 +125,7 @@ done: Tek vezir hamlesi: şah ve bir saldırı. Atın kaçmaya zamanı yoktu.
 
 ## find
 fen: 6k1/1p2rp2/6p1/2p2r2/2PQ4/6KP/PP6/8 w - - 0 38
-ask: Beyaz sende ve bir piyon vezirine saldırıyor. Sadece geri çekilme.
+ask: Beyaz sende ve bir piyon vezirine saldırıyor. Geri çekilmekle yetinme.
 line: Qd8+ Kh7 Qxe7
 from: Ybbaw
 claim: forks:g8,e7
@@ -340,7 +340,7 @@ line: Qb7+ Ke6 Qxg7
 from: wW9od
 claim: pins:d7-g7
 wrong: Qf7+ | g7’deki kale veziri alır.
-done: Vezir her yönde şiş yapabilir. Siyah’ın da aynı fikri vardı: g3’ten kaleyle çekilen bir şah vezirini kazanırdı.
+done: Vezir her yönde şiş yapabilir. Siyah’ın da aynı fikri vardı: g3’ten kaleyle çekilen bir şah senin vezirini kazanırdı.
 
 ## find
 fen: 8/4k1bp/6p1/r1p1p3/1p2P3/5P2/P2R1P1P/2R3K1 b - - 0 29
@@ -349,7 +349,7 @@ line: Bh6 Rdd1 Bxc1
 from: YJrn7
 claim: pins:d2-c1
 wrong: Rxa2 | d2’deki kale geri alır.
-done: İki kale de filden daha değerli, o yüzden hangisinin önde durduğu fark etmez. Siyah kaliteyi kazanır.
+done: İki kale de filden daha değerli, o yüzden hangisinin önde durduğu fark etmez. Siyah kalite kazanır.
 
 ## puzzles
 theme: skewer
@@ -423,7 +423,7 @@ done: Piyon geri alamaz, çünkü kale şah çekiyor. Şah oynamak zorunda, sonr
 
 ## find
 fen: 6k1/6pp/3q4/5p2/1pP5/1B1nP3/3K3P/6Q1 w - - 3 35
-ask: Hamle sırası Beyaz’da. Bir piyon da açarak şah yapabilir.
+ask: Hamle sırası Beyaz’da. Bir piyon da açarak şah çekebilir.
 line: c5+ Kh8 cxd6
 from: dlpRq
 claim: check
@@ -443,7 +443,7 @@ done: Beyaz f3’ü üç kez tutuyor. Fark etmez, çünkü önce vezirinin şah�
 
 ## find
 fen: 8/3b4/p7/1p1p1k2/3P1P1p/P1PN3K/1P6/8 b - - 2 49
-ask: Yine Siyah. Şah bile kenara çekilip açarak şah yapabilir.
+ask: Yine Siyah. Şah bile kenara çekilip açarak şah çekebilir.
 line: Ke4+ Kxh4 Kxd3
 from: hoibE
 claim: moves:king
@@ -543,7 +543,7 @@ ask: Şimdi Siyah sende. b5’teki atın bir savunucusu var.
 line: Qxe5 fxe5 Rxb5
 from: tsSDH
 claim: captures:e5
-wrong: Rxb5 | Beyaz vezir e6’daki, kimsenin savunmadığı vezirini alır.
+wrong: Rxb5 | Beyaz vezir, kimsenin savunmadığı e6’daki vezirini alır.
 done: Savunucu beyaz vezirdi ve vezir bile takas edilebilir.
 
 ## puzzles
@@ -679,7 +679,7 @@ line: Rxe8+ Qxe8 Qxd5+
 from: nfQbI
 claim: captures:e8
 claim: Qxd5+ captures:d5
-wrong: Qxd5+ | a8’deki vezir vezirini alır. Önce diğer görevinin gelmesi gerekiyor.
+wrong: Qxd5+ | a8’deki vezir senin vezirini alır. Önce diğer görevinin gelmesi gerekiyor.
 done: Vezir e8’de geri almak zorundaydı ve sonra atı kimse savunmadı. Sıra önemli.
 
 ## find
@@ -728,7 +728,7 @@ line: e6+ Kg8 Qxg4
 from: 0rfoh
 claim: check
 claim: reaches:d4-h8
-wrong: Qxg4 | Siyah vezir vezirini alır.
+wrong: Qxg4 | Siyah vezir senin vezirini alır.
 done: Tek bir piyon hamlesi iki iş yaptı. Filinin hattını şah çekerek açtı ve siyah vezirin hattını kapattı.
 
 ## find
@@ -750,7 +750,7 @@ goal: Kendi taşını bir tehditle yoldan çek.
 
 ## say
 fen: 4R3/4P3/p7/1kbp4/1p3r2/8/P2K4/8 w - - 0 55
-text: Piyonun e8’e gitmek istiyor, ama kendi kalen orada duruyor ve Siyah ...Bxe7 tehdit ediyor. Kendi taşın için yer açmaya boşaltma denir. Bunu bir tehditle yap ki Siyah’ın zamanı olmasın.
+text: Piyonun e8’e gitmek istiyor, ama kendi kalen orada duruyor ve Siyah ...Bxe7 ile tehdit ediyor. Kendi taşın için yer açmaya boşaltma denir. Bunu bir tehditle yap ki Siyah’ın zamanı olmasın.
 fact: attacks:c5-e7
 draw: Ye7e8 Rc5e7
 
@@ -823,7 +823,7 @@ line: Rxe1+ Rxe1 Rxe1#
 from: P3T29
 claim: captures:e1
 claim: check
-wrong: Rxe2 | Beyaz d1’deki kaleni alır, yani yalnızca kaleleri takas etmiş olursun.
+wrong: Rxe2 | Beyaz senin d1’deki kaleni alır, yani yalnızca kaleleri takas etmiş olursun.
 done: e2’deki kale geri almak zorundaydı ve ikinci kalen buna hazırdı. Beyaz şah kendi piyonları arasında kapalıydı.
 
 ## find
@@ -921,7 +921,7 @@ ask: Siyah sende. g4’teki filin hâlâ hangi çıkış yolu var?
 line: f5
 from: ImZUb
 claim: attacks:g4
-done: Piyon file saldırıyor ve geri yolunu kapatıyor. Diğer tarafta kendi şahı ve piyonu duruyor, şahın da h5’i tutuyor. En fazla bir piyon alır.
+done: Piyon file saldırıyor ve dönüş yolunu kapatıyor. Diğer tarafta kendi şahı ve piyonu duruyor, şahın da h5’i tutuyor. En fazla bir piyon alır.
 
 ## do
 fen: r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 4 11
@@ -985,7 +985,7 @@ claim: check
 claim: Rxe1# mate
 wrong: fxg6 | İlk şahı Beyaz h8’den çeker ve saldırı devam eder.
 wrong: Qxh1+ | Beyaz vezir geri alır. Vezirine karşılık iki kale alırsın, ama Beyaz’ın bir kaleye karşı veziri kalır.
-done: Beyaz kale son yatayın tek bekçisiydi ve vezir onu e1’e çekti.
+done: Beyaz kale son yatayın tek koruyucusuydu ve vezir onu e1’e çekti.
 
 ## puzzles
 theme: backRankMate
@@ -1019,7 +1019,7 @@ ask: Hamle sırası Beyaz’da. Piyon f8’e gidiyor. Hangi taşa dönüşmeli?
 right: Kale | not loses:f8=R
 wrong: Vezir | not loses:f8=Q | Siyah’ın kurallı hamlesi kalmadı ve şah altında değil. Bu pat, yani beraberlik.
 wrong: At | not loses:f8=N+ | Yalnızca şah ve at mat edemez.
-done: Şah h6’ya gitmek zorunda, sonra kale h8’de mat eder. Vezirden daha küçüğünü seçmeye küçük terfi denir.
+done: Şah h6’ya gitmek zorunda, sonra kale h8’de mat eder. Vezirden daha küçük bir taş seçmeye vezir dışı terfi denir.
 
 ## find
 fen: 2R5/8/8/3p1k2/P5p1/1P4K1/2P2p1r/8 b - - 3 50
@@ -1062,7 +1062,7 @@ ask: Hamle sırası Beyaz’da. Vezirin en fazla ne alabilir?
 line: Qxd8+ Rxd8 axb5
 claim: captures:d8
 claim: check
-wrong: axb5 | Siyah da vezirini alır ve yalnızca bir takas olur.
+wrong: axb5 | Siyah da senin vezirini alır ve yalnızca bir takas olur.
 wrong: Qxe5 | Bu yalnızca bir piyon ve siyah vezir kaçar.
 done: İki vezir de gitti, ama seninki önce bir kale aldı.
 
@@ -1117,7 +1117,7 @@ fen: r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4
 ask: Siyah sende. Filin hattını bir piyonla kapat.
 claim: moves:pawn
 claim: blocks:c4-f7
-done: Bu olağan yanıttır. exd5 sonrasında daha güvenli yol file saldıran ...Na5’tir. ...Nxd5 sonrasında Beyaz Nxf7 ile bir at verebilir ve güçlü bir saldırı elde eder.
+done: Bu olağan yanıttır. exd5 sonrasında daha güvenli yol file saldıran ...Na5 hamlesidir. ...Nxd5 sonrasında Beyaz Nxf7 ile bir at verebilir ve güçlü bir saldırı elde eder.
 
 ## find
 fen: r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5

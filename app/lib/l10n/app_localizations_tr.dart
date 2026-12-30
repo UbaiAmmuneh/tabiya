@@ -628,6 +628,20 @@ class StringsTr extends Strings {
   String get recallHigh => 'Daha çok tekrar';
 
   @override
+  String get privacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get helpAndContact => 'Yardım ve iletişim';
+
+  @override
+  String get opensInBrowser => 'Tarayıcıda açılır';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Bu sayfa açılamadı. Adresi: $address';
+  }
+
+  @override
   String get licences => 'Lisanslar ve emeği geçenler';
 
   @override
@@ -1856,12 +1870,12 @@ class StringsTr extends Strings {
       'promotion': 'Terfi',
       'underPromotion': 'Vezir dışı terfi',
       'enPassant': 'Geçerken alma',
-      'pawnEndgame': 'Piyon sonları',
-      'rookEndgame': 'Kale sonları',
-      'queenEndgame': 'Vezir sonları',
-      'queenRookEndgame': 'Vezir ve kale sonları',
-      'bishopEndgame': 'Fil sonları',
-      'knightEndgame': 'At sonları',
+      'pawnEndgame': 'Piyon oyun sonları',
+      'rookEndgame': 'Kale oyun sonları',
+      'queenEndgame': 'Vezir oyun sonları',
+      'queenRookEndgame': 'Vezir ve kale oyun sonları',
+      'bishopEndgame': 'Fil oyun sonları',
+      'knightEndgame': 'At oyun sonları',
       'other': 'İyi hamle kalmadı',
     });
     return '$_temp0';
@@ -3239,7 +3253,7 @@ class StringsTr extends Strings {
   String get factCheck => 'Şah çekiyor.';
 
   @override
-  String get factCastles => 'Şahı güvene, bir kaleyi oyuna getiriyor.';
+  String get factCastles => 'Şahı güvene alıyor, bir kaleyi oyuna sokuyor.';
 
   @override
   String factPins(String piece, String square, String behind) {

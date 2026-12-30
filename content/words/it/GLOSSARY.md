@@ -32,10 +32,15 @@ One choice per term. Follow it in every file.
 - exchange (rook for minor) qualità; Exchange Variation variante di cambio; trade cambiare, il cambio
 - sacrifice sacrificio; gambit gambetto; trap trappola; to trap intrappolare; threat minaccia; defender difensore; blunder grave errore
 - inaccuracy imprecisione; mistake errore; loose pawn or piece: indifeso
+- hole (weak square) buco; hole made for a bishop rifugio; for a king via di fuga; lonely pawn pedone solitario (never solo); open a king scoprire il re
+- in-between move mossa intermedia; forcing moves mosse forzanti; by force forzatamente, in modo forzato (never per forza); prophylaxis profilassi
+- doubled rooks torri raddoppiate, double raddoppiare; flank attack attacco sull’ala
+- dovetail mate matto di Cozio; swallow's tail mate matto a coda di rondine
 
 ## Verbs (quiz answers contrast them: keep them apart)
 - attack attaccare; hit colpire; threaten minacciare; chase scacciare
 - protect proteggere; guard difendere; support sostenere; control controllare; take control of prendere il controllo di
+- "guard" is controllare where a piece takes squares away from the enemy: flight squares, the way to castle, a rook walling off a row
 - look at guardare; aim at mirare a; look down (a line) controllare
 - win (material) guadagnare; win (the game) vincere; lose perdere
 - prepare preparare; get ready to prepararsi a; block the check coprire lo scacco; block bloccare; "stop" (a push, a check) fermare
@@ -104,4 +109,5 @@ Gambetto Alien, Gambetto Marziano, Gambetto danese, Gambetto Göring, Gambetto s
 Gambetto Blackmar-Diemer, Gambetto d’ala (Wing), Gambetto Milner-Barry, Gambetto Tennison, Gambetto Stafford, Gambetto lettone,
 Gambetto elefante, Controattacco Traxler, Gambetto Rousseau, Gambetto Schliemann, Gambetto islandese, Gambetto portoghese,
 Gambetto Englund, Gambetto Fajarowicz, Gambetto From.
-Also: Advance Variation variante di spinta ("Advance:" Spinta:); Morra Gambit Gambetto Morra; Moscow Variation variante Mosca.
+Also: Advance Variation variante di spinta ("Advance:" Spinta:); Morra Gambit Gambetto Morra; Moscow Variation variante Mosca;
+Fantasy Variation Variante Fantasy; Baltic Defence Difesa Baltica; the Meran la Merano; Noah’s Ark trap trappola dell’arca di Noè.

@@ -65,7 +65,7 @@ done: El alfil y el caballo están los dos atacados. Si el alfil toma el peón, 
 
 ## choose
 fen: rnbq1rk1/pppp1ppp/3bpn2/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5
-ask: Un peón y la dama defienden el caballo de f6. ¿Eso lo salva?
+ask: Un peón y la dama defienden al caballo de f6. ¿Eso lo salva?
 right: No, un peón vale menos que un caballo | value:pawn=1
 wrong: Sí, las negras recuperan el peón | value:pawn=3 | Las negras recuperan un peón, pero han perdido un caballo que vale tres.
 done: Un ataque doble de peón funciona aunque las dos piezas estén defendidas, porque cada una vale más que un peón.
@@ -331,7 +331,7 @@ ask: Juegan las negras. El rey y la torre blancos están en la misma columna.
 line: Rg1+ Kf2 Rxg8
 from: yqOmV
 claim: pins:g3-g8
-done: El jaque echa al rey de la columna, y nada defiende la torre que está detrás.
+done: El jaque echa al rey de la columna, y nada defiende a la torre que está detrás.
 
 ## find
 fen: 8/3k2r1/p2r4/4p3/4P2P/1Q2K3/P7/8 w - - 9 49
@@ -416,7 +416,7 @@ draw: Ye1e8 Ge5c6
 
 ## do
 fen: 4k3/ppp2ppp/2n5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1
-ask: Un peón defiende el caballo de c6. Tómalo de todos modos.
+ask: Un peón defiende al caballo de c6. Tómalo de todos modos.
 claim: captures:c6
 claim: check
 done: El peón no puede retomar, porque la torre da jaque. El rey tiene que moverse, y luego tu caballo vuelve a salir.
@@ -517,7 +517,7 @@ draw: Re1e7
 
 ## tap
 fen: 6k1/pp2bppp/2n5/1B6/8/8/PP3PPP/4R1K1 w - - 0 1
-ask: Toca la única pieza negra que defiende el alfil de e7.
+ask: Toca la única pieza negra que defiende al alfil de e7.
 squares: attackers e7 black
 done: Solo lo hace el caballo. El rey de g8 está un paso demasiado lejos.
 
@@ -668,7 +668,7 @@ done: Si el peón toma tu alfil, ya no defiende h6, y la torre toma allí. Consi
 
 ## tap
 fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
-ask: Una pieza negra defiende a la vez la torre de e8 y el caballo de d5. Tócala.
+ask: Una pieza negra defiende a la vez a la torre de e8 y al caballo de d5. Tócala.
 squares: square a8
 done: La dama de a8 mira por la octava fila y por la gran diagonal. Son dos tareas.
 
@@ -680,7 +680,7 @@ from: nfQbI
 claim: captures:e8
 claim: Qxd5+ captures:d5
 wrong: Qxd5+ | La dama de a8 toma tu dama. Antes tiene que cumplir su otra tarea.
-done: La dama tuvo que retomar en e8, y entonces nadie defendía el caballo. El orden importa.
+done: La dama tuvo que retomar en e8, y entonces nadie defendía al caballo. El orden importa.
 
 ## find
 fen: 6k1/5p2/P4q2/1r1p4/4pP2/4P2P/6B1/RR5K b - - 0 36
@@ -723,7 +723,7 @@ done: Cortar la línea es solo la mitad. Funciona mejor con jaque o atacando otr
 
 ## find
 fen: 2q2r1k/4b2p/6p1/4P3/3B1Pb1/2P3P1/4QK1P/6R1 w - - 9 33
-ask: Llevas las blancas. La dama negra defiende el alfil de g4 por la diagonal.
+ask: Llevas las blancas. La dama negra defiende al alfil de g4 por la diagonal.
 line: e6+ Kg8 Qxg4
 from: 0rfoh
 claim: check
@@ -733,7 +733,7 @@ done: Una sola jugada de peón hizo dos cosas. Abrió la línea de tu alfil con 
 
 ## find
 fen: 8/3r1k2/2p3p1/p2r1p2/2Q1b3/P6P/1P2R1PK/8 b - - 0 51
-ask: Ahora llevas las negras. La dama blanca defiende la torre de e2.
+ask: Ahora llevas las negras. La dama blanca defiende a la torre de e2.
 line: Bd3 Qh4 Bxe2
 from: ns8VP
 claim: forks:c4,e2
@@ -834,7 +834,7 @@ from: IG758
 claim: captures:g6
 claim: check
 wrong: Qxf6 | Una torre retoma, y las negras tienen dos torres contra una.
-done: La dama defendía la torre de g6 a través de la dama negra. Si el rey se aparta, tu torre toma la dama.
+done: La dama defendía a la torre de g6 a través de la dama negra. Si el rey se aparta, tu torre toma la dama.
 
 ## puzzles
 theme: xRayAttack
@@ -928,7 +928,7 @@ fen: r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 4 11
 ask: Juegan las negras, en una vieja celada de apertura. Atrapa una pieza blanca con un peón.
 claim: moves:pawn
 claim: attacks:b3
-done: Las blancas pueden conseguir dos peones por el alfil, no más. El peón además cierra la línea de b3 a f7. Esta es la celada del arca de Noé.
+done: Las blancas pueden conseguir dos peones por el alfil, no más. El peón además cierra la línea de b3 a f7. Esta es la celada del Arca de Noé.
 
 ## find
 fen: r5k1/4Bppp/4p1b1/1B1pP3/PP3P2/6qP/6P1/R4RK1 w - - 1 30
@@ -944,12 +944,12 @@ theme: trappedPiece
 rating: 1000-1350
 count: 5
 
-# tactics-back-rank | La última fila débil
+# tactics-back-rank | La primera fila débil
 goal: Gana algo porque el rey no tiene salida por detrás.
 
 ## say
 fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
-text: La última fila es la más cercana a ti, la octava para las negras. El rey negro está encerrado allí por sus propios peones, así que un jaque por ella puede ser mate. La torre tiene que quedarse en casa. También defiende al caballo, pero ¿de verdad puede retomar en d5?
+text: La primera fila de cada bando es la que tiene más cerca: para las negras, la octava. El rey negro está encerrado allí por sus propios peones, así que un jaque por ella puede ser mate. La torre tiene que quedarse en casa. También defiende al caballo, pero ¿de verdad puede retomar en d5?
 fact: attacks:d8-d5
 fact: attacks:d1-d5
 draw: Yd8d5 Gd1d5
@@ -970,9 +970,9 @@ done: Si la torre toma tu dama, tu propia torre va a e8 con mate. La dama estaba
 
 ## choose
 fen: 3r2k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1
-ask: Juegan las blancas, y ahora tu propia última fila también es débil. ¿Qué jugada es segura?
+ask: Juegan las blancas, y ahora tu propia primera fila también es débil. ¿Qué jugada es segura?
 right: h3, para darle una salida al rey | not loses:h3
-wrong: Rc7, para atacar dos peones | not loses:Rc7 | La torre deja la última fila, y ...Rd1 es mate.
+wrong: Rc7, para atacar dos peones | not loses:Rc7 | La torre deja la primera fila, y ...Rd1 es mate.
 wrong: Rd1, para cambiar las torres | not loses:Rd1 | Allí nada defiende a la torre, y ...Rxd1 es mate.
 done: Una jugada tranquila de peón, y la torre queda libre para irse. Hazla antes de necesitarla.
 
@@ -985,7 +985,7 @@ claim: check
 claim: Rxe1# mate
 wrong: fxg6 | Las blancas dan el primer jaque, en h8, y el ataque continúa.
 wrong: Qxh1+ | La dama blanca retoma. Consigues dos torres por tu dama, pero las blancas conservan una dama contra una torre.
-done: La torre blanca era el único defensor de la última fila, y la dama la atrajo a e1.
+done: La torre blanca era el único defensor de la primera fila, y la dama la atrajo a e1.
 
 ## puzzles
 theme: backRankMate
@@ -1011,7 +1011,7 @@ line: c7 Bxc7 bxc7
 from: HUBaR
 claim: attacks:b8
 wrong: b7 | El alfil frena ahora los dos peones, y ...g2 gana para las negras.
-done: Un peón se sacrificó, y el otro pasa. Si las negras dejan en paz el peón de c7, toma el alfil y se convierte en dama.
+done: Un peón se sacrificó, y el otro pasa. Si las negras dejan en paz al peón de c7, toma el alfil y se convierte en dama.
 
 ## choose
 fen: 8/5P1k/5K2/8/8/8/8/8 w - - 0 1
@@ -1028,7 +1028,7 @@ line: f1=N#
 from: Yb5Fq
 claim: mate
 wrong: f1=Q | Las blancas dan jaque en f8 y luego toman la dama nueva.
-done: El caballo da jaque y protege la torre de h2. Una dama no haría ninguna de las dos cosas.
+done: El caballo da jaque y protege a la torre de h2. Una dama no haría ninguna de las dos cosas.
 
 ## find
 fen: 8/P1k5/1q5p/4p1p1/2K3P1/7P/8/8 w - - 0 60
@@ -1045,12 +1045,12 @@ theme: promotion
 rating: 1000-1350
 count: 5
 
-# tactics-desperado | El desesperado
+# tactics-desperado | La pieza desesperada
 goal: Consigue todo lo que puedas por una pieza que van a tomar.
 
 ## say
 fen: r2r2k1/1p3ppp/1p6/1q2p3/P2Q4/8/5PPP/2R1R1K1 w - - 0 1
-text: Un peón ataca a tu dama, y tu peón de a4 ataca a la negra. Después de axb5 ...exd4 no se gana nada. Pero una pieza que van a tomar de todos modos puede tomar antes algo ella. A eso se le llama un desesperado.
+text: Un peón ataca a tu dama, y tu peón de a4 ataca a la negra. Después de axb5 ...exd4 no se gana nada. Pero una pieza que van a tomar de todos modos puede antes tomar algo por su cuenta. Se la llama pieza desesperada.
 fact: attacks:e5-d4
 fact: attacks:a4-b5
 fact: legal:axb5
@@ -1097,7 +1097,7 @@ rating: 1100-1400
 count: 5
 
 # tactics-f7 | El punto débil f7
-goal: Ataca y defiende el peón que solo protege el rey.
+goal: Ataca y defiende al peón que solo protege el rey.
 
 ## say
 fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
@@ -1194,7 +1194,7 @@ fen: 8/p4k2/7r/2p5/2Pn1P2/6P1/P2R2KP/8 b - - 5 38
 ask: Juegan las negras.
 line: Rxh2+ Kxh2 Nf3+ Kg2 Nxd2
 from: SPJCZ
-done: La torre atrajo al rey a h2, donde el caballo pudo hacer un ataque doble a él y a la torre blanca. Mirar todos los jaques basta para encontrar una jugada así.
+done: La torre atrajo al rey a h2, donde el caballo pudo hacer un ataque doble al rey y a la torre blanca. Mirar todos los jaques basta para encontrar una jugada así.
 
 ## puzzles
 theme: short

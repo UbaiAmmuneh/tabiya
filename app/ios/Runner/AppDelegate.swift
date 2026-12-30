@@ -38,9 +38,18 @@ class DeviceChannel: NSObject, FlutterStreamHandler {
     FlutterEventChannel(name: "tabiya/device", binaryMessenger: messenger).setStreamHandler(self)
     FlutterMethodChannel(name: "tabiya/screen", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
-        guard call.method == "keepOn" else { return result(FlutterMethodNotImplemented) }
-        UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
-        result(nil)
+        switch call.method {
+        case "keepOn":
+          UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
+          result(nil)
+        case "openPage":
+          // The browser loads the page. The app itself never goes online.
+          guard let address = call.arguments as? String, let page = URL(string: address),
+            page.scheme == "https"
+          else { return result(false) }
+          UIApplication.shared.open(page) { result($0) }
+        default: result(FlutterMethodNotImplemented)
+        }
       }
   }
 

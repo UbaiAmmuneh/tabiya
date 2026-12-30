@@ -54,7 +54,7 @@ class StringsDe extends Strings {
   String get tierStarter => 'Einstiegsvariante';
 
   @override
-  String get tierClub => 'Vereinsvariante';
+  String get tierClub => 'Variante auf Vereinsniveau';
 
   @override
   String get tierAdvanced => 'Variante für Fortgeschrittene';
@@ -434,7 +434,7 @@ class StringsDe extends Strings {
   @override
   String askThreat(String side) {
     String _temp0 = intl.Intl.selectLogic(side, {'white': 'Weiß', 'other': 'Schwarz'});
-    return 'Was droht $_temp0?';
+    return 'Womit droht $_temp0?';
   }
 
   @override
@@ -628,6 +628,20 @@ class StringsDe extends Strings {
 
   @override
   String get recallHigh => 'Mehr Wiederholungen';
+
+  @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get helpAndContact => 'Hilfe und Kontakt';
+
+  @override
+  String get opensInBrowser => 'Öffnet sich im Browser';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Diese Seite ließ sich nicht öffnen. Adresse der Seite: $address';
+  }
 
   @override
   String get licences => 'Lizenzen und Danksagungen';
@@ -827,8 +841,8 @@ class StringsDe extends Strings {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Nach $count weiteren ernsthaften Partien steht sie fest.',
-      one: 'Nach 1 weiteren ernsthaften Partie steht sie fest.',
+      other: 'Nach $count weiteren ernsthaften Partien hat sie sich eingependelt.',
+      one: 'Nach 1 weiteren ernsthaften Partie hat sie sich eingependelt.',
     );
     return '$_temp0';
   }
@@ -1185,7 +1199,7 @@ class StringsDe extends Strings {
   String get gameReview => 'Partieauswertung';
 
   @override
-  String get reviewing => 'Die Partie wird angesehen';
+  String get reviewing => 'Die Partie wird ausgewertet';
 
   @override
   String get reviewWaitsForPhone =>
@@ -1510,7 +1524,7 @@ class StringsDe extends Strings {
   String get tryForFewer => 'Mit weniger versuchen';
 
   @override
-  String get winThis => 'Gewinne. Der Computer verteidigt sich so gut er kann.';
+  String get winThis => 'Gewinne die Partie. Der Computer verteidigt sich, so gut er kann.';
 
   @override
   String get holdThis => 'Halte das Remis. Der Computer spielt auf Gewinn.';
@@ -1623,7 +1637,7 @@ class StringsDe extends Strings {
   String get puzzlesMixedExplained => 'Alle Arten, so schwer, wie du stark bist';
 
   @override
-  String get puzzlesAgain => 'Deine verpassten Aufgaben';
+  String get puzzlesAgain => 'Deine ungelösten Aufgaben';
 
   @override
   String puzzlesDue(int count) {
@@ -1677,7 +1691,7 @@ class StringsDe extends Strings {
 
   @override
   String get noPuzzlesDueExplained =>
-      'Eine verpasste Aufgabe kommt am nächsten Tag wieder, und dann immer später.';
+      'Eine nicht gelöste Aufgabe kommt am nächsten Tag wieder, und dann immer später.';
 
   @override
   String get nextPuzzle => 'Nächste Aufgabe';
@@ -1726,14 +1740,14 @@ class StringsDe extends Strings {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Die $count verpassten Aufgaben kommen morgen wieder.',
-      one: 'Die verpasste Aufgabe kommt morgen wieder.',
+      other: 'Die $count nicht gelösten Aufgaben kommen morgen wieder.',
+      one: 'Die nicht gelöste Aufgabe kommt morgen wieder.',
     );
     return '$_temp0';
   }
 
   @override
-  String get puzzleSeenBefore => 'Diese hast du schon einmal verpasst.';
+  String get puzzleSeenBefore => 'Diese hast du schon einmal nicht gelöst.';
 
   @override
   String puzzleStormSoFar(int count) {
@@ -1795,7 +1809,7 @@ class StringsDe extends Strings {
   }
 
   @override
-  String get endingWin => 'Gewinne';
+  String get endingWin => 'Gewinne die Partie';
 
   @override
   String get endingDraw => 'Halte das Remis';
@@ -2944,7 +2958,7 @@ class StringsDe extends Strings {
   String get progressMilestones => 'Stationen auf deinem Weg';
 
   @override
-  String get milestoneFirstLine => 'Erste Variante auswendig gekonnt';
+  String get milestoneFirstLine => 'Erste Variante auswendig gelernt';
 
   @override
   String get milestoneFirstLesson => 'Erste Lektion';
@@ -3047,7 +3061,7 @@ class StringsDe extends Strings {
 
   @override
   String get yourDataInBackup =>
-      'Wenn dein Gerät sich in iCloud oder auf einem Computer sichert, ist es auch in dieser Sicherung.';
+      'Wenn dein Gerät sich in iCloud oder auf einem Computer sichert, sind diese Daten auch in der Sicherung enthalten.';
 
   @override
   String get yourDataNow => 'Kopie speichern oder zurückholen';
@@ -3201,7 +3215,7 @@ class StringsDe extends Strings {
 
   @override
   String replyTaught(String line) {
-    return 'Eigene Variante: $line';
+    return 'Hat eine eigene Variante: $line';
   }
 
   @override
@@ -3238,7 +3252,7 @@ class StringsDe extends Strings {
   }
 
   @override
-  String get replyMates => 'Er endet mit Matt.';
+  String get replyMates => 'Das endet mit Matt.';
 
   @override
   String get factSame => 'Derselbe Zug wie in der Variante, die du kennst.';

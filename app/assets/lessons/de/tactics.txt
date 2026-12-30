@@ -67,7 +67,7 @@ done: Läufer und Springer sind beide angegriffen. Schlägt der Läufer den Baue
 fen: rnbq1rk1/pppp1ppp/3bpn2/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQ - 0 5
 ask: Ein Bauer und die Dame decken den Springer auf f6. Rettet ihn das?
 right: Nein, ein Bauer ist weniger wert als ein Springer | value:pawn=1
-wrong: Ja, Schwarz schlägt den Bauern zurück | value:pawn=3 | Schwarz holt einen Bauern zurück, hat aber einen Springer im Wert von drei verloren.
+wrong: Ja, Schwarz holt den Bauern zurück | value:pawn=3 | Schwarz holt einen Bauern zurück, hat aber einen Springer im Wert von drei verloren.
 done: Eine Bauerngabel klappt auch bei gedeckten Figuren, weil jede von ihnen mehr wert ist als ein Bauer.
 
 ## find
@@ -237,7 +237,7 @@ fen: rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4
 ask: Jetzt fessle einen schwarzen Springer an seine Dame.
 claim: moves:bishop
 claim: pins:f6-d8
-done: Schwarz wird diesen Springer nicht ziehen wollen, bevor die Dame die Linie verlassen hat oder etwas dazwischen steht.
+done: Schwarz wird diesen Springer nicht ziehen wollen, bevor die Dame die Diagonale verlassen hat oder etwas dazwischen steht.
 
 ## find
 fen: r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
@@ -291,7 +291,7 @@ ask: Eine gefesselte Figur kann auch nicht schlagen. Nutze das. Weiß am Zug.
 line: Nd5+ Ke5 Nxc7
 from: kBILa
 claim: forks:f6,c7
-wrong: Nc6 | Dort versperrt der Springer deinen eigenen Turm, und der Bauer auf e6 ist nicht mehr gefesselt.
+wrong: Nc6 | Dort versperrt der Springer deinem eigenen Turm den Weg, und der Bauer auf e6 ist nicht mehr gefesselt.
 done: Der Bauer auf e6 schien d5 zu bewachen, durfte aber nicht schlagen. So konnte der Springer König und Turm gabeln.
 
 ## find
@@ -423,7 +423,7 @@ done: Der Bauer darf nicht zurückschlagen, weil der Turm Schach gibt. Der Köni
 
 ## find
 fen: 6k1/6pp/3q4/5p2/1pP5/1B1nP3/3K3P/6Q1 w - - 3 35
-ask: Weiß am Zug. Auch ein Bauer kann ein Schach aufdecken.
+ask: Weiß am Zug. Auch ein Bauer kann ein Abzugsschach geben.
 line: c5+ Kh8 cxd6
 from: dlpRq
 claim: check
@@ -443,13 +443,13 @@ done: Weiß bewacht f3 dreimal. Das macht nichts, weil zuerst auf das Schach dei
 
 ## find
 fen: 8/3b4/p7/1p1p1k2/3P1P1p/P1PN3K/1P6/8 b - - 2 49
-ask: Wieder Schwarz. Sogar ein König kann zur Seite gehen und ein Schach aufdecken.
+ask: Wieder Schwarz. Sogar ein König kann zur Seite gehen und ein Abzugsschach geben.
 line: Ke4+ Kxh4 Kxd3
 from: hoibE
 claim: moves:king
 claim: attacks:d3
 claim: reaches:d7-h3
-done: Ein König gibt nie selbst Schach, aber er kann einem Läufer die Linie öffnen. Dabei hat er den Springer angegriffen.
+done: Ein König gibt nie selbst Schach, aber er kann einem Läufer die Diagonale öffnen. Dabei hat er den Springer angegriffen.
 
 ## puzzles
 theme: discoveredCheck
@@ -632,7 +632,7 @@ line: Rxc4+ Qxc4 Ne3+ Kd3 Nxc4
 from: 1ovQE
 claim: attacks:c2,f4
 claim: Ne3+ forks:c2,c4
-done: Der Turm griff König und Dame zugleich an, also hatte Weiß kaum eine Wahl. Das heißt Hinlenkung: Eine Figur wird auf ein schlechtes Feld gelenkt.
+done: Der Turm griff König und Dame zugleich an, also hatte Weiß kaum eine Wahl. Das nennt man Hinlenkung: Eine Figur wird auf ein schlechtes Feld gelenkt.
 
 ## find
 fen: 6R1/kp4P1/8/3r4/8/p6P/6K1/8 w - - 0 45
@@ -701,7 +701,7 @@ goal: Kappe die Verbindung zwischen einer Figur und ihrem Verteidiger.
 
 ## say
 fen: 8/8/p1n2kp1/5p2/7R/1P4P1/P4P1P/2q2BK1 w - - 2 41
-text: Die schwarze Dame deckt den Springer aus der Ferne, die c-Linie entlang. Landet eine weiße Figur sicher dazwischen, ist die Verbindung gekappt. Das heißt Unterbrechung.
+text: Die schwarze Dame deckt den Springer aus der Ferne, die c-Linie entlang. Landet eine weiße Figur sicher dazwischen, ist die Verbindung gekappt. Das nennt man Unterbrechung.
 fact: attacks:c1-c6
 draw: Yc1c6
 
@@ -729,7 +729,7 @@ from: 0rfoh
 claim: check
 claim: reaches:d4-h8
 wrong: Qxg4 | Die schwarze Dame schlägt deine Dame.
-done: Ein Bauernzug hat zwei Dinge getan. Er hat die Linie deines Läufers mit Schach geöffnet und die Linie der schwarzen Dame geschlossen.
+done: Ein Bauernzug hat zwei Dinge getan. Er hat die Diagonale deines Läufers mit Schach geöffnet und die der schwarzen Dame geschlossen.
 
 ## find
 fen: 8/3r1k2/2p3p1/p2r1p2/2Q1b3/P6P/1P2R1PK/8 b - - 0 51
@@ -793,7 +793,7 @@ goal: Sieh, was deine Figur erreichen würde, wenn die Figur davor zöge.
 
 ## say
 fen: 6k1/3N1ppp/8/3q4/8/8/4BPPP/3R2K1 b - - 0 1
-text: Die schwarze Dame greift den Springer an, und keine weiße Figur deckt ihn direkt. Aber schlägt die Dame, ist die d-Linie offen, und der Turm schlägt zurück. Der Turm deckt den Springer durch die Dame hindurch. Das heißt Röntgenangriff.
+text: Die schwarze Dame greift den Springer an, und keine weiße Figur deckt ihn direkt. Aber schlägt die Dame, ist die d-Linie offen, und der Turm schlägt zurück. Der Turm deckt den Springer durch die Dame hindurch. Das nennt man einen Röntgenangriff.
 fact: loose:d7
 fact: attacks:d1-d5
 fact: not attacks:d1-d7
@@ -808,7 +808,7 @@ from: 7TwUl
 claim: check
 claim: Rxd8# mate
 wrong: Rxb8+ | Der Turm auf b5 schlägt zurück, und der Angriff ist vorbei.
-done: Der Turm auf a8 deckte d8 durch den schwarzen Turm hindurch. Als dieser Turm auf d8 schlug, öffnete er die Linie selbst.
+done: Der Turm auf a8 deckte d8 durch den schwarzen Turm hindurch. Als dieser Turm auf d8 schlug, öffnete er die Reihe selbst.
 
 ## tap
 fen: 4r3/7p/2p3k1/2P5/8/8/P3R1PP/3rR2K b - - 0 35
@@ -895,7 +895,7 @@ goal: Greife eine Figur an, die kein sicheres Feld mehr hat.
 
 ## say
 fen: 6k1/1p3ppp/8/n2P4/8/3P4/PP3PPP/6K1 w - - 0 1
-text: Ein Springer am Rand hat wenige Felder. Dieser könnte nach b3, c4 oder c6, und jedes davon bewacht ein weißer Bauer. Noch greift ihn nichts an. Tut es etwas, ist er gefangen: angegriffen und ohne sicheres Feld.
+text: Ein Springer am Rand hat wenige Felder. Dieser könnte nach b3, c4 oder c6, und jedes davon bewacht ein weißer Bauer. Noch greift ihn nichts an. Greift ihn etwas an, ist er gefangen: angegriffen und ohne sicheres Feld.
 fact: attacks:a2-b3
 fact: attacks:d3-c4
 fact: attacks:d5-c6
@@ -928,7 +928,7 @@ fen: r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 4 11
 ask: Schwarz am Zug, in einer alten Eröffnungsfalle. Fange eine weiße Figur mit einem Bauern.
 claim: moves:pawn
 claim: attacks:b3
-done: Weiß kann zwei Bauern für den Läufer bekommen, mehr nicht. Der Bauer versperrt auch die Linie von b3 nach f7. Das ist die Arche-Noah-Falle.
+done: Weiß kann zwei Bauern für den Läufer bekommen, mehr nicht. Der Bauer versperrt auch die Diagonale von b3 nach f7. Das ist die Arche-Noah-Falle.
 
 ## find
 fen: r5k1/4Bppp/4p1b1/1B1pP3/PP3P2/6qP/6P1/R4RK1 w - - 1 30
@@ -1080,7 +1080,7 @@ from: bvicw
 claim: captures:d4
 claim: reaches:c2-e4
 wrong: Rg3 | Schwarz schlägt auf c2, und wenn dein Springer zurückschlägt, fesselt ...Ra2 ihn.
-done: Der Turm hat einen Springer geschlagen und deinem Läufer die Linie nach e4 geöffnet. Du bekommst zwei Figuren für den Turm.
+done: Der Turm hat einen Springer geschlagen und deinem Läufer die Diagonale nach e4 geöffnet. Du bekommst zwei Figuren für den Turm.
 
 ## find
 fen: 1r4k1/1p3pq1/p2p4/2p3pp/2P1r1b1/1P2N1P1/P4N1Q/R3R1K1 b - - 1 27
@@ -1097,7 +1097,7 @@ rating: 1100-1400
 count: 5
 
 # tactics-f7 | Der schwache Punkt f7
-goal: Greife den Bauern an, den nur der König deckt, und decke ihn.
+goal: Lerne, den Bauern anzugreifen und zu verteidigen, den nur der König deckt.
 
 ## say
 fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
@@ -1180,7 +1180,7 @@ fen: 3rk3/p2bp3/1p2q1p1/3RP1p1/6P1/1Q3P1r/PPP5/2KR4 w - - 2 24
 ask: Weiß am Zug.
 line: Rxd7 Rxd7 Qxe6
 from: 1p3Yq
-done: Der Turm stand zwischen den beiden Damen. Er schlug einen Läufer und deckte einen Angriff auf die schwarze Dame auf. Nach ...Qxb3 hat Weiß zuerst Rxd8+.
+done: Der Turm stand zwischen den beiden Damen. Er schlug einen Läufer und legte einen Angriff auf die schwarze Dame frei. Nach ...Qxb3 hat Weiß zuerst Rxd8+.
 
 ## find
 fen: r1b1r1k1/1pb2pp1/p6p/3Bn3/8/1P3N2/PB3PPP/RN2R1K1 b - - 1 16

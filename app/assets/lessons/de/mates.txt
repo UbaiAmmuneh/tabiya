@@ -188,7 +188,7 @@ line: Nf2#
 from: s0Ojk
 claim: mate
 wrong: Nf4 | Der weiße Springer schlägt deinen.
-wrong: Nb4 | Du gehst auf einen Bauern und verpasst den König in der Ecke.
+wrong: Nb4 | Du jagst einem Bauern nach und übersiehst den König in der Ecke.
 done: Der Turm auf g1 und die Bauern auf g2 und h2 sperren den König ein, und mehr als einen Springer brauchst du nicht.
 
 ## find
@@ -485,7 +485,7 @@ rating: 700-1100
 count: 4
 
 # mates-dovetail | Cozio-Matt und Schwalbenschwanz
-goal: Wisse, welche zwei Felder eine Dame neben dem König offen lässt.
+goal: Lerne, welche zwei Felder eine Dame neben dem König offen lässt.
 
 ## say
 fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
@@ -727,12 +727,12 @@ theme: blindSwineMate
 rating: 900-1300
 count: 4
 
-# mates-greek-gift | Das griechische Geschenk
-goal: Wisse, wann sich ein Läufer auf h7 opfern darf und wann nicht.
+# mates-greek-gift | Das klassische Läuferopfer
+goal: Lerne, wann sich ein Läufer auf h7 opfern darf und wann nicht.
 
 ## say
 fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
-text: Das Läuferopfer auf h7 ist so häufig, dass es einen Namen hat, das griechische Geschenk. Weiß braucht einen Läufer, der h7 angreift, einen Springer, der nach g5 springen kann, und eine Dame, die nach h5 folgen kann. Hier deckt nur der König h7.
+text: Einen Läufer auf h7 zu opfern ist so häufig, dass es einen Namen hat: das klassische Läuferopfer. Weiß braucht einen Läufer, der h7 angreift, einen Springer, der nach g5 springen kann, und eine Dame, die nach h5 folgen kann. Hier deckt nur der König h7.
 fact: attacks:d3-h7
 fact: attacks:f3-g5
 fact: attacks:g8-h7
@@ -770,14 +770,14 @@ ask: Hier ist der König nach dem Springerschach nach g6 gegangen. Den stärkste
 line: h4
 wrong: Qg4 | Auch gut für Weiß, aber Schwarz antwortet ...f5 und kann weiterkämpfen. Ein Bauernzug ist viel stärker.
 wrong: Qd3+ | Auch gut für Weiß, aber Schwarz antwortet ...f5, und der König bekommt Platz. Ein Bauernzug ist viel stärker.
-done: Die Drohung ist, mit Schach weiter nach h5 zu gehen. Berechnest du ein griechisches Geschenk, schau dir diesen Königszug genau an: Er ist oft die beste Verteidigung.
+done: Die Drohung ist, mit Schach weiter nach h5 zu gehen. Berechnest du ein klassisches Läuferopfer, schau dir diesen Königszug genau an: Er ist oft die beste Verteidigung.
 
 ## choose
 fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
 ask: Diesmal steht kein Bauer auf e5, und ein Springer steht auf f6. Ist das Schlagen auf h7 eine gute Idee?
 right: Nein, der Springer schlägt zurück | loses:Bxh7+
 wrong: Ja, der König wird herausgezogen | not loses:Bxh7+ | Der König muss nicht ziehen. Der Springer auf f6 schlägt den Läufer.
-done: Ein Verteidiger mehr, und das Geschenk ist nur ein verlorener Läufer. Prüfe zuerst f6, dann g5 und h5.
+done: Ein Verteidiger mehr, und aus dem Opfer wird nur ein verlorener Läufer. Prüfe zuerst f6, dann g5 und h5.
 
 ## puzzles
 theme: kingsideAttack

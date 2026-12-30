@@ -1,5 +1,6 @@
 package com.ubai.tabiya
 
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -7,6 +8,7 @@ import android.content.IntentFilter
 import android.graphics.Rect
 import android.media.AudioAttributes
 import android.media.SoundPool
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -45,6 +47,7 @@ class MainActivity : FlutterActivity() {
                     if (call.arguments == true) window.addFlags(flag) else window.clearFlags(flag)
                 }
                 "keepTouches" -> keepTouches(call.arguments<List<Int>>())
+                "openPage" -> return@setMethodCallHandler result.success(openPage(call.arguments as String))
                 else -> return@setMethodCallHandler result.notImplemented()
             }
             result.success(null)
@@ -57,6 +60,18 @@ class MainActivity : FlutterActivity() {
         }
         MethodChannel(messenger, "tabiya/reminders").setMethodCallHandler(reminders)
         MethodChannel(messenger, "tabiya/documents").setMethodCallHandler(documents)
+    }
+
+    /** The browser loads the page. The app itself never goes online. False if there is no browser. */
+    private fun openPage(address: String): Boolean {
+        val page = Uri.parse(address)
+        if (page.scheme != "https") return false
+        return try {
+            startActivity(Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE))
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
     }
 
     /**

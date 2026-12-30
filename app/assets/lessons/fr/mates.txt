@@ -1,11 +1,11 @@
 group: mates | Les schémas de mat | Comment les pièces coopèrent pour piéger un roi, une image après l’autre.
 
 # mates-back-rank | Le mat du couloir
-goal: Mate un roi enfermé par ses propres pions, même quand la dernière rangée est gardée.
+goal: Mate un roi enfermé par ses propres pions, même quand la rangée du fond est gardée.
 
 ## say
 fen: 3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1
-text: La dernière rangée est celle d’où part un roi. Ce roi se cache derrière trois pions, et ils ne lui laissent aucune sortie quand une tour ou une dame donne échec de côté. Demande-toi donc toujours qui garde la dernière rangée.
+text: La rangée du fond est celle d’où part un roi. Ce roi se cache derrière trois pions, et ils ne lui laissent aucune sortie quand une tour ou une dame donne échec de côté. Demande-toi donc toujours qui garde la rangée du fond.
 fact: mate
 fact: attacks:d8-f8
 draw: Rd8g8 Yf7 Yg7 Yh7
@@ -23,13 +23,13 @@ ask: Les Blancs jouent. Mat en deux coups.
 line: Qe8+ Rxe8 Rxe8#
 from: cvJTN
 claim: Rxe8# mate
-wrong: Qe7 | Les Noirs répondent ...Rf8, et la dernière rangée tient.
+wrong: Qe7 | Les Noirs répondent ...Rf8, et la rangée du fond tient.
 wrong: Rd1 | Les tours sont échangées, et une dame seule ne passe pas.
 done: Deux attaquants contre un défenseur. La dame passe la première et est perdue, mais la tour derrière elle donne mat.
 
 ## choose
 fen: 8/4R2p/6p1/kP6/8/8/5PPP/2r3K1 w - - 0 1
-ask: Maintenant, les Blancs sont en échec sur la dernière rangée. Est-ce mat ?
+ask: Maintenant, les Blancs sont en échec sur la rangée du fond. Est-ce mat ?
 right: Non, la tour peut aller en e1 | legal:Re1
 wrong: Oui, le roi ne peut pas bouger | mate | Le roi ne le peut pas, mais une autre pièce peut encore s’interposer.
 done: Une pièce interposée n’aide que si elle est protégée. Ici, rien ne protège e1, les Noirs prennent donc la tour, et c’est mat.
@@ -345,7 +345,7 @@ draw: Gg5f6 Gf6g8 Rg8g7
 fen: 6R1/5pk1/5Np1/6P1/8/8/5PKP/8 b - - 0 1
 ask: Quelle pièce blanche empêche le roi d’aller en h7 ?
 right: Le cavalier | attacks:f6-h7
-wrong: La tour | attacks:g8-h7 | La tour vise le long de sa rangée et de sa colonne, pas en diagonale.
+wrong: La tour | attacks:g8-h7 | La tour agit sur sa rangée et sa colonne, pas en diagonale.
 wrong: Le pion | attacks:g5-h7 | Le pion couvre f6 et h6.
 done: Chaque maillon de la chaîne a un deuxième travail. Le pion couvre h6, le cavalier h7, et la tour f8 et h8.
 
@@ -776,7 +776,7 @@ done: La menace est de continuer vers h5 avec échec. Quand tu calcules un cadea
 fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12
 ask: Pas de pion en e5 cette fois, et un cavalier en f6. Est-ce une bonne idée de prendre en h7 ?
 right: Non, le cavalier reprend | loses:Bxh7+
-wrong: Oui, le roi est attiré dehors | not loses:Bxh7+ | Le roi n’a pas besoin de bouger. Le cavalier en f6 prend le fou.
+wrong: Oui, le roi est forcé de sortir | not loses:Bxh7+ | Le roi n’a pas besoin de bouger. Le cavalier en f6 prend le fou.
 done: Un défenseur de plus, et le cadeau n’est qu’un fou perdu. Vérifie d’abord f6, puis g5 et h5.
 
 ## puzzles

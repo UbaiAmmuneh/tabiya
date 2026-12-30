@@ -48,12 +48,12 @@ theme: backRankMate
 rating: 500-800
 count: 5
 
-# mates-helper | A dama e sua ajudante
+# mates-helper | A dama e o seu ajudante
 goal: Dê mate com a dama colada no rei, protegida por outra peça.
 
 ## say
 fen: 5rk1/5pQp/5P2/8/8/8/6PP/6K1 b - - 0 1
-text: A dama pode dar mate colada no rei se uma ajudante a proteger. Aqui a ajudante é o peão em f6, então o rei não pode capturar. A dama controla h8, e há peças pretas nas outras casas.
+text: A dama pode dar mate colada no rei se um ajudante a proteger. Aqui o ajudante é o peão em f6, então o rei não pode capturar. A dama controla h8, e há peças pretas nas outras casas.
 fact: mate
 fact: defended:g7
 fact: attacks:g7-h8
@@ -64,14 +64,14 @@ fen: 5rk1/5ppp/8/6Q1/8/8/6PP/6K1 w - - 0 1
 ask: O peão em f6 sumiu. A dama pode capturar em g7 agora?
 right: Não, o rei a captura | loses:Qxg7+
 wrong: Sim, é mate de novo | not loses:Qxg7+ | Nada protege g7, então o rei captura a dama.
-done: A dama ao lado do rei precisa de uma ajudante. Procure primeiro a ajudante, depois a casa.
+done: A dama ao lado do rei precisa de um ajudante. Procure primeiro o ajudante, depois a casa.
 
 ## tap
 fen: r4rk1/pp3ppp/7B/8/8/8/1Q3PPP/6K1 w - - 0 1
 ask: Toque nas duas peças brancas que atacam g7.
 squares: attackers g7 white
 expect: b2 h6
-done: A dama vai a g7, e o bispo a protege lá. A ajudante pode estar longe ou perto.
+done: A dama vai a g7, e o bispo a protege lá. O ajudante pode estar longe ou perto.
 
 ## find
 fen: 4q1k1/1b3pp1/2p5/1p3NQ1/8/7P/6P1/6K1 w - - 2 43
@@ -81,7 +81,7 @@ from: mGRrE
 claim: mate
 wrong: Nh6+ | O rei vai para h7, e o seu cavalo já não protege g7.
 wrong: Ne7+ | A dama preta captura o cavalo.
-done: Desta vez a ajudante é o cavalo em f5.
+done: Desta vez o ajudante é o cavalo em f5.
 
 ## find
 fen: 8/6pk/p1q3rp/5Q2/7P/8/5PP1/4R1K1 b - - 0 34
@@ -90,11 +90,11 @@ line: Qxg2#
 from: C6nOG
 claim: mate
 claim: attacks:f2
-done: A torre em g6 é a ajudante. Ela escuda o próprio rei e não poderia sair, mas ainda protege a dama.
+done: A torre em g6 é o ajudante. Ela escuda o próprio rei e não poderia sair, mas ainda protege a dama.
 
 ## find
 fen: 6k1/p1p3pp/1p1q4/8/6P1/4RbP1/2Q2P1K/8 b - - 0 27
-ask: Jogam as pretas. Ache a ajudante e dê mate em dois.
+ask: Jogam as pretas. Ache o ajudante e dê mate em dois.
 line: Qh6+ Kg1 Qh1#
 from: 7h7B4
 claim: Qh1# mate
@@ -356,7 +356,7 @@ line: Rf6#
 from: hNliR
 claim: mate
 wrong: Ng3+ | O bispo captura o cavalo.
-wrong: Nd6+ | O cavalo deixa o peão que o protege, e o rei foge andando.
+wrong: Nd6+ | O cavalo deixa o peão que o protege, e o rei escapa.
 done: O peão em f3 protege o cavalo, e o cavalo protege a torre. O peão e o bispo pretos bloqueiam e5 e f4.
 
 ## find
@@ -456,7 +456,7 @@ ask: Jogam as brancas. Mate em um.
 line: Qd6#
 from: 5wTJN
 claim: mate
-wrong: Qf6+ | De f6, a dama não controla c7 e d7, então o rei foge andando.
+wrong: Qf6+ | De f6, a dama não controla c7 e d7, então o rei escapa.
 wrong: Qg5+ | A dama preta captura a sua.
 done: O lugar da dama é bem na frente do rei, com uma casa entre os dois.
 
@@ -484,12 +484,12 @@ theme: epauletteMate
 rating: 700-1100
 count: 4
 
-# mates-dovetail | O rabo de pombo e a cauda de andorinha
+# mates-dovetail | A cauda de pombo e a cauda de andorinha
 goal: Saiba quais duas casas uma dama colada no rei deixa livres.
 
 ## say
 fen: 8/8/8/4p3/3qk3/5Q2/6PK/8 b - - 0 1
-text: A dama toca o rei pela quina, protegida pelo peão em g2. Ao lado do rei, só d4 e e5 ficam fora do alcance dela, e há peças pretas ali. Este é o mate do rabo de pombo. Ele nem precisa da borda do tabuleiro.
+text: A dama toca o rei pela quina, protegida pelo peão em g2. Ao lado do rei, só d4 e e5 ficam fora do alcance dela, e há peças pretas ali. Este é o mate da cauda de pombo. Ele nem precisa da borda do tabuleiro.
 fact: mate
 fact: defended:f3
 fact: not attacks:f3-d4
@@ -534,13 +534,13 @@ done: O bispo em e3 protege a dama. Os peões brancos em f3 e h3 formam a cauda.
 
 ## find
 fen: 8/8/5pkp/4b3/2Qp4/4r2P/2P3K1/8 w - - 2 45
-ask: Jogam as brancas. Rabo de pombo ou cauda de andorinha? Mate em dois.
+ask: Jogam as brancas. Cauda de pombo ou cauda de andorinha? Mate em dois.
 line: Qg8+ Kf5 Qg4#
 from: exHVn
 claim: Qg4# mate
 wrong: Qxd4 | O bispo em e5 captura a dama.
 wrong: Qd3+ | A torre em e3 captura a dama.
-done: Um rabo de pombo: a dama toca o rei pela quina, e o bispo e o peão pretos estão em e5 e f6.
+done: Uma cauda de pombo: a dama toca o rei pela quina, e o bispo e o peão pretos estão em e5 e f6.
 
 ## puzzles
 theme: dovetailMate
@@ -727,12 +727,12 @@ theme: blindSwineMate
 rating: 900-1300
 count: 4
 
-# mates-greek-gift | O presente grego
+# mates-greek-gift | O presente de grego
 goal: Saiba quando um bispo pode se entregar em h7, e quando não.
 
 ## say
 fen: r1bq1rk1/pp3ppp/1bn1p3/3pP3/3P4/3B1N2/PP3PPP/R1BQ1RK1 w - - 0 12
-text: Entregar o bispo em h7 é tão comum que tem nome, o presente grego. As brancas precisam de um bispo que ataque h7, de um cavalo que possa saltar para g5 e de uma dama que possa seguir para h5. Aqui só o rei defende h7.
+text: Entregar o bispo em h7 é tão comum que tem nome, o presente de grego. As brancas precisam de um bispo que ataque h7, de um cavalo que possa saltar para g5 e de uma dama que possa seguir para h5. Aqui só o rei defende h7.
 fact: attacks:d3-h7
 fact: attacks:f3-g5
 fact: attacks:g8-h7
@@ -770,7 +770,7 @@ ask: Aqui o rei foi para g6 depois do xeque de cavalo. O lance mais forte é de 
 line: h4
 wrong: Qg4 | Também é bom para as brancas, mas as pretas respondem ...f5 e podem continuar lutando. Um lance de peão é muito mais forte.
 wrong: Qd3+ | Também é bom para as brancas, mas as pretas respondem ...f5, e o rei ganha espaço. Um lance de peão é muito mais forte.
-done: A ameaça é seguir para h5 com xeque. Ao calcular um presente grego, olhe bem para este lance de rei: muitas vezes é a melhor defesa.
+done: A ameaça é seguir para h5 com xeque. Ao calcular um presente de grego, olhe bem para este lance de rei: muitas vezes é a melhor defesa.
 
 ## choose
 fen: r1bq1rk1/pp3ppp/1b2pn2/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 12

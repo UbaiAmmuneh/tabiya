@@ -630,6 +630,20 @@ class StringsIt extends Strings {
   String get recallHigh => 'Più ripassi';
 
   @override
+  String get privacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get helpAndContact => 'Aiuto e contatti';
+
+  @override
+  String get opensInBrowser => 'Si apre nel browser';
+
+  @override
+  String pageNotOpened(String address) {
+    return 'Impossibile aprire questa pagina. L’indirizzo della pagina è $address';
+  }
+
+  @override
   String get licences => 'Licenze e crediti';
 
   @override
@@ -1856,8 +1870,8 @@ class StringsIt extends Strings {
       'bodenMate': 'Matto di Boden',
       'hookMate': 'Matto a uncino',
       'epauletteMate': 'Matto delle spalline',
-      'dovetailMate': 'Matto a coda di rondine',
-      'swallowstailMate': 'Matto a coda di balestruccio',
+      'dovetailMate': 'Matto di Cozio',
+      'swallowstailMate': 'Matto a coda di rondine',
       'pillsburysMate': 'Matto di Pillsbury',
       'morphysMate': 'Matto di Morphy',
       'doubleBishopMate': 'Matto con due alfieri',
@@ -2503,7 +2517,7 @@ class StringsIt extends Strings {
 
   @override
   String coverageNow(int percent) {
-    return 'Risposte che hai a ciò che si gioca nelle prime cinque mosse: $percent%.';
+    return 'Quanto copri di ciò che si gioca nelle prime cinque mosse: $percent%.';
   }
 
   @override
@@ -3225,7 +3239,7 @@ class StringsIt extends Strings {
   String get replyIdeaMistake => 'È un errore, e stai per vedere perché.';
 
   @override
-  String get replyIdeaFalls => 'Prende qualcosa che sembra soltanto gratis.';
+  String get replyIdeaFalls => 'Prende qualcosa che è gratis solo in apparenza.';
 
   @override
   String get replyIdeaTraps => 'Qui la risposta più naturale è sbagliata: fai attenzione.';

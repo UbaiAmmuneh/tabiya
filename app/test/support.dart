@@ -140,6 +140,9 @@ Future<void> learnLine(WidgetTester tester, Chapter chapter) async {
 
 /// Taps an answer, scrolling to it first if the screen is small.
 Future<void> tapText(WidgetTester tester, String text) async {
+  // Between words that run from right to left, a move is held together by marks that nobody sees.
+  final asMove = '\u2066$text\u2069';
+  if (find.text(asMove).evaluate().isNotEmpty) return tapText(tester, asMove);
   if (find.text(text).evaluate().isEmpty) {
     // Not the line of stations at the top, which scrolls sideways.
     final list = find.byWidgetPredicate(

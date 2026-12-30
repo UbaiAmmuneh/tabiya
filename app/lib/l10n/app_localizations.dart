@@ -954,6 +954,30 @@ abstract class Strings {
   /// **'More reviews'**
   String get recallHigh;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @helpAndContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get helpAndContact;
+
+  /// No description provided for @opensInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in your browser'**
+  String get opensInBrowser;
+
+  /// No description provided for @pageNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'This page could not be opened. Its address is {address}'**
+  String pageNotOpened(String address);
+
   /// No description provided for @licences.
   ///
   /// In en, this message translates to:

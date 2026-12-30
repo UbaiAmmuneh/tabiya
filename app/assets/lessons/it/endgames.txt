@@ -86,7 +86,7 @@ ask: Il re è già nell’angolo. A cosa porta la mossa tranquilla Bc4?
 right: È subito patta | loses:Bc4
 wrong: È scacco matto | mate | L’alfiere in c4 controlla g8, ma nessuno attacca il re in h8.
 wrong: Il Nero è perso, segue il matto | not loses:Bc4 | Ora il Nero non può muovere affatto, e non è sotto scacco. È stallo.
-done: g7, h7 e g8 sono tutte controllate, e h8 non è attaccata. Nell’angolo, lascia sempre una casa al re oppure dai scacco.
+done: g7, h7 e g8 sono tutte difese, e h8 non è attaccata. Nell’angolo, lascia sempre una casa al re oppure dai scacco.
 
 ## play
 fen: 8/8/4k3/8/3BB3/8/8/4K3 w - - 0 1
@@ -95,7 +95,7 @@ goal: win
 done: Prima il muro, poi il re, poi l’angolo. Con un alfiere per ogni colore, nessuna casa è fuori portata.
 
 # endgames-square | Il quadrato del pedone
-goal: Vedi a colpo d’occhio se un re può raggiungere un pedone solo.
+goal: Vedi a colpo d’occhio se un re può raggiungere un pedone solitario.
 
 ## say
 fen: 8/8/8/8/1P6/6k1/8/7K b - - 0 1
@@ -226,7 +226,7 @@ draw: Gd6 Ge6 Gf6 Gd7 Ge7 Gf7
 fen: 8/2k5/8/8/5P2/8/4K3/8 w - - 0 1
 ask: Re e pedone contro re. Porta il re su una casa chiave del pedone f, poi promuovi e vinci.
 goal: win
-done: Con le case chiave non devi contare le mosse. Chiedi solo quale re ci arriva prima.
+done: Con le case chiave non serve contare le mosse. Chiedi solo quale re ci arriva prima.
 
 # endgames-pawn-draw | Tieni re contro re e pedone
 goal: Salva la patta quando l’avversario ha l’ultimo pedone.
@@ -256,7 +256,7 @@ done: Dritto indietro. Dopo 1...Ke8 2. Kd6 Kd8 o 1...Ke8 2. Kf6 Kf8 ti metti in 
 fen: 4k3/8/3KP3/8/8/8/8/8 b - - 0 1
 ask: Il re bianco ha scelto un lato. Rispondi.
 line: Kd8
-wrong: Kf8 | Dopo 2. Kd7 il re bianco controlla e8, e il pedone avanza.
+wrong: Kf8 | Dopo 2. Kd7 il re bianco difende e8, e il pedone avanza.
 done: Dopo 1...Kd8 2. e7+ Ke8 il Bianco può tenere il pedone solo con 3. Ke6, ed è stallo.
 
 ## choose
@@ -303,7 +303,7 @@ line: Kb7
 also: Kb6
 wrong: Ka7 | Dopo 1. Ka7 Kc7 il tuo re è chiuso davanti al pedone, ed è patta.
 wrong: Kb5 | Dopo 1. Kb5 Kc7 il re nero arriva in b8 o a8.
-done: Un pedone di torre ha solo due case chiave, qui b7 e b8. Da lì il re controlla a8, e il pedone può avanzare.
+done: Un pedone di torre ha solo due case chiave, qui b7 e b8. Da lì il re difende a8, e il pedone può avanzare.
 
 ## find
 fen: 8/p7/8/1Pk1K3/8/8/8/8 b - - 6 53
@@ -311,7 +311,7 @@ from: K5jYf
 ask: Hai il Nero e guadagni un pedone. Poi tieni il re bianco lontano dall’angolo a1.
 line: Kxb5 Kd4 Kb4 Kd3 Kb3 Kd2 Kb2
 wrong: a5 | Il Bianco cattura en passant: 1...a5 2. bxa6 Kb6 3. a7 Kxa7, e restano solo i re.
-done: Va avanti prima il re, giù per la colonna accanto al pedone. Da b2 controlla a1, e il pedone può avanzare.
+done: Va avanti prima il re, giù per la colonna accanto al pedone. Da b2 difende a1, e il pedone può avanzare.
 
 ## play
 fen: 8/8/8/8/P3k3/1K6/8/8 b - - 0 1
@@ -409,7 +409,7 @@ draw: Re7d6
 fen: 7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1
 ask: Tre pedoni contro tre, hai il Nero. Sfonda, fai donna e vinci.
 goal: win
-done: Prima il pedone di mezzo, poi guarda quale colonna è rimasta aperta. Se conosci lo schema, la trovi in pochi secondi.
+done: Prima il pedone di mezzo, poi guarda quale colonna è rimasta aperta. Se conosci lo schema, lo trovi in pochi secondi.
 
 # endgames-triangulation | Perdere un tempo apposta
 goal: Torna alla stessa posizione, ma con l’avversario al tratto.
@@ -484,7 +484,7 @@ done: Lascia stare il pedone. Dopo 1...Ka1 2. Qxc2 il Nero non ha mosse e non è
 
 ## say
 fen: 8/8/8/8/8/1Q6/p7/k6K w - - 0 1
-text: Anche un pedone di torre pareggia. Il re nero sta nell’angolo e non ha mosse, quindi il Bianco deve farlo uscire subito e non ha mai tempo per il re. I pedoni «a», c, f e h pareggiano così se il re bianco è lontano.
+text: Anche con un pedone di torre è patta. Il re nero sta nell’angolo e non ha mosse, quindi il Bianco deve farlo uscire subito e non ha mai tempo per il re. I pedoni a, c, f e h fanno patta così se il re bianco è lontano.
 fact: attacks:b3-a2,b2,b1
 draw: Yb3b1 Yb3a2
 
@@ -539,7 +539,7 @@ fen: 8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1
 ask: La torre nera dà ancora uno scacco. Falla finita.
 claim: blocks:b1-b5
 wrong: Kc6 | Non è un errore, ma gli scacchi continuano. Si può fare di meglio.
-done: Il ponte è finito. Dopo 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q il pedone è passato. Con un pedone «a» o h il piano di solito fallisce, perché il re può uscire solo da un lato.
+done: Il ponte è finito. Dopo 1. Rb4 Rxb4+ 2. Kxb4 Kd7 3. b8=Q il pedone ha via libera. Con un pedone «a» o h il piano di solito fallisce, perché il re può uscire solo da un lato.
 
 ## play
 fen: 3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1
@@ -606,11 +606,11 @@ draw: Ga1a5 Ra6a5
 fen: r5k1/5ppp/8/8/P7/8/5PPP/3R2K1 w - - 0 1
 ask: Muove il Bianco. Segui la regola: metti la torre dietro il tuo pedone passato.
 claim: lands:a1
-done: Dietro il pedone. Da qui controlla ogni casa su cui il pedone andrà.
+done: Dietro il pedone. Da qui difende ogni casa su cui il pedone andrà.
 
 ## find
 fen: 8/5R2/8/2K5/7p/8/8/7k w - - 0 1
-ask: La regola vale anche contro i pedoni avversari. Hai il Bianco. Prendi il pedone h.
+ask: La regola vale anche contro i pedoni avversari. Hai il Bianco. Guadagna il pedone h.
 line: Rh7
 wrong: Kd4 | Dopo 1. Kd4 h3 2. Ke3 h2 il re nero protegge il pedone, e la torre arriva troppo tardi.
 wrong: Rf4 | Dopo 1. Rf4 h3 2. Rh4 Kg2 3. Kd4 h2 il re nero sostiene il pedone, e alla fine devi dare la torre per lui.
@@ -650,7 +650,7 @@ ask: Il re nero vuole mettersi davanti al tuo pedone. Quale mossa di torre lo im
 line: Re1
 wrong: Kc6 | Dopo 1. Kc6 Ke7 il re nero arriva appena in tempo.
 wrong: Rf1+ | Dopo 1. Rf1+ Ke7 lo scacco ha solo spinto il re dove voleva andare.
-done: Ora il muro sta sulla colonna «e», proprio tra il re e il pedone. Una mossa tranquilla era più forte di uno scacco.
+done: Ora il muro sta sulla colonna e, proprio tra il re e il pedone. Una mossa tranquilla era più forte di uno scacco.
 
 ## tap
 fen: 8/5k2/8/2KP4/8/8/3r4/4R3 b - - 0 1
@@ -679,7 +679,7 @@ goal: win
 done: Prima il muro, poi il pedone, poi il ponte. Molti finali di torre vinti con un pedone seguono quest’ordine.
 
 # endgames-vancura | Tieni un pedone di torre di lato
-goal: Pareggia torre contro torre e pedone di torre attaccando il pedone di lato.
+goal: Fai patta con torre contro torre e pedone di torre attaccando il pedone di lato.
 
 ## say
 fen: R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1
@@ -716,7 +716,7 @@ fen: R7/P5k1/r7/8/2K5/8/8/8 b - - 0 1
 ask: Il Nero deve fare una mossa. f7 è una buona casa per il re?
 right: No, cade in un trucco | loses:Kf7
 wrong: Sì, si avvicina | not loses:Kf7 | Dopo 1...Kf7 2. Rh8 Rxa7 3. Rh7+ il Bianco guadagna la torre.
-done: Rh8 minaccia di promuovere, e se la torre prende il pedone, uno scacco lungo la settima traversa la guadagna. In g7 o h7 il re controlla h8, e il trucco non c’è più.
+done: Rh8 minaccia di promuovere, e se la torre prende il pedone, uno scacco lungo la settima traversa la guadagna. In g7 o h7 il re difende h8, e il trucco non c’è più.
 
 ## play
 fen: R7/6k1/P4r2/8/2K5/8/8/8 b - - 0 1
@@ -756,7 +756,7 @@ done: Re e alfiere da soli non possono dare matto. Se all’avversario restano s
 
 ## say
 fen: 8/8/3b4/8/1p1k1p2/8/3K4/5B2 w - - 0 1
-text: Ma attenzione. Qui i due pedoni sono molto distanti, e re e alfiere non possono fermarli entrambi. Il Bianco perde. E finché ci sono donne o torri, gli alfieri di colore contrario aiutano chi attacca, perché l’alfiere che difende non può controllare le stesse case.
+text: Ma attenzione. Qui i due pedoni sono molto distanti, e re e alfiere non possono fermarli entrambi. Il Bianco perde. E finché ci sono donne o torri, gli alfieri di colore contrario aiutano chi attacca, perché l’alfiere che deve difendersi non arriva sulle stesse case.
 fact: light:f1
 fact: dark:d6
 fact: passed:b4
@@ -784,7 +784,7 @@ fen: 7k/8/8/7P/5K2/8/8/8 w - - 0 1
 ask: Quale alfiere servirebbe al Bianco per vincere con questo pedone?
 right: Uno sulle case scure | dark:h8
 wrong: Uno sulle case chiare | light:h8 | Non attacca mai h8, e il re nero resta semplicemente nell’angolo.
-done: L’alfiere deve controllare l’angolo dove il pedone va a promozione. Questo conta solo per i pedoni «a» e h. Con gli altri pedoni un alfiere in più vince quasi sempre.
+done: L’alfiere deve difendere l’angolo dove il pedone va a promozione. Questo conta solo per i pedoni «a» e h. Con gli altri pedoni un alfiere in più vince quasi sempre.
 
 ## find
 fen: 8/8/5k2/7P/5K2/3B4/8/8 b - - 0 1
@@ -811,7 +811,7 @@ done: Dopo 1...Nxg5 2. Kxg5 restano solo il pedone h e l’alfiere sbagliato, e 
 
 ## play
 fen: 8/8/8/5k2/7P/5BK1/8/8 b - - 0 1
-ask: Il Bianco ha un pedone h e un alfiere che non può controllare h8. Porta il re nell’angolo e tieni la patta.
+ask: Il Bianco ha un pedone h e un alfiere che non può difendere h8. Porta il re nell’angolo e tieni la patta.
 goal: draw
 done: Dall’angolo muovi soltanto tra h8 e le case vicine. Il Bianco può togliere case, ma così arriva solo allo stallo.
 
@@ -820,13 +820,13 @@ goal: Ferma un pedone che sta per promuovere con solo un cavallo.
 
 ## say
 fen: 8/8/8/8/8/N1k5/1p6/7K b - - 0 1
-text: Il re bianco è lontano, ma il cavallo controlla b1. Se il pedone promuove, il cavallo prende la nuova donna, e due re soli sono patta. Quindi un cavallo spesso può fermare un pedone da solo. Prima di tutto deve controllare una casa davanti a lui.
+text: Il re bianco è lontano, ma il cavallo difende b1. Se il pedone promuove, il cavallo prende la nuova donna, e due re soli sono patta. Quindi un cavallo spesso può fermare un pedone da solo. Prima di tutto deve difendere una casa davanti a lui.
 fact: attacks:a3-b1
 draw: Ga3b1
 
 ## tap
 fen: 8/8/8/8/8/8/2p5/8 w - - 0 1
-ask: Un altro pedone, in c2. Da quali case un cavallo può controllare c1? Toccale tutte.
+ask: Un altro pedone, in c2. Da quali case un cavallo può difendere c1? Toccale tutte.
 squares: square a2 b3 d3 e2
 done: Sono quattro. Quando un re caccia il cavallo da una di esse, deve trovare la strada per un’altra, e uno scacco spesso gli dà il tempo.
 
@@ -843,7 +843,7 @@ fen: 8/8/8/8/3k4/p7/3N4/7K w - - 0 1
 ask: Un pedone di torre è più difficile, perché sul bordo il cavallo ha meno spazio. Fermalo.
 line: Nb3+ Kc3 Nc1 Kb2 Nd3+
 wrong: Nb1 | Dopo 1...a2 il pedone attacca il cavallo, e promuove in a1 o in b1.
-done: Da c1 il cavallo controlla a2. Quando il re lo ha attaccato, se n’è andato con scacco. Se il re torna in c3, il cavallo torna in c1.
+done: Da c1 il cavallo difende a2. Quando il re lo ha attaccato, se n’è andato con scacco. Se il re torna in c3, il cavallo torna in c1.
 
 ## choose
 fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
@@ -854,7 +854,7 @@ done: Solo c2 e b3 sono a un salto di cavallo da a1. Per questo un pedone di tor
 
 ## play
 fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
-ask: Cavallo contro pedone, e il tuo re è lontano. Ferma il pedone con il cavallo e pareggia.
+ask: Cavallo contro pedone, e il tuo re è lontano. Ferma il pedone con il cavallo e fai patta.
 goal: draw
 done: Controlla la casa davanti al pedone e usa gli scacchi per guadagnare tempo. Quando puoi, dai il cavallo per il pedone.
 
@@ -863,7 +863,7 @@ goal: Cambia gli ultimi pezzi quando il finale di pedoni è vinto, e solo allora
 
 ## say
 fen: 8/8/1k6/r7/5P2/8/R5K1/8 w - - 0 1
-text: Il Bianco può cambiare le torri: 1. Rxa5 Kxa5 2. f5. Il re nero è fuori dal quadrato del pedone, quindi il pedone promuove. Con le torri sulla scacchiera il Nero reggerebbe. Il cambio in un finale di pedoni non si può annullare, quindi prima contalo fino in fondo.
+text: Il Bianco può cambiare le torri: 1. Rxa5 Kxa5 2. f5. Il re nero è fuori dal quadrato del pedone, quindi il pedone promuove. Con le torri sulla scacchiera il Nero reggerebbe. Il cambio in un finale di pedoni non si può ritirare, quindi prima contalo fino in fondo.
 fact: passed:f4
 draw: Ga2a5 Gf4f8
 

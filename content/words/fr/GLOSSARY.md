@@ -11,6 +11,8 @@ One choice per term. Follow it in every file.
 - king roi, queen dame, rook tour, bishop fou, knight cavalier, pawn pion, piece pièce. "She" (queen): elle.
 - "the knight on c6": le cavalier en c6. "the e-pawn": le pion e. "the c-file": la colonne c. "a5-pawn": le pion a5.
 - square case; light / dark squares: cases blanches / cases noires; file colonne; rank, row rangée (septième rangée)
+- the row a player's own king starts on ("back rank", also "last row" when a rook must guard it): rangée du fond
+- the row where a pawn promotes, or the far edge of the board: dernière rangée
 - diagonal diagonale; long diagonal grande diagonale; edge bord
 - centre centre; kingside aile roi; queenside aile dame
 - castling le roque, roquer; short / long: petit roque / grand roque
@@ -23,10 +25,14 @@ One choice per term. Follow it in every file.
 ## Tactics and strategy
 - pin clouage, clouer; fork fourchette; skewer enfilade; discovered attack attaque à la découverte
 - discovered check échec à la découverte; double check échec double; back-rank mate mat du couloir
+- pinned to the king / queen: cloué sur le roi / la dame (never "cloué au roi")
+- deflection déviation; decoy attraction; overloaded piece pièce surchargée; interference interception; clearance dégagement
+- x-ray rayons X; in-between move coup intermédiaire; trapped piece pièce enfermée; desperado desperado
+- removing the defender élimination du défenseur; underpromotion sous-promotion; quiet move coup tranquille
 - open file colonne ouverte; half-open file colonne semi-ouverte
 - passed / isolated / backward / doubled pawn: pion passé / isolé / arriéré / doublé
 - pawn chain chaîne de pions; bishop pair paire de fous; outpost avant-poste; space de l’espace
-- tempo un temps (gagner un temps, perdre un temps); development développement; to develop développer
+- tempo un temps (gagner un temps, perdre un temps; "gain a move": gagner un temps); development développement; to develop développer
 - exchange (rook for bishop or knight) la qualité; to trade échanger (a trade: un échange)
 - sacrifice sacrifice, sacrifier; gambit gambit; trap piège; threat menace; defender défenseur
 - blunder gaffe; mistake erreur; material matériel
@@ -40,6 +46,10 @@ One choice per term. Follow it in every file.
 - chase chasser; push pousser; take back (recapture) reprendre; take back (undo a move) annuler
 - "Develop." alone: Développe une pièce. "Develop and ...": Développe et ...
 - look at / aim at: viser ("From d5 the knight looks at b4." Depuis d5, le cavalier vise b4.)
+- "looks along the e-file / the diagonal": agit sur la colonne e / la diagonale (never "vise le long de"); as an order: Occupe la colonne e.
+- "for free": gratuitement (never "sans rien payer"). "by force": de façon forcée.
+- "attacks her" (the queen) after another piece was named: attaque la dame, not l’attaque, which would point at that piece.
+- "shut the bishop out": ferme la porte au fou, ferme la diagonale au fou (never "enferme ... dehors").
 - "... does that." : ... s’en charge. "It would." : il le ferait. "It did." : il le faisait (elle for dame or tour).
 - "stands in between": fait obstacle. "is still in the way": gêne encore. "stand in its way": lui barrent la route.
 - "let the bishop out": libère le fou. "open the way for": ouvrir la voie à. "make room for": faire de la place à.

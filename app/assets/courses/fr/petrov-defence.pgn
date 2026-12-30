@@ -24,7 +24,7 @@
 [ChapterId "petrov-qe2"]
 [Chapter "5. Qe2 : un échange de dames précoce"]
 [Tier "club"]
-[Idea "La dame cloue ton cavalier au roi. Réponds avec ta propre dame en e7, recule et échange."]
+[Idea "La dame cloue ton cavalier sur le roi. Réponds avec ta propre dame en e7, recule et échange."]
 [Plan "Amène le dernier cavalier en d7. || Puis roque. Les dames sont parties et tu n’as aucun pion faible."]
 [PlanMoves "Nbd7 O-O"]
 [NotPlan1 "Nd5 | Propose un échange de cavaliers en d5. | Les Blancs prennent en d5, et tu as des pions d doublés, difficiles à protéger."]
@@ -32,10 +32,10 @@
 [Structure "La colonne e est ouverte, et les deux camps ont un pion sur la colonne d"]
 
 1. e4 e5 { Prends ta part du centre. } 2. Nf3 Nf6 { Attaque e4 en retour. } 3. Nxe5 d6 { Chasse le cavalier. } 4. Nf3 Nxe4 { Reprends le pion. }
-5. Qe2 { [%threat d3 | Le pion attaque ton cavalier, qui est cloué au roi.] } Qe7 { Protège le cavalier et mets fin au clouage. || Avec ta dame en e7, le cavalier peut s’écarter sans rien perdre. [%cal Ge7e4] [%claim defends:e4] [%right defends:e4 | Il protège le cavalier en e4.] [%wrong attacks:e2 | Il attaque la dame en e2. | Ton propre cavalier fait obstacle.] [%wrong opens:f8 | Il libère le fou en f8. | Elle gêne le fou un instant.] }
+5. Qe2 { [%threat d3 | Le pion attaque ton cavalier, qui est cloué sur le roi.] } Qe7 { Protège le cavalier et mets fin au clouage. || Avec ta dame en e7, le cavalier peut s’écarter sans rien perdre. [%cal Ge7e4] [%claim defends:e4] [%right defends:e4 | Il protège le cavalier en e4.] [%wrong attacks:e2 | Il attaque la dame en e2. | Ton propre cavalier fait obstacle.] [%wrong opens:f8 | Il libère le fou en f8. | Elle gêne le fou un instant.] }
 6. d3 { [%threat dxe4 | Le pion prend ton cavalier.] } Nf6 { Recule. Maintenant les dames se regardent. [%claim escapes] }
 7. Bg5 Qxe2+ { Échange les dames avant que les Blancs puissent prendre en f6. || Si les Blancs échangent d’abord avec 7. Qxe7+, reprends avec le fou. [%claim captures:e2 check] [%right captures:e2 | Il échange les dames.] [%wrong defends:f6 | Il protège le cavalier en f6. | La dame a quitté e7. Le pion g protège f6.] [%wrong opens:c8 | Il libère le fou en c8. | Le pion d l’a fait. Ce coup échange les dames.] }
-8. Bxe2 Be7 { Développe et protège le cavalier en f6. [%cal Ge7f6] [%claim develops defends:f6 can-castle:king] [%right can-castle:king | Ensuite, tu peux faire le petit roque.] [%wrong attacks:g5 | Il attaque le fou en g5. | Ton propre cavalier en f6 fait obstacle.] [%wrong pins:e2-e1 | Il cloue le fou au roi. | Un fou se déplace en diagonale. Il ne peut pas clouer sur une colonne.] }
+8. Bxe2 Be7 { Développe et protège le cavalier en f6. [%cal Ge7f6] [%claim develops defends:f6 can-castle:king] [%right can-castle:king | Ensuite, tu peux faire le petit roque.] [%wrong attacks:g5 | Il attaque le fou en g5. | Ton propre cavalier en f6 fait obstacle.] [%wrong pins:e2-e1 | Il cloue le fou sur le roi. | Un fou se déplace en diagonale. Il ne peut pas clouer sur une colonne.] }
 9. Nc3 c6 { Empêche le cavalier blanc d’aller en d5 et b5. [%claim controls:d5,b5] [%right controls:d5 | Il empêche le cavalier d’aller en d5.] [%wrong develops | Il développe une pièce. | C’est un coup de pion, mais il tient le cavalier loin de c7.] [%wrong attacks:c3 | Il attaque le cavalier blanc en c3. | Depuis c6, le pion vise b5 et d5.] } *
 
 [ChapterId "petrov-fork-trick"]
@@ -54,7 +54,7 @@
 5. Nxe4 d5 { Fais une fourchette sur le fou et le cavalier. [%cal Gd5c4,Gd5e4] [%claim forks:c4,e4] [%right forks:c4,e4 | Il attaque deux pièces à la fois.] [%wrong defends:e5 | Il protège ton propre pion en e5. | Le cavalier en c6 s’en charge.] [%wrong passed:d5 | Il te donne un pion passé. | Les Blancs ont encore des pions en c2 et d2.] }
 6. Bxd5 Qxd5 { Reprends le fou. || Si les Blancs jouent plutôt 6. Bd3, prends en e4, puis joue ...Bd6 et roque. [%claim captures:d5 attacks:e4] [%right attacks:e4 | Il frappe le cavalier en e4.] [%wrong attacks:f3 | Il attaque le cavalier en f3. | Le cavalier blanc en e4 fait obstacle.] [%wrong attacks:c2 | Il attaque le pion en c2. | Depuis d5, la dame vise d2, a2 et e4.] }
 7. Nc3 { [%threat Nxd5 | Le cavalier prend ta dame.] } Qa5 { Écarte-toi et garde ton activité. || Depuis a5, elle protège toujours e5. [%claim escapes] [%right escapes | Il met la dame à l’abri.] [%wrong attacks:d2 | Il attaque le pion en d2. | Le cavalier en c3 fait obstacle.] [%wrong pins:c3-e1 | Il cloue le cavalier sur le roi. | Le pion en d2 fait obstacle.] }
-8. O-O Bg4 { Développe et cloue le cavalier en f3 à la dame. || La voie est aussi libre pour le grand roque. [%cal Gg4f3,Gf3d1] [%claim develops pins:f3-d1 can-castle:queen] [%right pins:f3-d1 | Il cloue le cavalier sur la dame.] [%wrong defends:e5 | Il protège le pion en e5. | Le cavalier en c6 et la dame s’en chargent.] [%wrong attacks:c2 | Il attaque le pion blanc en c2. | Depuis g4, le fou vise f3 et, en arrière, c8.] }
+8. O-O Bg4 { Développe et cloue le cavalier en f3 sur la dame. || La voie est aussi libre pour le grand roque. [%cal Gg4f3,Gf3d1] [%claim develops pins:f3-d1 can-castle:queen] [%right pins:f3-d1 | Il cloue le cavalier sur la dame.] [%wrong defends:e5 | Il protège le pion en e5. | Le cavalier en c6 et la dame s’en chargent.] [%wrong attacks:c2 | Il attaque le pion blanc en c2. | Depuis g4, le fou vise f3 et, en arrière, c8.] }
 9. h3 { [%threat hxg4 | Le pion prend ton fou.] } Bh5 { Recule et maintiens le clouage. || Si les Blancs te chassent à nouveau avec 10. g4, va en g6. [%cal Gh5f3,Gf3d1] [%claim pins:f3-d1] } *
 
 [ChapterId "petrov-spanish-four"]

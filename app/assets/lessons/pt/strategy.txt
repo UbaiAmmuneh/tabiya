@@ -21,7 +21,7 @@ done: Doze casas, e duas delas são capturas. A torre branca tem só cinco.
 fen: r5k1/ppp2ppp/3b1n2/4p3/4P3/1B3P2/PPP3PP/1N1R2K1 w - - 0 1
 ask: Não há nada para ganhar na hora. Qual peça branca faz menos?
 right: O cavalo em b1 | not attacks:b1-d5
-wrong: A torre em d1 | not attacks:d1-d6 | Mira pela coluna d e ataca o bispo em d6.
+wrong: A torre em d1 | not attacks:d1-d6 | Olha pela coluna d e ataca o bispo em d6.
 wrong: O bispo em b3 | not attacks:b3-f7 | Ataca o peão em f7, bem ao lado do rei preto.
 done: O cavalo continua onde começou. Quando não souber o que jogar, procure a sua peça menos ativa.
 
@@ -92,7 +92,7 @@ wrong: Um peão branco ainda pode afugentá-lo | not outpost:d5=black | O peão-
 done: Em e4, o peão controlava d5. Em e5, não controla, e os peões nunca voltam. Mantenha os dois lado a lado até que um avanço ganhe algo.
 
 # strategy-development | Vantagem de desenvolvimento
-goal: Perceba quando você tem mais peças fora e abra o jogo a tempo.
+goal: Perceba quando você tem mais peças em jogo e abra o jogo a tempo.
 
 ## say
 fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
@@ -118,7 +118,7 @@ done: Se os peões forem trocados agora, abrem-se linhas no meio. Isso ajuda o l
 fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
 ask: As brancas têm um peão a mais, mas só saíram com a dama. O rei branco está seguro?
 right: Não, não há nenhum peão na coluna dele | open:e
-wrong: Sim, um peão na coluna dele o protege | not open:e | Olhe a coluna e de cima a baixo. Não há nenhum peão ali, e a dama preta mira por ela.
+wrong: Sim, um peão na coluna dele o protege | not open:e | Olhe a coluna e de cima a baixo. Não há nenhum peão ali, e a dama preta a controla.
 done: Uma coluna assim, sem peões, funciona como uma estrada. A dama preta já está nela, com só um bispo no caminho.
 
 ## find
@@ -169,7 +169,7 @@ done: Cada lance de peão na frente do seu rei abre mão do controle de uma casa
 
 ## say
 fen: 6k1/5pp1/7p/8/8/7P/5PP1/6K1 w - - 0 1
-text: Um passo com o peão-h muitas vezes tem esse motivo. Dá ar ao rei contra o mate na última fileira. E depois que as damas são trocadas, um rei aberto corre muito menos perigo. Então ele pode até sair e ajudar.
+text: Um passo com o peão-h muitas vezes tem esse motivo. Dá ar ao rei contra o mate do corredor. E depois que as damas são trocadas, um rei aberto corre muito menos perigo. Então ele pode até sair e ajudar.
 
 ## puzzles
 theme: exposedKing
@@ -423,7 +423,7 @@ done: Os bispos precisam de linhas abertas. Quando os peões estão travados ass
 fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
 ask: Você tem o par de bispos, então quer linhas abertas. Troque um par de peões.
 claim: captures:d5
-done: O seu peão em e4 saiu, e o bispo em d3 agora mira até h7. Com dois bispos, procure trocas de peões no centro.
+done: O seu peão em e4 saiu, e o bispo em d3 agora enxerga até h7. Com dois bispos, procure trocas de peões no centro.
 
 ## find
 fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30

@@ -188,7 +188,7 @@ draw: Re1e8
 
 ## tap
 fen: r3k2r/pp1nbppp/5n2/1B6/8/2N2N2/PPP2PPP/R3R1K1 b - - 0 1
-ask: Touche les deux pièces noires clouées au roi.
+ask: Touche les deux pièces noires clouées sur le roi.
 squares: square d7 e7
 done: Le fou en b5 voit à travers d7, et la tour en e1 voit à travers e7. Le cavalier en f6 est libre.
 
@@ -215,7 +215,7 @@ theme: pin
 rating: 600-900
 count: 5
 
-# tactics-pin-queen | Cloué à la dame
+# tactics-pin-queen | Cloué sur la dame
 goal: Sache pourquoi une pièce devant la dame peut quand même bouger.
 
 ## say
@@ -230,11 +230,11 @@ fen: rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4
 ask: Le cavalier en f3 a-t-il le droit de bouger ?
 right: Oui, mais cela peut coûter la dame | legal:Nd4
 wrong: Non, les règles l’interdisent | not legal:Nd4 | Elles l’interdisent seulement quand le roi est derrière la pièce clouée.
-done: Un clouage à la dame est donc une menace, pas une chaîne. Les deux camps doivent se demander ce qui se passe si la pièce bouge quand même.
+done: Un clouage sur la dame est donc une menace, pas une chaîne. Les deux camps doivent se demander ce qui se passe si la pièce bouge quand même.
 
 ## do
 fen: rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4
-ask: Maintenant, cloue un cavalier noir à sa dame.
+ask: Maintenant, cloue un cavalier noir sur sa dame.
 claim: moves:bishop
 claim: pins:f6-d8
 done: Les Noirs ne voudront pas bouger ce cavalier avant que la dame ait quitté la ligne ou que quelque chose fasse obstacle.
@@ -250,7 +250,7 @@ done: Les Blancs doivent bloquer avec Qd2, et les Noirs regagnent la dame. Au bo
 
 ## find
 fen: rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5
-ask: Le cavalier en f3 est cloué à ta dame. Bouge-le quand même, et regarde ce qui se passe si les Noirs prennent la dame.
+ask: Le cavalier en f3 est cloué sur ta dame. Bouge-le quand même, et regarde ce qui se passe si les Noirs prennent la dame.
 line: Nxe5 Bxd1 Bxf7+ Ke7 Nd5#
 claim: captures:e5
 claim: Nd5# mate
@@ -266,7 +266,7 @@ goal: Attaque encore une pièce clouée, et ne te fie pas à elle comme défense
 
 ## say
 fen: 4k3/pp3ppp/4n3/8/3P1P2/8/PP4PP/4R1K1 w - - 0 1
-text: Le cavalier est cloué à son roi, il ne peut donc pas s’enfuir. Rien ne presse pour le prendre. Attaque-le encore, de préférence avec un pion.
+text: Le cavalier est cloué sur son roi, il ne peut donc pas s’enfuir. Rien ne presse pour le prendre. Attaque-le encore, de préférence avec un pion.
 fact: pinned:e6
 fact: defended:e6
 draw: Re1e8
@@ -281,7 +281,7 @@ done: Le cavalier ne peut pas partir, et un défenseur n’aide pas contre un pi
 
 ## tap
 fen: 8/2r5/R3pk1p/2b2p2/1Np5/7P/2K5/8 w - - 2 55
-ask: Un pion noir est cloué à son roi. Touche-le.
+ask: Un pion noir est cloué sur son roi. Touche-le.
 squares: square e6
 done: La tour en a6 voit toute la rangée. Si le pion quittait e6, le roi serait en échec.
 
@@ -301,7 +301,7 @@ line: Nf3#
 from: 39Eek
 claim: mate
 wrong: Nxd3 | Le pion en c2 prend le cavalier.
-done: Le pion en g2 semble contrôler f3 et h3, mais la tour en g7 le cloue au roi. Une pièce clouée est un piètre défenseur.
+done: Le pion en g2 semble contrôler f3 et h3, mais la tour en g7 le cloue sur le roi. Une pièce clouée est un piètre défenseur.
 
 ## puzzles
 theme: pin
@@ -505,7 +505,7 @@ theme: doubleCheck
 rating: 700-1050
 count: 5
 
-# tactics-capture-defender | Prendre le défenseur
+# tactics-capture-defender | L’élimination du défenseur
 goal: Élimine la pièce qui fait tout tenir.
 
 ## say
@@ -670,7 +670,7 @@ done: Si le pion prend ton fou, il ne défend plus h6, et la tour y prend. Tu ob
 fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
 ask: Une pièce noire défend à la fois la tour en e8 et le cavalier en d5. Touche-la.
 squares: square a8
-done: La dame en a8 vise le long de la huitième rangée et de la grande diagonale. Cela fait deux tâches.
+done: La dame en a8 agit sur la huitième rangée et sur la grande diagonale. Cela fait deux tâches.
 
 ## find
 fen: q3r1k1/p3R3/1p3p1p/2pn4/P1Q3PN/1P6/7P/7K w - - 2 33
@@ -944,12 +944,12 @@ theme: trappedPiece
 rating: 1000-1350
 count: 5
 
-# tactics-back-rank | La faiblesse de la dernière rangée
+# tactics-back-rank | La faiblesse de la rangée du fond
 goal: Gagne quelque chose parce que le roi n’a aucune issue au fond.
 
 ## say
 fen: 3r2k1/5ppp/8/3n4/8/8/1Q3PPP/3R2K1 w - - 0 1
-text: La dernière rangée d’un joueur est la plus proche de lui, la huitième pour les Noirs. Le roi noir y est enfermé par ses propres pions, donc un échec sur cette rangée peut être mat. La tour doit rester chez elle. Elle défend aussi le cavalier, mais peut-elle vraiment reprendre en d5 ?
+text: La rangée du fond d’un joueur est la plus proche de lui, la huitième pour les Noirs. Le roi noir y est enfermé par ses propres pions, donc un échec sur cette rangée peut être mat. La tour doit rester chez elle. Elle défend aussi le cavalier, mais peut-elle vraiment reprendre en d5 ?
 fact: attacks:d8-d5
 fact: attacks:d1-d5
 draw: Yd8d5 Gd1d5
@@ -970,9 +970,9 @@ done: Si la tour prend ta dame, ta propre tour va en e8 avec mat. La dame était
 
 ## choose
 fen: 3r2k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1
-ask: Aux Blancs de jouer, et maintenant ta propre dernière rangée est faible aussi. Quel coup est sûr ?
+ask: Aux Blancs de jouer, et maintenant ta propre rangée du fond est faible aussi. Quel coup est sûr ?
 right: h3, pour donner une issue au roi | not loses:h3
-wrong: Rc7, pour attaquer deux pions | not loses:Rc7 | La tour quitte la dernière rangée, et ...Rd1 est mat.
+wrong: Rc7, pour attaquer deux pions | not loses:Rc7 | La tour quitte la rangée du fond, et ...Rd1 est mat.
 wrong: Rd1, pour échanger les tours | not loses:Rd1 | Rien n’y défend la tour, et ...Rxd1 est mat.
 done: Un petit coup de pion tranquille, et la tour est libre de partir. Fais-le avant d’en avoir besoin.
 
@@ -985,7 +985,7 @@ claim: check
 claim: Rxe1# mate
 wrong: fxg6 | Les Blancs donnent échec les premiers, en h8, et l’attaque continue.
 wrong: Qxh1+ | La dame blanche reprend. Tu obtiens deux tours pour ta dame, mais les Blancs gardent une dame contre une tour.
-done: La tour blanche était le seul gardien de la dernière rangée, et la dame l’a attirée en e1.
+done: La tour blanche était le seul gardien de la rangée du fond, et la dame l’a attirée en e1.
 
 ## puzzles
 theme: backRankMate

@@ -47,6 +47,35 @@ void main() {
     await app.close(tester);
   });
 
+  testWidgets('the privacy policy and help open in the browser', (tester) async {
+    final opened = <Object?>[];
+    var hasBrowser = true;
+    const screen = MethodChannel('tabiya/screen');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(screen, (call) async {
+      if (call.method == 'openPage') opened.add(call.arguments);
+      return hasBrowser;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(screen, null));
+    final app = TestApp(courses: const []);
+    await app.pump(tester);
+    await tester.tap(find.byTooltip('Settings'));
+    await settle(tester);
+    await openTopic(tester, 'About Tabiya');
+    await openTopic(tester, 'Privacy policy');
+    await openTopic(tester, 'Help and contact');
+    expect(opened, [privacyAddress, helpAddress]);
+    // Both are files of this project, and what the browser shows is what is in it.
+    for (final address in opened.cast<String>()) {
+      expect(File('../${address.split('/main/').last}').existsSync(), isTrue, reason: address);
+    }
+    expect(find.byType(SnackBar), findsNothing);
+    hasBrowser = false;
+    await tapText(tester, 'Privacy policy');
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining(privacyAddress), findsOneWidget);
+    await app.close(tester);
+  });
+
   testWidgets('the app speaks the language that was chosen, and the one of the phone again', (
     tester,
   ) async {
@@ -65,7 +94,7 @@ void main() {
     await settle(tester);
     expect(find.widgetWithText(AppBar, spanish.settingsLanguage), findsOneWidget);
     expect((await live(tester, app.database.readSettings))['language'], 'es');
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await settle(tester);
     expect(find.text('Español'), findsOneWidget);
     await openTopic(tester, spanish.settingsLanguage);

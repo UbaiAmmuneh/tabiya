@@ -33,14 +33,16 @@ One choice per term. Follow it in every file.
 - sacrifice жертва, пожертвовать; gambit гамбит; trap ловушка; threat угроза; defender, protector защитник.
 - mistake ошибка; blunder зевок; inaccuracy неточность; material материал.
 - side pawn фланговая пешка; centre pawn центральная пешка; setup расстановка.
+- hole: weak square дыра, way out for a king or bishop форточка; "uncovers a check" вскрывает шах; weak point f7 слабый пункт f7.
+- blocker блокёр; minority attack атака пешечного меньшинства; "the other side" (wing) другой фланг.
 
 ## Verbs
 - attacks атакует; protects защищает; "Guard d4." / "It guards d4": защитите / защищает; "It guards the square d4" only: контролирует поле d4.
 - supports поддерживает; pins связывает.
-- looks at смотрит на; aim at целиться в; chase прогнать (chases: гонит); push двинуть; push past продвинуть дальше.
+- looks at (a piece) смотрит на; "Develop and look at d6." (told to the learner) Выведите фигуру с прицелом на d6. / нацельтесь на d6; aim at целиться в; chase прогнать (chases: гонит); push двинуть; push past продвинуть дальше.
 - bring перевести; bring out вывести; put поставить; jump прыгнуть; step back отступить; block the check закрыться от шаха.
 - take back (recapture) взять в ответ; take back (undo) вернуть ход; win a pawn back отыграть пешку.
-- "Ask the bishop." Спросите слона. "let the bishop out" выпустить слона. "open the way for" открыть дорогу.
+- "Ask the bishop." Задайте вопрос слону. ("Ask the bishop what it wants.": Спросите слона, чего он хочет.) "let the bishop out" выпустить слона. "open the way for" открыть дорогу.
 - "make room for" освободить место для. "takes control of" берёт под контроль.
 - "stands in between": стоит на пути. "is still in the way": всё ещё мешает. "stands in its way": стоит на пути (no pronoun).
 - "keeps X off / out of e4": не пускает X на e4. "clear the file" освободить вертикаль.
@@ -98,7 +100,9 @@ No subject: third person present, the verb first, one short clause, the same sha
 ## Other names
 - Sicilian Сицилианская защита; Morra Gambit гамбит Морра; Advance Variation вариант с продвижением; Moscow Variation московский вариант.
 - Alien гамбит пришельцев; Martian марсианский гамбит; Danish северный гамбит; Göring гамбит Гёринга; Scotch шотландский гамбит.
-- Halloween гамбит «Хэллоуин»; Cochrane гамбит Кохрейна; Blackmar-Diemer гамбит Блэкмара — Димера; Wing фланговый гамбит.
+- Halloween гамбит «Хэллоуин»; Cochrane гамбит Кохрена; Blackmar-Diemer гамбит Блэкмара — Димера; Wing фланговый гамбит.
 - Milner-Barry гамбит Милнера-Барри; Tennison гамбит Теннисона; Stafford гамбит Стаффорда; Latvian латышский гамбит.
-- Elephant слоновый гамбит; Traxler контратака Тракслера; Rousseau гамбит Руссо; Schliemann гамбит Яниша.
+- Maroczy Bind система Мароци; Modern Steinitz улучшенная защита Стейница; Veresov дебют Вересова; Stonewall «каменная стена».
+- Blackburne Shilling trap ловушка Блэкберна; Fishing Pole «удочка»; main line главный вариант.
+- Elephant центральный контргамбит; Traxler контратака Тракслера; Rousseau гамбит Руссо; Schliemann гамбит Яниша.
 - Icelandic исландский гамбит; Portuguese португальский гамбит; Englund гамбит Энглунда; Fajarowicz гамбит Фаяровича; From's гамбит Фрома.

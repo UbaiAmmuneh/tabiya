@@ -92,7 +92,7 @@ wrong: Ein weißer Bauer kann ihn noch vertreiben | not outpost:d5=black | Der c
 done: Auf e4 bewachte der Bauer d5. Auf e5 tut er das nicht, und Bauern gehen nie zurück. Halte die zwei nebeneinander, bis ein Vorstoß etwas gewinnt.
 
 # strategy-development | Entwicklungsvorsprung
-goal: Merke, wann du mehr Figuren draußen hast, und öffne rechtzeitig die Partie.
+goal: Erkenne, wann du mehr Figuren draußen hast, und öffne rechtzeitig die Partie.
 
 ## say
 fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
@@ -129,7 +129,7 @@ from: U3ZuN
 claim: check
 claim: Bxb3 captures:b3
 wrong: O-O | In den meisten Partien sicher, aber hier greift Ba3 deine Dame an, mit dem Turm dahinter auf derselben Diagonale.
-done: Der Läufer ging mit Schach der Dame zur Seite und schlug dann die weiße Dame. Vorsprung gibt dir solche Chancen, wenn Linien offen sind.
+done: Der Läufer zog mit Abzugsschach zur Seite und schlug dann die weiße Dame. Vorsprung gibt dir solche Chancen, wenn Linien offen sind.
 
 ## say
 fen: rnbq1rk1/pppp1ppp/5n2/2b1p3/4P3/P1PP3P/1P3PP1/RNBQKBNR b KQ - 0 5
@@ -332,7 +332,7 @@ fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
 ask: Der Bauer auf e4 bewacht auch f5. Ist f5 ebenfalls ein Vorposten?
 right: Nein, ein schwarzer Bauer kann es angreifen | not outpost:f5=white
 wrong: Ja, kein schwarzer Bauer kann es angreifen | outpost:f5=white | Schau auf g7. Dieser Bauer kann nach g6 gehen und einen Springer auf f5 angreifen.
-done: Schau immer auf die Linien zu beiden Seiten des Feldes. Kann dort noch ein gegnerischer Bauer vorkommen, muss der Springer vielleicht weg.
+done: Schau immer auf die Linien zu beiden Seiten des Feldes. Kann dort noch ein gegnerischer Bauer vorrücken, muss der Springer vielleicht weg.
 
 ## find
 fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
@@ -374,7 +374,7 @@ done: Sechs von acht. Jeder von ihnen nimmt dem Läufer ein Feld.
 fen: 6k1/4b2p/p1p1p1p1/1p1p1p2/3P1P2/2P1P3/PP1B2PP/6K1 w - - 0 1
 ask: Wenn du noch wählen könntest, auf welche Farbe würdest du deine Bauern hier stellen?
 right: Auf helle Felder | dark:d2
-wrong: Auf dunkle Felder | light:d2 | Dein Läufer braucht die dunklen Felder für sich. Bauern dort versperren ihn, so wie jetzt.
+wrong: Auf dunkle Felder | light:d2 | Dein Läufer braucht die dunklen Felder für sich. Bauern dort versperren ihm den Weg, so wie jetzt.
 done: Dann kann der Läufer zwischen ihnen ziehen, und zusammen bewachen sie Felder beider Farben. Das ist eine gute Regel, wenn du noch einen Läufer hast.
 
 ## do
@@ -390,7 +390,7 @@ ask: Jetzt hast du Schwarz. Beide Läufer ziehen auf hellen Feldern, aber nur de
 line: Bd1
 from: IGtI9
 claim: attacks:b3
-wrong: Bf7 | Er greift c4 an, aber der Bauer auf b3 deckt diesen. Geh direkt auf b3 los.
+wrong: Bf7 | Er greift c4 an, aber der Bauer auf b3 deckt es. Geh direkt auf b3 los.
 done: König und Läufer greifen b3 an, und nur der König verteidigt es. Der weiße Läufer kann nicht helfen, weil die eigenen Bauern auf c4 und e4 ihn aussperren.
 
 ## say
@@ -406,7 +406,7 @@ goal: Erkenne, wann das Läuferpaar stärker ist als zwei Springer oder als Läu
 
 ## say
 fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
-text: Weiß hat beide Läufer, Schwarz hat zwei Springer. Ein Läufer sieht nur helle Felder, der andere nur dunkle, so erreichen sie zusammen alles. Das heißt Läuferpaar. Auf offenem Brett ist es ein kleiner, dauerhafter Vorteil.
+text: Weiß hat beide Läufer, Schwarz hat zwei Springer. Ein Läufer sieht nur helle Felder, der andere nur dunkle, so erreichen sie zusammen alles. Das nennt man das Läuferpaar. Auf offenem Brett ist es ein kleiner, dauerhafter Vorteil.
 fact: light:d3
 fact: dark:e3
 fact: ahead:white=0
@@ -417,22 +417,22 @@ fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
 ask: Auch hier hat Weiß das Läuferpaar. Hilft es viel?
 right: Nein, Bauern stehen im Weg | not attacks:e2-b5
 wrong: Ja, zwei Läufer helfen immer | attacks:e2-b5 | Schau auf den Läufer auf e2. Die eigenen Bauern auf c4 und f3 stoppen ihn auf beiden Seiten.
-done: Läufer brauchen offene Linien. Sind die Bauern so verkeilt, sind Springer mindestens so gut, weil sie darüberspringen können.
+done: Läufer brauchen offene Diagonalen. Sind die Bauern so verkeilt, sind Springer mindestens so gut, weil sie darüberspringen können.
 
 ## do
 fen: r3r1k1/pp3ppp/2n2n2/3p4/4P3/3BB3/PP3PPP/R4RK1 w - - 0 1
-ask: Du hast das Läuferpaar, also willst du offene Linien. Tausche ein Bauernpaar.
+ask: Du hast das Läuferpaar, also willst du offene Diagonalen. Tausche ein Bauernpaar.
 claim: captures:d5
-done: Dein Bauer auf e4 ist weg, und der Läufer auf d3 blickt jetzt bis nach h7. Suche mit zwei Läufern nach Bauerntauschen im Zentrum.
+done: Dein Bauer auf e4 ist weg, und der Läufer auf d3 blickt jetzt bis nach h7. Suche mit zwei Läufern den Bauerntausch im Zentrum.
 
 ## find
 fen: 8/1ppk4/7p/p1b3pP/P1P1Ppn1/2P5/1B1K4/5B2 w - - 0 30
-ask: Der Läufer auf f1 kann jetzt eine lange offene Linie nutzen. Gewinne den Springer.
+ask: Der Läufer auf f1 kann jetzt eine lange offene Diagonale nutzen. Gewinne den Springer.
 line: Bh3 Kd6 Bxg4
 from: umvbp
 claim: pins:g4-d7
 wrong: Be2 | Er greift den Springer an, aber der Springer kann weg, zum Beispiel nach f2 oder e5.
-done: Der Springer konnte nicht ziehen, weil der König dahinterstand. Ein Läufer schlägt von einer Seite des Bretts zur anderen, und mit zweien zählt jede Linie.
+done: Der Springer konnte nicht ziehen, weil der König dahinterstand. Ein Läufer schlägt von einer Seite des Bretts zur anderen, und mit zweien zählt jede Diagonale.
 
 ## say
 fen: 6k1/pp3ppp/2n2n2/8/8/3BB3/PP3PPP/6K1 w - - 0 1
@@ -440,7 +440,7 @@ text: Gib also keinen Läufer ohne Grund für einen Springer. Gute Gründe sind 
 
 ## play
 fen: 4k3/pp3ppp/2n2n2/8/8/3BB3/PPP2PPP/4K3 w - - 0 1
-ask: Du hast das Läuferpaar, offene Linien und einen Bauern mehr. Gewinne die Partie.
+ask: Du hast das Läuferpaar, offene Diagonalen und einen Bauern mehr. Gewinne die Partie.
 goal: win
 done: Zwei Läufer können Bauern auf beiden Seiten des Bretts angreifen, und die Springer sind zu langsam, um überall zu sein.
 
@@ -585,7 +585,7 @@ goal: Sieh, wann zwei Bauern auf einer Linie schwach sind und was du dafür beko
 
 ## say
 fen: r1bqkbnr/1pp3pp/p1p2p2/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6
-text: Weiß hat einen Springer auf c6 geschlagen, und Schwarz hat mit dem d-Bauern zurückgeschlagen. Jetzt stehen zwei schwarze Bauern auf der c-Linie. Sie heißen Doppelbauern. Doppelbauern können sich nicht gegenseitig decken, und der vordere versperrt den hinteren.
+text: Weiß hat einen Springer auf c6 geschlagen, und Schwarz hat mit dem d-Bauern zurückgeschlagen. Jetzt stehen zwei schwarze Bauern auf der c-Linie. Sie heißen Doppelbauern. Doppelbauern können sich nicht gegenseitig decken, und der vordere blockiert den hinteren.
 fact: doubled:c6
 draw: Rc6 Rc7
 
@@ -661,11 +661,11 @@ line: f6
 from: sTLAR
 claim: passed:f6
 wrong: fxg6 | Schwarz schlägt mit dem h-Bauern zurück, und du hast keinen Freibauern.
-done: Jetzt ist der Bauer frei, und der schwarze König ist zu weit weg. Ein Bauer, der an den anderen vorbeikommt, kann mehr wert sein als ein Schlagzug.
+done: Jetzt hast du einen Freibauern, und der schwarze König ist zu weit weg. Ein Bauer, der an den anderen vorbeikommt, kann mehr wert sein als ein Schlagzug.
 
 ## say
 fen: 3rk3/pp3ppp/8/3P4/8/8/P4PPP/3R2K1 w - - 0 1
-text: Ein Freibauer kann auch zu früh laufen. Geht dieser jetzt nach d6, tritt der schwarze König nach d7 und gewinnt ihn bald. Stoße einen Freibauern vor, wenn deine Figuren ihn stützen können oder wenn der gegnerische König und die Figuren zu weit weg sind.
+text: Ein Freibauer kann auch zu früh laufen. Geht dieser jetzt nach d6, tritt der schwarze König nach d7 und gewinnt ihn bald. Stoße einen Freibauern vor, wenn deine Figuren ihn stützen können oder wenn König und Figuren des Gegners zu weit weg sind.
 fact: passed:d5
 draw: Rd5d6 Re8d7
 
@@ -679,7 +679,7 @@ goal: Mach aus drei Bauern gegen zwei einen Freibauern.
 
 ## say
 fen: 6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1
-text: Zähle die Bauern auf jeder Seite des Bretts. Links hat Weiß drei gegen zwei, rechts hat Schwarz vier gegen drei. Das heißt Bauernmehrheit. Rückt eine Mehrheit richtig vor, kann sie einen Freibauern schaffen.
+text: Zähle die Bauern auf jeder Seite des Bretts. Links hat Weiß drei gegen zwei, rechts hat Schwarz vier gegen drei. Das nennt man eine Bauernmehrheit. Rückt eine Mehrheit richtig vor, kann sie einen Freibauern schaffen.
 fact: ahead:white=0
 
 ## choose
@@ -761,7 +761,7 @@ ask: Hier läuft die Kette von c3 nach e5. Geh auf ihre Basis los.
 line: Rb3
 from: 0IUHG
 claim: attacks:c3
-wrong: Rd2 | Das greift d4 an, aber der Bauer auf c3 deckt diesen.
+wrong: Rd2 | Das greift d4 an, aber der Bauer auf c3 deckt es.
 done: Nur der weiße Turm bewacht c3. Schlägt er auf b3, schlägt dein c-Bauer zurück und läuft nach b1. Tut er das nicht, schlägst du auf c3, und dann ist auch d4 schwach.
 
 ## say
@@ -805,7 +805,7 @@ done: Dieser Vorstoß ist die Hauptidee mit einem isolierten Damenbauern. Schlä
 fen: 3r2k1/pp3ppp/4pn2/8/3P4/2N5/PP3PPP/3R2K1 w - - 0 1
 ask: Jetzt sind die meisten Figuren getauscht. Was ist der Bauer auf d4 hier?
 right: Eine Schwäche, kein Bauer kann ihn bewachen | isolated:d4
-wrong: Eine Stärke, er ist ein Freibauer | passed:d4 | Der schwarze Bauer auf e6 bewacht d5, also ist er nicht frei.
+wrong: Eine Stärke, er ist ein Freibauer | passed:d4 | Der schwarze Bauer auf e6 bewacht d5, also ist der weiße kein Freibauer.
 done: Mit so wenigen Figuren kann Weiß kaum angreifen und muss auf den Bauern aufpassen. Behalte also Figuren auf dem Brett, solange du einen hast.
 
 ## choose
@@ -870,7 +870,7 @@ goal: Stoppe einen Freibauern mit einer Figur, die direkt davor steht.
 
 ## say
 fen: 3rnrk1/pp3ppp/8/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
-text: Du hast Schwarz. Der weiße Bauer auf d5 ist frei, also kann ihn kein schwarzer Bauer stoppen. Eine Figur kann es. Sie muss direkt vor dem Bauern stehen, auf d6. Das heißt Blockade.
+text: Du hast Schwarz. Der weiße Bauer auf d5 ist ein Freibauer, also kann ihn kein schwarzer Bauer stoppen. Eine Figur kann es. Sie muss direkt vor dem Bauern stehen, auf d6. Das nennt man eine Blockade.
 fact: passed:d5
 draw: Rd5 Gd6
 
@@ -892,7 +892,7 @@ fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
 ask: Welche Figur wäre dafür die schlechteste?
 right: Die Dame, weil sie so viel wert ist | value:queen=9
 wrong: Der Springer, weil er dort feststeckt | not attacks:d6-b5 | Er springt am Bauern vorbei. Du hast gerade sechs Felder dafür angetippt.
-done: Jede kleinere Figur kann eine Dame vertreiben, und dann läuft der Bauer. Gute Blockierer sind Springer, Läufer und im Endspiel der König.
+done: Jede kleinere Figur kann eine Dame vertreiben, und dann läuft der Bauer. Gute Blockeure sind Springer, Läufer und im Endspiel der König.
 
 ## find
 fen: 8/6p1/3k4/p1b1P1P1/2P2P2/1P1K4/8/8 b - - 0 64
@@ -908,11 +908,11 @@ fen: 3r2k1/p2P1ppp/8/8/8/8/P4PPP/3R2K1 b - - 0 1
 ask: Dein Turm hält den Bauern auf d7. Kann er jetzt auf eine andere Linie gehen?
 right: Nein, der Bauer würde umwandeln | loses:Rb8
 wrong: Ja, der Bauer kann warten | not loses:Rb8 | Nach ...Rb8 wandelt der Bauer mit Schach um, und der weiße Turm setzt nach dem Abtausch auf d8 matt.
-done: Ein Blockierer darf nicht frei weggehen. Bring den König mit ...Kf8 und ...Ke7, und der Bauer fällt.
+done: Ein Blockeur darf seinen Platz nicht einfach verlassen. Bring den König mit ...Kf8 und ...Ke7, und der Bauer fällt.
 
 ## say
 fen: 3r1rk1/pp3ppp/3n4/3P4/8/2N5/P4PPP/R4RK1 b - - 0 1
-text: Eine Blockade hält nur, solange der Blockierer nicht vertrieben werden kann. Hier kann Weiß ihn mit dem Springer angreifen, also halte ihn gedeckt. Und den Bauern zu stoppen, ist nur die erste Hälfte. Die zweite ist, ihn anzugreifen und zu gewinnen.
+text: Eine Blockade hält nur, solange der Blockeur nicht vertrieben werden kann. Hier kann Weiß ihn mit dem Springer angreifen, also halte ihn gedeckt. Und den Bauern zu stoppen, ist nur die erste Hälfte. Die zweite ist, ihn anzugreifen und zu gewinnen.
 fact: defended:d6
 draw: Gd8d6 Rd5
 
@@ -921,7 +921,7 @@ goal: Greife drei Bauern mit zweien an und lass der anderen Seite einen schwache
 
 ## say
 fen: r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 4 12
-text: Links hat Weiß zwei Bauern und Schwarz drei. Trotzdem kann Weiß dort angreifen, mit dem b-Bauern. Er geht nach b4 und b5, um getauscht zu werden, und auf c6 bleibt ein schwacher Bauer. Das heißt Minderheitsangriff.
+text: Links hat Weiß zwei Bauern und Schwarz drei. Trotzdem kann Weiß dort angreifen, mit dem b-Bauern. Er geht nach b4 und b5, um getauscht zu werden, und auf c6 bleibt ein schwacher Bauer. Das nennt man einen Minderheitsangriff.
 fact: half-open:c=white
 draw: Gb2b4 Gb4b5 Rc6
 
@@ -969,7 +969,7 @@ fact: half-open:e=black
 draw: Re8e3 Gb2b5
 
 # strategy-space | Mehr Raum, weniger Raum
-goal: Wisse, was zu tun ist, wenn deine Figuren wenig Platz haben, und wenn sie viel haben.
+goal: Lerne, was zu tun ist, wenn deine Figuren wenig Platz haben und wenn sie viel haben.
 
 ## say
 fen: r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9
@@ -1036,7 +1036,7 @@ line: Bxd5
 from: vBt2B
 claim: captures:d5
 wrong: Bc2 | Der schwarze Läufer bleibt, und er kann die Felder bewachen, auf denen dein König eindringen will.
-done: Dein König geht als Nächstes nach f5 und von dort nach g6 oder e5. Der schwarze König kann nicht auf beiden Seiten verteidigen. Ein Abtausch ist gut, wenn das Übrige gut für dich ist.
+done: Dein König geht als Nächstes nach f5 und von dort nach g6 oder e5. Der schwarze König kann nicht auf beiden Seiten verteidigen. Ein Abtausch ist gut, wenn das, was übrig bleibt, gut für dich ist.
 
 ## find
 fen: 8/8/p3p3/1pk4K/3r2P1/P2R4/8/8 w - - 3 53
@@ -1091,7 +1091,7 @@ fen: rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7
 ask: Ein Springer auf c5 wäre gut für dich, aber Weiß könnte ihn mit b4 vertreiben. Nutze deinen a-Bauern, um das schwerer zu machen.
 claim: moves:pawn
 claim: lands:a5
-done: Jetzt kann ein weißer Bauer auf b4 geschlagen werden. Weiß muss länger vorbereiten, und dein Springer kann nach a6 und dann nach c5.
+done: Jetzt kann ein weißer Bauer auf b4 geschlagen werden. Weiß muss das länger vorbereiten, und dein Springer kann nach a6 und dann nach c5.
 
 ## choose
 fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
@@ -1111,7 +1111,7 @@ done: Als Nächstes kommt ...a4, und du bekommst einen Freibauern weit weg vom w
 
 ## say
 fen: 6k1/pp3ppp/8/8/8/2r5/P4PPP/3R2K1 b - - 0 1
-text: Übertreib es nicht. Ist der weiße Plan langsam oder harmlos, mach mit deinem weiter. Kannst du zwangsweise etwas gewinnen, tu das zuerst. Die Frage kostet ein paar Sekunden, und du kannst sie vor jedem Zug stellen.
+text: Übertreib es nicht. Ist der weiße Plan langsam oder harmlos, mach mit deinem weiter. Kannst du forciert etwas gewinnen, tu das zuerst. Die Frage kostet ein paar Sekunden, und du kannst sie vor jedem Zug stellen.
 
 # strategy-plan | Von den Bauern zum Plan
 goal: Lies die Bauern, wähle ein Ziel und bring deine Figuren dorthin.
@@ -1131,7 +1131,7 @@ fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
 ask: Als Nächstes ein Feld für deinen Springer. Wo kann ihn kein schwarzer Bauer angreifen?
 right: Auf c5, vor dem schwachen Bauern | outpost:c5=white
 wrong: Auf e5, in der Mitte des Bretts | outpost:e5=white | Schwarz kann den Bauern von f7 nach f6 spielen und ihn vertreiben.
-done: Dein Bauer auf d4 bewacht c5. Dieser Bauer ist auch isoliert, also hat Schwarz ebenfalls ein Ziel. Wenige Pläne kommen ohne Preis.
+done: Dein Bauer auf d4 bewacht c5. Dieser Bauer ist auch isoliert, also hat Schwarz ebenfalls ein Ziel. Fast jeder Plan hat seinen Preis.
 
 ## do
 fen: 2r2rk1/p4ppp/2p1pn2/8/3P4/2N2P2/PP4PP/2R2RK1 w - - 0 1
