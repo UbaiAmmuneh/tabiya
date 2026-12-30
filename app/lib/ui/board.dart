@@ -217,17 +217,47 @@ class _BoardViewState extends ConsumerState<BoardView> {
           ),
         );
         // A board that only shows something may be swiped away like the rest of the screen.
-        return widget.onMove == null && choose == null ? all : EdgeGuard(child: all);
+        if (widget.onMove == null && choose == null) return all;
+        return ListenableBuilder(
+          listenable: widget.controller,
+          builder: (context, child) =>
+              EdgeGuard(left: _rowsToKeep(0), right: _rowsToKeep(7), child: child!),
+          child: all,
+        );
       },
     );
   }
 
-  Square _squareAt(Offset at, double size) {
-    final column = (at.dx / size * 8).floor().clamp(0, 7);
-    final row = (at.dy / size * 8).floor().clamp(0, 7);
-    return widget.orientation == Side.white
-        ? Square.fromCoords(File(column), Rank(7 - row))
-        : Square.fromCoords(File(7 - column), Rank(row));
+  Square _squareAt(Offset at, double size) => _squareIn(
+    column: (at.dx / size * 8).floor().clamp(0, 7),
+    row: (at.dy / size * 8).floor().clamp(0, 7),
+  );
+
+  Square _squareIn({required int column, required int row}) => widget.orientation == Side.white
+      ? Square.fromCoords(File(column), Rank(7 - row))
+      : Square.fromCoords(File(7 - column), Rank(row));
+
+  /// The rows of a [column] at the edge of the screen, first those where a finger will pick something up:
+  /// pieces that can move, then the player's others, then the rest from the bottom.
+  List<int> _rowsToKeep(int column) {
+    final game = widget.controller.game;
+    final player = switch (game.playerSide) {
+      PlayerSide.white => Side.white,
+      PlayerSide.black => Side.black,
+      PlayerSide.both => game.sideToMove,
+      PlayerSide.none => null,
+    };
+    int order(int row) {
+      final square = _squareIn(column: column, row: row);
+      if (player == null || widget.controller.pieces[square]?.color != player) return 2;
+      return game.validMoves[square]?.isNotEmpty ?? false ? 0 : 1;
+    }
+
+    return [
+      for (final wanted in [0, 1, 2])
+        for (var row = 7; row >= 0; row--)
+          if (order(row) == wanted) row,
+    ];
   }
 }
 

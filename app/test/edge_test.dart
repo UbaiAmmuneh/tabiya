@@ -158,10 +158,21 @@ void main() {
       },
     );
     await open(tester, (_) => page(board(Side.white)));
-    // In the pixels of the phone, three for each point.
-    expect(asked, [
-      [0, 0, 1170, 1170],
-    ]);
+    // In the pixels of the phone, three for each point, and in halves, since each side has its own limit. A
+    // row is 146 pixels high. The rook on a1 and the pawn on a2 come first, then the empty rows above.
+    List<int> kept(int left, int right, List<int> rows) => [
+      for (final row in rows) ...[
+        left,
+        (row * 146.25).round(),
+        right,
+        ((row + 1) * 146.25).round(),
+      ],
+    ];
+    final areas = [
+      ...kept(0, 585, [7, 6, 5, 4]),
+      ...kept(585, 1170, [7, 6, 5, 4]),
+    ];
+    expect(asked, [areas]);
     final navigator = tester.state<NavigatorState>(find.byType(Navigator).last);
     navigator.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('Above'))));
     await settle(tester);
@@ -169,11 +180,57 @@ void main() {
     expect(asked.last, isNull);
     navigator.pop();
     await settle(tester);
-    expect(asked.last, [0, 0, 1170, 1170]);
+    expect(asked.last, areas);
     navigator.pop();
     await settle(tester);
     expect(asked.last, isNull);
     expect(asked, hasLength(4));
+    await app.close(tester);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('Android is asked for the rows where the own pieces stand', (tester) async {
+    var asked = <int>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('tabiya/screen'),
+      (call) async {
+        if (call.method == 'keepTouches') asked = [...?(call.arguments as List?)?.cast<int>()];
+        return null;
+      },
+    );
+
+    /// The rows of the left side, from the top, in the order in which they were asked for.
+    List<int> rows() => [
+      for (var i = 0; i < asked.length; i += 4)
+        if (asked[i] == 0) (asked[i + 1] / 146.25).round(),
+    ];
+    // White's rook on a8 and pawn on a6 can move, the pawn on a3 cannot. Black's pawn is not White's.
+    final far = Chess.fromSetup(Setup.parseFen('R7/6k1/P7/8/p7/P7/8/4K3 w - - 0 1'));
+    final controller = ChessboardController(game: boardData(far, player: Side.white));
+    addTearDown(controller.dispose);
+    await open(tester, (_) => page(controller));
+    expect(rows(), [2, 0, 5, 7]);
+    // Every move can change them.
+    final next = far.play(Move.parse('a8a7')!);
+    controller.updatePosition(boardData(next, player: Side.white));
+    await settle(tester);
+    expect(rows(), [5, 2, 1, 7]);
+    await app.close(tester);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('a "back" that Android made out of a move is not one', (tester) async {
+    await open(tester, (_) => page(board(Side.white)));
+    final area = tester.getRect(find.byType(Chessboard));
+    final finger = await tester.startGesture(Offset(3, area.top + 20));
+    // Android takes the finger away, and says "back" when it leaves the glass. A slow phone has drawn
+    // nothing in between.
+    await finger.cancel();
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Words'), findsOneWidget);
+    // The next one is meant.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Words'), findsNothing);
     await app.close(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 }

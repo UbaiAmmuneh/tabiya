@@ -37,6 +37,7 @@ What only the owner can do is marked **Owner**. Everything else is a command.
        tools/guard.sh heavy  tools/ios-test.sh integration_test/all_test.dart
        tools/guard.sh heavy  tools/release-check.sh android
        tools/guard.sh heavy  tools/release-play.sh
+       tools/guard.sh heavy  tools/edge-check.sh
        tools/guard.sh heavy  tools/startup-check.sh
        tools/guard.sh heavy  tools/release-check.sh ios
 

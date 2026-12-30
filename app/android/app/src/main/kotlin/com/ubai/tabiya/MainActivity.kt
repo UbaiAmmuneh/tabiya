@@ -75,14 +75,14 @@ class MainActivity : FlutterActivity() {
     }
 
     /**
-     * Asks Android not to take a finger that slides inwards from the edge of this area for its own "back".
-     * It grants 200 dp on each side, counted from below, where the learner's own pieces stand.
+     * Asks Android not to take a finger that slides inwards from the edge of these areas for its own "back".
+     * Each has four numbers: left, top, right and bottom. Android grants 200 dp on each side in all.
      */
-    private fun keepTouches(area: List<Int>?) {
+    private fun keepTouches(areas: List<Int>?) {
         if (Build.VERSION.SDK_INT < 29) return
         val view = findViewById<View>(FLUTTER_VIEW_ID) ?: return
         view.systemGestureExclusionRects =
-            if (area == null) emptyList() else listOf(Rect(area[0], area[1], area[2], area[3]))
+            areas.orEmpty().chunked(4) { (left, top, right, bottom) -> Rect(left, top, right, bottom) }
     }
 
     override fun onResume() {

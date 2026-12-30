@@ -24,6 +24,7 @@ One choice per term. Follow it everywhere.
 - check שח; give check: נותן שח · checkmate / mate מט · stalemate פט · draw תיקו · resign להיכנע
 - castle להצריח (הצריחו) · castling הצרחה · short הצרחה קצרה · long הצרחה ארוכה
 - capture / take להכות (הכו) · "take back" after a capture: להכות בחזרה (הכו בחזרה) · undo your own move: להחזיר את המהלך
+- "hit / strike" with a move that captures nothing: לתקוף (never להכות); "strike back / hit back": להשיב מכה
 - "win back": לזכות ב... בחזרה (זכו ברגלי בחזרה). להחזיר רגלי means to give it back
 - "trade": החלפה, להחליף (החליפו) · "exchange" (rook for minor piece): איכות · Exchange Variation: וריאציית ההחלפה
 - sacrifice הקרבה · gambit גמביט · en passant אן פסאן · promotion הכתרה · underpromotion תת-הכתרה
@@ -73,7 +74,7 @@ The subject is the move. Start with the bare masculine present verb; no זה, no
 - King's Gambit גמביט המלך · King's Indian Attack ההתקפה ההודית של המלך · King's Indian Defence ההגנה ההודית של המלך
 - London System שיטת לונדון · Nimzo-Indian Defence ההגנה הנימצו-הודית · 1...e5: Open Games 1...e5: משחקים פתוחים
 - Open Sicilian סיציליאנית פתוחה · Petrov Defence הגנת פטרוב · Philidor Defence הגנת פילידור · Pirc and Modern פירץ וההגנה המודרנית
-- Queen's Gambit גמביט המלכה · Accepted גמביט המלכה המקובל · Declined גמביט המלכה הנדחה · Queen's Indian Defence ההגנה ההודית של המלכה
+- Queen's Gambit גמביט המלכה · Accepted גמביט המלכה המתקבל · Declined גמביט המלכה הנדחה · Queen's Indian Defence ההגנה ההודית של המלכה
 - Réti Opening פתיחת רטי · Rossolimo and Moscow רוסולימו ומוסקבה · Ruy Lopez הפתיחה הספרדית · Scandinavian Defence ההגנה הסקנדינבית
 - Scotch Game המשחק הסקוטי · Semi-Slav Defence ההגנה החצי-סלאבית · Sicilian (Dragon, Kan, Najdorf, Sveshnikov, Taimanov) סיציליאנית דרקון / קאן / ניידורף / סבשניקוב / טאימנוב
 - Slav Defence ההגנה הסלאבית · Smith-Morra Gambit גמביט סמית׳-מורה · Trompowsky Attack התקפת טרומפובסקי · Vienna Game המשחק הווינאי

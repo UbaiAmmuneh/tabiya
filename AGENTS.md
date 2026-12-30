@@ -43,6 +43,7 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
 - Release build promises: `tools/guard.sh heavy tools/release-check.sh android` (or `ios`)
 - Play the release app itself: `tools/guard.sh heavy tools/release-play.sh`. Every other device test
   runs a debug build.
+- A finger at the edge of the board against Android's back gesture: `tools/guard.sh heavy tools/edge-check.sh`
 - The owner's iPhone: `tools/guard.sh heavy tools/install-iphone.sh` updates the app on it and keeps its
   data. Never run `integration_test` there. To measure on it: `tools/phone-probe.sh`.
 - That a reminder really appears on Android: `tools/guard.sh heavy tools/reminder-check.sh`
