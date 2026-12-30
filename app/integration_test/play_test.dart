@@ -79,7 +79,15 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       final watch = Stopwatch()..start();
       while ((await moves()).length < before + 2 || find.text('Your move').evaluate().isEmpty) {
-        if (watch.elapsed.inSeconds > 20) fail('the bot did not answer $uci');
+        if (watch.elapsed.inSeconds > 20) {
+          final words = tester.widgetList<Text>(find.byType(Text)).map((text) => text.data);
+          fail('the bot did not answer $uci after ${(await moves()).join(' ')}. On screen: $words');
+        }
+        // After some replies of the bot, 1...d5 for one, the queen move is a mistake and the coach says so.
+        if (find.text('Play it anyway').evaluate().isNotEmpty) {
+          debugPrint('PLAY the coach warned about $uci');
+          await tap('Play it anyway');
+        }
         await tester.pump(const Duration(milliseconds: 100));
       }
       debugPrint('PLAY $uci and the answer: ${watch.elapsedMilliseconds} ms');
