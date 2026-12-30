@@ -30,6 +30,7 @@ export 'src/prose_check.dart';
 export 'src/puzzle.dart';
 export 'src/quiz.dart';
 export 'src/rehearsal.dart';
+export 'src/replies.dart';
 export 'src/review_plan.dart';
 export 'src/search_text.dart';
 export 'src/streak.dart';

@@ -15,7 +15,7 @@ The first chapter also describes the course: `CourseId`, `Course`, `Side` (white
 | `ChapterId`, `Chapter` | Its id, never changed once released, and its title | Unique |
 | `Tier` | `starter`, `club` or `advanced` | |
 | `Kind` | `punish` for a line that exploits a common mistake | Ends clearly better for the learner |
-| `Risky` | `yes` for gambits | Allows a larger loss |
+| `Risky` | `yes` for gambits. `unsound` for those that lose against the right answers, such as the Halloween Gambit. The app says so before the first move, and the `Idea` must not promise more | `yes` allows a loss of 110cp a move. `unsound` allows two moves of a chapter, counted where they are new, to lose up to 330cp |
 | `Idea` | What the line is about, read before the first move | Moves in it are legal |
 | `Plan` | What to do when the taught moves run out. The first sentence is the quiz answer, so it is one short idea | Moves in it are legal, and that sentence does not stand out by its length. When the opponent's best or a usual reply (at least one in twelve) makes the first plan move lose more than 120cp, a later sentence names that reply and the answer: "If White plays h3, step back to h5 first." The same when a common reply (a quarter of the games) makes that move impossible. What is plain needs no word: a check, a piece to take back, a piece that ran away. `try_plans` lists what every other sensible reply does. At most two such sentences in a plan: a more solid first move is better than a list of exceptions |
 | `PlanMoves` | The plan's first moves, as if the opponent waited | Legal, and the first one is sound |

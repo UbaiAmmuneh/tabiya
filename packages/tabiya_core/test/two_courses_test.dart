@@ -116,6 +116,58 @@ void main() {
     expect(checkTogether([punish, same]).join(), contains('punishes 2... f6, but b teaches it'));
   });
 
+  group('an unsound gambit', () {
+    final gambit = parseCourse(
+      courseText(
+        '1. e4 { Why. $wrongs } e5 2. Nf3 { Why. } Nc6 3. Nxe5 { Why. $wrongs }',
+        id: 'gambit',
+        chapter: 'gambit-a',
+        order: 6,
+        headers: '[Risky "unsound"]',
+      ),
+    ).course!;
+
+    test('is told apart from other gambits', () {
+      expect(gambit.chapters.single.unsound, isTrue);
+      expect(gambit.chapters.single.risky, isTrue);
+      expect(italian.chapters.single.unsound, isFalse);
+      final wrong = parseCourse(courseText('1. e4 { Why. $wrongs }', headers: '[Risky "very"]'));
+      expect(wrong.issues.join(), contains('Risky must be'));
+    });
+
+    test('does not make its moves good in other lines', () {
+      final taught = TaughtMoves([italian, spanish, gambit]);
+      expect(taught.instead(last(italian), Move.parse('f3e5')!), isNull);
+      expect(taught.instead(last(italian), Move.parse('f1b5')!), isNotNull);
+      // The moves it shares with sound lines stay good.
+      expect(taught.isGamble(gambit.chapters.single.moves.first), isFalse);
+      expect(taught.isGamble(last(gambit)), isTrue);
+    });
+
+    test('may be called a mistake and punished elsewhere', () {
+      final other = parseCourse(
+        courseText(
+          '1. e4 { Why. $wrongs } e5 2. Nf3 { Why. } Nc6 3. Bc4 { Why. } '
+          r'( 3. Nxe5 $2 { Bad. } )',
+          id: 'strict',
+          chapter: 'strict-a',
+          order: 7,
+        ),
+      ).course!;
+      final punish = parseCourse(
+        courseText(
+          '1. e4 e5 { Why. $wrongs } 2. Nf3 Nc6 { Why. } 3. Nxe5 Nxe5 { Why. }',
+          id: 'p',
+          chapter: 'p-a',
+          side: 'black',
+          order: 8,
+          headers: '[Kind "punish"]',
+        ),
+      ).course!;
+      expect(checkTogether([gambit, other, punish]), isEmpty);
+    });
+  });
+
   test('a course is read the same with and without its checks', () {
     final text = courseText('1. e4 { Why. || More. [%claim safe] } e5 2. Nf3 { Why. $wrongs }');
     final (slow, fast) = (parseCourse(text).course!, parseCourse(text, isProven: true).course!);

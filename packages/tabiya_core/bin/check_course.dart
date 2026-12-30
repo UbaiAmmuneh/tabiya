@@ -294,11 +294,16 @@ void _soundness(
   final seen = <String>{};
   for (final chapter in course.chapters) {
     final limit = chapter.risky ? 110 : 60;
+    // An unsound gambit may give something up on purpose, but only once or twice, and never a queen's
+    // worth. The rest of its moves are held to what every gambit is.
+    var gambles = 0;
     for (final move in chapter.moves) {
       final where = '${chapter.id} ${move.numbered}';
       if (move.mover == course.side && seen.add('${move.keyBefore}>${move.uci}')) {
         final (loss, value, best) = lossOf(move);
-        if (loss > limit) {
+        if (chapter.unsound && loss > limit && loss <= 330 && ++gambles <= 2) {
+          notes.add('  note $where gambles ${loss}cp (now ${value}cp), engine prefers $best');
+        } else if (loss > limit) {
           issues.add(CourseIssue(where, 'unsound: loses ${loss}cp, engine prefers $best'));
         } else if (loss > 30) {
           notes.add('  note $where gives up ${loss}cp (now ${value}cp), engine prefers $best');

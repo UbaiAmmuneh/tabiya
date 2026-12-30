@@ -92,6 +92,10 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
   final kind = ChapterKind.values.asNameMap()[h['Kind'] ?? 'line'];
   if (kind == null) issues.add(CourseIssue(id, 'Kind must be line or punish'));
 
+  if (!const {null, 'yes', 'unsound'}.contains(h['Risky'])) {
+    issues.add(CourseIssue(id, 'Risky must be yes or unsound'));
+  }
+
   final moves = <CourseMove>[];
   Position position = Chess.initial;
   final path = [position];
@@ -181,7 +185,8 @@ Chapter? _chapter(PgnGame<PgnNodeData> game, Side side, List<CourseIssue> issues
     shortPlan: shortPlan,
     planMoves: planMoves,
     wrongPlans: wrongPlans,
-    risky: h['Risky'] == 'yes',
+    risky: h['Risky'] != null,
+    unsound: h['Risky'] == 'unsound',
     structure: h['Structure'] ?? '',
     moves: moves,
   );

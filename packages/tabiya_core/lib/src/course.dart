@@ -136,6 +136,7 @@ class Chapter {
     this.planMoves = const [],
     this.wrongPlans = const [],
     this.risky = false,
+    this.unsound = false,
     this.startAt = 0,
   });
 
@@ -169,6 +170,10 @@ class Chapter {
   /// Gives up more than the engine likes in return for practical chances, as gambits do.
   final bool risky;
 
+  /// Loses against the right answers, whatever the engine is asked. Worth learning only because those
+  /// are hard to find. The learner is told so before the first move.
+  final bool unsound;
+
   /// The pawn structure in a few words.
   final String structure;
   final List<CourseMove> moves;
@@ -195,6 +200,7 @@ class Chapter {
     planMoves: planMoves,
     wrongPlans: wrongPlans,
     risky: risky,
+    unsound: unsound,
     structure: structure,
     moves: moves,
     startAt: startAt,

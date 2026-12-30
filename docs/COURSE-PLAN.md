@@ -97,6 +97,28 @@ come first.
 | 910 | survival-white | Traps Black will try after 1. e4 | white | 6 | Stafford, Blackburne Shilling, Fishing Pole, Damiano, Latvian and Elephant gambits |
 | 911 | survival-white-d4 | Traps Black will try after 1. d4 | white | 5 | Englund, Budapest, Albin and Elephant traps, Fajarowicz |
 
+## Gambits (version 1.1)
+Every sensible answer of the opponent gets a line of its own: taking everything, taking half, saying no, and the
+answer that refutes it. `Risky "unsound"` where the engine says the gambit loses against the best play.
+
+| Order | Id | Title | Side | Lines | Scope |
+|---|---|---|---|---|---|
+| 510 | caro-kann-gambits | Caro-Kann: Alien and Martian Gambits | white | 16 | 3. Nc3 dxe4 4. Nxe4 and always 5. Ng5. Alien (4...Nf6 5. Ng5): 5...h6 6. Nxf7 Kxf7 7. Nf3 against 7...Bg4, 7...Bf5, 7...g6, 7...e6, 7...Nbd7 and 7...c5, and Black's other fifth moves 5...Bf5, 5...e6, 5...Bg4, 5...c5, 5...Nbd7. Martian (4...Bf5 5. Ng5): 5...h6, 5...Bg6 with 6. N1f3 h6 7. Ne6, 5...e6, 5...Nf6, 5...Nd7. Also 4...Nd7 5. Ng5 |
+| 170 | danish-goring | Danish and Göring Gambits | white | 11 | 2. d4 exd4 3. c3: both pawns taken with 5...d5, 5...Bb4+, 5...d6 and 5...Nc6, one pawn taken with 4. Nxc3 or 4. Bc4 (choose one), 3...d5, 3...Qe7, 3...d3, 3...Nf6 |
+| 175 | scotch-gambit | Scotch Gambit | white | 11 | 2. Nf3 Nc6 3. d4 exd4 4. Bc4: 4...Nf6 with 5. O-O and the Nakhmanson (5...Nxe4 6. Nc3), 5...Bc5 (Max Lange), 5...d6, 5...Be7; 4...Bc5 5. c3 with 5...dxc3 and 5...Nf6; 4...Bb4+, 4...d6, 4...h6, 4...Qf6 |
+| 180 | halloween-cochrane | Halloween and Cochrane Gambits | white | 11 | Halloween 4. Nxe5 Nxe5 5. d4 with 5...Ng6, 5...Nc6, 5...Bd6 and 5...Qe7; Cochrane 4. Nxf7 Kxf7 5. d4 with 5...Nxe4, 5...g6, 5...Be7, 5...c5, 5...Qe8 and 5...d5 |
+| 260 | blackmar-diemer | Blackmar-Diemer Gambit | white | 12 | 1. d4 d5 2. e4 dxe4 3. Nc3 Nf6 4. f3 exf3 5. Nxf3 with 5...Bg4, 5...Bf5, 5...e6, 5...g6, 5...c6 and 5...Nc6; 3...e5, 3...Bf5, 3...f5, 3...c6; 4...c6, 4...Bf5, 4...e3; 2...e6 and 2...c6 |
+| 450 | wing-and-tennison | Wing, Milner-Barry and Tennison Gambits | white | 13 | Wing 1. e4 c5 2. b4 with 2...cxb4 3. a3 (3...bxa3, 3...d5, 3...Nc6), 2...b6, 2...e6; Milner-Barry against the French 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 with 7. O-O; Tennison 1. e4 d5 2. Nf3 dxe4 3. Ng5 with 3...Nf6, 3...e5, 3...Bf5, 3...Nc6, 3...h6 |
+| 605 | stafford-gambit | Stafford Gambit | black | 11 | 3. Nxe5 Nc6 4. Nxc6 dxc6: 5. d3, 5. Nc3, 5. e5, 5. Be2, 5. Bc4, 5. f3, 5. Qe2, 5. d4, with ...Bc5 and ...Ng4 or ...h5; 4. Nf3, 4. d4, 4. Nc3 |
+| 606 | latvian-elephant | Latvian and Elephant Gambits | black | 12 | Latvian 2...f5: 3. Nxe5 Qf6 with 4. d4 and 4. Nc4, 3. exf5, 3. Bc4, 3. d4, 3. Nc3, 3. d3; Elephant 2...d5: 3. exd5 with 3...Bd6 or 3...e4 (choose one), 3. Nxe5, 3. d4, 3. Nc3, 3. d3 |
+| 607 | traxler-rousseau | Traxler, Rousseau and Schliemann Gambits | black | 13 | Traxler 4. Ng5 Bc5: 5. Bxf7+, 5. Nxf7 Bxf2+ with 6. Kxf2 and 6. Kf1, 5. d4, 5. d3; Rousseau 3. Bc4 f5: 4. d3, 4. d4, 4. exf5, 4. Bxg8, 4. Nc3 (Traxler needs 3...Nf6, so say in the idea when each fits); Schliemann 3. Bb5 f5: 4. Nc3, 4. d3, 4. exf5, 4. d4, 4. O-O |
+| 682 | scandinavian-gambits | Icelandic and Portuguese Gambits | black | 12 | 2. exd5 Nf6: 3. c4 e6 with 4. dxe6 Bxe6 5. d4, 5. Nf3, 5. d3 and 4. d4, 4. Nc3; 3. d4 Bg4 with 4. f3, 4. Nf3, 4. Be2, 4. Bb5+ and 4. Qd3; 3. Bb5+, 3. Nc3, 3. Nf3 |
+| 795 | englund-gambit | Englund and Fajarowicz Gambits | black | 12 | 1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 with 4. Bf4, 4. Qd5, 4. Nc3, 4. g3, 4. e4 and 4. Bg5, 3. f4, 3. e4, 2. d5, 2. e3, 2. e4; Fajarowicz 1. d4 Nf6 2. c4 e5 3. dxe5 Ne4 with 4. a3, 4. Nf3, 4. Nd2 and 4. Qc2 |
+| 815 | from-gambit | From's Gambit | black | 7 | 1. f4 e5 2. fxe5 d6 3. exd6 Bxd6 4. Nf3 with 4...g5 or 4...Nf6 (choose one): 5. d4, 5. g3, 4. g3, 4. Nc3, and 2. e4, 2. d3, 3. Nf3 |
+
+One course teaches one move in each position. Where two gambits in one course need different answers to the same
+move, choose one, or leave the smaller gambit out and say so in the report.
+
 # What reading the first eight courses taught
 1. Nothing checks the sentences around the moves. Play every sentence out on the board: who attacks what, what is
    defended, which move comes when. About 40 sentences in eight courses were wrong and had passed every check.
