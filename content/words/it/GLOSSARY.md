@@ -12,6 +12,7 @@ One choice per term. Follow it in every file.
 - king re; queen donna (never regina); rook torre; bishop alfiere; knight cavallo; pawn pedone; piece pezzo.
 - "the e-pawn" il pedone e; "the c-file" la colonna c; "a5-pawn" il pedone a5. Never write "e e": put the e-pawn last (la donna e il pedone e; Attacca d4 spingendo il pedone e).
 - "and" before a square or word starting with e: "ed" (d5 ed e4).
+- File letters a and e look like Italian words: put them in «» when a word follows in the same clause (la colonna «e» è aperta; il pedone «a» difende b5); no marks before punctuation or at the end (con il pedone e.).
 - square casa; light/dark square casa chiara/scura; file colonna; rank, row traversa; diagonal diagonale; long diagonal grande diagonale
 - edge bordo; corner angolo; board scacchiera; centre centro; kingside, king side ala di re; queenside ala di donna
 - centre pawn pedone centrale; side pawn pedone laterale
@@ -42,14 +43,18 @@ One choice per term. Follow it in every file.
 - bring out (develop) far uscire; bring / put (to a square) portare / mettere; let out fa uscire; free liberare
 - open the way for aprire la strada a; make room for fare spazio a; take/gain space guadagnare spazio
 - "stands in between" è in mezzo; "stands in the way" intralcia; "close the door" chiudi la porta; "Ask the bishop." Interroga l’alfiere.
-- "Develop." Sviluppa un pezzo. "... does that." Ci pensa ... (lo fa). "It would." Lo farebbe. "It did." Lo faceva.
+- "Develop." and "Develop and ...": Sviluppa un pezzo (e ...). "develop" later in a sentence: sviluppati ("Riprendi e sviluppati.").
+- "X does that.": Ci pensa X. "would do that": Ci penserebbe X. "did that": L’ha fatto X. "It would." Lo farebbe. "It did." Lo faceva.
+- "simply takes it": lo prende e basta; "still at home": ancora a casa; "stand in its way" (pawns, a long diagonal or file): gli sbarrano la strada
+- "keeps X off / out of e4": tiene X lontano da e4; "win back": riguadagnare; "chase back": ricacciare
+- setup schieramento; protector protettore; miss (in a quiz or run) errore
 
 ## Training words
 - move mossa; opening apertura; middlegame mediogioco; endgame, ending finale (il finale)
 - line (opening line) variante; variation variante; a bishop's line la diagonale; a rook's lines le linee
 - review (learned moves) ripasso, ripassare; game review revisione; Analyse (tab) Analisi; analyse analizzare
 - quiz quiz; puzzle problema; exercise esercizio; lesson lezione; course corso; theme tema
-- streak serie; coach allenatore; hint suggerimento; level livello; rating punteggio; engine motore
+- streak serie; coach allenatore; hint indizio; level livello; rating punteggio; engine motore
 - "take back" (undo a move) ritirare la mossa; Cancel is Annulla, so never use annullare for this
 - reply (opponent's other move and the answer to it) risposta
 - game partita; opponent avversario; plan piano; computer computer; device dispositivo; tap tocca; settings impostazioni

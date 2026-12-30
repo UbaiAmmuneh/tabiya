@@ -35,6 +35,12 @@ One choice per term. Follow it in every file.
 - attacks X पर हमला करना; protects (a piece) की रक्षा करना; guards (a square) कवर करना; looks at पर नज़र रखना
 - aims at पर निशाना साधना; supports सहारा देना; takes control of पर कब्ज़ा करना; chase खदेड़ना; push आगे बढ़ाना
 - take back (recapture) वापस मारना; take back (undo a move) चाल वापस लेना
+- protect/defend is always रक्षा करना; बचाना only for "save". "It makes a passed pawn": यह पास्ड प्यादा बनाती है।
+- a push (noun): प्यादे को e4 तक बढ़ाना (never बढ़त). "push past": प्यादे को आगे निकालना. "go past the c-pawn": c-प्यादे को पार करना
+- take/gain space जगह हासिल करना; hit/strike वार करना; "keeps X off e4": X को e4 पर आने से रोकती है / e4 से दूर रखती है
+- "pins X to Y": X को Y के सामने पिन करना; "trade X for Y": X के बदले Y लेना; with check: चेक देते हुए; for free: मुफ़्त में
+- solid पक्का / ठोस; loose बिना रक्षक के; still at home: अभी अपनी जगह पर; "Ask the bishop.": ऊँट से पूछें।
+- "A pawn on e6 would do that.": वह काम e6 का प्यादा करता।
 - "X does that.": यह काम X करता है। "It would.": ... वहाँ से वह ऐसा करता। "It did.": ... से वह ऐसा करता था।
 - "stands in between": बीच में है. "is still in the way": अभी रास्ते में है. "stands in its way": रास्ता रोकता है
 - "Not yet.": अभी नहीं। "Nothing stands there.": वहाँ कोई मोहरा नहीं है। "opens the way for": का रास्ता खोलना
