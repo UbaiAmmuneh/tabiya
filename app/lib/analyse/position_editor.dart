@@ -108,31 +108,35 @@ class _PositionEditorState extends ConsumerState<PositionEditor> {
       body: SafeArea(
         child: BoardLayout(
           top: const SizedBox.shrink(),
-          board: LayoutBuilder(
-            builder: (context, box) => Semantics(
-              container: true,
-              explicitChildNodes: true,
-              label: strings.chessBoard,
-              child: SpokenEditor(
-                size: box.biggest.shortestSide,
-                pieces: _pieces,
-                label: (square, piece) => piece == null
-                    ? strings.squareEmpty(square.name)
-                    : strings.squareWith(
-                        square.name,
-                        strings.pieceNamed(piece.color.name, piece.role.name),
-                      ),
-                onTap: _put,
-                child: ChessboardEditor(
+          // A piece is drawn across the squares here. Away from the edge that is no swipe back.
+          board: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: LayoutBuilder(
+              builder: (context, box) => Semantics(
+                container: true,
+                explicitChildNodes: true,
+                label: strings.chessBoard,
+                child: SpokenEditor(
                   size: box.biggest.shortestSide,
-                  orientation: Side.white,
                   pieces: _pieces,
-                  pointerMode: EditorPointerMode.edit,
-                  settings: ChessboardSettings(
-                    colorScheme: look.board.scheme,
-                    pieceAssets: look.pieces.assets,
+                  label: (square, piece) => piece == null
+                      ? strings.squareEmpty(square.name)
+                      : strings.squareWith(
+                          square.name,
+                          strings.pieceNamed(piece.color.name, piece.role.name),
+                        ),
+                  onTap: _put,
+                  child: ChessboardEditor(
+                    size: box.biggest.shortestSide,
+                    orientation: Side.white,
+                    pieces: _pieces,
+                    pointerMode: EditorPointerMode.edit,
+                    settings: ChessboardSettings(
+                      colorScheme: look.board.scheme,
+                      pieceAssets: look.pieces.assets,
+                    ),
+                    onEditedSquare: _put,
                   ),
-                  onEditedSquare: _put,
                 ),
               ),
             ),

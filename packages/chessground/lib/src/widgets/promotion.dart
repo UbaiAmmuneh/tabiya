@@ -106,9 +106,10 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
             child: Semantics(
               button: true,
               label: cancelLabel,
+              onTap: onCancel,
               // Read after the choices.
               sortKey: const OrdinalSortKey(1),
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => onCancel()),
+              child: _Touch(behavior: HitTestBehavior.opaque, onTap: onCancel),
             ),
           ),
           Positioned(
@@ -125,7 +126,8 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
                       return Semantics(
                         button: true,
                         label: labelOf?.call(piece.role),
-                        child: GestureDetector(
+                        onTap: () => onSelect(piece.role),
+                        child: _Touch(
                           onTap: () => onSelect(piece.role),
                           child: Stack(
                             alignment: Alignment.topLeft,
@@ -168,4 +170,35 @@ class PromotionSelector extends StatelessWidget with ChessboardGeometry {
       ),
     );
   }
+}
+
+/// Takes a touch that begins and ends on it, without competing with other gestures for it.
+class _Touch extends StatefulWidget {
+  const _Touch({required this.onTap, this.behavior = HitTestBehavior.deferToChild, this.child});
+
+  final void Function() onTap;
+  final HitTestBehavior behavior;
+  final Widget? child;
+
+  @override
+  State<_Touch> createState() => _TouchState();
+}
+
+class _TouchState extends State<_Touch> {
+  int? _pointer;
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    behavior: widget.behavior,
+    onPointerDown: (touch) => _pointer ??= touch.pointer,
+    onPointerUp: (touch) {
+      if (_pointer != touch.pointer) return;
+      _pointer = null;
+      if (context.size?.contains(touch.localPosition) ?? false) widget.onTap();
+    },
+    onPointerCancel: (touch) {
+      if (_pointer == touch.pointer) _pointer = null;
+    },
+    child: widget.child,
+  );
 }

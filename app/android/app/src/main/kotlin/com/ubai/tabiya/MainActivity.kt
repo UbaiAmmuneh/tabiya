@@ -4,12 +4,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Rect
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.view.View
 import android.view.WindowManager
 import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
@@ -37,9 +39,14 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         EventChannel(messenger, "tabiya/device").setStreamHandler(DeviceWatch(applicationContext))
         MethodChannel(messenger, "tabiya/screen").setMethodCallHandler { call, result ->
-            if (call.method != "keepOn") return@setMethodCallHandler result.notImplemented()
-            val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-            if (call.arguments == true) window.addFlags(flag) else window.clearFlags(flag)
+            when (call.method) {
+                "keepOn" -> {
+                    val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                    if (call.arguments == true) window.addFlags(flag) else window.clearFlags(flag)
+                }
+                "keepTouches" -> keepTouches(call.arguments<List<Int>>())
+                else -> return@setMethodCallHandler result.notImplemented()
+            }
             result.success(null)
         }
         sounds = Sounds(applicationContext)
@@ -50,6 +57,17 @@ class MainActivity : FlutterActivity() {
         }
         MethodChannel(messenger, "tabiya/reminders").setMethodCallHandler(reminders)
         MethodChannel(messenger, "tabiya/documents").setMethodCallHandler(documents)
+    }
+
+    /**
+     * Asks Android not to take a finger that slides inwards from the edge of this area for its own "back".
+     * It grants 200 dp on each side, counted from below, where the learner's own pieces stand.
+     */
+    private fun keepTouches(area: List<Int>?) {
+        if (Build.VERSION.SDK_INT < 29) return
+        val view = findViewById<View>(FLUTTER_VIEW_ID) ?: return
+        view.systemGestureExclusionRects =
+            if (area == null) emptyList() else listOf(Rect(area[0], area[1], area[2], area[3]))
     }
 
     override fun onResume() {

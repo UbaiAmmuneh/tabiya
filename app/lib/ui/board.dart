@@ -3,6 +3,7 @@ import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'edge_guard.dart';
 import 'feel.dart';
 import 'look.dart';
 import 'theme.dart';
@@ -48,6 +49,9 @@ class _BoardViewState extends ConsumerState<BoardView> {
 
   /// The move just made here by hand, until the position shows it.
   Move? _own;
+
+  /// Where a finger came down on a board that only takes taps.
+  (int pointer, Square square)? _touched;
 
   @override
   void initState() {
@@ -157,7 +161,7 @@ class _BoardViewState extends ConsumerState<BoardView> {
             animationDuration: context.wantsNoMotion ? Duration.zero : look.speed.time,
           ),
         );
-        return Semantics(
+        final all = Semantics(
           container: true,
           explicitChildNodes: true,
           label: context.strings.chessBoard,
@@ -166,10 +170,21 @@ class _BoardViewState extends ConsumerState<BoardView> {
               if (choose == null)
                 board
               else ...[
-                GestureDetector(
+                Listener(
                   behavior: HitTestBehavior.opaque,
-                  excludeFromSemantics: true,
-                  onTapUp: (tap) => choose(_squareAt(tap.localPosition, size)),
+                  onPointerDown: (touch) =>
+                      _touched ??= (touch.pointer, _squareAt(touch.localPosition, size)),
+                  onPointerUp: (touch) {
+                    final touched = _touched;
+                    if (touched?.$1 != touch.pointer) return;
+                    _touched = null;
+                    // A finger that slides on to another square has changed its mind.
+                    final square = _squareAt(touch.localPosition, size);
+                    if (square == touched!.$2) choose(square);
+                  },
+                  onPointerCancel: (touch) {
+                    if (_touched?.$1 == touch.pointer) _touched = null;
+                  },
                   child: IgnorePointer(child: board),
                 ),
                 SpokenSquares(
@@ -201,6 +216,8 @@ class _BoardViewState extends ConsumerState<BoardView> {
             ],
           ),
         );
+        // A board that only shows something may be swiped away like the rest of the screen.
+        return widget.onMove == null && choose == null ? all : EdgeGuard(child: all);
       },
     );
   }

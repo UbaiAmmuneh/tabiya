@@ -21,3 +21,5 @@ Piece sets kept, with the licences recorded in Lichess's `COPYING.md`:
 - A board that gets another controller shows its position at once and forgets what was chosen or held.
   Upstream kept the old picture until the new controller changed.
 - Pieces of a set that is chosen while another is still being read are no longer left out.
+- `promotion.dart`: the choices take raw touches instead of waiting for a gesture, because the app claims every
+  touch on the board so that a finger at the edge of the phone does not go back to the last screen.
