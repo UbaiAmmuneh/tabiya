@@ -10,6 +10,8 @@ import '../data/providers.dart';
 import '../engine/effort_keeper.dart';
 import '../engine/why_slow.dart';
 import '../openings/lesson_screen.dart';
+import '../openings/replies_screen.dart';
+import '../openings/reply_line.dart';
 import '../ui/board.dart';
 import '../ui/board_layout.dart';
 import '../ui/line_button.dart';
@@ -237,7 +239,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final strings = context.strings;
     final moments = _moments(review);
     final left = _leftOpening();
-    final line = left == null ? null : _lineWith(left);
+    final met = _replyMet();
+    // What came first is what the game turned on.
+    final isMetFirst = met != null && (left == null || met.instead.ply < left.ply);
+    final line = left == null || isMetFirst ? null : _lineWith(left);
     Widget gap(double height) => SizedBox(height: height);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,6 +284,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           gap(8),
           QuietButton(label: strings.practiseLine, onPressed: () => _practise(line.$1, line.$2)),
         ],
+        if (isMetFirst) ...[
+          gap(20),
+          Text(
+            strings.replyMet(met.parent.side.opposite.name, met.numbered),
+            style: context.text.bodyLarge,
+          ),
+          gap(8),
+          QuietButton(
+            label: strings.learnReply,
+            onPressed: () => learnReplies(context, ref, [met]),
+          ),
+        ],
         if (_reviewer.kept > 0) ...[
           gap(20),
           Text(strings.mistakesKept(_reviewer.kept), style: context.text.bodyLarge),
@@ -291,6 +308,21 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           ),
         ],
       ],
+    );
+  }
+
+  /// Where the opponent left a line the learner knows, with a move there is an answer to.
+  ReplyLine? _replyMet() {
+    final side = widget.saved.learner;
+    final book = ref.watch(replyBookProvider).value;
+    if (side == null || book == null || widget.saved.startFen != null) return null;
+    return replyMet(
+      _game,
+      side,
+      book,
+      ref.watch(coursesProvider).value ?? const [],
+      learned: {...?ref.watch(learnedProvider).value?.keys},
+      known: {...?ref.watch(learnedRepliesProvider).value?.keys},
     );
   }
 
@@ -315,11 +347,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     bool teaches(Chapter chapter) =>
         chapter.learnerMoves.any((move) => move.card == left.expected.card);
     for (final course in courses) {
-      for (final chapter in course.chapters) {
-        if (learned.containsKey(chapter.id) && teaches(chapter)) return (course, chapter);
+      for (final chapter in course.lines) {
+        final isKnown = chapter.from > 0 || learned.containsKey(chapter.id);
+        if (isKnown && teaches(chapter)) return (course, chapter);
       }
     }
-    return (left.course, left.course.chapters.firstWhere(teaches));
+    return (left.course, left.course.lines.firstWhere(teaches));
   }
 
   /// Replays a line from memory.

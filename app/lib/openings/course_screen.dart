@@ -17,6 +17,7 @@ import '../ui/theme.dart';
 import '../ui/track.dart';
 import 'lesson_screen.dart';
 import 'own_lines_store.dart';
+import 'replies_screen.dart';
 
 /// The lines of a course as moves that branch, with the reasons as comments, and the end of [chapter]
 /// in it. That chapter is the main line.
@@ -46,10 +47,11 @@ class CourseScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Lines of the learner's own come and go while their course is open.
-    final course = _course.isOwn
-        ? ref.watch(ownCoursesProvider).where((c) => c.id == _course.id).firstOrNull
-        : _course;
+    // Lines of the learner's own come and go while their course is open, and so do learned replies.
+    final course =
+        (ref.watch(coursesProvider).value ?? (_course.isOwn ? const <Course>[] : [_course]))
+            .where((c) => c.id == _course.id)
+            .firstOrNull;
     if (course == null) return Scaffold(appBar: AppBar(title: Text(_course.title)));
     final line = LineStyle.of(course.id);
     final cards = ref.watch(cardsProvider).value ?? const {};
@@ -62,6 +64,7 @@ class CourseScreen extends ConsumerWidget {
     final known = {
       for (final c in course.chapters)
         if (learned.contains(c.id)) c.id,
+      for (final c in course.replies) c.id,
     };
     void learn(Chapter chapter) => Navigator.of(context).push(
       MaterialPageRoute<bool>(
@@ -176,6 +179,7 @@ class CourseScreen extends ConsumerWidget {
                       isLast: i == course.chapters.length - 1,
                       isLearned: learned.contains(chapter.id),
                       interchanges: interchanges,
+                      replies: RepliesButton(course: course, chapter: chapter, isInset: false),
                       onTap: () => open(chapter),
                     ),
                 ],
@@ -237,7 +241,7 @@ Set<String> _interchanges(Course course) {
 Future<bool> openReviews(BuildContext context, List<Course> courses, List<ReviewRun> runs) async {
   final navigator = Navigator.of(context);
   for (final run in runs) {
-    final course = courses.firstWhere((c) => c.chapters.contains(run.chapter));
+    final course = courses.firstWhere((c) => c.lines.contains(run.chapter));
     final finished = await navigator.push(
       MaterialPageRoute<bool>(
         builder: (_) => LessonScreen(course: course, chapter: run.chapter, review: run),
@@ -346,6 +350,7 @@ class _Branch extends StatelessWidget {
     required this.isLast,
     required this.isLearned,
     required this.interchanges,
+    required this.replies,
     required this.onTap,
   });
 
@@ -359,6 +364,9 @@ class _Branch extends StatelessWidget {
   final bool isLast;
   final bool isLearned;
   final Set<String> interchanges;
+
+  /// Leads to what the opponent can play instead.
+  final Widget replies;
   final VoidCallback onTap;
 
   static const _bottom = 18.0;
@@ -410,6 +418,8 @@ class _Branch extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 20),
                     child: Text(place, style: context.text.bodyMedium),
                   ),
+                if (chapter.unsound) Text(strings.unsoundTag, style: context.text.bodyMedium),
+                replies,
                 const SizedBox(height: 10),
                 // Moves run left to right in every language, so the track always meets the trunk.
                 Align(

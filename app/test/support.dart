@@ -338,7 +338,9 @@ class TestApp {
     FakeHub? hub,
     this.isNew = false,
     this.readLessons,
-  }) : now = start ?? DateTime(2027, 1, 4, 9),
+    ReplyBook? replies,
+  }) : replies = replies ?? ReplyBook(const []),
+       now = start ?? DateTime(2027, 1, 4, 9),
        courses = courses ?? [italian],
        hub = hub ?? FakeHub() {
     // Every test has its own database in memory, so they cannot disturb each other.
@@ -354,6 +356,9 @@ class TestApp {
   );
   final content = ContentDatabase(sqlite3.open('assets/content.db', mode: OpenMode.readOnly));
   final List<Course> courses;
+
+  /// What opponents play beside the lines. Nothing, unless a test is about it.
+  final ReplyBook replies;
   final MoveJudge? judge;
   final FakeHub hub;
   final bool isNew;
@@ -391,12 +396,13 @@ class TestApp {
           bundledCoursesProvider.overrideWith((ref) => courses),
           lessonsProvider.overrideWith((ref) => readLessons?.call() ?? allLessons),
           contentProvider.overrideWith((ref) => content),
+          replyBookProvider.overrideWith((ref) => replies),
           moveJudgeProvider.overrideWithValue(judge),
           engineHubProvider.overrideWithValue(hub),
           effortKeeperProvider.overrideWithValue(keeper),
           quizMakerProvider.overrideWith(
             (ref) => QuizMaker(
-              [...ref.watch(ownCoursesProvider), ...courses],
+              ref.watch(coursesProvider).value ?? [...ref.watch(ownCoursesProvider), ...courses],
               openingName: content.openingName,
               random: Random(3),
             ),

@@ -10,6 +10,7 @@ import '../learn/learning_store.dart';
 import '../learn/puzzle_screen.dart';
 import '../openings/course_screen.dart';
 import '../openings/lesson_screen.dart';
+import '../openings/replies_screen.dart';
 import '../play/mistakes_screen.dart';
 import '../progress/progress_screen.dart';
 import '../quiz/quiz_screen.dart';
@@ -133,6 +134,7 @@ class TodayScreen extends ConsumerWidget {
   static String _describe(Strings strings, SessionPart part) => switch (part.kind) {
     SessionKind.review => part.isDone ? strings.stepReviewDone : strings.stepReview(part.count),
     SessionKind.line => part.isDone ? strings.stepNewLineDone : strings.stepNewLine,
+    SessionKind.replies => part.isDone ? strings.stepRepliesDone : strings.stepReplies(part.count),
     SessionKind.lesson => part.isDone ? strings.stepLessonDone : strings.stepLesson,
     SessionKind.quiz => part.isDone ? strings.stepQuizDone : strings.stepQuiz(part.count),
     SessionKind.puzzles => part.isDone ? strings.stepPuzzlesDone : strings.stepPuzzles(part.count),
@@ -157,6 +159,8 @@ class TodayScreen extends ConsumerWidget {
           ),
         );
         return finished ?? false;
+      case SessionPart(kind: SessionKind.replies, :final replies):
+        return learnReplies(context, ref, replies);
       case SessionPart(lesson: (final group, final lesson)):
         return openLesson(context, group, lesson, isPartOfDay: true);
       case SessionPart(kind: SessionKind.quiz):
@@ -164,7 +168,8 @@ class TodayScreen extends ConsumerWidget {
           ref.read(coursesProvider).value!,
           ref.read(learnedProvider).value!,
         );
-        return openQuiz(context, ref, QuizMode.daily, learned.keys.toSet(), length: part.count);
+        final asked = {...learned.keys, ...?ref.read(learnedRepliesProvider).value?.keys};
+        return openQuiz(context, ref, QuizMode.daily, asked, length: part.count);
       default:
         return openPuzzles(context, PuzzleMode.mixed, length: part.count, startsWithDue: true);
     }
@@ -320,7 +325,12 @@ class _Practice extends ConsumerWidget {
       leading: Icon(icon, color: mode == null ? context.colors.inkSoft : context.colors.ink),
       title: Text(title, style: context.text.titleMedium),
       subtitle: Text(about, style: context.text.bodyMedium),
-      onTap: mode == null ? null : () => openQuiz(context, ref, mode, learned),
+      onTap: mode == null
+          ? null
+          : () => openQuiz(context, ref, mode, {
+              ...learned,
+              ...?ref.read(learnedRepliesProvider).value?.keys,
+            }),
     );
 
     return Column(

@@ -10,7 +10,8 @@ One choice per term. Follow it in every file.
 
 ## Pieces and board
 - king re; queen donna (never regina); rook torre; bishop alfiere; knight cavallo; pawn pedone; piece pezzo.
-- "the e-pawn" il pedone e; "the c-file" la colonna c; "a5-pawn" il pedone a5. Never write "e e": put the e-pawn last (la donna e il pedone e).
+- "the e-pawn" il pedone e; "the c-file" la colonna c; "a5-pawn" il pedone a5. Never write "e e": put the e-pawn last (la donna e il pedone e; Attacca d4 spingendo il pedone e).
+- "and" before a square or word starting with e: "ed" (d5 ed e4).
 - square casa; light/dark square casa chiara/scura; file colonna; rank, row traversa; diagonal diagonale; long diagonal grande diagonale
 - edge bordo; corner angolo; board scacchiera; centre centro; kingside, king side ala di re; queenside ala di donna
 - centre pawn pedone centrale; side pawn pedone laterale
@@ -50,6 +51,7 @@ One choice per term. Follow it in every file.
 - quiz quiz; puzzle problema; exercise esercizio; lesson lezione; course corso; theme tema
 - streak serie; coach allenatore; hint suggerimento; level livello; rating punteggio; engine motore
 - "take back" (undo a move) ritirare la mossa; Cancel is Annulla, so never use annullare for this
+- reply (opponent's other move and the answer to it) risposta
 - game partita; opponent avversario; plan piano; computer computer; device dispositivo; tap tocca; settings impostazioni
 
 ## Quiz answers that begin with "It ..."

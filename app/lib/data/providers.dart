@@ -14,6 +14,7 @@ import '../engine/engine_hub.dart';
 import '../engine/move_judge.dart';
 import '../learn/learning_store.dart';
 import '../openings/own_lines_store.dart';
+import '../openings/reply_line.dart';
 import '../play/game_setup.dart';
 import '../play/game_store.dart';
 import '../today/session.dart';
@@ -324,7 +325,42 @@ final _ownLinesProvider = StreamProvider((ref) => ref.watch(databaseProvider).wa
 final coursesProvider = Provider<AsyncValue<List<Course>>>((ref) {
   final own = ref.watch(ownCoursesProvider);
   if (ref.watch(_ownLinesProvider) case AsyncLoading(hasValue: false)) return const AsyncLoading();
-  return ref.watch(bundledCoursesProvider).whenData((bundled) => [...own, ...bundled]);
+  final courses = ref.watch(bundledCoursesProvider);
+  // As one text, so that nothing is worked out again when only the times have changed.
+  final known = ref.watch(
+    learnedRepliesProvider.select((replies) => replies.value?.keys.join('\n') ?? ''),
+  );
+  // Nobody has to wait for the book who has learned nothing from it.
+  if (known.isEmpty) return courses.whenData((bundled) => [...own, ...bundled]);
+  final book = ref.watch(replyBookProvider);
+  if (book.isLoading && !book.hasValue) return const AsyncLoading();
+  final strings = ref.watch(stringsProvider);
+  return courses.whenData(
+    (bundled) => withLearnedReplies(
+      [...own, ...bundled],
+      book.value ?? ReplyBook(const []),
+      known.split('\n').toSet(),
+      strings,
+    ),
+  );
+});
+
+/// What opponents play beside the lines of the courses, and the answers.
+final replyBookProvider = FutureProvider<ReplyBook>(
+  (ref) async => compute(_parseReplies, await rootBundle.load('assets/replies.txt')),
+);
+
+ReplyBook _parseReplies(ByteData file) => ReplyBook.parse(_textOf(file));
+
+/// The answers to learn next, as many as a long day asks for.
+final nextRepliesProvider = Provider<List<ReplyLine>>((ref) {
+  final learned = ref.watch(learnedProvider).value ?? const {};
+  if (learned.isEmpty) return const [];
+  final book = ref.watch(replyBookProvider).value;
+  if (book == null) return const [];
+  return nextReplies(book, ref.watch(coursesProvider).value ?? const [], learned.keys.toSet(), {
+    ...?ref.watch(learnedRepliesProvider).value?.keys,
+  }, DayPlan.mostReplies);
 });
 
 /// The openings new lines come from. Nobody adds a line of their own without wanting to learn it.
@@ -384,16 +420,32 @@ final contentProvider = FutureProvider<ContentDatabase>((ref) async {
 });
 
 final quizMakerProvider = FutureProvider<QuizMaker>((ref) async {
+  final courses = ref.watch(coursesProvider);
   final own = ref.watch(ownCoursesProvider);
   final bundled = await ref.watch(bundledCoursesProvider.future);
   final content = await ref.watch(contentProvider.future);
-  return QuizMaker([...own, ...bundled], openingName: content.openingName);
+  return QuizMaker(courses.value ?? [...own, ...bundled], openingName: content.openingName);
 });
 
 final cardsProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchCards());
 
+final _finishedProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLearned());
+
+AsyncValue<Map<String, DateTime>> _finished(Ref ref, {required bool replies}) => ref
+    .watch(_finishedProvider)
+    .whenData(
+      (all) => {
+        for (final MapEntry(:key, :value) in all.entries)
+          if (Reply.isId(key) == replies) key: value,
+      },
+    );
+
 /// When each finished line was first learned, by chapter id.
-final learnedProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchLearned());
+final learnedProvider = Provider((ref) => _finished(ref, replies: false));
+
+/// The same for answers to other replies. They are kept apart, because nobody needs all of them to know an
+/// opening.
+final learnedRepliesProvider = Provider((ref) => _finished(ref, replies: true));
 final quizzesProvider = StreamProvider((ref) => ref.watch(databaseProvider).watchQuizzes());
 final practiceDaysProvider = StreamProvider(
   (ref) => ref.watch(databaseProvider).watchPracticeDays(),
@@ -458,6 +510,8 @@ final sessionProvider = Provider<Session?>((ref) {
       !ref.watch(cardsProvider).hasValue) {
     return null;
   }
+  // Replies that appear a moment later would push everything down.
+  if (learned.isNotEmpty && ref.watch(replyBookProvider).isLoading) return null;
   final groups = ref.watch(lessonsProvider).value;
   final lessons = ref.watch(lessonResultsProvider).value;
   final puzzlesToday = ref.watch(_puzzlesTodayProvider).value;
@@ -470,12 +524,14 @@ final sessionProvider = Provider<Session?>((ref) {
     progress: Progress(
       dueMoves: ref.watch(dueRunsProvider).fold(0, (n, run) => n + run.asked.length),
       learned: learned,
+      replies: ref.watch(learnedRepliesProvider).value ?? const {},
       lessons: {for (final result in lessons.values) result.lesson: result.at},
       puzzlesToday: puzzlesToday,
       quizzedToday: quizzes.any((q) => q.mode == QuizMode.daily.name && isSameDay(q.at, now)),
       practisedToday: days.any((d) => isSameDay(d, now)),
     ),
     lines: nextLines(courses, ref.watch(chosenProvider), learned.keys.toSet(), 2),
+    replies: ref.watch(nextRepliesProvider),
     lessons: nextLessons(groups, lessons.keys.toSet(), from: settings.startGroup, count: 7),
     now: now,
   );

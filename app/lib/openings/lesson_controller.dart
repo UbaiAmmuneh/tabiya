@@ -43,10 +43,16 @@ class LessonController extends ChangeNotifier {
        _trainer = LineTrainer(
          chapter,
          taught: taught,
-         passes: review == null ? _lessonPasses : [if (reteach.isNotEmpty) Help.shown, Help.none],
+         passes: review != null
+             ? [if (reteach.isNotEmpty) Help.shown, Help.none]
+             // An answer to another move is one or two moves long, in a position that is known.
+             : chapter.from > 0
+             ? const [Help.shown, Help.none]
+             : _lessonPasses,
        ),
        stage = review == null ? LessonStage.idea : LessonStage.playing {
-    board = ChessboardController(game: boardData(Chess.initial));
+    _toStart();
+    board = ChessboardController(game: boardData(_position, lastMove: _lastMove));
   }
 
   static const _lessonPasses = [Help.shown, Help.piece, Help.none];
@@ -80,8 +86,15 @@ class LessonController extends ChangeNotifier {
   int answered = 0;
   int answeredCleanly = 0;
 
-  Position _position = Chess.initial;
+  late Position _position;
   Move? _lastMove;
+
+  /// Goes back to where every pass begins.
+  void _toStart() {
+    _position = chapter.from == 0 ? Chess.initial : chapter.moves[chapter.from].before;
+    _lastMove = chapter.from == 0 ? null : Move.parse(chapter.moves[chapter.from - 1].uci);
+  }
+
   DateTime? _askedAt;
   bool _busy = false;
   bool _disposed = false;
@@ -207,11 +220,11 @@ class LessonController extends ChangeNotifier {
       }
       if (_onlyRetaughtLeft) _trainer.endPass();
       // A new pass starts from the first position again.
-      if (_trainer.index == 0 && _position.fen != Chess.initial.fen) {
+      final start = chapter.moves[chapter.from].fenBefore;
+      if (_trainer.index == chapter.from && _position.fen != start) {
         await Future<void>.delayed(pause * 2);
         if (_disposed) return;
-        _position = Chess.initial;
-        _lastMove = null;
+        _toStart();
         feedback = null;
         board.updatePosition(_gameData());
         notifyListeners();

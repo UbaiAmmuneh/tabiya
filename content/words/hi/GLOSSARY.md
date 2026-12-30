@@ -41,6 +41,7 @@ One choice per term. Follow it in every file.
 - "let the bishop out": ऊँट को बाहर आने देना. "make room for": के लिए जगह बनाना. "win the pawn back": प्यादा वापस जीतना
 
 ## Training words
+- analyse विश्लेषण; analysis विश्लेषण; comment टिप्पणी; theme थीम; run (puzzles) रन
 - move चाल; opening ओपनिंग (fem.); middlegame मिडिलगेम; endgame एंडगेम (masc.); ending (lesson) एंडिंग
 - line (opening) लाइन (fem.); bishop's line डायगोनल; open lines खुले रास्ते; variation वेरिएशन
 - review (of learned moves) दोहराना, दोहराई; game review बाज़ी की जाँच; quiz क्विज़; streak सिलसिला; coach कोच

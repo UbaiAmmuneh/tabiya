@@ -667,7 +667,7 @@ class StringsAr extends Strings {
   String get licences => 'التراخيص والشكر';
 
   @override
-  String get tabPlay => 'العب';
+  String get tabPlay => 'اللعب';
 
   @override
   String levelNumber(int number) {
@@ -1411,7 +1411,7 @@ class StringsAr extends Strings {
   }
 
   @override
-  String get tabLearn => 'تعلم';
+  String get tabLearn => 'التعلم';
 
   @override
   String get learnUnreadable => 'تعذرت قراءة الدروس. أعد تثبيت التطبيق لإصلاحها.';
@@ -2067,7 +2067,7 @@ class StringsAr extends Strings {
 
   @override
   String minutesADay(int minutes) {
-    return 'الدقائق: $minutes';
+    return '$minutes د';
   }
 
   @override
@@ -2876,14 +2876,14 @@ class StringsAr extends Strings {
   String get settingsLook => 'الرقعة والمظهر';
 
   @override
-  String get settingsLanguage => 'Language';
+  String get settingsLanguage => 'اللغة';
 
   @override
-  String get languageOfPhone => 'The phone\'s language';
+  String get languageOfPhone => 'لغة الهاتف';
 
   @override
   String get languageMoves =>
-      'Moves are written the same in every language: K is the king, Q the queen, R the rook, B the bishop and N the knight.';
+      'تكتب النقلات بالطريقة نفسها في كل اللغات: K للملك، وQ للوزير، وR للرخ، وB للفيل، وN للحصان.';
 
   @override
   String get settingsSound => 'الصوت والإدخال';
@@ -2992,7 +2992,7 @@ class StringsAr extends Strings {
 
   @override
   String get aboutFree =>
-      'إنه برنامج حر تحت رخصة GNU العمومية العامة، الإصدار 3. يمكنك استخدامه ودراسته وتغييره وتمريره إلى غيرك.';
+      'إنه برنامج حر تحت رخصة GNU العمومية، الإصدار 3. يمكنك استخدامه ودراسته وتغييره وتمريره إلى غيرك.';
 
   @override
   String versionNumber(String version) {
@@ -3106,7 +3106,7 @@ class StringsAr extends Strings {
 
   @override
   String milestoneOpening(String opening) {
-    return '$opening كاملًا';
+    return '$opening بالكامل';
   }
 
   @override
@@ -3304,4 +3304,249 @@ class StringsAr extends Strings {
   String sourceAt(String address) {
     return 'الشيفرة المصدرية لهذا الإصدار على $address';
   }
+
+  @override
+  String get otherReplies => 'Other replies';
+
+  @override
+  String otherRepliesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more replies to learn',
+      one: '1 more reply to learn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherRepliesDone => 'Every other reply learned';
+
+  @override
+  String get otherRepliesAbout =>
+      'What else your opponent can play along this line, and your best answer to it. Answers you have learned come back in reviews and quizzes.';
+
+  @override
+  String get learnNextReply => 'Learn the next one';
+
+  @override
+  String replyTitle(String move) {
+    return 'What if $move?';
+  }
+
+  @override
+  String replyAfterMove(String move) {
+    return 'After $move';
+  }
+
+  @override
+  String get replyAtStart => 'On the first move';
+
+  @override
+  String replyInThisLine(String move) {
+    return 'This line answers $move.';
+  }
+
+  @override
+  String replyShare(int percent) {
+    return '$percent% play this';
+  }
+
+  @override
+  String get replyRare => 'Rarely played';
+
+  @override
+  String get replyBest => 'Engine\'s first choice';
+
+  @override
+  String get replyMistake => 'Mistake';
+
+  @override
+  String get replyBlunder => 'Serious mistake';
+
+  @override
+  String get replyFalls => 'Falls into a trap';
+
+  @override
+  String get replyTraps => 'Sets a trap';
+
+  @override
+  String replyTaught(String line) {
+    return 'A line of its own: $line';
+  }
+
+  @override
+  String replyIdeaShare(int percent) {
+    return '$percent out of 100 players choose this move.';
+  }
+
+  @override
+  String get replyIdeaRare => 'Few players choose this move.';
+
+  @override
+  String get replyIdeaBest => 'It is the engine\'s first choice.';
+
+  @override
+  String get replyIdeaMistake => 'It is a mistake, and you are about to see why.';
+
+  @override
+  String get replyIdeaFalls => 'It takes something that only looks free.';
+
+  @override
+  String get replyIdeaTraps => 'A natural answer goes wrong here, so take care.';
+
+  @override
+  String get replyIdeaSound => 'It is a sound move, so have an answer ready.';
+
+  @override
+  String replyNot(String move, String text) {
+    return 'Not $move. $text';
+  }
+
+  @override
+  String replyStands(String evaluation) {
+    return 'At the end of this line: $evaluation.';
+  }
+
+  @override
+  String get replyMates => 'It ends in checkmate.';
+
+  @override
+  String get factSame => 'The same move as in the line you know.';
+
+  @override
+  String get factTakesBack => 'Takes back.';
+
+  @override
+  String factTakes(String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Takes the $_temp0 on $square.';
+  }
+
+  @override
+  String get factCheck => 'Gives check.';
+
+  @override
+  String get factCastles => 'Brings the king to safety and a rook into play.';
+
+  @override
+  String factPins(String piece, String square, String behind) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    String _temp1 = intl.Intl.selectLogic(behind, {'queen': 'queen', 'other': 'king'});
+    return 'Pins the $_temp0 on $square to the $_temp1.';
+  }
+
+  @override
+  String factAttacks(String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Attacks the $_temp0 on $square.';
+  }
+
+  @override
+  String factProtects(String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Protects the $_temp0 on $square.';
+  }
+
+  @override
+  String factSaves(String piece) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Takes the $_temp0 out of danger.';
+  }
+
+  @override
+  String factDevelops(String piece) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Brings the $_temp0 into play.';
+  }
+
+  @override
+  String factLetsOut(String piece, String square) {
+    String _temp0 = intl.Intl.selectLogic(piece, {
+      'pawn': 'pawn',
+      'knight': 'knight',
+      'bishop': 'bishop',
+      'rook': 'rook',
+      'queen': 'queen',
+      'other': 'king',
+    });
+    return 'Makes room for the $_temp0 on $square.';
+  }
+
+  @override
+  String factCentre(String square) {
+    return 'Fights for $square in the centre.';
+  }
+
+  @override
+  String stepReplies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Learn $count other replies',
+      one: 'Learn 1 other reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stepRepliesDone => 'Other replies learned';
+
+  @override
+  String replyMet(String side, String move) {
+    String _temp0 = intl.Intl.selectLogic(side, {'white': 'White', 'other': 'Black'});
+    return '$_temp0 left your line with $move. You can learn the answer.';
+  }
+
+  @override
+  String get learnReply => 'Learn the answer';
+
+  @override
+  String get unsoundNote =>
+      'An honest word: against the best answers this gambit loses. It wins games because those answers are hard to find.';
+
+  @override
+  String get unsoundTag => 'The engine does not trust it';
 }

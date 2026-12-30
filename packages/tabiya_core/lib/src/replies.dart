@@ -80,7 +80,11 @@ class Reply {
   bool get isTaught => answer.isEmpty;
 
   /// Stands for the reply among the lines the learner has finished.
-  String get id => 'reply|${side.name}|$key|$uci';
+  String get id => '$_mark${side.name}|$key|$uci';
+  static const _mark = 'reply|';
+
+  /// Whether a finished line is a reply and not a chapter of a course.
+  static bool isId(String id) => id.startsWith(_mark);
 
   Position get before => Chess.fromSetup(Setup.parseFen(fenFromKey(key)));
 

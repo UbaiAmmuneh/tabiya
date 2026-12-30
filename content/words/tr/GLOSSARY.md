@@ -51,6 +51,8 @@ One choice per term. Follow it in every file.
 - stands in between: arada duruyor. is still in the way: hâlâ yolda duruyor. blocks: tıkıyor.
 - keeps X off / out of: uzak tutar. Ask the bishop: File niyetini sor.
 - again yine; a second time ikinci kez; once more bir kez daha
+- side pawn yan piyon; centre pawn merkez piyonu; keeps a pawn on d5: d5’te piyon kalmasını sağlar
+- "From b4 it would.": b4’ten yapardı. "From f6 it did.": f6’dan bunu yapıyordu.
 
 ## Training words
 - move hamle; opening açılış; middlegame oyun ortası; endgame oyun sonu

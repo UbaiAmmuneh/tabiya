@@ -67,7 +67,7 @@ class GameController extends ChangeNotifier {
     if (course != null) {
       _rehearsal = Rehearsal(
         course!,
-        chapter: course!.chapters.where((c) => c.id == saved.chapterId).firstOrNull,
+        chapter: course!.lines.where((c) => c.id == saved.chapterId).firstOrNull,
         random: _random,
       );
     }

@@ -518,6 +518,14 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await app.pump(tester, home: const PositionEditor());
       await settle(tester);
+      // The pieces to choose from are pictures of their own, which load in real time.
+      final images = find.byType(Image).evaluate().toList();
+      await tester.runAsync(
+        () => Future.wait([
+          for (final image in images) precacheImage((image.widget as Image).image, image),
+        ]),
+      );
+      await tester.pump();
       await picture(tester, 'position_editor_${brightness.name}');
       await app.close(tester);
     });

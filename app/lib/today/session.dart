@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:tabiya_core/tabiya_core.dart';
 
+import '../openings/reply_line.dart';
+
 /// What the learner wants most. It decides how the day is filled.
 enum Goal {
   /// Openings, lessons and puzzles in turn.
@@ -21,23 +23,37 @@ class DayPlan {
     this.lessons = 0,
     this.quiz = 0,
     this.puzzles = 0,
+    this.replies = 0,
     this.turns = false,
   });
 
   /// [minutes] is one of [choices].
   factory DayPlan.of(Goal goal, int minutes) => switch ((goal, minutes)) {
-    (Goal.openings, <= 5) => const DayPlan(lines: 1, quiz: 5),
-    (Goal.openings, <= 10) => const DayPlan(lines: 1, quiz: 5, puzzles: 3),
-    (Goal.openings, <= 20) => const DayPlan(lines: 1, lessons: 1, quiz: 5, puzzles: 5),
-    (Goal.openings, _) => const DayPlan(lines: 2, lessons: 1, quiz: 10, puzzles: 8),
+    (Goal.openings, <= 5) => const DayPlan(lines: 1, replies: 2, quiz: 5),
+    (Goal.openings, <= 10) => const DayPlan(lines: 1, replies: 4, quiz: 5, puzzles: 3),
+    (Goal.openings, <= 20) => const DayPlan(lines: 1, replies: 6, lessons: 1, quiz: 5, puzzles: 5),
+    (Goal.openings, _) => const DayPlan(
+      lines: 2,
+      replies: mostReplies,
+      lessons: 1,
+      quiz: 10,
+      puzzles: 8,
+    ),
     (Goal.skills, <= 5) => const DayPlan(lessons: 1, puzzles: 3),
     (Goal.skills, <= 10) => const DayPlan(lessons: 1, puzzles: 8),
-    (Goal.skills, <= 20) => const DayPlan(lines: 1, lessons: 1, quiz: 5, puzzles: 12),
-    (Goal.skills, _) => const DayPlan(lines: 1, lessons: 2, quiz: 5, puzzles: 20),
+    (Goal.skills, <= 20) => const DayPlan(lines: 1, replies: 2, lessons: 1, quiz: 5, puzzles: 12),
+    (Goal.skills, _) => const DayPlan(lines: 1, replies: 3, lessons: 2, quiz: 5, puzzles: 20),
     (Goal.all, <= 5) => const DayPlan(lines: 1, lessons: 1, puzzles: 3, turns: true),
-    (Goal.all, <= 10) => const DayPlan(lines: 1, lessons: 1, quiz: 5, puzzles: 5, turns: true),
-    (Goal.all, <= 20) => const DayPlan(lines: 1, lessons: 1, quiz: 5, puzzles: 8),
-    (Goal.all, _) => const DayPlan(lines: 1, lessons: 2, quiz: 5, puzzles: 15),
+    (Goal.all, <= 10) => const DayPlan(
+      lines: 1,
+      replies: 2,
+      lessons: 1,
+      quiz: 5,
+      puzzles: 5,
+      turns: true,
+    ),
+    (Goal.all, <= 20) => const DayPlan(lines: 1, replies: 4, lessons: 1, quiz: 5, puzzles: 8),
+    (Goal.all, _) => const DayPlan(lines: 1, replies: 6, lessons: 2, quiz: 5, puzzles: 15),
   };
 
   /// Someone new to chess has only the rules to learn, and needs them for everything else.
@@ -51,23 +67,37 @@ class DayPlan {
   final int quiz;
   final int puzzles;
 
+  /// Answers to other moves of the opponent, beside the lines the learner knows.
+  final int replies;
+
+  /// What the longest day asks for.
+  static const mostReplies = 8;
+
   /// Whether a line and a lesson take turns from day to day, because there is only time for one.
   final bool turns;
 }
 
-enum SessionKind { review, lesson, line, quiz, puzzles }
+enum SessionKind { review, lesson, line, replies, quiz, puzzles }
 
 /// One piece of today's work.
 class SessionPart {
-  const SessionPart(this.kind, {this.isDone = false, this.count = 1, this.line, this.lesson});
+  const SessionPart(
+    this.kind, {
+    this.isDone = false,
+    this.count = 1,
+    this.line,
+    this.lesson,
+    this.replies = const [],
+  });
 
   final SessionKind kind;
   final bool isDone;
 
-  /// Moves, questions or puzzles that are left.
+  /// Moves, replies, questions or puzzles that are left.
   final int count;
   final (Course, Chapter)? line;
   final (LessonGroup, Lesson)? lesson;
+  final List<ReplyLine> replies;
 
   int get seconds => isDone
       ? 0
@@ -75,6 +105,7 @@ class SessionPart {
           SessionKind.review => count * 9,
           SessionKind.lesson => (lesson?.$2.steps.length ?? 5) * 35,
           SessionKind.line => line!.$2.moves.length * 9 + 60,
+          SessionKind.replies => count * 30,
           SessionKind.quiz => count * 14,
           SessionKind.puzzles => count * 30,
         };
@@ -85,6 +116,7 @@ class Progress {
   const Progress({
     this.dueMoves = 0,
     this.learned = const {},
+    this.replies = const {},
     this.lessons = const {},
     this.puzzlesToday = 0,
     this.quizzedToday = false,
@@ -93,8 +125,9 @@ class Progress {
 
   final int dueMoves;
 
-  /// When each line and each lesson was first finished, by its id.
+  /// When each line, each reply and each lesson was first finished, by its id.
   final Map<String, DateTime> learned;
+  final Map<String, DateTime> replies;
   final Map<String, DateTime> lessons;
   final int puzzlesToday;
   final bool quizzedToday;
@@ -107,12 +140,13 @@ class Progress {
 class Session {
   const Session(this.parts, {this.isStarted = false});
 
-  /// [lines] and [lessons] are the next ones to learn, as many as the plan may ask for.
+  /// [lines], [replies] and [lessons] are the next ones to learn, as many as the plan may ask for.
   factory Session.of({
     required DayPlan plan,
     required Progress progress,
     required List<(Course, Chapter)> lines,
     required List<(LessonGroup, Lesson)> lessons,
+    List<ReplyLine> replies = const [],
     required DateTime now,
   }) {
     int today(Map<String, DateTime> done) => done.values.where((at) => isSameDay(at, now)).length;
@@ -127,6 +161,8 @@ class Session {
     }
     final hasOldLines = progress.learned.values.any((at) => !isSameDay(at, now));
     final puzzlesLeft = plan.puzzles - progress.puzzlesToday;
+    final repliesToday = today(progress.replies);
+    final repliesLeft = replies.take(max(0, plan.replies - repliesToday)).toList();
     return Session([
       if (progress.learned.isNotEmpty)
         SessionPart(SessionKind.review, isDone: progress.dueMoves == 0, count: progress.dueMoves),
@@ -134,6 +170,11 @@ class Session {
         const SessionPart(SessionKind.line, isDone: true),
       for (final line in lines.take(wantedLines - linesToday.clamp(0, wantedLines)))
         SessionPart(SessionKind.line, line: line),
+      // On the day of the very first line there is enough to learn.
+      if (hasOldLines && repliesLeft.isNotEmpty)
+        SessionPart(SessionKind.replies, count: repliesLeft.length, replies: repliesLeft)
+      else if (plan.replies > 0 && repliesToday > 0)
+        const SessionPart(SessionKind.replies, isDone: true),
       for (var i = 0; i < lessonsToday && i < wantedLessons; i++)
         const SessionPart(SessionKind.lesson, isDone: true),
       for (final lesson in lessons.take(wantedLessons - lessonsToday.clamp(0, wantedLessons)))

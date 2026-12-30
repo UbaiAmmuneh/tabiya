@@ -26,9 +26,10 @@ final preparationProvider = FutureProvider.family<Preparation?, Side>((ref, side
   final lines = [
     for (final course in ref.watch(coursesProvider).value ?? const <Course>[])
       if (course.side == side)
-        for (final chapter in course.chapters) (course.id, chapter),
+        for (final chapter in course.lines) (course.id, chapter),
   ];
-  final known = lines.where((line) => learned.containsKey(line.$2.id));
+  // Of the replies, only those that were learned are among the lines.
+  final known = lines.where((line) => line.$2.from > 0 || learned.containsKey(line.$2.id));
   if (content == null || known.isEmpty) return null;
   final band = rating == null || rating.games == 0 ? null : RatingBand.of(rating.value);
 
@@ -48,7 +49,9 @@ final preparationProvider = FutureProvider.family<Preparation?, Side>((ref, side
   );
 
   if (!await rest()) return null;
-  final wanted = lines.where((l) => chosen.contains(l.$1) || learned.containsKey(l.$2.id)).toList();
+  final wanted = lines
+      .where((l) => chosen.contains(l.$1) || l.$2.from > 0 || learned.containsKey(l.$2.id))
+      .toList();
   // The statistics are needed where the other side is to move, within the first five moves.
   final keys = {
     for (final (_, chapter) in wanted)

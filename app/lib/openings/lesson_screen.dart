@@ -18,6 +18,7 @@ import '../ui/theme.dart';
 import '../ui/track.dart';
 import '../ui/type_move.dart';
 import 'lesson_controller.dart';
+import 'replies_screen.dart';
 
 /// Teaches one chapter, or replays it as a review.
 class LessonScreen extends ConsumerStatefulWidget {
@@ -70,10 +71,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     };
   }
 
-  /// A few questions about the line while it is fresh, then back to where the lesson began.
+  /// A few questions about the line while it is fresh, then back to where the lesson began. An answer to
+  /// another move is too short for that.
   Future<void> _finish() async {
     final navigator = Navigator.of(context);
-    if (widget.review == null) {
+    if (widget.review == null && widget.chapter.from == 0) {
       final finished = await openQuiz(context, ref, QuizMode.lesson, {widget.chapter.id});
       if (!finished) return;
     }
@@ -137,6 +139,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                         child: _Words(
                           lesson: _lesson,
                           line: line,
+                          replies: widget.review == null && widget.chapter.from == 0
+                              ? RepliesButton(course: widget.course, chapter: widget.chapter)
+                              : null,
                           onPlay: () => playLine(context, ref, widget.course, widget.chapter),
                         ),
                       ),
@@ -224,10 +229,18 @@ class _Board extends StatelessWidget {
 
 /// The words under the board. Their place never changes, so the board never jumps.
 class _Words extends StatelessWidget {
-  const _Words({required this.lesson, required this.line, required this.onPlay});
+  const _Words({
+    required this.lesson,
+    required this.line,
+    required this.replies,
+    required this.onPlay,
+  });
 
   final LessonController lesson;
   final LineStyle line;
+
+  /// Leads to what the opponent can play instead.
+  final Widget? replies;
   final VoidCallback onPlay;
 
   @override
@@ -237,7 +250,11 @@ class _Words extends StatelessWidget {
     if (lesson.stage == LessonStage.idea) {
       return chapter.idea.isEmpty
           ? Passage(title: chapter.title, body: strings.ownIdea)
-          : Passage(title: strings.theIdea, body: chapter.idea);
+          : Passage(
+              title: chapter.from > 0 ? chapter.title : strings.theIdea,
+              body: chapter.idea,
+              more: chapter.unsound && chapter.from == 0 ? strings.unsoundNote : null,
+            );
     }
     if (lesson.stage == LessonStage.done) {
       final all = lesson.answered;
@@ -248,6 +265,8 @@ class _Words extends StatelessWidget {
         children: [
           chapter.plan.isEmpty
               ? Passage(title: strings.endOfLine, body: score)
+              : chapter.from > 0
+              ? Passage(title: strings.endOfLine, body: chapter.plan)
               : Passage(
                   title: strings.whatNextInGame,
                   body: chapter.plan,
@@ -258,6 +277,7 @@ class _Words extends StatelessWidget {
             Text(score, style: context.text.bodyMedium),
           ],
           const SizedBox(height: 8),
+          ?replies,
           TextButton.icon(
             onPressed: onPlay,
             icon: const Icon(Icons.castle_outlined),

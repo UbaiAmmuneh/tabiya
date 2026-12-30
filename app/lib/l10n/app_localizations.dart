@@ -11,6 +11,10 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_he.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +100,10 @@ abstract class Strings {
     Locale('es'),
     Locale('fr'),
     Locale('he'),
+    Locale('it'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('tr'),
   ];
 
   /// No description provided for @close.
@@ -2303,7 +2311,7 @@ abstract class Strings {
   /// No description provided for @themeName.
   ///
   /// In en, this message translates to:
-  /// **'{theme, select, hangingPiece{Take what is free} fork{Fork} pin{Pin} skewer{Skewer} discoveredAttack{Discovered attack} discoveredCheck{Discovered check} doubleCheck{Double check} capturingDefender{Capture the defender} deflection{Drag a defender away} attraction{Lure a piece to a bad square} interference{Cut a line of defence} clearance{Clear the way} xRayAttack{Attack through a piece} intermezzo{In-between move} trappedPiece{Trap a piece} sacrifice{Sacrifice} quietMove{Quiet move} defensiveMove{Find the defence} mateIn1{Mate in one} mateIn2{Mate in two} mateIn3{Mate in three} mateIn4{Mate in four} backRankMate{Back-rank mate} smotheredMate{Smothered mate} operaMate{Opera mate} anastasiaMate{Anastasia\'\'s mate} arabianMate{Arabian mate} bodenMate{Boden\'\'s mate} hookMate{Hook mate} epauletteMate{Epaulette mate} dovetailMate{Dovetail mate} swallowstailMate{Swallow\'\'s tail mate} pillsburysMate{Pillsbury\'\'s mate} morphysMate{Morphy\'\'s mate} doubleBishopMate{Two-bishop mate} blindSwineMate{Two rooks on the seventh} kingsideAttack{Attack on the kingside} queensideAttack{Attack on the queenside} exposedKing{The king in the open} attackingF2F7{Attack on f2 or f7} advancedPawn{Far advanced pawn} promotion{Promotion} underPromotion{Promote to something else} enPassant{En passant} pawnEndgame{Pawn endings} rookEndgame{Rook endings} queenEndgame{Queen endings} queenRookEndgame{Queen and rook endings} bishopEndgame{Bishop endings} knightEndgame{Knight endings} other{No good move left}}'**
+  /// **'{theme, select, hangingPiece{Take what is free} fork{Fork} pin{Pin} skewer{Skewer} discoveredAttack{Discovered attack} discoveredCheck{Discovered check} doubleCheck{Double check} capturingDefender{Capture the defender} deflection{Drag a defender away} attraction{Lure a piece to a bad square} interference{Cut a line of defence} clearance{Clear the way} xRayAttack{Attack through a piece} intermezzo{In-between move} trappedPiece{Trap a piece} sacrifice{Sacrifice} quietMove{Quiet move} defensiveMove{Find the defence} mateIn1{Mate in one} mateIn2{Mate in two} mateIn3{Mate in three} mateIn4{Mate in four} backRankMate{Back-rank mate} smotheredMate{Smothered mate} operaMate{Opera mate} anastasiaMate{Anastasia\'s mate} arabianMate{Arabian mate} bodenMate{Boden\'s mate} hookMate{Hook mate} epauletteMate{Epaulette mate} dovetailMate{Dovetail mate} swallowstailMate{Swallow\'s tail mate} pillsburysMate{Pillsbury\'s mate} morphysMate{Morphy\'s mate} doubleBishopMate{Two-bishop mate} blindSwineMate{Two rooks on the seventh} kingsideAttack{Attack on the kingside} queensideAttack{Attack on the queenside} exposedKing{The king in the open} attackingF2F7{Attack on f2 or f7} advancedPawn{Far advanced pawn} promotion{Promotion} underPromotion{Promote to something else} enPassant{En passant} pawnEndgame{Pawn endings} rookEndgame{Rook endings} queenEndgame{Queen endings} queenRookEndgame{Queen and rook endings} bishopEndgame{Bishop endings} knightEndgame{Knight endings} other{No good move left}}'**
   String themeName(String theme);
 
   /// No description provided for @puzzleAnswerWas.
@@ -4021,6 +4029,276 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'The source of this version is at {address}'**
   String sourceAt(String address);
+
+  /// Other moves the opponent can play along a line, with the learner's answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other replies'**
+  String get otherReplies;
+
+  /// No description provided for @otherRepliesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more reply to learn} other{{count} more replies to learn}}'**
+  String otherRepliesLeft(int count);
+
+  /// No description provided for @otherRepliesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other reply learned'**
+  String get otherRepliesDone;
+
+  /// No description provided for @otherRepliesAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'What else your opponent can play along this line, and your best answer to it. Answers you have learned come back in reviews and quizzes.'**
+  String get otherRepliesAbout;
+
+  /// No description provided for @learnNextReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the next one'**
+  String get learnNextReply;
+
+  /// The title of a short lesson about one move of the opponent, such as: What if 3... d6?
+  ///
+  /// In en, this message translates to:
+  /// **'What if {move}?'**
+  String replyTitle(String move);
+
+  /// No description provided for @replyAfterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'After {move}'**
+  String replyAfterMove(String move);
+
+  /// No description provided for @replyAtStart.
+  ///
+  /// In en, this message translates to:
+  /// **'On the first move'**
+  String get replyAtStart;
+
+  /// No description provided for @replyInThisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This line answers {move}.'**
+  String replyInThisLine(String move);
+
+  /// No description provided for @replyShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% play this'**
+  String replyShare(int percent);
+
+  /// No description provided for @replyRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely played'**
+  String get replyRare;
+
+  /// No description provided for @replyBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine\'s first choice'**
+  String get replyBest;
+
+  /// No description provided for @replyMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake'**
+  String get replyMistake;
+
+  /// No description provided for @replyBlunder.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious mistake'**
+  String get replyBlunder;
+
+  /// No description provided for @replyFalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Falls into a trap'**
+  String get replyFalls;
+
+  /// No description provided for @replyTraps.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets a trap'**
+  String get replyTraps;
+
+  /// No description provided for @replyTaught.
+  ///
+  /// In en, this message translates to:
+  /// **'A line of its own: {line}'**
+  String replyTaught(String line);
+
+  /// No description provided for @replyIdeaShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} out of 100 players choose this move.'**
+  String replyIdeaShare(int percent);
+
+  /// No description provided for @replyIdeaRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Few players choose this move.'**
+  String get replyIdeaRare;
+
+  /// No description provided for @replyIdeaBest.
+  ///
+  /// In en, this message translates to:
+  /// **'It is the engine\'s first choice.'**
+  String get replyIdeaBest;
+
+  /// No description provided for @replyIdeaMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a mistake, and you are about to see why.'**
+  String get replyIdeaMistake;
+
+  /// No description provided for @replyIdeaFalls.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes something that only looks free.'**
+  String get replyIdeaFalls;
+
+  /// No description provided for @replyIdeaTraps.
+  ///
+  /// In en, this message translates to:
+  /// **'A natural answer goes wrong here, so take care.'**
+  String get replyIdeaTraps;
+
+  /// No description provided for @replyIdeaSound.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a sound move, so have an answer ready.'**
+  String get replyIdeaSound;
+
+  /// Warns of a wrong answer. The text says what the opponent gets.
+  ///
+  /// In en, this message translates to:
+  /// **'Not {move}. {text}'**
+  String replyNot(String move, String text);
+
+  /// The evaluation is one of evalEqual, evalBetter, evalMate, evalWins and evalDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end of this line: {evaluation}.'**
+  String replyStands(String evaluation);
+
+  /// No description provided for @replyMates.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends in checkmate.'**
+  String get replyMates;
+
+  /// No description provided for @factSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same move as in the line you know.'**
+  String get factSame;
+
+  /// No description provided for @factTakesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes back.'**
+  String get factTakesBack;
+
+  /// No description provided for @factTakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
+  String factTakes(String piece, String square);
+
+  /// No description provided for @factCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Gives check.'**
+  String get factCheck;
+
+  /// No description provided for @factCastles.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings the king to safety and a rook into play.'**
+  String get factCastles;
+
+  /// No description provided for @factPins.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square} to the {behind, select, queen{queen} other{king}}.'**
+  String factPins(String piece, String square, String behind);
+
+  /// No description provided for @factAttacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
+  String factAttacks(String piece, String square);
+
+  /// No description provided for @factProtects.
+  ///
+  /// In en, this message translates to:
+  /// **'Protects the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
+  String factProtects(String piece, String square);
+
+  /// No description provided for @factSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} out of danger.'**
+  String factSaves(String piece);
+
+  /// No description provided for @factDevelops.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} into play.'**
+  String factDevelops(String piece);
+
+  /// No description provided for @factLetsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes room for the {piece, select, pawn{pawn} knight{knight} bishop{bishop} rook{rook} queen{queen} other{king}} on {square}.'**
+  String factLetsOut(String piece, String square);
+
+  /// No description provided for @factCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Fights for {square} in the centre.'**
+  String factCentre(String square);
+
+  /// No description provided for @stepReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Learn 1 other reply} other{Learn {count} other replies}}'**
+  String stepReplies(int count);
+
+  /// No description provided for @stepRepliesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Other replies learned'**
+  String get stepRepliesDone;
+
+  /// Shown after a game when the opponent played a move the learner has not learned an answer to.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{White} other{Black}} left your line with {move}. You can learn the answer.'**
+  String replyMet(String side, String move);
+
+  /// No description provided for @learnReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the answer'**
+  String get learnReply;
+
+  /// No description provided for @unsoundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An honest word: against the best answers this gambit loses. It wins games because those answers are hard to find.'**
+  String get unsoundNote;
+
+  /// No description provided for @unsoundTag.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine does not trust it'**
+  String get unsoundTag;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
@@ -4032,8 +4310,18 @@ class _StringsDelegate extends LocalizationsDelegate<Strings> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'de', 'en', 'es', 'fr', 'he'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'he',
+    'it',
+    'pt',
+    'ru',
+    'tr',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_StringsDelegate old) => false;
@@ -4054,6 +4342,14 @@ Strings lookupStrings(Locale locale) {
       return StringsFr();
     case 'he':
       return StringsHe();
+    case 'it':
+      return StringsIt();
+    case 'pt':
+      return StringsPt();
+    case 'ru':
+      return StringsRu();
+    case 'tr':
+      return StringsTr();
   }
 
   throw FlutterError(
