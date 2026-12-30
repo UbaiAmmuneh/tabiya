@@ -57,7 +57,7 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    Both hide the locked keychain of the project Daytide from Xcode for at most 90 seconds, so the owner says yes
    before each run. The texts and pictures are in `store/apple` and `store/play`, the answers to the questions in
    `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29
-   and 1.0.0 (2) and (3) on 2026-12-30. Submit (3): in (1) the board can keep the pieces of the last puzzle, and (2) has
+   and 1.0.0 (2) and (3) on 2026-12-30. (3) was submitted for review that day: in (1) the board can keep the pieces of the last puzzle, and (2) has
    the old icon.
 8. **Owner: test, then publish.** Try the uploaded build itself first, through TestFlight and through Play's
    internal test.
