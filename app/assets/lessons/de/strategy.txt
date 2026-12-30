@@ -118,7 +118,7 @@ done: Werden jetzt Bauern getauscht, öffnen sich Linien in der Mitte. Das hilft
 fen: rn2k2r/ppp1qppp/4bn2/8/2PP4/1QP5/P4PPP/R1B1KBNR b KQkq - 2 8
 ask: Weiß hat einen Bauern mehr, aber nur die Dame herausgebracht. Ist der weiße König sicher?
 right: Nein, auf seiner Linie steht kein Bauer | open:e
-wrong: Ja, ein Bauer auf seiner Linie schützt ihn | not open:e | Schaue die e-Linie hinauf und hinunter. Dort steht kein Bauer, und die schwarze Dame blickt sie entlang.
+wrong: Ja, ein Bauer auf seiner Linie schützt ihn | not open:e | Schau die e-Linie hinauf und hinunter. Dort steht kein Bauer, und die schwarze Dame blickt sie entlang.
 done: So eine Linie ohne Bauern wirkt wie eine Straße. Die schwarze Dame steht schon darauf, mit nur einem Läufer dazwischen.
 
 ## find
@@ -310,7 +310,7 @@ goal: Finde ein Feld, auf dem kein Bauer deinen Springer vertreiben kann, und br
 
 ## say
 fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
-text: Schaue auf d5. Dein Bauer auf e4 bewacht es. Der schwarze c-Bauer ist weg und der e-Bauer ist vorbeigezogen, also kann kein Bauer es mehr angreifen. So ein Feld, nah am gegnerischen Lager, heißt Vorposten.
+text: Schau auf d5. Dein Bauer auf e4 bewacht es. Der schwarze c-Bauer ist weg und der e-Bauer ist vorbeigezogen, also kann kein Bauer es mehr angreifen. So ein Feld, nah am gegnerischen Lager, heißt Vorposten.
 fact: outpost:d5=white
 draw: Gd5 Ge4d5
 
@@ -331,8 +331,8 @@ done: Ein Bauer deckt ihn, und kein Bauer kann ihn vertreiben. Der schwarze Läu
 fen: r2q1rk1/1p3ppp/p2p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
 ask: Der Bauer auf e4 bewacht auch f5. Ist f5 ebenfalls ein Vorposten?
 right: Nein, ein schwarzer Bauer kann es angreifen | not outpost:f5=white
-wrong: Ja, kein schwarzer Bauer kann es angreifen | outpost:f5=white | Schaue auf g7. Dieser Bauer kann nach g6 gehen und einen Springer auf f5 angreifen.
-done: Schaue immer auf die Linien zu beiden Seiten des Feldes. Kann dort noch ein gegnerischer Bauer vorkommen, muss der Springer vielleicht weg.
+wrong: Ja, kein schwarzer Bauer kann es angreifen | outpost:f5=white | Schau auf g7. Dieser Bauer kann nach g6 gehen und einen Springer auf f5 angreifen.
+done: Schau immer auf die Linien zu beiden Seiten des Feldes. Kann dort noch ein gegnerischer Bauer vorkommen, muss der Springer vielleicht weg.
 
 ## find
 fen: r2q1rk1/1p2bpp1/p2p1n1p/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 1
@@ -416,7 +416,7 @@ draw: Gd3a6 Gd3h7 Be3a7 Be3h6
 fen: r4rk1/pp1n2pp/3p1n2/2pPp3/2P1Pp2/5P2/PP2BBPP/R4RK1 w - - 0 1
 ask: Auch hier hat Weiß das Läuferpaar. Hilft es viel?
 right: Nein, Bauern stehen im Weg | not attacks:e2-b5
-wrong: Ja, zwei Läufer helfen immer | attacks:e2-b5 | Schaue auf den Läufer auf e2. Die eigenen Bauern auf c4 und f3 stoppen ihn auf beiden Seiten.
+wrong: Ja, zwei Läufer helfen immer | attacks:e2-b5 | Schau auf den Läufer auf e2. Die eigenen Bauern auf c4 und f3 stoppen ihn auf beiden Seiten.
 done: Läufer brauchen offene Linien. Sind die Bauern so verkeilt, sind Springer mindestens so gut, weil sie darüberspringen können.
 
 ## do
@@ -495,7 +495,7 @@ goal: Finde Bauern ohne Nachbarn und lerne, gegen sie zu spielen.
 
 ## say
 fen: 3r1k2/pp1r1ppp/4b3/3p4/8/4PN2/PP1R1PPP/3R2K1 w - - 0 1
-text: Schaue auf den schwarzen Bauern auf d5. Schwarz hat keinen Bauern auf der c-Linie oder e-Linie, also kann ihn kein Bauer decken. Er ist isoliert. Stattdessen müssen Figuren ihn bewachen, und das hält sie beschäftigt.
+text: Schau auf den schwarzen Bauern auf d5. Schwarz hat keinen Bauern auf der c-Linie oder e-Linie, also kann ihn kein Bauer decken. Er ist isoliert. Stattdessen müssen Figuren ihn bewachen, und das hält sie beschäftigt.
 fact: isolated:d5
 draw: Rd5
 
@@ -542,7 +542,7 @@ draw: Rd3 Gd8d3
 fen: 3rr1k1/pp3ppp/2n5/2p1p3/2P1P3/3P1N2/PP4PP/3R1RK1 b - - 0 1
 ask: Warum ist der Bauer auf c4 nicht rückständig?
 right: Weiße Bauern können ihn decken | not backward:c4
-wrong: Kein schwarzer Bauer kann ihn stoppen | passed:c4 | Schaue auf c5. Dein Bauer dort steht ihm genau im Weg.
+wrong: Kein schwarzer Bauer kann ihn stoppen | passed:c4 | Schau auf c5. Dein Bauer dort steht ihm genau im Weg.
 done: Der Bauer auf d3 deckt ihn schon, und der auf b2 kann nach b3 kommen. Der Bauer auf d3 selbst hat keinen solchen Helfer.
 
 ## tap
@@ -628,7 +628,7 @@ goal: Erkenne einen Bauern, den kein gegnerischer Bauer aufhalten kann, und hilf
 
 ## say
 fen: 6k1/pp3p1p/6p1/3P4/4P3/8/P4PPP/6K1 w - - 0 1
-text: Schaue auf d5. Schwarz hat auf der d-Linie keinen Bauern davor, und auf der c-Linie oder e-Linie keinen, der ihn unterwegs schlagen könnte. Er ist ein Freibauer. Schwarz braucht eine Figur, um ihn zu stoppen. Dieser ist auch von einem Bauern gedeckt, was ihn noch stärker macht.
+text: Schau auf d5. Schwarz hat auf der d-Linie keinen Bauern davor, und auf der c-Linie oder e-Linie keinen, der ihn unterwegs schlagen könnte. Er ist ein Freibauer. Schwarz braucht eine Figur, um ihn zu stoppen. Dieser ist auch von einem Bauern gedeckt, was ihn noch stärker macht.
 fact: passed:d5
 fact: attacks:e4-d5
 draw: Gd5d8 Ge4d5
@@ -637,7 +637,7 @@ draw: Gd5d8 Ge4d5
 fen: 6k1/1p5p/p5p1/2p1P3/8/P5P1/5P1P/6K1 w - - 0 1
 ask: Tippe auf jeden Freibauern, weiß und schwarz.
 squares: square c5 e5
-done: Der weiße Bauer auf e5 und der schwarze auf c5. Schaue bei jedem auf die eigene Linie und auf die Linien zu beiden Seiten.
+done: Der weiße Bauer auf e5 und der schwarze auf c5. Schau bei jedem auf die eigene Linie und auf die Linien zu beiden Seiten.
 
 ## find
 fen: 6k1/p4ppp/4p3/8/2P5/8/r4PPP/2R3K1 w - - 0 24
@@ -792,7 +792,7 @@ fen: rnbq1rk1/pp2bppp/4pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 5 9
 ask: Du hast auch eine halboffene Linie. Stell einen Turm darauf.
 claim: moves:rook
 claim: lands:e1
-done: Von e1 aus stützt der Turm einen Springer auf e5. Und verlässt der schwarze Bauer je e6, blickt er direkt in die schwarze Stellung.
+done: Von e1 aus stützt der Turm einen Springer auf e5. Und verlässt der schwarze Bauer je e6, blickt der Turm direkt in die schwarze Stellung.
 
 ## do
 fen: 2rqr1k1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 6 14
@@ -820,7 +820,7 @@ goal: Sieh, welche Felder kein Bauer mehr bewachen kann, und stell deine Figuren
 
 ## say
 fen: r2q1rk1/pb4pp/1ppbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/R1BQ1RK1 w - - 0 1
-text: Schaue auf e5. Die schwarzen Bauern auf d5 und f5 stehen auf gleicher Höhe, und Bauern ziehen nie zurück, also können sie es nie wieder bewachen. Das macht es zu einem schwachen Feld.
+text: Schau auf e5. Die schwarzen Bauern auf d5 und f5 stehen auf gleicher Höhe, und Bauern ziehen nie zurück, also können sie es nie wieder bewachen. Das macht es zu einem schwachen Feld.
 fact: outpost:e5=white
 draw: Ge5 Gd4e5
 

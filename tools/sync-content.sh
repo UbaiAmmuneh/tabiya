@@ -12,6 +12,11 @@ copy() {
 copy app/assets/courses content/courses/*.pgn
 copy app/assets/lessons content/lessons/*.txt
 
+# The other replies along every line, once `find_replies` has written them.
+if [ -f content/generated/replies.txt ]; then
+  /bin/cp -f content/generated/replies.txt app/assets/replies.txt || exit 1
+fi
+
 # The store pages say how many openings there are.
 COUNT=$(ls app/assets/courses/*.pgn | wc -l | tr -d ' ')
 sed -i '' "s/^- [0-9]* opening courses/- $COUNT opening courses/" store/apple/description.txt store/play/full-description.txt

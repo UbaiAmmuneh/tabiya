@@ -2,7 +2,7 @@
 [Course "Morra-Gambit"]
 [Side "white"]
 [Order "440"]
-[Summary "Gib im dritten Zug einen Bauern und entwickle deine Figuren schneller als Schwarz. Sieben Varianten, wenn Schwarz ihn nimmt oder zurückgibt, und drei, wenn Schwarz ablehnt."]
+[Summary "Gib im dritten Zug einen Bauern und entwickle deine Figuren schneller als Schwarz. Sieben Varianten, wenn Schwarz ihn schlägt oder zurückgibt, und drei, wenn Schwarz ablehnt."]
 [ChapterId "morra-main-starter"]
 [Chapter "Angenommenes Morra: der Grundaufbau"]
 [Tier "starter"]
@@ -149,7 +149,7 @@
 [Chapter "...g6 und ...Bg7: der Schlag mit e5"]
 [Tier "advanced"]
 [Risky "yes"]
-[Idea "Der schwarze Läufer geht nach g7. Stoße sofort mit e5 vor. Schlägt Schwarz zweimal, gewinnt ein Schach auf f7 den Läufer zurück und zerrt den König heraus."]
+[Idea "Der schwarze Läufer geht nach g7. Stoße sofort mit e5 vor. Schlägt Schwarz zweimal, holt ein Schach auf f7 den Läufer zurück und zerrt den König heraus."]
 [Plan "Stell einen Turm nach e1 und den Läufer nach g5. || Der Turm blickt auf den Bauern auf e7, und der Läufer greift den Springer an, der den König bewacht. Kommt erst ...h6, geht der Läufer nach e3. Greift ...Nh5 deine Dame an, geh mit ihr nach e3."]
 [PlanMoves "Re1 Bg5"]
 [NotPlan1 "Bh6+ | Gib mit dem Läufer Schach auf h6. | Der König schlägt ihn einfach. Nichts deckt h6."]
@@ -160,7 +160,7 @@
 6. Bc4 { Entwickle dich und ziele auf f7. [%claim develops attacks:f7] } Bg7
 7. e5 { Sperre den Läufer auf g7 ein. || Schlägt Schwarz nicht, rochiere und bring einen Turm nach e1. Schlägt Schwarz zweimal, schau auf f7. [%cal Gc4f7] [%claim blocks:g7-c3] [%right blocks:g7-c3 | Er versperrt den Läufer auf g7.] [%wrong attacks:c6 | Er greift den Springer auf c6 an. | Der Bauer bewacht d6 und f6.] [%wrong passed:e5 | Er gibt dir einen Freibauern. | Schwarz hat Bauern auf d7, e7 und f7, die ihn aufhalten können.] } Nxe5
 8. Nxe5 { Schlage zurück. Jetzt kann dich nur der Läufer schlagen. || Springer und Läufer blicken jetzt beide auf f7. [%cal Ge5f7,Gc4f7] [%claim captures:e5 attacks:f7] } Bxe5
-9. Bxf7+ { Gib den Läufer für einen Moment her. Schlägt ihn der König, gibt deine Dame Schach auf d5. || Ohne den f-Bauern ist die Diagonale von d5 nach g8 offen. Deine Dame nutzt sie sofort. [%cal Gd1d5,Gd5e5] [%claim captures:f7 check] [%right check | Er zieht den König heraus nach f7.] [%wrong mate | Das ist Matt. | Der König kann deinen Läufer schlagen.] [%wrong safe | Schwarz kann den Läufer nicht schlagen. | Der König kann es. Dann gibt deine Dame Schach und gewinnt eine Figur zurück.] } Kxf7
+9. Bxf7+ { Gib den Läufer für einen Moment her. Schlägt ihn der König, gibt deine Dame Schach auf d5. || Ohne den f-Bauern ist die Diagonale von d5 nach g8 offen. Deine Dame nutzt sie sofort. [%cal Gd1d5,Gd5e5] [%claim captures:f7 check] [%right check | Er zieht den König heraus nach f7.] [%wrong mate | Das ist Matt. | Der König kann deinen Läufer schlagen.] [%wrong safe | Schwarz kann den Läufer nicht schlagen. | Der König kann es. Dann gibt deine Dame Schach und holt eine Figur zurück.] } Kxf7
 10. Qd5+ { Schach, und die Dame greift auch den Läufer auf e5 an. [%cal Gd5f7,Gd5e5] [%claim forks:f7,e5] [%right forks:f7,e5 | Er greift König und Läufer an.] [%wrong mate | Das ist Matt. | Der König kann nach e8, f8 oder g7.] [%wrong pins:e5-e8 | Er fesselt den Läufer auf e5. | Der König steht auf f7. Dame und König teilen eine Diagonale, nicht die e-Linie.] } Kg7
 11. Qxe5+ { Hole die Figur mit Schach zurück. [%claim captures:e5 check] } Nf6
 12. O-O { König in Sicherheit. Jetzt können deine Türme nach d1 und e1. [%claim castles] } d6 { [%threat dxe5 | Schwarz gewinnt deine Dame.] }
@@ -182,4 +182,4 @@
 9. Rd1 { Stell den Turm auf die halboffene d-Linie, der schwarzen Dame gegenüber. [%cal Gd1d8] [%claim attacks:d6] [%right attacks:d6 | Er greift den Bauern auf d6 an.] [%wrong defends:c4 | Er deckt den Läufer auf c4. | Das macht die Dame auf e2.] [%wrong pins:e7-e8 | Er fesselt den Läufer auf e7. | Der Turm blickt die d-Linie entlang. Dieser Läufer steht auf der e-Linie.] } e5
 10. Be3 { Entwickle dich. Der Läufer bewacht d4 und c5. || Der schwarze Bauer hat e6 verlassen, also bewacht kein Bauer mehr d5. [%cal Ge3c5,Gc3d5] [%claim develops controls:d4,c5] } O-O
 11. Rac1 { Bring den letzten Turm auf die c-Linie, hinter den Springer. || Alle deine Figuren sind jetzt draußen. Beide Türme stehen auf Linien ohne einen Bauern von dir. [%cal Gc1c8,Gd1d8] [%claim defends:c3] } Be6
-12. b4 { Bereite vor, den Springer mit b5 zu vertreiben. || Schlägt der Springer den Bauern, tausche auf e6 und schlage auf e5. Dann gewinnst du einen Bauern zurück. [%cal Gb4b5] [%claim controls:c5,a5] [%right controls:c5 | Er übernimmt die Kontrolle über c5 und a5.] [%wrong attacks:c6 | Er greift den schwarzen Springer auf c6 an. | Noch nicht. Von b5 aus schon.] [%wrong passed:b4 | Er gibt dir einen Freibauern. | Die schwarzen Bauern auf a7 und b7 können ihn stoppen.] } *
+12. b4 { Bereite vor, den Springer mit b5 zu vertreiben. || Schlägt der Springer den Bauern, tausche auf e6 und schlage auf e5. Dann holst du einen Bauern zurück. [%cal Gb4b5] [%claim controls:c5,a5] [%right controls:c5 | Er übernimmt die Kontrolle über c5 und a5.] [%wrong attacks:c6 | Er greift den schwarzen Springer auf c6 an. | Noch nicht. Von b5 aus schon.] [%wrong passed:b4 | Er gibt dir einen Freibauern. | Die schwarzen Bauern auf a7 und b7 können ihn stoppen.] } *

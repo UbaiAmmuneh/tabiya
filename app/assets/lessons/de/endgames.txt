@@ -83,8 +83,8 @@ done: Erst treibt ein Läufer den König in die Ecke, dann setzt der andere matt
 ## choose
 fen: 7k/8/6K1/2B5/8/3B4/8/8 w - - 0 1
 ask: Der König ist schon in der Ecke. Wozu führt der ruhige Zug Bc4?
-right: Es ist sofort Remis | loses:Bc4
-wrong: Es ist Matt | mate | Der Läufer auf c4 bewacht g8, aber niemand greift den König auf h8 an.
+right: Das ist sofort Remis | loses:Bc4
+wrong: Das ist Matt | mate | Der Läufer auf c4 bewacht g8, aber niemand greift den König auf h8 an.
 wrong: Schwarz ist verloren, Matt folgt | not loses:Bc4 | Schwarz kann jetzt gar nicht mehr ziehen und steht nicht im Schach. Das ist Patt.
 done: g7, h7 und g8 sind alle bewacht, und h8 wird nicht angegriffen. In der Ecke lass dem König immer ein Feld oder gib Schach.
 
@@ -341,7 +341,7 @@ draw: Rd6c6 Gd4e5
 
 ## do
 fen: 8/5p2/Pk4p1/7p/3K1P1P/6P1/8/8 w - - 0 1
-ask: Schwarz will gleich den a-Bauern schlagen. Lass ihn gehen. Geh mit deinem König auf die schwarzen Bauern zu.
+ask: Schwarz will gleich den a-Bauern schlagen. Gib ihn her. Geh mit deinem König auf die schwarzen Bauern zu.
 claim: moves:king
 claim: controls:d6,e6
 wrong: Kc4 | Das gewinnt noch, aber es geht in die falsche Richtung. Der a-Bauer hat seine Arbeit getan, und die schwarzen Bauern sind auf der anderen Seite.
@@ -492,7 +492,7 @@ draw: Yb3b1 Yb3a2
 fen: 8/8/8/8/2Q5/8/1p6/k6K w - - 0 1
 ask: Jetzt steht der Bauer auf der b-Linie, und der schwarze König versteckt sich wieder in der Ecke. Ist das auch Remis?
 right: Nein, Weiß macht mit Qa4+ weiter | not loses:Qa4+
-wrong: Ja, es ist derselbe Trick | loses:Qa4+ | Hier gibt es kein Patt, weil der König immer nach b1 ziehen kann.
+wrong: Ja, das ist derselbe Trick | loses:Qa4+ | Hier gibt es kein Patt, weil der König immer nach b1 ziehen kann.
 done: Nach 1. Qa4+ Kb1 steht der König vor seinem Bauern, und 2. Kg2 kommt einen Schritt näher. Bauern auf b, d, e und g verlieren in der Regel.
 
 ## play
@@ -506,7 +506,7 @@ goal: Gewinne mit Turm und Bauer gegen Turm, wenn dein König vor dem Bauern ste
 
 ## say
 fen: 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
-text: Der Bauer ist einen Schritt vor der Umwandlung, aber dein eigener König steht ihm im Weg. Der schwarze Turm bewacht die a-Linie, und der schwarze König bewacht c7 und c8, also kann er nicht heraus. Das ist die Lucena-Stellung, und Weiß gewinnt sie mit einem Plan, den man auswendig kennen sollte.
+text: Der Bauer ist einen Schritt vor der Umwandlung, aber dein eigener König steht ihm im Weg. Der schwarze Turm bewacht die a-Linie, und der schwarze König bewacht c7 und c8, also kann dein König nicht heraus. Das ist die Lucena-Stellung, und Weiß gewinnt sie mit einem Plan, den man auswendig kennen sollte.
 fact: attacks:a2-a7,a8
 fact: attacks:d8-c7,c8
 draw: Ra2a8 Rd8c7
@@ -520,7 +520,7 @@ done: Der schwarze König muss nach e7 oder e8. Jetzt ist c7 frei, und dein Kön
 
 ## say
 fen: 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
-text: Aber eile nicht. Kommt der König sofort heraus, jagt ihn der schwarze Turm: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, und nirgends ist Schutz. Also muss dein Turm einen vorbereiten.
+text: Aber eile nicht. Kommt der König sofort heraus, verfolgt ihn der schwarze Turm: 1. Kc7 Rc2+ 2. Kb6 Rb2+ 3. Kc6 Rc2+, und nirgends ist Schutz. Also muss dein Turm einen vorbereiten.
 draw: Ra2c2 Ra2b2
 
 ## do
@@ -583,7 +583,7 @@ done: Schach und noch einmal Schach. Der weiße König findet keinen Schutz: Geh
 fen: 4k3/R7/4K3/4P3/8/8/8/2r5 b - - 0 1
 ask: Diesmal hast du die Mauer vergessen. Der weiße König ist auf e6, und ein Matt auf a8 droht. Rette dich.
 line: Rc6+
-wrong: Rc8 | Das stoppt das Matt, aber dein Turm ist an die letzte Reihe gebunden, und der weiße König und der Bauer gehen vor.
+wrong: Rc8 | Das stoppt das Matt, aber dein Turm ist an die letzte Reihe gebunden, und der weiße König und der Bauer rücken vor.
 wrong: Kd8 | Nach 2. Ra8+ Kc7 3. Kf7 ist dein König von der Front des Bauern vertrieben.
 done: Das Schach schickt den König von e6 weg, und die Mauer auf der sechsten Reihe steht wieder. Ohne dieses Schach wäre Schwarz verloren.
 
@@ -850,7 +850,7 @@ fen: 8/8/8/8/k7/8/p1N5/7K b - - 0 1
 ask: Hier steht der Randbauer schon auf a2. Schwarz ist am Zug. Kann der Springer ihn halten?
 right: Nein, der König vertreibt ihn | not loses:Kb3
 wrong: Ja, er bewacht a1 | loses:Kb3 | Nach 1...Kb3 2. Na1+ Kb2 ist der Springer in der Ecke gefangen.
-done: Nur c2 und b3 liegen einen Springerzug von a1 entfernt. Darum schlägt ein Randbauer auf seiner siebten Reihe meist einen einzelnen Springer. Du musst ihn früher stoppen.
+done: Nur c2 und b3 liegen einen Springerzug von a1 entfernt. Darum gewinnt ein Randbauer auf seiner siebten Reihe meist gegen einen einzelnen Springer. Du musst ihn früher stoppen.
 
 ## play
 fen: 8/8/8/8/p2k4/8/3N4/6K1 w - - 0 1
@@ -902,4 +902,4 @@ done: Die Könige stehen sich gegenüber, und Weiß muss ziehen. Du hast die Opp
 fen: 8/8/3k4/3r4/8/3RK3/3P4/8 w - - 0 1
 ask: Je ein Turm, und du hast einen Bauern mehr. Tausche die Türme, halte deinen König vor dem Bauern und gewinne.
 goal: win
-done: Nach dem Tausch war es König und Bauer gegen König, und wie man das gewinnt, weißt du. Darum lohnt es sich, einfache Endspiele zu kennen: Sie sagen dir, welche Abtausche gut sind.
+done: Nach dem Abtausch war es König und Bauer gegen König, und wie man das gewinnt, weißt du. Darum lohnt es sich, einfache Endspiele zu kennen: Sie sagen dir, welche Abtausche gut sind.
