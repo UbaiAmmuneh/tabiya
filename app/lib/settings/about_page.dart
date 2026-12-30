@@ -4,7 +4,7 @@ import '../ui/theme.dart';
 import 'settings_screen.dart';
 
 /// The version in `pubspec.yaml`. A test keeps the two together.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 /// Where the source of this version can be had. The licence asks for it before anyone else gets the app.
 /// `tools/release-check.sh` says so for as long as nobody else can open it.

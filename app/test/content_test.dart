@@ -5,6 +5,7 @@ import 'package:dartchess/dartchess.dart' hide File;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:tabiya/data/content_database.dart';
+import 'package:tabiya/data/language.dart';
 import 'package:tabiya/ui/theme.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
@@ -47,6 +48,47 @@ void main() {
       expect(files('assets/$folder'), written, reason: 'run tools/sync-content.sh');
     }
   });
+
+  for (final language in languageNames.keys.where((code) => code != 'en')) {
+    test('every course and lesson is there in $language, with the same moves', () {
+      Map<String, String> files(String path) => {
+        for (final file in Directory(path).listSync().whereType<File>())
+          if (!file.uri.pathSegments.last.startsWith('.'))
+            file.uri.pathSegments.last: file.readAsStringSync(),
+      };
+      for (final folder in ['courses', 'lessons']) {
+        final english = files('assets/$folder');
+        final translated = files('assets/$folder/$language');
+        expect(translated.keys.toSet(), english.keys.toSet(), reason: folder);
+        for (final MapEntry(key: name, value: text) in translated.entries) {
+          if (folder == 'lessons') {
+            final read = parseLessons(text);
+            expect(read.issues, isEmpty, reason: name);
+            expect(
+              [for (final lesson in read.group!.lessons) (lesson.id, lesson.steps.length)],
+              [
+                for (final lesson in parseLessons(english[name]!).group!.lessons)
+                  (lesson.id, lesson.steps.length),
+              ],
+              reason: name,
+            );
+            continue;
+          }
+          List<(String, String)> lines(Course course) => [
+            for (final chapter in course.chapters)
+              (chapter.id, chapter.moves.map((move) => move.san).join(' ')),
+          ];
+          final read = parseCourse(text, isProven: true);
+          expect(read.issues, isEmpty, reason: name);
+          expect(lines(read.course!), lines(parseCourse(english[name]!, isProven: true).course!));
+        }
+      }
+      expect(
+        File('pubspec.yaml').readAsStringSync(),
+        allOf(contains('- assets/courses/$language/\n'), contains('- assets/lessons/$language/\n')),
+      );
+    });
+  }
 
   late final ContentDatabase content;
   setUpAll(

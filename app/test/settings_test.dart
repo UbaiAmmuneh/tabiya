@@ -40,7 +40,7 @@ void main() {
     await openTopic(tester, 'About Tabiya');
     await openTopic(tester, 'Licences and credits');
     expect(find.widgetWithText(AppBar, 'Licences'), findsOneWidget);
-    expect(find.text('1.0.0'), findsOneWidget);
+    expect(find.text('1.1.0'), findsOneWidget);
     await tester.pageBack();
     await settle(tester);
     expect(find.text('About Tabiya'), findsOneWidget);

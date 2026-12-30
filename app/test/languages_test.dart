@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:ui' show ImageByteFormat;
 
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabiya/data/providers.dart';
@@ -15,9 +14,6 @@ import 'package:tabiya/settings/settings_screen.dart';
 import 'package:tabiya_core/tabiya_core.dart';
 
 import 'support.dart';
-
-/// The font of the Mac that has letters for every language of the app. Phones bring their own.
-const _everyLetter = '/System/Library/Fonts/Supplemental/Arial Unicode.ttf';
 
 /// A course or a group of lessons as the app shows it in [language].
 String _read(String folder, String name, String language) {
@@ -34,8 +30,7 @@ void main() {
   setUpAll(() async {
     await loadFonts();
     await loadIcons();
-    final bytes = File(_everyLetter).readAsBytesSync();
-    await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+    await loadEveryLetter();
   });
 
   test('every language can be chosen', () {

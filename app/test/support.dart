@@ -42,6 +42,12 @@ Future<void> loadIcons() async {
   await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
 }
 
+/// Loads a font of the Mac that has the letters of every language, in place of the ones a phone brings.
+Future<void> loadEveryLetter() async {
+  final bytes = File('/System/Library/Fonts/Supplemental/Arial Unicode.ttf').readAsBytesSync();
+  await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+}
+
 Course _course(String id) => parseCourse(File('assets/courses/$id.pgn').readAsStringSync()).course!;
 
 final italian = _course('italian-game');
