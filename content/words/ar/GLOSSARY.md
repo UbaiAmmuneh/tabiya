@@ -126,3 +126,11 @@ An "It ..." line that says why a move is wrong (third field of %wrong or NotPlan
 - English Attack الهجوم الإنجليزي / Sozin هجوم سوزين / Torre توري / Tarrasch تاراش / Meran ميران
 - Berlin برلين / Marshall مارشال / Steinitz شتاينتز / Chigorin تشيغورين / Stafford ستافورد
 - Bishop's Opening افتتاح الفيل / Fried Liver هجوم الكبد المقلي / Elephant Gambit جامبيت الفيلة
+- Gambit courses: From's جامبيت فروم / Halloween جامبيت الهالوين / Cochrane جامبيت كوكران / Alien جامبيت الفضائي / Martian جامبيت المريخي
+- Blackmar-Diemer جامبيت بلاكمار-ديمر / Icelandic الجامبيت الأيسلندي / Portuguese الجامبيت البرتغالي
+- Wing جامبيت الجناح / Milner-Barry جامبيت ميلنر-باري / Tennison جامبيت تنيسون
+- Stafford Gambit جامبيت ستافورد
+- Traxler جامبيت تراكسلر / Schliemann جامبيت شليمان (Traxler and Schliemann: جامبيتا تراكسلر وشليمان)
+- Danish and Göring Gambits الجامبيت الدنماركي وجامبيت غورينغ
+- Scotch Gambit الجامبيت الاسكتلندي / Max Lange Attack هجوم ماكس لانغه
+- Latvian Gambit الجامبيت اللاتفي

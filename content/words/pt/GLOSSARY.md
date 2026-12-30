@@ -40,6 +40,7 @@ One choice per term. Follow it in every file.
 - hanging: pendurado/a or sem defesa; helper (of the queen): o ajudante, masculine also for a rook; "pieces out": peças em jogo (never “fora”)
 - hole (weak square) buraco; hole on h7 for your own bishop: refúgio
 - mates: Anastácia, árabe, Boden, gancho, dragonas, cauda de pombo (dovetail), cauda de andorinha (swallow's tail), porcos cegos, sufocado, ópera; Greek gift presente de grego; Scholar's Mate Mate Pastor; Fried Liver Ataque Fegatello
+- Max Lange Attack: Ataque Max Lange
 
 ## Verbs
 - attacks ataca; protects (a piece) protege; guards (a square) controla; looks at, aims at (a square, a piece) mira

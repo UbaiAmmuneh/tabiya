@@ -100,3 +100,5 @@ Also: Advance Variation एडवांस वेरिएशन; Exchange Varia
 - Blackmar-Diemer ब्लैकमार-डीमर; Wing विंग; Milner-Barry मिलनर-बैरी; Tennison टेनिसन; Stafford स्टैफ़र्ड
 - Latvian लैट्वियन; Elephant एलिफ़ेंट; Traxler ट्रैक्सलर; Rousseau रूसो; Schliemann श्लीमान; Icelandic आइसलैंडिक
 - Portuguese पोर्तुगीज़; Englund एंगलंड; Fajarowicz फ़ायारोविच; From's Gambit फ़्रॉम गैम्बिट
+- Max Lange Attack मैक्स लांगे अटैक
+- a gambit is "not sound": पूरी तरह सही नहीं (पक्का is for "solid")

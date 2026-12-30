@@ -29,6 +29,7 @@ One choice per term. Follow it in every file.
 ## Rules
 - check şah (give check: şah çek; with check: şah çekerek; in check: şah altında); checkmate mat (never “şah mat”); stalemate pat
 - block the check: şahı kapat. "Stop a check / a push" (prevent): önle
+- a check given from or on a square: e5’ten gelen şah, e5’te şah çekmek; never “e5’teki şah” (that reads as the king on e5). exact (move, play): isabetli (never tam)
 - draw beraberlik (berabere); capture, take al (alma); en passant geçerken alma
 - promotion terfi (terfi eder); underpromotion vezir dışı terfi; resign terk et; legal move kurallı hamle
 

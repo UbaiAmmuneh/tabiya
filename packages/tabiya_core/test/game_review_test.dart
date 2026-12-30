@@ -5,6 +5,8 @@ import 'package:dartchess/dartchess.dart' hide File;
 import 'package:tabiya_core/tabiya_core.dart';
 import 'package:test/test.dart';
 
+import 'fixtures.dart';
+
 Course _course(String id) =>
     parseCourse(File('../../content/courses/$id.pgn').readAsStringSync()).course!;
 
@@ -115,6 +117,23 @@ void main() {
       expect(leftOpening(odd, Side.white, taught, knows: (_) => false), isNull);
       expect(leftOpening(odd, Side.black, taught, knows: all), isNull);
       expect(leftOpening(odd, Side.white, taught, knows: all)!.expected.san, 'Nf3');
+    });
+
+    test('is claimed when only an unsound gambit plays that way, unless it was learned', () {
+      final gambit = parseCourse(
+        courseText(
+          '1. e4 { Why. $wrongs } e5 2. Nf3 { Why. } Nc6 3. Nxe5 { Why. $wrongs }',
+          id: 'gambit',
+          chapter: 'gambit-a',
+          order: 6,
+          headers: '[Risky "unsound"]',
+        ),
+      ).course!;
+      final both = TaughtMoves([italian, gambit]);
+      final game = ChessGame(moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f3e5']);
+      final left = leftOpening(game, Side.white, both, knows: italian.cards.containsKey)!;
+      expect(left.expected.san, 'Bc4');
+      expect(leftOpening(game, Side.white, both, knows: all), isNull);
     });
   });
 

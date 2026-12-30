@@ -93,3 +93,6 @@ Defensa Eslava; Gambito Smith-Morra (Gambito Morra); Ataque Trompowsky; Apertura
   Ataque Fegatello, Ataque Torre, Ataque de los Cuatro Peones, Dos Caballos, Cuatro Caballos, Española Abierta / Cerrada,
   Arca de Noé, Celada del Elefante, Gambito del Elefante, Estructura Maroczy.
 - Also: Gambito Englund; Variante Moscú; Variante Alapin; Grand Prix; Avance (Advance); Clásica; Defensa Siciliana.
+- Also: Gambito Alien; Gambito Marciano; Gambito Halloween; Gambito Cochrane; Gambito Blackmar-Diemer; Gambito Islandés;
+  Gambito Portugués; Gambito del Ala; Gambito Milner-Barry; Gambito Tennison; Gambito From.
+- Also: Gambito Stafford; Gambito Traxler; Gambito Schliemann; Gambito Danés; Gambito Göring; Gambito Escocés; Ataque Max Lange.

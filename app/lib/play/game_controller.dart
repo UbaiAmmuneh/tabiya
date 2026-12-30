@@ -56,6 +56,7 @@ class GameController extends ChangeNotifier {
     required this._hub,
     required this._now,
     TaughtMoves? taught,
+    this._isLearning,
     this._statistics,
     this._openingName,
     this.course,
@@ -96,6 +97,9 @@ class GameController extends ChangeNotifier {
   final EngineHub _hub;
   final DateTime Function() _now;
   final TaughtMoves _taught;
+
+  /// Whether the learner has chosen to learn a course.
+  final bool Function(Course course)? _isLearning;
   final List<MoveStats> Function(String key)? _statistics;
   final String? Function(String key)? _openingName;
   final Random _random;
@@ -274,10 +278,16 @@ class GameController extends ChangeNotifier {
     if (was == null || now == null) return null;
     final position = game.positions[ply];
     final move = readMove(game.moves[ply])!;
-    // What the courses teach is never called wrong, gambits included. The learner's own lines were
+    // What the courses teach is never called wrong, gambits included. But an unsound one gives a piece
+    // away, and only somebody who is learning it does that on purpose. The learner's own lines were
     // checked by nobody.
+    bool isMeant(Course by) => by.id == course?.id || (_isLearning?.call(by) ?? false);
     final taught = _taught.at(position.turn, positionKey(position));
-    if (taught.any((t) => !t.$1.isOwn && t.$2.matches(move))) return null;
+    if (taught.any(
+      (t) => !t.$1.isOwn && t.$2.matches(move) && (!_taught.isGamble(t.$2) || isMeant(t.$1)),
+    )) {
+      return null;
+    }
     final best = readMove(before.line.firstOrNull);
     if (best == null || sameMove(position, best, move)) return null;
     final loss = judgeLoss(was, now.flipped);

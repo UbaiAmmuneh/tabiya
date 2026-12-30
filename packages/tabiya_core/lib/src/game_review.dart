@@ -241,8 +241,10 @@ LeftOpening? leftOpening(
     if (lines.isEmpty) continue;
     final played = Move.parse(uci)!;
     if (lines.any((l) => l.$2.matches(played))) continue;
-    // Good moves that another course teaches are no slip either.
-    if (taught.at(side, positionKey(position)).any((l) => l.$2.matches(played))) return null;
+    // Good moves that another course teaches are no slip either. An unsound gambit excuses nobody
+    // who has not learned it.
+    final instead = taught.at(side, positionKey(position)).where((l) => l.$2.matches(played));
+    if (instead.any((l) => l.$1.isOwn || !taught.isGamble(l.$2))) return null;
     return LeftOpening(i, lines.first.$1, lines.first.$2);
   }
   return null;

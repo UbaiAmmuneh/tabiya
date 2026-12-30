@@ -45,6 +45,7 @@ void main() {
     FakeHub? hub,
     Course? course,
     List<Course>? taught,
+    Set<String> learning = const {},
   }) async {
     final game = GameController(
       saved: saved,
@@ -52,6 +53,7 @@ void main() {
       hub: hub ?? FakeHub(),
       now: () => now,
       taught: TaughtMoves(taught ?? [italian]),
+      isLearning: (course) => learning.contains(course.id),
       course: course,
       random: Random(1),
     )..begin();
@@ -65,12 +67,14 @@ void main() {
     FakeHub? hub,
     Course? course,
     List<Course>? taught,
+    Set<String> learning = const {},
   }) async => open(
     tester,
     await live(tester, () => store.startGame(setup, learner: setup.side, now: now)),
     hub: hub,
     course: course,
     taught: taught,
+    learning: learning,
   );
 
   Future<void> play(WidgetTester tester, GameController game, String uci) async {
@@ -144,8 +148,13 @@ void main() {
       },
     );
 
-    Future<GameController> blunder(WidgetTester tester, FakeHub hub, {List<Course>? taught}) async {
-      final game = await start(tester, coached, hub: hub, taught: taught);
+    Future<GameController> blunder(
+      WidgetTester tester,
+      FakeHub hub, {
+      List<Course>? taught,
+      Set<String> learning = const {},
+    }) async {
+      final game = await start(tester, coached, hub: hub, taught: taught, learning: learning);
       await play(tester, game, 'e2e4');
       await play(tester, game, 'd1h5');
       await play(tester, game, 'h5e5');
@@ -219,6 +228,35 @@ void main() {
       )!;
       final game = await blunder(tester, hub(), taught: [own, italian]);
       expect((game.note! as MistakeNote).played, 'Qxe5+');
+      await close(tester, game);
+    });
+
+    final gambit = parseCourse('''
+[CourseId "gambit"]
+[Course "Gambit"]
+[Side "white"]
+[Order "6"]
+[Summary "Summary."]
+[ChapterId "gambit-a"]
+[Chapter "Line"]
+[Tier "starter"]
+[Risky "unsound"]
+[Idea "Idea."]
+[Plan "Plan."]
+[Structure "Structure"]
+
+1. e4 { Why. } e5 2. Qh5 { Why. } Nc6 3. Qxe5+ { Why. } *
+''').course!;
+
+    testWidgets('warns of a move that only an unsound gambit plays', (tester) async {
+      final game = await blunder(tester, hub(), taught: [italian, gambit]);
+      expect((game.note! as MistakeNote).played, 'Qxe5+');
+      await close(tester, game);
+    });
+
+    testWidgets('lets it pass for somebody who is learning that gambit', (tester) async {
+      final game = await blunder(tester, hub(), taught: [italian, gambit], learning: {'gambit'});
+      expect(game.note, isNull);
       await close(tester, game);
     });
 

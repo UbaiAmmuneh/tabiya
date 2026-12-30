@@ -1,0 +1,133 @@
+[CourseId "from-gambit"]
+[Course "Gambito From"]
+[Side "black"]
+[Order "815"]
+[Summary "Responde a 1. f4 con 1...e5. Entregas un peón, y tu alfil de d6 apunta al débil flanco de rey blanco. Siete líneas: las blancas toman todo, toman la mitad o dicen que no."]
+[ChapterId "from-d4"]
+[Chapter "Las blancas toman dos veces y juegan 5. d4"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Las blancas tienen un peón de más, pero el peón de f ya no está y el rey tiene poca protección. Enroca, pon la torre en la columna e y gana el peón de e3."]
+[Plan "Saca el caballo a c6. || Luego lleva el alfil de c8 a g4 o f5."]
+[PlanMoves "Nc6 Bg4"]
+[NotPlan1 "Bxh2 | Toma el peón de h2 con el alfil. | Las blancas retoman. Un peón es muy poco por un alfil."]
+[NotPlan2 "b5 | Ahuyenta al alfil de c4 con el peón de b. | Las blancas lo toman gratis."]
+[Structure "Los peones están igualados. Tienes los dos alfiles, la columna e está abierta y el rey blanco no tiene peón de f"]
+
+1. f4 e5 { Ofrece el peón de e y ataca al peón de f4. || Este es un gambito de verdad. Si las blancas responden 2. e4, estás en el Gambito de Rey. Contraataca en el centro con 2...d5. Después de 2. g3, toma con 2...exf4, y 3. gxf4 se topa con 3...Qh4#. Después de 2. d4, toma con 2...exd4. Después de 2. f5, juega 2...d5, y tu alfil ataca a ese peón. [%cal Ge5f4] [%claim attacks:f4 opens:f8,d8] [%right attacks:f4 | Ataca al peón de f4.] [%wrong safe | Las blancas no pueden tomar este peón. | El peón de f sí puede. Lo ofreces por líneas abiertas.] [%wrong opens:c8 | Deja salir al alfil de c8. | Los peones de b7 y d7 todavía bloquean a ese alfil.] }
+2. fxe5 { Las blancas toman. Ahora el camino de h4 al rey blanco está abierto. } d6 { Ataca al peón. Si las blancas vuelven a tomar, tu alfil sale con una amenaza. || Después de 3. e6, toma el peón con 3...Bxe6. Después de 3. e4, da jaque con 3...Qh4+. Si 4. g3 lo bloquea, 4...Qxe4+ ataca al rey y a la torre de h1. [%cal Gd6e5] [%claim attacks:e5 opens:c8] [%right attacks:e5 | Ataca al peón de e5.] [%wrong opens:f8 | Deja salir al alfil de f8. | Ese alfil ya podía moverse. De momento, el peón incluso le estorba.] [%wrong passed:d6 | Te da un peón pasado. | Los peones blancos de c2, d2 y e2 pueden frenarlo.] }
+3. exd6 Bxd6 { Retoma y desarrolla. El alfil apunta a h2. || Ahora quieres dar jaque en h4. Si las blancas no lo ven, es mate: 4. Nc3 Qh4+ 5. g3 Qxg3+ 6. hxg3 Bxg3#. [%cal Gd8h4,Gd6g3] [%claim develops captures:d6 attacks:h2] [%right attacks:h2 | Retoma y ataca h2.] [%wrong check | Retoma con jaque. | Desde d6 el alfil apunta a h2. El jaque lo da la dama desde h4.] [%wrong can-castle:king | Retoma, y puedes enrocar después. | El caballo de g8 todavía estorba.] }
+4. Nf3 { Las blancas frenan el jaque en h4. } Nf6 { Desarrolla y haz espacio para enrocar. El caballo apunta a g4 y e4. || Si llega 5. h3, es mate enseguida: 5...Bg3#. [%cal Gf6g4] [%claim develops controls:g4,e4 can-castle:king] [%right controls:g4 | Se prepara para saltar a g4.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde f6 el caballo apunta a d5, e4, g4 y h5.] [%wrong defends:h4 | Defiende la casilla h4. | Desde f6 el caballo apunta a d5, e4, g4 y h5.] } ( 4... g5 { La forma salvaje. El peón de g quiere seguir hasta g4 y ahuyentar al caballo, pero tu propio rey pierde su protección. [%claim controls:f4,h4] } )
+5. d4 O-O { El rey, a salvo. La torre está lista para la columna e. || Si 6. Bg5 clava a tu caballo, protégelo con 6...Nbd7. [%cal Gf8e8] [%claim castles] }
+6. Nc3 Re8 { Ocupa la columna e semiabierta. La torre apunta a e2 y al rey que está detrás. [%cal Ge8e2] [%claim attacks:e2] [%right attacks:e2 | Ataca al peón de e2.] [%wrong check | Da jaque al rey. | El peón de e2 está en medio.] [%wrong defends:f7 | Protege al peón de f7. | Desde f8 sí lo hacía. Ahora lo hace el rey.] }
+7. e3 Ng4 { Ataca e3 por segunda vez. Solo el alfil de c1 lo protege. [%cal Gg4e3,Ge8e3] [%claim attacks:e3,h2] [%right attacks:e3,h2 | Ataca e3 y h2.] [%wrong attacks:f3 | Ataca f3. | Desde g4 el caballo apunta a e3, e5, f2 y h2.] [%wrong attacks:d4 | Ataca d4. | Desde g4 el caballo apunta a e3, e5, f2 y h2.] }
+8. Bc4 { Las blancas se desarrollan y apuntan a f7. } Nxe3 { Toma el peón. || Tu caballo ahora ataca a la dama y al alfil de c4, así que las blancas deben tomarlo. [%cal Ge8e3] [%claim captures:e3 attacks:c4,d1] [%right attacks:c4,d1 | Ataca a la dama y al alfil.] [%wrong safe | Las blancas no pueden tomar el caballo. | El alfil de c1 sí puede. Entonces tu torre retoma.] [%wrong check | Toma un peón con jaque. | Desde e3 el caballo apunta a c2, c4, d1, f1 y g2, no a e1.] }
+9. Bxe3 Rxe3+ { Retoma con jaque. Has recuperado el peón. [%cal Ge3e1] [%claim captures:e3 check] [%right check | Retoma con jaque.] [%wrong attacks:d4 | Retoma y ataca d4. | Una torre mira por columnas y filas. Desde e3 apunta a e1, d3 y c3.] [%wrong mate | Es jaque mate. | El rey puede ir a f2 e incluso atacar a la torre.] }
+10. Kf2 Re8 { Retírate. El rey blanco se ha movido y ya no puede enrocar. || Deja abierta la línea de d8 a g5 para tu dama. Si 11. Ng5 apunta a f7, la dama toma el caballo con 11...Qxg5. [%claim escapes] } *
+
+[ChapterId "from-e3"]
+[Chapter "5. e3: no ahuyentes al caballo"]
+[Tier "starter"]
+[Kind "punish"]
+[Risky "yes"]
+[Idea "Las blancas protegen con calma. Salta a g4. Si las blancas ahuyentan al caballo con el peón de h, un jaque y un ataque doble ganan al menos una torre."]
+[Plan "Toma la dama de e1 con el alfil. || Si vuelve con 9. Qd1, salta a f2 y atácala otra vez."]
+[PlanMoves "Bxe1"]
+[NotPlan1 "Be5 | Retírate a e5 con el alfil. | El caballo blanco de f3 lo toma, y la dama queda a salvo."]
+[NotPlan2 "Qd3+ | Da jaque en d3 con la dama. | El peón de c blanco la toma gratis."]
+[Structure "Tienes una torre de más, y el rey blanco está en e2 y ya no puede enrocar"]
+
+1. f4 e5 { Ofrece el peón de e. } 2. fxe5 d6 { Ataca e5. } 3. exd6 Bxd6 { Retoma y apunta a h2. } 4. Nf3 Nf6 { Desarrolla. }
+5. e3 Ng4 { Ataca h2 y e3. || Si llega 6. d4, ataca e3 otra vez con 6...Qe7. Si llega 6. Bd3, toma el peón con 6...Bxh2. [%cal Gg4h2,Gd6h2,Gg4e3] [%claim attacks:h2,e3] [%right attacks:h2,e3 | Ataca h2 y e3.] [%wrong attacks:f3 | Ataca f3. | Desde g4 el caballo apunta a e3, e5, f2 y h2.] [%wrong check | Da jaque. | Desde g4 el caballo apunta a e3, e5, f2 y h2, no a e1.] }
+6. h3 { Las blancas ahuyentan al caballo. Este es el error. } Bg3+ { Da jaque. El peón de h ya no protege g3, así que el rey tiene que ir a e2. || Nada puede ponerse en medio, y nada puede tomar el alfil. [%cal Gg3e1] [%claim check controls:f2] [%right check | Da jaque al rey.] [%wrong mate | Es jaque mate. | El rey puede ir a e2, porque el peón de e se ha movido.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde g3 el alfil mira por la diagonal hacia e1.] }
+7. Ke2 Nf2 { Haz un ataque doble a la dama y a la torre. || El rey no puede tomar el caballo, porque el alfil de g3 lo protege. [%cal Gf2d1,Gf2h1] [%claim forks:d1,h1] [%right forks:d1,h1 | Ataca a la dama y a la torre.] [%wrong check | Da jaque al rey. | Desde f2 el caballo apunta a d1, h1, d3 y e4, no a e2.] [%wrong safe | Ninguna pieza blanca apunta a f2. | El rey sí. Pero el alfil protege al caballo.] } 
+8. Qe1 { Las blancas salvan la dama por un momento. } Nxh1 { Toma la torre. El caballo deja f2, y ahora el alfil ataca a la dama. || Si 9. Qxg3 toma el alfil, tu caballo retoma con jaque: 9...Nxg3+. [%cal Gg3e1] [%claim captures:h1 opens:g3] [%right opens:g3 | Permite que el alfil ataque a la dama.] [%wrong attacks:e1 | El propio caballo ataca a la dama. | Desde h1 el caballo apunta a f2 y g3. El alfil es el que la ataca.] [%wrong check | Toma la torre con jaque. | El rey de e2 no está atacado. La dama de e1 sí.] } *
+
+[ChapterId "from-nf3"]
+[Chapter "3. Nf3: las blancas devuelven el peón"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Las blancas se desarrollan y te dejan tomar en e5. Los peones están igualados, y las blancas no tienen peón de f. Pon el alfil en c5, y las blancas no pueden hacer el enroque corto."]
+[Plan "Avanza ...a6 y dale al alfil un hogar en a7. || Luego clava al caballo de f3 con ...Bg4. Si 8. b4 ataca antes al alfil, retíralo a b6."]
+[PlanMoves "a6 Bg4"]
+[NotPlan1 "Nxe4 | Toma el peón de e4 con el caballo. | El peón de d lo toma. Un peón es muy poco por un caballo."]
+[NotPlan2 "b5 | Ahuyenta al alfil con el peón de b. | El alfil lo toma gratis."]
+[Structure "Los peones están igualados. Las blancas no tienen peón de f, y tú no tienes peón de d"]
+
+1. f4 e5 { Ofrece el peón de e. } 2. fxe5 d6 { Ataca e5. }
+3. Nf3 dxe5 { Recupera el peón. || Si llega 4. Nxe5, ataca al caballo con 4...Bd6. Después de 5. Nf3 Nf6, estás en la línea principal de este curso. [%claim captures:e5] [%right captures:e5 | Recupera tu peón.] [%wrong develops | Pone una pieza nueva en juego. | Es una jugada de peón. El caballo va a c6 a continuación.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde e5 el peón apunta a d4 y f4.] }
+4. e4 Nc6 { Desarrolla y protege e5. || Después de 5. Bb5 o 5. Nc3, pon enseguida el alfil en su mejor casilla: 5...Bc5. [%cal Gc6e5] [%claim develops defends:e5] [%right defends:e5 | Protege al peón de e5.] [%wrong attacks:e4 | Ataca al peón de e4. | Desde c6 el caballo apunta a b4, d4, e5 y a5.] [%wrong opens:c8 | Deja salir al alfil de c8. | Eso ya lo ha hecho el peón de d.] }
+5. Bc4 Nf6 { Desarrolla y ataca e4. || Si 6. Ng5 apunta a f7, ataca a la dama con 6...Bg4. [%cal Gf6e4] [%claim develops attacks:e4] [%right attacks:e4 | Ataca al peón de e4.] [%wrong attacks:c4 | Ataca al alfil de c4. | Desde f6 el caballo apunta a d5, e4, g4 y h5.] [%wrong defends:f7 | Protege al peón de f7. | Eso lo hace el rey. El caballo apunta a d5, e4 y g4.] }
+6. d3 Bc5 { Desarrolla y apunta a g1. Ahora las blancas no pueden hacer el enroque corto. [%cal Gc5g1] [%claim develops controls:g1 can-castle:king] [%right controls:g1 | Impide el enroque corto de las blancas.] [%wrong attacks:d3 | Ataca al peón de d3. | Desde c5 el alfil mira por la diagonal hasta g1.] [%wrong defends:e5 | Protege al peón de e5. | Eso lo hace el caballo de c6. El alfil apunta a d4 y d6.] }
+7. c3 O-O { El rey, a salvo. [%claim castles] } *
+
+[ChapterId "from-2nf3"]
+[Chapter "2. Nf3: pasa de largo y ahuyenta al caballo"]
+[Tier "starter"]
+[Kind "punish"]
+[Risky "yes"]
+[Idea "Las blancas no toman. Ahora tu peón de e ahuyenta al caballo, y tu peón de d y tu peón de c lo siguen. Consigues el centro y no das nada por él."]
+[Plan "Cambia en d3. || Luego pon el alfil en e7 y enroca."]
+[PlanMoves "exd3 Be7 O-O"]
+[NotPlan1 "Nd4 | Salta a d4 con el caballo de c6. | Las blancas lo toman con el peón de e. Un peón es muy poco por un caballo."]
+[NotPlan2 "Bh3 | Pon el alfil en h3. | El peón de g blanco lo toma gratis."]
+[Structure "Los peones están igualados. Los tuyos de c5, d5 y e4 toman el centro"]
+
+1. f4 e5 { Ofrece el peón de e. }
+2. Nf3 e4 { Sigue avanzando y ataca al caballo. || Después de 3. Ng5, juega 3...d5 y luego ahuyenta al caballo con ...h6. Después de 3. Ne5, ahuyéntalo con 3...d6. [%cal Ge4f3] [%claim attacks:f3] [%right attacks:f3 | Ataca al caballo de f3.] [%wrong attacks:f4 | Ataca al peón de f4. | Desde e5 sí lo hacía. Desde e4 el peón apunta a d3 y f3.] [%wrong passed:e4 | Te da un peón pasado. | Los peones blancos de d2 y e2 pueden frenarlo.] }
+3. Nd4 d5 { Protege e4 y toma el centro. [%claim defends:e4 opens:c8] [%right defends:e4 | Protege al peón de e4.] [%wrong attacks:d4 | Ataca al caballo de d4. | Desde d5 el peón apunta a c4 y e4. El peón de c ahuyentará al caballo.] [%wrong opens:f8 | Deja salir al alfil de f8. | Ese alfil ya podía moverse.] }
+4. e3 c5 { Ahuyenta otra vez al caballo. [%cal Gc5d4] [%claim attacks:d4] [%right attacks:d4 | Ataca al caballo de d4.] [%wrong defends:d5 | Protege al peón de d5. | Eso lo hace la dama. El peón de c apunta a b4 y d4.] [%wrong develops | Pone una pieza nueva en juego. | Es una jugada de peón, pero gana tiempo contra el caballo.] }
+5. Nb3 Nc6 { Desarrolla y defiende d4. [%claim develops controls:d4] }
+6. d3 { Las blancas atacan e4. } Nf6 { Desarrolla y protege e4 otra vez. [%claim develops defends:e4,d5] } *
+
+[ChapterId "from-2d3"]
+[Chapter "2. d3 y 2. e3: cambia y toma el centro"]
+[Tier "starter"]
+[Risky "yes"]
+[Idea "Las blancas protegen con calma. Toma en f4, avanza ...d5 y desarrolla. No has entregado nada, y el rey blanco ha perdido su peón de f."]
+[Plan "Enroca. || Luego pon la torre en e8 y mira por la columna e."]
+[PlanMoves "O-O Re8"]
+[NotPlan1 "g5 | Ahuyenta al alfil con el peón de g. | Las blancas lo toman con el alfil o con el caballo."]
+[NotPlan2 "d4 | Avanza el peón de d hasta d4. | El caballo blanco lo toma gratis."]
+[Structure "Los peones están igualados. La columna e está semiabierta para ti, y la columna f para las blancas"]
+
+1. f4 e5 { Ofrece el peón de e. }
+2. d3 exf4 { Toma el peón. El alfil blanco tiene que salir para retomar. || Después de 2. e3, haz lo mismo: 2...exf4 3. exf4 d5. [%claim captures:f4] [%right captures:f4 | Toma el peón que atacaba e5.] [%wrong attacks:d3 | Toma un peón y ataca d3. | Desde f4 el peón apunta a e3 y g3.] [%wrong passed:f4 | Te da un peón pasado. | Los peones blancos de e2 y g2 pueden frenarlo.] }
+3. Bxf4 d5 { Toma el centro y deja salir al alfil de c8. [%claim controls:e4 opens:c8] [%right opens:c8 | Deja salir al alfil de c8.] [%wrong attacks:f4 | Ataca al alfil de f4. | Desde d5 el peón apunta a c4 y e4.] [%wrong defends:c7 | Protege al peón de c7. | Eso lo hace la dama. El alfil blanco lo ataca.] }
+4. Nf3 Nf6 { Desarrolla y defiende e4. [%claim develops controls:e4 defends:d5] }
+5. e3 Bd6 { Desarrolla y ofrece cambiar los alfiles. [%cal Gd6f4] [%claim develops attacks:f4 can-castle:king] [%right attacks:f4 | Ataca al alfil de f4.] [%wrong defends:d5 | Protege al peón de d5. | Eso lo hace el caballo. Además, el alfil estorba a tu dama.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde d6 el alfil mira por la diagonal hacia f4.] } *
+
+[ChapterId "from-4g3"]
+[Chapter "4. g3: el peón de h echa a correr"]
+[Tier "club"]
+[Risky "yes"]
+[Idea "Las blancas frenan el jaque en h4 con el peón de g. Eso le da un objetivo a tu peón de h. Avánzalo dos veces y abre la columna a tu torre."]
+[Plan "Pon la dama en e7. || Luego saca el alfil de c8 y haz el enroque largo."]
+[PlanMoves "Qe7"]
+[NotPlan1 "Rxh3 | Toma el peón de h3 con la torre. | Las blancas toman la torre. Un peón es muy poco por ella."]
+[NotPlan2 "Bxh3 | Toma el peón de h3 con el alfil. | Las blancas lo toman. Un peón es muy poco por un alfil."]
+[Structure "Los peones están igualados. Tu peón de g3 le quita espacio al rey blanco, y la columna h está semiabierta para tu torre"]
+
+1. f4 e5 { Ofrece el peón de e. } 2. fxe5 d6 { Ataca e5. } 3. exd6 Bxd6 { Retoma y apunta a h2. }
+4. g3 h5 { Pon en marcha el peón de h. Después va a h4 y ataca g3. [%cal Gh5h4,Gh4g3] [%claim controls:g4 opens:h8] [%right opens:h8 | Da espacio a la torre de h8.] [%wrong attacks:g3 | Ataca al peón de g3. | Desde h4 sí. Desde h5 el peón apunta a g4.] [%wrong develops | Pone una pieza nueva en juego. | Es una jugada de peón. Abre paso a la torre.] }
+5. Nf3 h4 { Sigue. El caballo no puede tomarlo sin peligro. || Después de 6. Nxh4 Rxh4 7. gxh4, es mate: 7...Qxh4#. [%cal Gh4g3] [%claim attacks:g3] [%right attacks:g3 | Ataca al peón de g3.] [%wrong safe | Ninguna pieza blanca apunta a h4. | El caballo y el peón de g sí, pero tomar es malo para las blancas.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde h4 el peón apunta a g3.] }
+6. Bg2 hxg3 { Toma. Ahora tu torre mira por la columna h hacia h2. || Si 7. hxg3 retoma, gana un peón con 7...Rxh1+ 8. Bxh1 Bxg3+. [%cal Gh8h2] [%claim captures:g3 attacks:h2 opens:h8] [%right attacks:h2 | Toma un peón y ataca h2.] [%wrong check | Toma un peón con jaque. | Desde g3 el peón apunta a f2 y h2, no a e1.] [%wrong passed:g3 | Te da un peón pasado. | El peón blanco de h2 puede frenarlo.] }
+7. h3 Nc6 { Desarrolla. [%claim develops controls:e5,d4] } *
+
+[ChapterId "from-g3"]
+[Chapter "5. g3: caballo y peón de h juntos"]
+[Tier "club"]
+[Risky "yes"]
+[Idea "Las blancas quieren el alfil en g2. Tu peón de h va a h4, y tu caballo de g4 apunta a h2. La torre de h8 ayuda desde atrás."]
+[Plan "Salta a f2 y haz un ataque doble a la dama y a la torre. || Si la dama ha dejado d1, todavía atacas a la torre. Luego desarrolla el caballo desde b8."]
+[PlanMoves "Nf2"]
+[NotPlan1 "Ne3+ | Da jaque en e3 con el caballo. | El alfil blanco de c1 toma el caballo gratis."]
+[NotPlan2 "Be6 | Desarrolla el alfil a e6 antes que nada. | La dama gana tiempo para salir del ataque doble."]
+[Structure "Tienes un peón de menos, pero el rey blanco está en f1 y ya no puede enrocar"]
+
+1. f4 e5 { Ofrece el peón de e. } 2. fxe5 d6 { Ataca e5. } 3. exd6 Bxd6 { Retoma y apunta a h2. } 4. Nf3 Nf6 { Desarrolla. }
+5. g3 h5 { Prepárate para seguir hasta h4. El peón de g blanco es el objetivo. [%cal Gh5h4,Gh4g3] [%claim controls:g4 opens:h8] [%right controls:g4 | Defiende g4 para tu caballo.] [%wrong attacks:g3 | Ataca al peón de g3. | Desde h4 sí. Desde h5 el peón apunta a g4.] [%wrong can-castle:queen | Puedes hacer el enroque largo en la próxima jugada. | La dama, el alfil y el caballo todavía están en casa en ese lado.] }
+6. d4 Ng4 { Ataca h2 y deja el avance a h4 para más tarde. || Si el alfil ataca a tu dama, ahuyéntalo y cámbialo: 7. Bg5 f6 8. Bf4 Bxf4 9. gxf4 Bf5. El avance 6...h4 es demasiado pronto, porque las blancas lo toman con 7. gxh4. [%cal Gg4h2] [%claim attacks:h2] [%right attacks:h2 | Ataca al peón de h2.] [%wrong attacks:d4 | Ataca al peón de d4. | Desde g4 el caballo apunta a e3, e5, f2 y h2.] [%wrong attacks:g3 | Ataca al peón de g3. | Eso lo hace el alfil de d6. El caballo apunta a e3, f2 y h2.] }
+7. Bg2 h4 { Ahora el peón de h sigue adelante. [%cal Gh4g3] [%claim attacks:g3] }
+8. gxh4 Bxh2 { Recupera un peón y amenaza un jaque en g3. || Si 9. Rxh2 toma el alfil, tu caballo toma la torre: 9...Nxh2. Si lo toma 9. Nxh2, tu dama entra con jaque: 9...Qxh4+. [%cal Gh2g3] [%claim captures:h2 threatens:Bg3+] [%right threatens:Bg3+ | Se prepara para dar jaque en g3.] [%wrong safe | Las blancas no pueden tomar el alfil. | La torre y el caballo sí pueden. Pero entonces recuperas algo.] [%wrong check | Toma un peón con jaque. | Desde h2 el alfil apunta a g1 y g3. El jaque llega en g3.] }
+9. Kf1 Bg3 { Defiende f2 para tu caballo. Quiere saltar ahí y hacer un ataque doble a la dama y a la torre. [%cal Gg4f2] [%claim controls:f2] [%right controls:f2 | Defiende f2 para tu caballo.] [%wrong attacks:f3 | Ataca al caballo de f3. | Desde g3 el alfil apunta a f2, h2, f4 y h4.] [%wrong check | Da jaque al rey. | Desde g3 el alfil apunta a e1. El rey está en f1.] } *

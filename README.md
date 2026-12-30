@@ -4,7 +4,7 @@
 
 Learn chess on your phone or tablet with no internet connection. For iOS and Android.
 
-- **Openings**: 54 courses, with the reason behind every move, the other replies you can meet, and spaced review that
+- **Openings**: 67 courses, with the reason behind every move, the other replies you can meet, and spaced review that
   brings a move back just before you would forget it
 - **Play**: 20 levels, from a first game to full engine strength, with a coach that warns you before a bad mistake
 - **Lessons and puzzles**: 121 lessons, 99,586 puzzles and 28 endings against perfect defence

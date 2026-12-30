@@ -86,6 +86,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       hub: container.read(engineHubProvider),
       now: container.read(clockProvider),
       taught: container.read(taughtProvider),
+      isLearning: (course) => container.read(chosenProvider).contains(course.id),
       statistics: (key) => container.read(contentProvider).value?.stats(key) ?? const [],
       openingName: (key) => container.read(contentProvider).value?.openingName(key),
       course: courses.where((c) => c.id == widget.saved.courseId).firstOrNull,

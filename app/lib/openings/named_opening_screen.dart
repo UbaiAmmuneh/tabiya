@@ -94,10 +94,16 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
     final moves = ref.watch(contentProvider).value?.stats(key) ?? const <MoveStats>[];
     final all = moves.fold(0, (n, m) => n + m.total);
     final courses = ref.watch(bundledCoursesProvider).value ?? const <Course>[];
-    // The course that follows this opening furthest along its moves.
-    final course = courses
-        .where((c) => c.chapters.any((ch) => ch.moves.any((m) => m.keyAfter == key && m.ply > 2)))
-        .firstOrNull;
+    // The first course that comes by this position, a sound line before a gambit.
+    Course? found;
+    var risk = 3;
+    for (final each in courses) {
+      for (final line in each.chapters) {
+        if (line.risk >= risk || !line.moves.any((m) => m.keyAfter == key && m.ply > 2)) continue;
+        (found, risk) = (each, line.risk);
+      }
+    }
+    final course = found;
 
     final board = BoardView(controller: _board, orientation: Side.white);
     final details = PageList(
@@ -150,7 +156,10 @@ class _NamedOpeningScreenState extends ConsumerState<NamedOpeningScreen> {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
-                  SizedBox(width: 64, child: Text(context.moves(_san(move.uci)), style: context.text.labelLarge)),
+                  SizedBox(
+                    width: 64,
+                    child: Text(context.moves(_san(move.uci)), style: context.text.labelLarge),
+                  ),
                   Expanded(
                     child: LinearProgressIndicator(
                       value: move.total / all,

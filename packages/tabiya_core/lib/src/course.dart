@@ -175,6 +175,9 @@ class Chapter {
   /// are hard to find. The learner is told so before the first move.
   final bool unsound;
 
+  /// 0 for a sound line, 1 for a gambit that gives something up, 2 for one that good play refutes.
+  int get risk => unsound ? 2 : (risky ? 1 : 0);
+
   /// The pawn structure in a few words.
   final String structure;
   final List<CourseMove> moves;

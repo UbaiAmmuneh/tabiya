@@ -45,7 +45,7 @@ One choice per term. Follow it in every file.
 - win (material) guadagnare; win (the game) vincere; lose perdere
 - prepare preparare; get ready to prepararsi a; block the check coprire lo scacco; block bloccare; "stop" (a push, a check) fermare
 - push (a pawn) spingere; push past avanzare oltre; jump saltare; step back ritirare; step to (a square) andare in
-- bring out (develop) far uscire; bring / put (to a square) portare / mettere; let out fa uscire; free liberare
+- bring out (develop) far uscire; bring / put (to a square) portare / mettere; let out: imperative fai uscire, "It lets ... out" fa uscire; free liberare
 - open the way for aprire la strada a; make room for fare spazio a; take/gain space guadagnare spazio
 - "stands in between" è in mezzo; "stands in the way" intralcia; "close the door" chiudi la porta; "Ask the bishop." Interroga l’alfiere.
 - "Develop." and "Develop and ...": Sviluppa un pezzo (e ...). "develop" later in a sentence: sviluppati ("Riprendi e sviluppati.").
@@ -108,6 +108,6 @@ No subject, third person present, one short clause, same shape for siblings. (Wi
 Gambetto Alien, Gambetto Marziano, Gambetto danese, Gambetto Göring, Gambetto scozzese, Gambetto Halloween, Gambetto Cochrane,
 Gambetto Blackmar-Diemer, Gambetto d’ala (Wing), Gambetto Milner-Barry, Gambetto Tennison, Gambetto Stafford, Gambetto lettone,
 Gambetto elefante, Controattacco Traxler, Gambetto Rousseau, Gambetto Schliemann, Gambetto islandese, Gambetto portoghese,
-Gambetto Englund, Gambetto Fajarowicz, Gambetto From.
+Gambetto Englund, Gambetto Fajarowicz, Gambetto From, Attacco Max Lange.
 Also: Advance Variation variante di spinta ("Advance:" Spinta:); Morra Gambit Gambetto Morra; Moscow Variation variante Mosca;
 Fantasy Variation Variante Fantasy; Baltic Defence Difesa Baltica; the Meran la Merano; Noah’s Ark trap trappola dell’arca di Noè.

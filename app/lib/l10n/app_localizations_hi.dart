@@ -3214,7 +3214,7 @@ class StringsHi extends Strings {
   String get replyIdeaTraps => 'यहाँ सीधा-सा जवाब गलत पड़ता है, इसलिए सावधान रहें।';
 
   @override
-  String get replyIdeaSound => 'यह ठोस चाल है, इसलिए जवाब तैयार रखें।';
+  String get replyIdeaSound => 'यह पूरी तरह सही चाल है, इसलिए जवाब तैयार रखें।';
 
   @override
   String replyNot(String move, String text) {

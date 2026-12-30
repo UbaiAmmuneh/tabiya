@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dartchess/dartchess.dart';
 
 import 'course.dart';
@@ -9,16 +11,30 @@ import 'course_parser.dart';
 /// it must never count as an error there.
 class TaughtMoves {
   TaughtMoves(Iterable<Course> courses) {
+    final gambits = <int, List<(Course, CourseMove)>>{1: [], 2: []};
     for (final course in courses) {
-      for (final move in course.cards.values) {
-        (_moves['${move.mover.name}|${move.keyBefore}'] ??= []).add((course, move));
-      }
+      final risks = <String, int>{};
       for (final chapter in course.lines) {
+        for (final move in chapter.learnerMoves) {
+          risks.update(move.card, (r) => min(r, chapter.risk), ifAbsent: () => chapter.risk);
+        }
         if (chapter.unsound || course.isOwn) continue;
         _sound.addAll(chapter.learnerMoves.map((move) => move.card));
       }
+      for (final move in course.cards.values) {
+        final risk = risks[move.card]!;
+        risk == 0 ? _add(course, move) : gambits[risk]!.add((course, move));
+      }
+    }
+    for (final gambit in gambits.values) {
+      for (final (course, move) in gambit) {
+        _add(course, move);
+      }
     }
   }
+
+  void _add(Course course, CourseMove move) =>
+      (_moves['${move.mover.name}|${move.keyBefore}'] ??= []).add((course, move));
 
   static final none = TaughtMoves(const []);
 
@@ -28,6 +44,8 @@ class TaughtMoves {
   /// Whether only an unsound gambit teaches [move]. That makes it no good move anywhere else.
   bool isGamble(CourseMove move) => !_sound.contains(move.card);
 
+  /// What the courses play in a position: sound lines first, then gambits, and unsound ones last. Whoever
+  /// asks what to learn against a move should hear of the sound answer first.
   List<(Course, CourseMove)> at(Side side, String key) => _moves['${side.name}|$key'] ?? const [];
 
   /// The course move matching [played] where [expected] was asked for, if a course teaches it.

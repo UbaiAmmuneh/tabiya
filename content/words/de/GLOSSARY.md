@@ -57,6 +57,7 @@ One choice per term. Follow it exactly.
 - take the centre: das Zentrum besetzen. take your share: Sichere dir deinen Teil des Zentrums
 - open the way: den Weg öffnen. block a piece, close its line: dem Läufer den Weg versperren
 - block a pawn: den Bauern blockieren. ask the bishop: den Läufer befragen. set up: sich aufbauen (Baue dich … auf)
+- no line leads to a square (not only a file): kein Weg führt nach …, never keine Linie
 - open lines (for all pieces): offene Linien, for bishops alone: offene Diagonalen. free: befreien. let out: herauslassen
 - stands in between: steht dazwischen. is in the way: steht im Weg
 - block the check: das Schach blocken. keep … off / out of: … von … fernhalten
@@ -107,3 +108,7 @@ All in present tense, one short main clause, no filler.
 - Also: Advance: Vorstoßvariante. Classical: Klassisch. Two Knights: after 1. e4 e5 Zweispringerspiel, in the Caro-Kann Zweispringervariante
 - Also: Yugoslav Attack: Jugoslawischer Angriff. Englund Gambit: Englund-Gambit. Elephant Trap: Elefantenfalle
 - Also: Stafford Gambit: Stafford-Gambit. Fishing Pole: Angelrutenfalle
+- Also: From’s Gambit: From-Gambit. Alien and Martian Gambits: Alien- und Martian-Gambit. Halloween Gambit: Halloween-Gambit. Cochrane Gambit: Cochrane-Gambit. Blackmar-Diemer Gambit: Blackmar-Diemer-Gambit
+- Also: Icelandic Gambit: Isländisches Gambit. Portuguese Gambit: Portugiesisches Gambit. Wing Gambit: Flügelgambit. Milner-Barry Gambit: Milner-Barry-Gambit. Tennison Gambit: Tennison-Gambit
+- Also: Elephant Gambit: Elefantengambit. Traxler Counterattack: Traxler-Gegenangriff (short: Traxler). Schliemann Gambit: Jänisch-Gambit (short: Jänisch). Danish Gambit: Nordisches Gambit. Göring Gambit: Göring-Gambit. Scotch Gambit: Schottisches Gambit. Max Lange Attack: Max-Lange-Angriff
+- Also: Latvian Gambit: Lettisches Gambit

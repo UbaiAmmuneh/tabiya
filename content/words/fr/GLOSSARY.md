@@ -105,3 +105,7 @@ The subject is the move: always "Il", present tense, one short clause, same shap
 | 1. d4 / 1. e4: traps Black will try | 1. d4 : les pièges des Noirs / 1. e4 : les pièges des Noirs |
 | Trompowsky Attack / Vienna Game | Attaque Trompowsky / Partie viennoise |
 Also: Advance Variation variante d’avance; Exchange Variation variante d’échange; Morra Gambit gambit Morra.
+Gambits: Alien Gambit gambit Alien; Martian Gambit gambit martien; Halloween gambit Halloween; Cochrane gambit Cochrane; Blackmar-Diemer gambit Blackmar-Diemer; Icelandic / Portuguese Gambit gambit islandais / portugais; Wing Gambit gambit de l’aile; Milner-Barry gambit Milner-Barry; Tennison gambit Tennison; From's Gambit gambit From.
+Gambits (more): Elephant Gambit gambit éléphant; Englund gambit Englund; Stafford gambit Stafford; Traxler / Schliemann la Traxler / la Schliemann (gambits Traxler et Schliemann); Danish Gambit gambit danois; Göring gambit Göring; Scotch Gambit gambit écossais; Max Lange Attack attaque Max Lange; Latvian Gambit gambit letton.
+"Sound" (a gambit, an opening): correct / pas correct (never « solide », which is « solid »); "sounder": plus correct.
+Pieces or a king "still at home": chez eux / chez elles / chez lui (never « à la maison »).

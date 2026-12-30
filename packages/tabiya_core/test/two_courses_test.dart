@@ -144,6 +144,26 @@ void main() {
       expect(taught.isGamble(last(gambit)), isTrue);
     });
 
+    test('comes last among the answers to a position, and a sound gambit before it', () {
+      Course line(String id, String moves, int order, [String headers = '']) => parseCourse(
+        courseText(moves, id: id, chapter: '$id-a', order: order, headers: headers),
+      ).course!;
+      final unsound = line(
+        'tennison',
+        '1. e4 { Why. $wrongs } d5 2. Nf3 { Why. }',
+        1,
+        '[Risky "unsound"]',
+      );
+      final risky = line('risky', '1. e4 { Why. $wrongs } d5 2. d4 { Why. }', 2, '[Risky "yes"]');
+      final sound = line('sound', '1. e4 { Why. $wrongs } d5 2. exd5 { Why. }', 3);
+      final taught = TaughtMoves([unsound, risky, sound]);
+      final answers = taught.at(Side.white, last(sound).keyBefore);
+      expect(answers.map((a) => a.$1.id), ['sound', 'risky', 'tennison']);
+      // The library keeps its order where the lines are equally good.
+      final first = taught.at(Side.white, positionKey(Chess.initial));
+      expect(first.map((a) => a.$1.id), ['sound', 'risky', 'tennison']);
+    });
+
     test('may be called a mistake and punished elsewhere', () {
       final other = parseCourse(
         courseText(

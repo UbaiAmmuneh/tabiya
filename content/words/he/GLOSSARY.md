@@ -81,3 +81,6 @@ The subject is the move. Start with the bare masculine present verb; no זה, no
 - Traps White will try מלכודות שהלבן ינסה · 1. e4 / 1. d4: traps Black will try 1. e4: מלכודות שהשחור ינסה
 - Also: Sicilian ההגנה הסיציליאנית · Morra Gambit גמביט מורה · Maroczy Bind לפיתת מרוצי · Stonewall סטונוול · Tarrasch טאראש · Meran מראן · Stafford סטפורד · Fajarowicz פאיארוביץ׳ · Blackburne בלקברן · Noah's Ark תיבת נח
 - Mates: Scholar's מט סנדלרים · smothered מט חנק · epaulette מט הכותפות · hook מט הקרס · opera מט האופרה · dovetail זנב היונה · swallow's tail זנב הסנונית
+- Alien Gambit גמביט החייזר · Martian Gambit גמביט המאדים · Halloween Gambit גמביט האלווין · Cochrane Gambit גמביט קוקריין · Blackmar-Diemer Gambit גמביט בלקמר-דימר · Icelandic Gambit הגמביט האיסלנדי · Portuguese Gambit הגמביט הפורטוגלי · Wing Gambit גמביט האגף · Milner-Barry Gambit גמביט מילנר-בארי · Tennison Gambit גמביט טניסון · From's Gambit גמביט פרום
+- Elephant Gambit גמביט הפיל · Englund Gambit גמביט אנגלונד · Stafford Gambit גמביט סטפורד · Traxler טראקסלר · Schliemann שלימן · Danish Gambit הגמביט הדני · Göring Gambit גמביט גרינג · Scotch Gambit הגמביט הסקוטי · Max Lange Attack התקפת מקס לנגה
+- Latvian Gambit הגמביט הלטבי

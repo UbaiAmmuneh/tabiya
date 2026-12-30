@@ -27,7 +27,9 @@ class ReplyLine {
   /// The line in which a course teaches the answer already.
   (Course, Chapter)? taughtIn(TaughtMoves taught) {
     final answers = taught.at(parent.side, positionKey(reply.after));
-    for (final (course, move) in answers) {
+    // The learner is busy with this course, so its own answer comes before any other.
+    final here = answers.where((answer) => answer.$1.id == course.id);
+    for (final (course, move) in here.followedBy(answers)) {
       for (final chapter in course.chapters) {
         final isHere = chapter.moves.any(
           (m) => m.ply > 0 && m.card == move.card && chapter.moves[m.ply - 1].uci == reply.uci,
