@@ -43,6 +43,7 @@ What only the owner can do is marked **Owner**. Everything else is a command.
 
    No line may start with `FAIL`, and none with `BEFORE THE STORE`.
 4. Commit, tag and push, so that the source of this very build is public: `git tag v1.0.0 && git push --tags`.
+   Another build of the same version gets its number too: `v1.0.0-build2`.
 5. Build what the stores take, in `app`:
 
        ../../flutter-3.50.4/bin/flutter build appbundle --release
@@ -57,7 +58,8 @@ What only the owner can do is marked **Owner**. Everything else is a command.
 
    Both hide the locked keychain of the project Daytide from Xcode for at most 90 seconds, so the owner says yes
    before each run. The texts and pictures are in `store/apple` and `store/play`, the answers to the questions in
-   `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29.
+   `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29
+   and 1.0.0 (2) on 2026-12-30. Only (2) may be submitted: in (1) the board can keep the pieces of the last puzzle.
 8. **Owner: test, then publish.** Try the uploaded build itself first, through TestFlight and through Play's
    internal test.
 
