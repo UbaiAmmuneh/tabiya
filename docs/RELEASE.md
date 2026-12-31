@@ -62,6 +62,10 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    `store/answers.md`. Version 1.0.0 (1) went to App Store Connect on 2026-12-29
    and 1.0.0 (2) and (3) on 2026-12-30. (3) was submitted for review that day: in (1) the board can keep the pieces of the last puzzle, and (2) has
    the old icon.
+   Apple sent it back the same day with guideline 2.1, "Information Needed": no fault in the app, but questions that it
+   asks about new apps. It wants a recording from a real device with the newest system, which starts with opening the
+   app, and written answers. They stand in `store/apple/review-notes.txt`, and go into the notes and into the reply.
+   1.1.0 (4) was uploaded on 2026-12-31 to take its place.
 8. The Android download, for people without Play: the APK that `release-check.sh android` built and `release-play.sh`
    played, copied to `tabiya.apk`.
 
