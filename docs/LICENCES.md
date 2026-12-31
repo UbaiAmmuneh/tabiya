@@ -20,5 +20,8 @@
 The texts in `content/courses` and `content/lessons`, the sounds (`tools/make-sounds.py`) and the icon
 (`tools/make-icons.swift`) are original.
 
+The promo film in `promo` is not part of the app. The two finished films are not under the GPL, because one contains a song
+under the Mixkit Stock Music Free License and the other drum performances under CC BY 4.0. `promo/CREDITS.txt` lists all parts.
+
 In the app, under Settings, About Tabiya, Licences, stand the same parts with their full texts. Those that are not
 packages come from `app/assets/licences`.

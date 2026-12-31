@@ -50,6 +50,8 @@ Flutter is pinned: `~/development/flutter-3.50.4/bin/flutter`.
   release or debug app from the outside (`tools/film/Film.swift`) and starts from the first run, so the app has to be
   empty. It writes into the app's data. On the owner's iPhone, copy `Documents/tabiya.sqlite` to the Mac first, put an
   empty one in its place, and afterwards put the copy back and compare it. Then `tools/film.sh remove`.
+- The promo film: `promo/README.md`. `promo/scripts/final.sh` makes it again from what is stored there. Never commit the song by
+  itself (`mk_860.mp3`, `band.wav`) or GSAP: their licences do not allow it, and `.gitignore` keeps them out.
 - That a reminder really appears on Android: `tools/guard.sh heavy tools/reminder-check.sh`
 - Icon and store pictures: `swift tools/make-icons.swift`, `swift tools/make-store-pictures.swift` (from the
   pictures in `app/test/screens`)
