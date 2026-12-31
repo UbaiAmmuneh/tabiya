@@ -35,7 +35,7 @@ In Brazil, Indonesia, Singapore and Thailand, Android only installs apps of deve
 is not registered yet, so there you need the
 [extra steps that Android offers](https://developer.android.com/developer-verification/guides).
 
-So far the Android version has been tested on emulators, not on a real phone. Please
+The Android version has been tested on emulators and on real devices. Please
 [tell us](https://github.com/UbaiAmmuneh/tabiya/issues) if something is wrong on yours.
 
 **iPhone and iPad**: not in the App Store yet.
