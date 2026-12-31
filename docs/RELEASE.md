@@ -65,7 +65,8 @@ What only the owner can do is marked **Owner**. Everything else is a command.
    Apple sent it back the same day with guideline 2.1, "Information Needed": no fault in the app, but questions that it
    asks about new apps. It wants a recording from a real device with the newest system, which starts with opening the
    app, and written answers. They stand in `store/apple/review-notes.txt`, and go into the notes and into the reply.
-   1.1.0 (4) was uploaded on 2026-12-31 to take its place.
+   1.1.0 (4) took its place on 2026-12-31, with the reply (`store/apple/review-reply.txt`) and a recording made by
+   `tools/film.sh`. After a reply, press Update Review on the page of the version first, then Resubmit.
 8. The Android download, for people without Play: the APK that `release-check.sh android` built and `release-play.sh`
    played, copied to `tabiya.apk`.
 
