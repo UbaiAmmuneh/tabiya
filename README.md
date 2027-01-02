@@ -21,6 +21,8 @@ Learn chess on your phone or tablet with no internet connection. For iOS and And
 
 ## Get it
 
+**iPhone and iPad** (iOS 15 or newer): [Tabiya: Learn Chess in the App Store](https://apps.apple.com/app/id6853684803)
+
 **Android** (version 7 or newer, 64-bit): [download tabiya.apk](https://github.com/UbaiAmmuneh/tabiya/releases/latest/download/tabiya.apk)
 
 1. Open the link above on your phone and download the file.
@@ -37,8 +39,6 @@ is not registered yet, so there you need the
 
 The Android version has been tested on emulators and on real devices. Please
 [tell us](https://github.com/UbaiAmmuneh/tabiya/issues) if something is wrong on yours.
-
-**iPhone and iPad**: not in the App Store yet.
 
 ## Building it
 The app is made with Flutter 3.50.4. In `app`, run `flutter run` with a device or simulator connected. The commands for
